@@ -63,6 +63,14 @@
 
 ![輸入框下方的狀態列與四個欄位說明](docs/status-line.jpg)
 
+### 聽聽看
+
+請打開聲音。主題透過 App 自己的喇叭選單發聲：工作時低沉的嗡鳴、偶爾一聲星光鈴響，Claude 完成時響起一段管風琴樂句。
+
+https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+
+[網頁試玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)按 🔊 也聽得到同樣的聲音。
+
 ## 圖庫：什麼情況出現什麼
 
 圖取自[網頁試玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)。游標效果（星光繞著游標彎、盤上時間變慢、點一下的重力波）要動起來才看得到。

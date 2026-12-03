@@ -63,6 +63,14 @@ Sous la zone de saisie, quatre indicateurs d’un coup d’œil : quelle machine
 
 ![La ligne d’état sous la zone de saisie, chaque champ annoté](docs/status-line.jpg)
 
+### Écoutez
+
+Activez le son. Le thème passe par le menu haut-parleur de l’application : un bourdon grave pendant le travail, un carillon stellaire de temps en temps, et un motif d’orgue quand Claude a fini.
+
+https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+
+La [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) a le même son derrière son bouton 🔊.
+
 ## Galerie : qu’est-ce qui déclenche quoi
 
 Captures de la [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/). Les effets du pointeur (la lumière des étoiles courbée autour du curseur, le temps qui ralentit sur le disque, l’onde gravitationnelle au clic) ne se voient qu’en mouvement.

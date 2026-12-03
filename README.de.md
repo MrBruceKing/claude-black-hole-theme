@@ -63,6 +63,14 @@ Unter dem Eingabefeld vier Werte auf einen Blick: welcher Rechner, was vom 5-Stu
 
 ![Die Statuszeile unter dem Eingabefeld, jedes Feld beschriftet](docs/status-line.jpg)
 
+### Hören
+
+Ton an. Das Theme spielt über das Lautsprechermenü der App: ein tiefes Brummen während der Arbeit, ab und zu ein Sternenglöckchen und ein Orgelmotiv, wenn Claude fertig ist.
+
+https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+
+Die [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) hat denselben Klang hinter ihrem 🔊-Knopf.
+
 ## Galerie: was was auslöst
 
 Aufnahmen aus der [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/). Zeiger-Effekte (Sternenlicht, das sich um den Cursor biegt, verlangsamte Zeit auf der Scheibe, die Gravitationswelle beim Klick) sieht man nur in Bewegung.

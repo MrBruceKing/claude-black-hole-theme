@@ -63,6 +63,14 @@
 
 ![入力欄の下のステータスラインと各項目の説明](docs/status-line.jpg)
 
+### 音を聴く
+
+音をオンにしてください。テーマはアプリのスピーカーメニューから鳴ります：作業中は低いハム、ときどき星の鈴の音、Claude が終わるとオルガンのフレーズ。
+
+https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+
+[Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/)でも 🔊 ボタンで同じ音が聴けます。
+
 ## ギャラリー：何が起きると何が見えるか
 
 画像は[Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/)から。ポインター効果（カーソル周りで曲がる星の光、ディスク上で遅くなる時間、クリックの重力波）は動きの中でだけ見えます。

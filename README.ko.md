@@ -63,6 +63,14 @@
 
 ![입력창 아래 상태 표시줄과 각 항목 설명](docs/status-line.jpg)
 
+### 들어 보기
+
+소리를 켜 주세요. 테마는 앱의 스피커 메뉴로 재생됩니다: 작업 중 낮은 험, 가끔 별빛 종소리, Claude가 끝나면 오르간 악구.
+
+https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+
+[웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서도 🔊 버튼으로 같은 소리를 들을 수 있습니다.
+
 ## 갤러리: 무엇이 무엇을 일으키나
 
 [웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서 캡처했습니다. 포인터 효과(커서 주변에서 휘는 별빛, 원반 위에서 느려지는 시간, 클릭 시 중력파)는 움직일 때만 보입니다.

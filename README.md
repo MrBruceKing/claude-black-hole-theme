@@ -63,6 +63,14 @@ Under the prompt box, four readings at a glance: which machine, the 5-hour limit
 
 ![The status line under the prompt box, labeled](docs/status-line.jpg)
 
+### Hear it
+
+Turn your sound on. The theme plays through the app's own speaker menu: a deep hum while you work, a starlight chime now and then, and an organ motif when Claude finishes.
+
+https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+
+The [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) has the same sound behind its 🔊 button.
+
 ## Gallery: what triggers what
 
 Captured from the [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/). Pointer effects (stars bending around your cursor, time slowing on the disk, the gravitational wave on click) only show in motion.

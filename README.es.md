@@ -63,6 +63,14 @@ Bajo el cuadro de texto, cuatro lecturas de un vistazo: qué equipo, cuánto que
 
 ![La línea de estado bajo el cuadro de texto, con cada campo explicado](docs/status-line.jpg)
 
+### Escúchalo
+
+Activa el sonido. El tema suena por el propio menú de altavoz de la app: un zumbido grave mientras trabajas, alguna campanilla estelar y un motivo de órgano cuando Claude termina.
+
+https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+
+La [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) tiene el mismo sonido tras su botón 🔊.
+
 ## Galería: qué provoca qué
 
 Capturas de la [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/). Los efectos del puntero (la luz de las estrellas curvándose alrededor del cursor, el tiempo que se ralentiza en el disco, la onda gravitacional al hacer clic) solo se ven en movimiento.

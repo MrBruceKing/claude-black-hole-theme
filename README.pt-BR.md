@@ -63,6 +63,14 @@ Abaixo da caixa de texto, quatro leituras de relance: qual máquina, quanto rest
 
 ![A linha de status abaixo da caixa de texto, com cada campo explicado](docs/status-line.jpg)
 
+### Ouça
+
+Ligue o som. O tema toca pelo próprio menu de alto-falante do app: um zumbido grave enquanto você trabalha, um sino estelar de vez em quando e um motivo de órgão quando o Claude termina.
+
+https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+
+A [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) tem o mesmo som no botão 🔊.
+
 ## Galeria: o que dispara o quê
 
 Capturas da [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/). Os efeitos do ponteiro (a luz das estrelas curvando ao redor do cursor, o tempo desacelerando no disco, a onda gravitacional no clique) só aparecem em movimento.
