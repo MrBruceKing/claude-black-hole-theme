@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.3-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#desempenho)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -17,6 +17,8 @@
 ![Claude trabalhando diante do buraco negro: chamadas de ferramentas caem no disco enquanto subagentes orbitam](docs/preview.webp)
 
 </div>
+
+Se a Gargântua de *Interestelar* nunca saiu da sua cabeça, isto é para você. O buraco negro fica atrás da sua conversa e mostra, em silêncio, o que o Claude está fazendo: gira mais rápido enquanto o Claude trabalha, brilha em âmbar quando ele precisa de você e mantém seus subagentes em órbita. Deixe o ponteiro sobre o disco e o tempo desacelera, um pouco como no planeta de Miller.
 
 > Uma versão mais leve e mais divertida do [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). A mesma ideia, um buraco negro diante do qual você trabalha, reconstruída em torno de **interação e feedback** em vez de precisão física. Nenhum botão para aprender: tudo vive no fundo da tela, na linha de status e no menu de alto-falante do próprio app.
 

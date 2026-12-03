@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.3-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -17,6 +17,8 @@
 ![블랙홀 앞에서 일하는 Claude: 도구 호출이 원반으로 떨어지고 서브에이전트가 공전한다](docs/preview.webp)
 
 </div>
+
+〈인터스텔라〉의 가르강튀아가 오래 기억에 남았다면, 이 테마는 당신을 위한 것입니다. 블랙홀은 대화 뒤에서 Claude가 무엇을 하는지 조용히 알려 줍니다: 일할 때는 빠르게 돌고, 당신이 필요할 때는 호박빛으로 빛나며, 서브에이전트를 궤도에 둡니다. 원반 위에 포인터를 올리면 시간이 느려집니다. 밀러 행성처럼요.
 
 > [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)을 더 가볍고 장난스럽게 다시 만들었습니다. 작업하는 화면 앞의 블랙홀이라는 발상은 같지만, 물리적 정확성 대신 **상호작용과 피드백**에 초점을 맞췄습니다. 익힐 버튼은 없습니다. 모든 것이 배경, 상태 표시줄, 앱 자체의 스피커 메뉴 안에 있습니다.
 

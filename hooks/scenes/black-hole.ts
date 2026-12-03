@@ -492,7 +492,9 @@ const world = picture(p => {
   // 模型配色：保留亮度、換色相；忙太久偏藍白
   const lum = dot(diskC, vec3(0.3, 0.55, 0.15))
   diskC = vec3(mix(diskC, vec3(tint.x, tint.y, tint.z) * lum, tint.w * (1 - cm)))
-  diskC = vec3(mix(diskC, vec3(0.85, 0.93, 1.25) * lum * 1.2, 0.45 * heatX * t))
+  diskC = vec3(mix(diskC, vec3(0.72, 0.88, 1.4) * lum * 1.35, 0.8 * heatX * t))
+  // 等你時盤暗下來，讓呼吸的光環跳出來
+  diskC = vec3(diskC * (1 - 0.3 * waiting))
   const arcC = vec3(mix(heat(0.78, hot), vec3(tint.x, tint.y, tint.z) * 0.8, tint.w * (1 - cm)))
 
   // 工具呼叫捲進去的那團物質：顏色照工具種類
@@ -517,10 +519,10 @@ const world = picture(p => {
   col = vec3(col + arcC * (arcTop + arcLow) * arcS * arcBeam * 0.9 * (1 - cm) * mix(0.4, 1, smoothstep(0, 0.4, fuel)))
 
   // 光子環；等你批准時約 3 秒一次呼吸式發亮
-  const breathe = 1 + 1.6 * waiting * (0.5 + 0.5 * sin(time * 2.1))
+  const breathe = 1 + 3.2 * waiting * (0.5 + 0.5 * sin(time * 2.1))
   const ring = exp(-((rn - 1.035) * (rn - 1.035)) / 0.00025)
   col = vec3(col + vec3(1, 0.9, 0.75) * ring * (1.4 + 2.4 * flash) * breathe * (1 - cm))
-  col = vec3(col + vec3(1, 0.75, 0.45) * exp(-max(r - R, 0) / (R * 0.5)) * 0.25 * waiting * (0.5 + 0.5 * sin(time * 2.1)) * (1 - cm))
+  col = vec3(col + vec3(1, 0.66, 0.28) * exp(-max(r - R, 0) / (R * 0.9)) * 0.75 * waiting * (0.5 + 0.5 * sin(time * 2.1)) * (1 - cm))
 
   // 軌跡、恆星碎片、彗星尾
   const tr = trail.at(vec2(p.point / size * vec2(TW, TH) - vec2(0.5, 0.5)))

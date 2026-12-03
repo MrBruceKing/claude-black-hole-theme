@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.3-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#性能)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -17,6 +17,8 @@
 ![Claude 在黑洞前工作：工具调用落入吸积盘，子代理绕着黑洞运行](docs/preview.webp)
 
 </div>
+
+如果看完《星际穿越》，卡冈图雅（Gargantua）那颗黑洞一直留在你脑海里，这个主题就是为你做的。它待在对话后面，安静地告诉你 Claude 在做什么：Claude 忙的时候转得更快，需要你的时候亮起金色光晕，派出去的子代理绕着它公转。把光标停在吸积盘上，时间还会变慢，有点像电影里的米勒星球。
 
 > 这是 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) 的轻量、好玩版。理念相同：一个陪你工作的黑洞，但改以**交互与反馈**为核心，不追求物理精确。无需学习任何按钮：一切都在背景、状态栏和应用自带的喇叭菜单里。
 

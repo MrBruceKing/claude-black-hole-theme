@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.3-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -17,6 +17,8 @@
 ![Claude au travail devant le trou noir : les appels d’outils tombent dans le disque, les sous-agents en orbite](docs/preview.webp)
 
 </div>
+
+Si Gargantua, dans *Interstellar*, ne vous a jamais vraiment quitté, ce thème est pour vous. Le trou noir vit derrière votre conversation et vous dit en silence ce que fait Claude : il tourne plus vite quand Claude travaille, s’illumine d’ambre quand Claude a besoin de vous et garde vos sous-agents en orbite. Posez le pointeur sur le disque et le temps ralentit, un peu comme sur la planète de Miller.
 
 > Une version plus légère et plus ludique de [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). La même idée, un trou noir devant lequel on travaille, reconstruite autour de l'**interaction et du retour visuel** plutôt que de la précision physique. Aucun bouton à apprendre : tout se passe dans l'arrière-plan, la ligne d'état et le menu haut-parleur de l'application.
 

@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.3-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -17,6 +17,8 @@
 ![Claude at work in front of the black hole: tool calls fall into the disk while subagents orbit it](docs/preview.webp)
 
 </div>
+
+If Gargantua in *Interstellar* stayed with you long after the credits, this one is for you. The black hole sits behind your conversation and quietly tells you what Claude is up to: it spins faster while Claude works, glows amber when Claude needs you, and keeps your subagents in orbit. Rest your pointer on the disk and time slows down, a little like Miller's planet.
 
 > A lighter, more playful take on [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). Same idea, a black hole you work in front of, rebuilt around **interaction and feedback** instead of physical accuracy. No buttons to learn: everything lives in the backdrop, the status line and the app's own speaker menu.
 
@@ -29,7 +31,7 @@
 | ⚙️ **Working or idle** | The disk turns fast while Claude is busy and slows to a drift while it waits for you. |
 | 🔥 **The longer it thinks, the hotter it burns** | From 30 seconds into a turn the inner disk heats up; after five minutes it glows blue-white. |
 | 🎨 **Tool calls in color** | Every tool call sends a clump of matter spiraling in from the rim, colored by kind: shell blue, file writes orange, web green, reads gray, outgoing messages red, delegation purple. The photon ring flashes as the clump falls in. |
-| ✋ **It calls you when it needs you** | While a permission prompt or a question waits for you, the photon ring slowly pulses brighter and dimmer. Back at your desk, you see it at a glance. |
+| ✋ **It calls you when it needs you** | While a permission prompt or a question waits for you, the disk dims and a warm amber glow pulses around the photon ring. Back at your desk, you see it at a glance. |
 | 🧠 **Context gauge without a number** | The halo grows as the context fills. Past 85% it turns red; at 90% it starts to pulse slowly, a nudge to compact. |
 | ⛽ **Your 5-hour limit is its fuel** | The more of the limit you use, the thinner and dimmer the disk. Near empty, only the brightest streaks remain. |
 | 🌈 **Each model has its own light** | Opus burns gold-white, Sonnet jade green, Haiku cold blue, Fable violet-pink. Switch models and the disk slowly changes color. |

@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.3-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#パフォーマンス)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -17,6 +17,8 @@
 ![ブラックホールの前で作業する Claude：ツール呼び出しが円盤に落ち、サブエージェントが周回する](docs/preview.webp)
 
 </div>
+
+『インターステラー』のガルガンチュアが今も忘れられないなら、このテーマはあなたのためのものです。ブラックホールは会話の後ろで、Claude がいま何をしているかを静かに伝えます：作業中は速く回り、あなたの出番になると琥珀色に光り、サブエージェントを周回させます。ディスクにポインターを置くと時間がゆっくり流れます。ちょっとミラーの惑星のように。
 
 > [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) をより軽く、より遊び心のある形に作り直したものです。発想は同じ、目の前で一緒に働くブラックホールですが、物理的な正確さより**操作とフィードバック**を軸にしています。覚えるボタンはありません。すべて背景、ステータスライン、アプリ自身のスピーカーメニューの中で完結します。
 

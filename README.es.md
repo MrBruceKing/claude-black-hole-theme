@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.3-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -17,6 +17,8 @@
 ![Claude trabajando frente al agujero negro: las llamadas a herramientas caen al disco mientras los subagentes orbitan](docs/preview.webp)
 
 </div>
+
+Si Gargantúa, de *Interstellar*, se te quedó grabado, esto es para ti. El agujero negro vive detrás de tu conversación y te cuenta en silencio qué está haciendo Claude: gira más rápido mientras trabaja, brilla en ámbar cuando te necesita y mantiene a tus subagentes en órbita. Deja el puntero sobre el disco y el tiempo se ralentiza, un poco como en el planeta de Miller.
 
 > Una versión más ligera y juguetona de [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). La misma idea, un agujero negro frente al que trabajas, reconstruida en torno a la **interacción y la respuesta visual** en lugar de la exactitud física. No hay botones que aprender: todo vive en el fondo, la línea de estado y el menú de altavoz de la propia aplicación.
 
