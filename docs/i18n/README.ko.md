@@ -4,39 +4,51 @@
 
 **Claude 데스크톱 앱 뒤에서 살아 숨 쉬는 블랙홀. Claude가 하는 일(작업 중인지, 당신을 기다리는지, 어떤 모델인지, 한도가 얼마나 남았는지)을 읽어 중력과 빛으로 바꿉니다. 서브에이전트는 그 주위를 공전하고, 오류는 제트를 뿜고, 행성과 별을 던져 넣을 수도 있습니다.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
-[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | **한국어** | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
+[English](../../README.md) | [繁體中文](../../README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | **한국어** | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
 **[▶ 브라우저에서 체험하기](https://mrbruceking.github.io/claude-black-hole-theme/web/)**: 같은 장면을 웹 페이지로 옮겼고, Claude의 작업을 흉내 내는 버튼이 있습니다.
 
-![블랙홀 앞에서 일하는 Claude: 도구 호출이 원반으로 떨어지고 서브에이전트가 공전한다](docs/preview.webp)
+![블랙홀 앞에서 일하는 Claude: 도구 호출이 원반으로 떨어지고 서브에이전트가 공전한다](../../docs/preview.webp)
 
 </div>
 
-〈인터스텔라〉의 가르강튀아가 오래 기억에 남았다면, 이 테마는 당신을 위한 것입니다. 블랙홀은 대화 뒤에서 Claude가 무엇을 하는지 조용히 알려 줍니다: 일할 때는 빠르게 돌고, 당신이 필요할 때는 호박빛으로 빛나며, 서브에이전트를 궤도에 둡니다. 원반 위에 포인터를 올리면 시간이 느려집니다. 밀러 행성처럼요.
+〈인터스텔라〉의 가르강튀아가 오래 기억에 남았다면, 이 테마는 당신을 위한 것입니다. 원반 위에 포인터를 올리면 시간이 느려집니다. 밀러 행성처럼요.
 
 > [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)을 확장한, 더 완전한 버전입니다. 작업하는 화면 앞의 블랙홀이라는 발상은 같지만, 실제 물리 현상을 더 많이 담았고(회전하는 블랙홀의 D자형 그림자, 시공간 끌림, 광자 고리, 조석 붕괴, 핫스팟, 제트, 사건의 지평선에서의 중력 적색편이) 모든 효과가 Claude의 실제 상태에 따라 바뀝니다. 익힐 버튼은 없습니다. 모든 것이 배경, 상태 표시줄, 앱 자체의 스피커 메뉴 안에 있습니다.
 
 ## 상태 표시줄
 
-입력창 아래 한 줄에서 네 가지를 한눈에: 어느 컴퓨터인지, 5시간 한도 잔량, 컨텍스트 크기, 턴 타이머(Claude가 답한 뒤에는 캐시 카운트다운으로 바뀜).
+입력창 아래 한 줄에서 네 가지를 한눈에: 어느 컴퓨터인지, 5시간 한도 잔량, 컨텍스트 크기, 턴 타이머(Claude가 답한 뒤에는 캐시 카운트다운으로 바뀌고, 5분 남으면 토스트 알림).
 
-![입력창 아래 상태 표시줄과 각 항목 설명](docs/status-line.jpg)
+![입력창 아래 상태 표시줄과 각 항목 설명](../../docs/status-line.jpg)
 
 ## 들어 보기
 
-소리를 켜 주세요. 테마는 앱의 스피커 메뉴로 재생됩니다: 작업 중 낮은 험, 가끔 별빛 종소리, Claude가 끝나면 오르간 악구.
+소리를 켜 주세요. 작업 중에는 깊은 험(노트북 스피커에서도 들리도록 한 옥타브 위 레이어를 더함)과 가끔 별빛 종소리, Claude가 끝났을 때(E B A, 안정적으로 내려오는 음)나 무언가 물을 때(B E, 올라가는 음)는 느린 오르간 선율, 컨텍스트가 압축될 때는 가라앉는 음과 묵직한 종소리가 울립니다. 모두 **앱 제목 표시줄의 스피커 메뉴**로 재생됩니다(낮음 / 중간 / 높음, 험 전용 스위치 포함).
 
 https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 
 [웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서도 🔊 버튼으로 같은 소리를 들을 수 있습니다.
 
 ## 주요 기능
+
+| | |
+|---|---|
+| ✋ **필요하면 부릅니다** | 권한 확인이나 질문이 당신을 기다리는 동안 원반이 어두워지고, 광자 고리 주위로 따뜻한 호박빛 광채가 맥동하며 바로 바깥쪽에 더 희미한 두 번째 고리가 켜집니다. 자리로 돌아오면 한눈에 알 수 있습니다. |
+| 🧠 **숫자 없는 컨텍스트 게이지** | 컨텍스트가 차오를수록 후광이 커집니다. 85%부터 붉어지고, 90%부터는 천천히 맥동하며 압축을 권합니다. |
+| ⛽ **5시간 한도가 곧 연료입니다** | 한도를 많이 쓸수록 원반이 얇고 어두워집니다. 거의 바닥나면 가장 밝은 줄기만 남습니다. |
+| 🕳️ **서브에이전트는 작은 블랙홀로 공전합니다** | 실행 중인 서브에이전트(최대 세 개)가 각자의 광자 고리와 렌즈 효과를 지닌 채 큰 블랙홀을 돕니다. 작업이 끝나면 2초에 걸쳐 나선을 그리며 합쳐지고, 고리가 번쩍이고, 후광이 타오르며 중력파가 퍼져 나갑니다. |
+| ✴️ **식은 캐시는 중성자별이 됩니다** | Claude의 마지막 답변 후 한 시간이 지나면 프롬프트 캐시가 만료됩니다. 블랙홀은 중성자별로 붕괴하고 펄서 빔이 휩쓸고 지나갑니다. 메시지를 보내면 다시 블랙홀이 됩니다. |
+| 🪐 **행성 던지기** | 빈 배경을 길게 누르면 커서 아래에 행성이 나타납니다. 살며시 놓으면 실제 중력이 행성을 몇 바퀴 돌리며 점점 조여드는 나선으로 끌고 가고, 조석력에 늘어나며 붉게 변합니다. **빠르게 던지면 스윙바이로 튕겨 나갑니다.** 동시에 세 개까지, 각각 희미한 궤적을 남기며 서로 끌어당기고 서브에이전트 블랙홀도 행성을 끌어당깁니다. 사건의 지평선을 넘어가는 모습은 결코 보이지 않습니다. 먼 관측자에게 보이듯, 떨어지는 행성은 가장자리에서 느려지고 붉어지다가 서서히 사라집니다. |
+
+<details>
+<summary>나머지 효과 16가지</summary>
 
 ### Claude가 무엇을 하는지 보여 줍니다
 
@@ -45,15 +57,10 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 | ⚙️ **작업 중 또는 대기 중** | Claude가 바쁠 때 원반이 빠르게 돌고, 당신을 기다릴 때는 천천히 흘러갑니다. |
 | 🔥 **오래 생각할수록 뜨겁게 타오릅니다** | 한 턴이 시작되고 30초가 지나면 안쪽 원반이 달아오르고, 5분이 지나면 청백색으로 빛납니다. |
 | 🎨 **도구 호출을 색으로** | 도구를 호출할 때마다 물질 덩어리가 가장자리에서 나선을 그리며 빨려 들어오고, 종류별로 색이 다릅니다. 셸은 파랑, 파일 쓰기는 주황, 웹은 초록, 읽기는 회색, 외부 발신 메시지는 빨강, 위임은 보라입니다. 덩어리가 떨어질 때 광자 고리가 번쩍입니다. |
-| ✋ **필요하면 부릅니다** | 권한 확인이나 질문이 당신을 기다리는 동안 원반이 어두워지고, 광자 고리 주위로 따뜻한 호박빛 광채가 맥동하며 바로 바깥쪽에 더 희미한 두 번째 고리가 켜집니다. 자리로 돌아오면 한눈에 알 수 있습니다. |
-| 🧠 **숫자 없는 컨텍스트 게이지** | 컨텍스트가 차오를수록 후광이 커집니다. 85%부터 붉어지고, 90%부터는 천천히 맥동하며 압축을 권합니다. |
-| ⛽ **5시간 한도가 곧 연료입니다** | 한도를 많이 쓸수록 원반이 얇고 어두워집니다. 거의 바닥나면 가장 밝은 줄기만 남습니다. |
 | 🌈 **모델마다 고유한 빛** | Opus는 금백색, Sonnet은 비취색, Haiku는 차가운 파랑, Fable은 보라빛 분홍으로 탑니다. 모델을 바꾸면 원반 색이 천천히 바뀝니다. |
-| 🕳️ **서브에이전트는 작은 블랙홀로 공전합니다** | 실행 중인 서브에이전트(최대 세 개)가 각자의 광자 고리와 렌즈 효과를 지닌 채 큰 블랙홀을 돕니다. 작업이 끝나면 2초에 걸쳐 나선을 그리며 합쳐지고, 고리가 번쩍이고, 후광이 타오르며 중력파가 퍼져 나갑니다. |
 | ⚠️ **오류는 제트를 뿜습니다** | 오류로 끝난 턴은 양극에서 청백색 제트 두 줄기를 쏘아 냅니다. |
 | 🗜️ **압축은 수축했다가 되튑니다** | 블랙홀이 1초도 안 되어 움츠러들며 자신의 원반을 삼킨 뒤 섬광과 함께 되튑니다. 충격파가 별빛을 바깥으로 일렁이게 하고, 원반이 안쪽에서 이전보다 더 밝게 다시 자라납니다. |
 | 📈 **세션과 함께 자랍니다** | 도구 호출 400회에서 최대 25%까지 커집니다. 새 세션은 다시 작게 시작합니다. |
-| ✴️ **식은 캐시는 중성자별이 됩니다** | Claude의 마지막 답변 후 한 시간이 지나면 프롬프트 캐시가 만료됩니다. 블랙홀은 중성자별로 붕괴하고 펄서 빔이 휩쓸고 지나갑니다. 메시지를 보내면 다시 블랙홀이 됩니다. |
 | 🌀 **바쁠수록 더 빠르게 회전합니다** | 실제 블랙홀이 자전하듯 이 블랙홀도 회전합니다. Claude가 작업하는 동안 더 빠르게 돌면서 회전하는(커) 블랙홀처럼 그림자 한쪽이 D 모양으로 납작해지고, 별빛이 주위로 끌려가며, 원반의 안쪽 가장자리가 안으로 당겨져 틈을 가로질러 떨어지는 가느다란 줄기만 남습니다. |
 | 💫 **메시지마다 뜨거운 점이 남습니다** | 메시지를 보낼 때마다 궁수자리 A* 주변에서 관측되는 플레어처럼 원반의 안쪽 가장자리 바로 바깥을 도는 밝은 점이 생깁니다. 몇 분에 걸쳐 서서히 사라지며, 동시에 세 개까지 유지됩니다. |
 | 🔆 **최대 출력에서는 퀘이사가 됩니다** | 도구 호출이 여덟 번가량 빠르게 이어지면 원반이 타오르고, 긴 황금빛 제트 두 줄기가 뻗어 나가며 몇 초 동안 주변이 환하게 밝아집니다. |
@@ -63,7 +70,6 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 
 | | |
 |---|---|
-| 🪐 **행성 던지기** | 빈 배경을 길게 누르면 커서 아래에 행성이 나타납니다. 살며시 놓으면 실제 중력이 행성을 몇 바퀴 돌리며 점점 조여드는 나선으로 끌고 가고, 조석력에 늘어나며 붉게 변합니다. **빠르게 던지면 스윙바이로 튕겨 나갑니다.** 동시에 세 개까지, 각각 희미한 궤적을 남기며 서로 끌어당기고 서브에이전트 블랙홀도 행성을 끌어당깁니다. 사건의 지평선을 넘어가는 모습은 결코 보이지 않습니다. 먼 관측자에게 보이듯, 떨어지는 행성은 가장자리에서 느려지고 붉어지다가 서서히 사라집니다. |
 | ⭐ **별 던지기** | 더블 클릭하면 별이 떨어져 들어옵니다. 세 반지름 안에서 빛나는 흐름으로 찢기고, 감겨 돌다가 조석 파괴 섬광과 함께 삼켜집니다. |
 | ⏳ **시간 지연** | 원반 위에 마우스를 올리면 그곳의 시간이 느려집니다. 포인터 주변에서 더 느리게 돌고 붉어집니다. 클릭하면 중력파가 퍼집니다. |
 | 💥 **이스터 에그** | 15초 안에 행성 세 개를 먹여 보세요. |
@@ -74,35 +80,37 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 |---|---|
 | ☄️ **혜성** | 30초에 한 번쯤 혜성이 화면을 가로지릅니다. 경로는 블랙홀에 휘고, 꼬리는 블랙홀 반대편을 향합니다. |
 | 🌗 **동반성 식** | 2분마다 동반성이 한 바퀴 돕니다. 블랙홀 뒤에서는 호로 휘고, 일직선이 되면 완전한 고리가 됩니다. |
-| 🎵 **우주의 소리** | 노트북 스피커에서도 들리도록 한 옥타브 위 레이어를 더한 깊은 허밍과 가끔 울리는 별빛 종소리. Claude가 끝났을 때(E B A, 안정적으로 내려오는 음)나 무언가 물을 때(B E, 올라가는 음) 느린 오르간 선율이 흐르고, 컨텍스트가 압축될 때는 가라앉는 음과 함께 묵직한 종소리가 울립니다. 모두 **앱 제목 표시줄의 스피커 메뉴**에서 조절합니다(낮음 / 중간 / 높음, 허밍 전용 스위치 포함). |
-| 📊 **상태 표시줄** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: 사용 중인 컴퓨터, 5시간 한도 잔량, 컨텍스트 크기, 그리고 캐시 카운트다운으로 바뀌는 턴 타이머(5분 남으면 토스트 알림). |
+
+</details>
 
 ## 갤러리: 무엇이 무엇을 일으키나
 
 [웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서 캡처했습니다. 포인터 효과(커서 주변에서 휘는 별빛, 원반 위에서 느려지는 시간, 클릭 시 중력파)는 움직일 때만 보입니다.
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="모델마다 다른 빛" width="100%"><br><b>모델마다 다른 빛</b><br><sub>Opus 금백색, Sonnet 비취색, Haiku 차가운 파랑, Fable 보라분홍</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>끝나면 나선으로 합쳐지고 헤일로가 번쩍</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="압축" width="100%"><br><b>압축</b><br><sub>컨텍스트 압축: 원반이 삼켜졌다 다시 자람</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>한도의 85%부터 빨강, 90%부터 맥동</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="퀘이사" width="100%"><br><b>퀘이사</b><br><sub>짧은 시간에 도구 호출 약 8번: 황금빛 제트</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="중성자별" width="100%"><br><b>중성자별</b><br><sub>마지막 답변 후 1시간(캐시 만료)</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="초신성" width="100%"><br><b>초신성</b><br><sub>5·15·50·100번째 턴: 성운이 남음</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/models.jpg" alt="모델마다 다른 빛" width="100%"><br><b>모델마다 다른 빛</b><br><sub>Opus 금백색, Sonnet 비취색, Haiku 차가운 파랑, Fable 보라분홍</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>끝나면 나선으로 합쳐지고 헤일로가 번쩍</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="압축" width="100%"><br><b>압축</b><br><sub>컨텍스트 압축: 원반이 삼켜졌다 다시 자람</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.jpg" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>한도의 85%부터 빨강, 90%부터 맥동</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="퀘이사" width="100%"><br><b>퀘이사</b><br><sub>짧은 시간에 도구 호출 약 8번: 황금빛 제트</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.jpg" alt="중성자별" width="100%"><br><b>중성자별</b><br><sub>마지막 답변 후 1시간(캐시 만료)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="초신성" width="100%"><br><b>초신성</b><br><sub>5·15·50·100번째 턴: 성운이 남음</sub></td></tr>
 </table>
 
 <details>
-<summary>더 많은 상태: 앱 안에서, 도구 호출, 승인 대기, 서브에이전트, 대기, 긴 턴, 뜨거운 원반, 자전, 성장, 오류, 행성, 항성, 혜성</summary>
+<summary>더 많은 상태: 도구 호출, 승인 대기, 서브에이전트, 대기, 긴 턴, 뜨거운 원반, 자전, 성장, 오류, 행성, 항성, 혜성</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="앱 안에서" width="100%"><br><b>앱 안에서</b><br><sub>항상: 대화 뒤의 배경</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="도구 호출" width="100%"><br><b>도구 호출</b><br><sub>호출할 때마다; 덩어리는 종류별 색(초록 = 웹)</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>권한 요청이나 질문이 열림: 고리가 숨 쉬듯 빛남</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="서브에이전트" width="100%"><br><b>서브에이전트</b><br><sub>실행 중인 서브에이전트(최대 3)가 작은 블랙홀로 공전</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="대기" width="100%"><br><b>대기</b><br><sub>Claude가 기다리는 중: 원반이 천천히 돔</sub></td><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>30초를 넘긴 턴; 5분 뒤 청백색</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="자전" width="100%"><br><b>자전</b><br><sub>Claude 작업 중: 그림자가 D자로 눌리고 원반 안쪽 가장자리가 안으로</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>도구 호출이 질량을 더함: 400회에 +25%</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="오류" width="100%"><br><b>오류</b><br><sub>턴이 오류로 끝남: 양극 제트</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="행성" width="100%"><br><b>행성</b><br><sub>직접: 길게 눌렀다 놓거나 던지기</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="항성" width="100%"><br><b>항성</b><br><sub>직접: 더블클릭; 조석력에 찢어짐</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="혜성" width="100%"><br><b>혜성</b><br><sub>30초쯤마다 블랙홀에 휘어지며 지나감</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="도구 호출" width="100%"><br><b>도구 호출</b><br><sub>호출할 때마다; 덩어리는 종류별 색(초록 = 웹)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.jpg" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>권한 요청이나 질문이 열림: 고리가 숨 쉬듯 빛남</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="서브에이전트" width="100%"><br><b>서브에이전트</b><br><sub>실행 중인 서브에이전트(최대 3)가 작은 블랙홀로 공전</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="대기" width="100%"><br><b>대기</b><br><sub>Claude가 기다리는 중: 원반이 천천히 돔</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>30초를 넘긴 턴; 5분 뒤 청백색</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="자전" width="100%"><br><b>자전</b><br><sub>Claude 작업 중: 그림자가 D자로 눌리고 원반 안쪽 가장자리가 안으로</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>도구 호출이 질량을 더함: 400회에 +25%</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="오류" width="100%"><br><b>오류</b><br><sub>턴이 오류로 끝남: 양극 제트</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="행성" width="100%"><br><b>행성</b><br><sub>직접: 길게 눌렀다 놓거나 던지기</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="항성" width="100%"><br><b>항성</b><br><sub>직접: 더블클릭; 조석력에 찢어짐</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="혜성" width="100%"><br><b>혜성</b><br><sub>30초쯤마다 블랙홀에 휘어지며 지나감</sub></td></tr>
 </table>
 
 </details>
 
 ## 작동 원리
+
+앱은 전혀 건드리지 않습니다. 모두 Claude Code의 일반 플러그인 API로 동작합니다: 3패스 GPU 셰이더를 가진 테마, 상태 표시줄, 훅.
 
 ```
 hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
@@ -118,7 +126,7 @@ hooks/scenes/black-hole.ts  the GPU shader, three passes
   pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
-  pass 2  buffer (240×150)    trails: each body splats its color, everything fades over ~0.7 s
+  pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
   pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
                               → disk back → arcs → photon ring → trails → planets, star, comet
                               → horizon / neutron star → jets → disk front → subagent holes → tone map
@@ -203,7 +211,6 @@ claude plugin install black-hole-theme@black-hole-theme
 
 - [ ] 행성끼리 충돌
 - [ ] 모델별 컨텍스트 한도 설정
-- [ ] 셰이더 전체에 영어 주석
 
 ## 크레딧
 
@@ -216,4 +223,4 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## 라이선스
 
-[MIT](LICENSE)
+[MIT](../../LICENSE)

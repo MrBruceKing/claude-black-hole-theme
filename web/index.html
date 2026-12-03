@@ -32,6 +32,22 @@
   .hide { position: absolute; top: 10px; right: 10px; padding: 2px 8px; }
   .panel.min > :not(.hide):not(h1) { display: none; }
   .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 12px; background: var(--panel); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
+  .repo { position: fixed; right: 16px; bottom: 16px; width: 316px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); touch-action: manipulation; transition: border-color .2s; }
+  .repo a { display: block; color: var(--ink); text-decoration: none; }
+  .repo:hover { border-color: rgba(242, 200, 121, 0.55); }
+  .repo img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; }
+  .repo .meta { padding: 9px 12px 11px; }
+  .repo b { display: block; font-size: 13px; font-weight: 600; }
+  .repo .cta { color: var(--accent); font-size: 12px; margin: 2px 0 6px; }
+  .repo .url { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .repo .url svg { flex: 0 0 auto; fill: currentColor; }
+  .repo .x { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; padding: 0; text-align: center; line-height: 20px; border-radius: 999px; background: rgba(2, 2, 5, 0.6); }
+  .repo.min { width: auto; max-width: calc(100vw - 32px); }
+  .repo.min img, .repo.min b, .repo.min .cta, .repo.min .x { display: none; }
+  .repo.min .meta { padding: 7px 12px; }
+  .repo.min .url { color: var(--ink); font-size: 12px; }
+  .repo.min .url::after { content: "↗"; color: var(--accent); }
+  @media (max-width: 700px) { .repo { top: 8px; bottom: auto; right: auto; left: 50%; transform: translateX(-50%); } .hint { top: 50px; } }
   @media (max-width: 600px) {
     .hint { white-space: normal; text-align: center; width: calc(100vw - 48px); font-size: 12px; border-radius: 14px; }
     .panel { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 48vh; padding: 12px; }
@@ -43,6 +59,17 @@
 <body>
 <canvas id="c"></canvas>
 <div class="hint">Hold to pull out a planet, then let go gently or fling it. Double-click to throw a star.</div>
+<div class="repo" id="repo">
+  <a href="https://github.com/MrBruceKing/claude-black-hole-theme#install" target="_blank" rel="noopener">
+  <img src="card.jpg" alt="Black Hole Theme on GitHub" width="600" height="300">
+  <div class="meta">
+    <b>Get it for Claude Desktop</b>
+    <div class="cta">Install from GitHub ↗</div>
+    <div class="url"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>github.com/MrBruceKing/claude-black-hole-theme</div>
+  </div>
+  </a>
+  <button class="x" id="repoMin" aria-label="Shrink card">×</button>
+</div>
 <div class="panel" id="panel">
   <h1>Black Hole Theme</h1>
   <button class="hide" id="hide" aria-label="Collapse panel">−</button>
@@ -576,8 +603,10 @@ $('three').addEventListener('click', () => {
 $('star').addEventListener('click', () => { const { R, C } = geo(); launchStar(C[0] - 4.5 * R, C[1] + 2.2 * R) })
 $('comet').addEventListener('click', () => { if (bodies[4].st !== 2) spawnComet() })
 $('hide').addEventListener('click', () => { const m = $('panel').classList.toggle('min'); $('hide').textContent = m ? '+' : '−' })
+$('repoMin').addEventListener('click', e => { $('repo').classList.add('min') })
 // Phones: start with the panel folded so the hole is visible; touch wording for the hint
 if (innerWidth < 600) $('hide').click()
+if (innerWidth < 700) $('repo').classList.add('min')
 if (matchMedia('(pointer: coarse)').matches) document.querySelector('.hint').textContent = 'Touch and hold for a planet, then let go or fling it. Double-tap for a star.'
 </script>
 </body>

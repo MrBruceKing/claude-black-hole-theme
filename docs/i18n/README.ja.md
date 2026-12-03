@@ -4,39 +4,51 @@
 
 **Claude デスクトップアプリの背後に、生きたブラックホール。Claude が何をしているか（作業中、あなたの返事待ち、使用モデル、利用枠の残り）を読み取り、重力と光に変えます。サブエージェントはその周りを公転し、エラーはジェットを噴き出し、惑星や恒星を投げ込むこともできます。**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#パフォーマンス)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
-[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | **日本語** | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
+[English](../../README.md) | [繁體中文](../../README.zh-TW.md) | [简体中文](README.zh-CN.md) | **日本語** | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
 **[▶ ブラウザで試す](https://mrbruceking.github.io/claude-black-hole-theme/web/)**：同じシーンを Web ページにしたもの。Claude の作業を再現するボタン付き。
 
-![ブラックホールの前で作業する Claude：ツール呼び出しが円盤に落ち、サブエージェントが周回する](docs/preview.webp)
+![ブラックホールの前で作業する Claude：ツール呼び出しが円盤に落ち、サブエージェントが周回する](../../docs/preview.webp)
 
 </div>
 
-『インターステラー』のガルガンチュアが今も忘れられないなら、このテーマはあなたのためのものです。ブラックホールは会話の後ろで、Claude がいま何をしているかを静かに伝えます：作業中は速く回り、あなたの出番になると琥珀色に光り、サブエージェントを周回させます。ディスクにポインターを置くと時間がゆっくり流れます。ちょっとミラーの惑星のように。
+『インターステラー』のガルガンチュアが今も忘れられないなら、このテーマはあなたのためのものです。ディスクにポインターを置くと時間がゆっくり流れます。ちょっとミラーの惑星のように。
 
 > [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) を拡張した、より完全な版です。発想は同じ、目の前で一緒に働くブラックホールですが、本物の物理現象をより多く取り込み（自転するブラックホールの D 字型の影、時空の引きずり、光子リング、潮汐破壊、ホットスポット、ジェット、地平面での重力赤方偏移）、すべての効果が Claude の実際の状態に応じて変化します。覚えるボタンはありません。すべて背景、ステータスライン、アプリ自身のスピーカーメニューの中で完結します。
 
 ## ステータスライン
 
-入力欄の下の一行で、4 つの数値がひと目でわかります：どのマシンか、5 時間枠の残り、コンテキスト量、ターンタイマー（Claude の回答後はキャッシュのカウントダウンに切り替わる）。
+入力欄の下の一行で、4 つの数値がひと目でわかります：どのマシンか、5 時間枠の残り、コンテキスト量、ターンタイマー（Claude の回答後はキャッシュのカウントダウンに切り替わり、残り 5 分で通知）。
 
-![入力欄の下のステータスラインと各項目の説明](docs/status-line.jpg)
+![入力欄の下のステータスラインと各項目の説明](../../docs/status-line.jpg)
 
 ## 音を聴く
 
-音をオンにしてください。テーマはアプリのスピーカーメニューから鳴ります：作業中は低いハム、ときどき星の鈴の音、Claude が終わるとオルガンのフレーズ。
+音をオンにしてください。作業中は低いハム（ノート PC のスピーカーでも届くよう 1 オクターブ上の層を重ねています）と、ときどき星の鈴の音。Claude の完了時（E B A、落ち着く下降音）や質問時（B E、問いかける上昇音）にはゆったりしたオルガンのモチーフ、コンテキストの圧縮時には沈み込む音と深い鐘。すべて**アプリのタイトルバーにあるスピーカーメニュー**から鳴ります（小 / 中 / 大、ハム専用のスイッチ付き）。
 
 https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 
 [Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/)でも 🔊 ボタンで同じ音が聴けます。
 
 ## ハイライト
+
+| | |
+|---|---|
+| ✋ **用があるときは呼びかける** | 権限の確認や質問が待っているあいだ、円盤が暗くなり、フォトンリングの周りに温かな琥珀色の光が脈打ち、そのすぐ外側にも淡い 2 つ目のリングが灯ります。席に戻ったとき、ひと目で分かります。 |
+| 🧠 **数字のないコンテキストゲージ** | コンテキストが埋まるほどハローが大きくなります。85% で赤くなり、90% からはゆっくり脈打って、圧縮のタイミングを知らせます。 |
+| ⛽ **5 時間の利用枠が燃料** | 使うほど円盤は薄く暗くなり、残りわずかになると最も明るい筋だけが残ります。 |
+| 🕳️ **サブエージェントは小さなブラックホールとして公転** | 実行中のサブエージェント（最大 3 つ）は、それぞれ独自のフォトンリングと重力レンズを持って大きなブラックホールを周回します。完了すると 2 秒かけて螺旋を描いて落ち込み、リングが閃き、ハローが燃え上がり、重力波が広がります。 |
+| ✴️ **キャッシュが冷えると中性子星に** | Claude の最後の回答から 1 時間でプロンプトキャッシュが切れ、ブラックホールは中性子星に崩壊してパルサービームを振り回します。メッセージを送るとブラックホールに戻ります。 |
+| 🪐 **惑星を投げる** | 何もない背景を長押しすると、カーソルの下に惑星が現れます。そっと離すと本物の重力が働き、潮汐で引き伸ばされ赤く染まりながら、数周かけてきつさを増す螺旋を描いていきます。**勢いよく弾けばスイングバイで飛び去ります。** 同時に最大 3 つ、それぞれ淡い軌跡を残し、互いに引き合うほか、サブエージェントのブラックホールも引力を及ぼします。事象の地平面を越える瞬間は決して見えません。落ち込む惑星は遠くの観測者から見えるように、縁で減速し、赤みを増しながら消えていきます。 |
+
+<details>
+<summary>ほかの 16 の効果</summary>
 
 ### Claude の状況が見える
 
@@ -45,15 +57,10 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 | ⚙️ **作業中か待機中か** | Claude が忙しいあいだは円盤が速く回り、あなたの返事を待つあいだはゆっくり漂います。 |
 | 🔥 **考えるほど熱くなる** | ターン開始から 30 秒で内側の円盤が熱を帯び、5 分後には青白く輝きます。 |
 | 🎨 **ツール呼び出しを色で表示** | ツールを呼ぶたびに、縁から物質の塊が渦を巻いて流れ込みます。色は種類別で、shell は青、ファイル書き込みはオレンジ、Web は緑、読み取りはグレー、外部への送信は赤、委任は紫。落ち込む瞬間にフォトンリングが光ります。 |
-| ✋ **用があるときは呼びかける** | 権限の確認や質問が待っているあいだ、円盤が暗くなり、フォトンリングの周りに温かな琥珀色の光が脈打ち、そのすぐ外側にも淡い 2 つ目のリングが灯ります。席に戻ったとき、ひと目で分かります。 |
-| 🧠 **数字のないコンテキストゲージ** | コンテキストが埋まるほどハローが大きくなります。85% で赤くなり、90% からはゆっくり脈打って、圧縮のタイミングを知らせます。 |
-| ⛽ **5 時間の利用枠が燃料** | 使うほど円盤は薄く暗くなり、残りわずかになると最も明るい筋だけが残ります。 |
 | 🌈 **モデルごとに違う光** | Opus は金白色、Sonnet は翡翠色色、Haiku は冷たい青、Fable は紫がかったピンク。モデルを切り替えると、円盤の色がゆっくり変わります。 |
-| 🕳️ **サブエージェントは小さなブラックホールとして公転** | 実行中のサブエージェント（最大 3 つ）は、それぞれ独自のフォトンリングと重力レンズを持って大きなブラックホールを周回します。完了すると 2 秒かけて螺旋を描いて落ち込み、リングが閃き、ハローが燃え上がり、重力波が広がります。 |
 | ⚠️ **エラーはジェットになる** | エラーで終わったターンでは、両極から青白いジェットが 2 本噴き出します。 |
 | 🗜️ **圧縮は収縮して跳ね返る** | ブラックホールが 1 秒足らずで縮んで自らの円盤を飲み込み、次の瞬間に閃光とともに跳ね返ります。衝撃波が星明かりを外側へ波打たせ、円盤は内側から以前より明るく再生します。 |
 | 📈 **セッションとともに成長** | ツール呼び出し 400 回で最大 25% 大きくなります。新しいセッションでは再び小さく始まります。 |
-| ✴️ **キャッシュが冷えると中性子星に** | Claude の最後の回答から 1 時間でプロンプトキャッシュが切れ、ブラックホールは中性子星に崩壊してパルサービームを振り回します。メッセージを送るとブラックホールに戻ります。 |
 | 🌀 **忙しいほど速く自転する** | 本物のブラックホールと同じように、これも自転しています。Claude が作業しているあいだは回転が速まり、回転する（カー）ブラックホールのように影の片側が D 字型に潰れ、星明かりが周囲へ引きずられ、円盤の内縁が内側へ寄り、隙間を越えて落ち込む細い流れだけが残ります。 |
 | 💫 **メッセージごとにホットスポットが生まれる** | メッセージを送るたび、いて座 A* の周囲で観測されるフレアのように、円盤の内縁すぐ外側を周回する明るい点が加わります。数分かけて薄れ、同時に最大 3 つまで現れます。 |
 | 🔆 **フルパワーでクエーサーに変わる** | 短時間にツール呼び出しが 8 回ほど続くと円盤が激しく輝き、2 本の長い黄金色のジェットが噴き出して、数秒間あたり一面を照らします。 |
@@ -63,7 +70,6 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 
 | | |
 |---|---|
-| 🪐 **惑星を投げる** | 何もない背景を長押しすると、カーソルの下に惑星が現れます。そっと離すと本物の重力が働き、潮汐で引き伸ばされ赤く染まりながら、数周かけてきつさを増す螺旋を描いていきます。**勢いよく弾けばスイングバイで飛び去ります。** 同時に最大 3 つ、それぞれ淡い軌跡を残し、互いに引き合うほか、サブエージェントのブラックホールも引力を及ぼします。事象の地平面を越える瞬間は決して見えません。落ち込む惑星は遠くの観測者から見えるように、縁で減速し、赤みを増しながら消えていきます。 |
 | ⭐ **恒星を投げる** | ダブルクリック：恒星が落ち込み、半径 3 つ分の内側で光る流れにちぎられ、巻きついてから潮汐破壊フレアとともに飲み込まれます。 |
 | ⏳ **時間の遅れ** | 円盤の上にカーソルを置くと、そこだけ時間が遅くなります。ポインタの周りは回転がゆっくりになり、赤みを帯びます。クリックすると重力波が広がります。 |
 | 💥 **隠し要素** | 15 秒以内に惑星を 3 つ食べさせてみてください。 |
@@ -74,35 +80,37 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 |---|---|
 | ☄️ **彗星** | 30 秒に一度ほど彗星が画面を横切り、軌道はブラックホールに曲げられ、尾は反対向きに伸びます。 |
 | 🌗 **伴星の食** | 伴星が 2 分ごとに一周します。ブラックホールの背後では弧状に曲げられ、一直線に並ぶと完全なリングになります。 |
-| 🎵 **宇宙のサウンド** | 低いハム（ノート PC のスピーカーでも届くよう 1 オクターブ上の層を重ねています）と、ときどき鳴る星明かりのチャイム。Claude の完了時（E B A、落ち着く下降音）や質問時（B E、問いかける上昇音）にはゆったりしたオルガンのモチーフが鳴り、コンテキストの圧縮時には沈み込む音と深い鐘が響きます。操作はすべて**アプリのタイトルバーにあるスピーカーメニュー**から（小 / 中 / 大、ハム専用のスイッチ付き）。 |
-| 📊 **ステータスライン** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`：使用中のマシン、5 時間枠の残り、コンテキストサイズ、そしてターンのタイマー（のちにキャッシュのカウントダウンに切り替わり、残り 5 分で通知）。 |
+
+</details>
 
 ## ギャラリー：何が起きると何が見えるか
 
 画像は[Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/)から。ポインター効果（カーソル周りで曲がる星の光、ディスク上で遅くなる時間、クリックの重力波）は動きの中でだけ見えます。
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="モデルごとの光" width="100%"><br><b>モデルごとの光</b><br><sub>Opus は金白、Sonnet は翡翠色、Haiku は冷たい青、Fable は紫ピンク</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="サブエージェント完了" width="100%"><br><b>サブエージェント完了</b><br><sub>完了すると螺旋を描いて合体、ハローが輝く</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="コンパクト" width="100%"><br><b>コンパクト</b><br><sub>コンテキスト圧縮：ディスクが飲み込まれ、また育つ</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="コンテキスト残りわずか" width="100%"><br><b>コンテキスト残りわずか</b><br><sub>上限の 85% で赤、90% から脈動</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="クエーサー" width="100%"><br><b>クエーサー</b><br><sub>短時間に約 8 回のツール呼び出し：金色のジェット</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料切れ間近" width="100%"><br><b>燃料切れ間近</b><br><sub>5 時間枠の残りが少ない：ディスクが薄暗く</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中性子星" width="100%"><br><b>中性子星</b><br><sub>最後の回答から 1 時間（キャッシュ期限切れ）</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>5・15・50・100 ターン目：星雲が残り続ける</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/models.jpg" alt="モデルごとの光" width="100%"><br><b>モデルごとの光</b><br><sub>Opus は金白、Sonnet は翡翠色、Haiku は冷たい青、Fable は紫ピンク</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="サブエージェント完了" width="100%"><br><b>サブエージェント完了</b><br><sub>完了すると螺旋を描いて合体、ハローが輝く</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="コンパクト" width="100%"><br><b>コンパクト</b><br><sub>コンテキスト圧縮：ディスクが飲み込まれ、また育つ</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.jpg" alt="コンテキスト残りわずか" width="100%"><br><b>コンテキスト残りわずか</b><br><sub>上限の 85% で赤、90% から脈動</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="クエーサー" width="100%"><br><b>クエーサー</b><br><sub>短時間に約 8 回のツール呼び出し：金色のジェット</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="燃料切れ間近" width="100%"><br><b>燃料切れ間近</b><br><sub>5 時間枠の残りが少ない：ディスクが薄暗く</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.jpg" alt="中性子星" width="100%"><br><b>中性子星</b><br><sub>最後の回答から 1 時間（キャッシュ期限切れ）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>5・15・50・100 ターン目：星雲が残り続ける</sub></td></tr>
 </table>
 
 <details>
-<summary>その他の状態：アプリの中で、ツール呼び出し、あなた待ち、サブエージェント、待機中、長いターン、熱いディスク、自転、成長、エラー、惑星、恒星、彗星</summary>
+<summary>その他の状態：ツール呼び出し、あなた待ち、サブエージェント、待機中、長いターン、熱いディスク、自転、成長、エラー、惑星、恒星、彗星</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="アプリの中で" width="100%"><br><b>アプリの中で</b><br><sub>常時：会話の背景にブラックホール</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="ツール呼び出し" width="100%"><br><b>ツール呼び出し</b><br><sub>呼び出しごと；塊は種類で色分け（緑＝Web）</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="あなた待ち" width="100%"><br><b>あなた待ち</b><br><sub>許可確認や質問が開いている：リングが呼吸</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="サブエージェント" width="100%"><br><b>サブエージェント</b><br><sub>実行中のサブエージェント（最大 3）が小さな穴として周回</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="待機中" width="100%"><br><b>待機中</b><br><sub>Claude があなたを待っている：ディスクはゆっくり</sub></td><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="長いターン、熱いディスク" width="100%"><br><b>長いターン、熱いディスク</b><br><sub>30 秒を超えるターン；5 分で青白く</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="自転" width="100%"><br><b>自転</b><br><sub>Claude の作業中：影が D 字型につぶれ、円盤の内縁が内側へ</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="成長" width="100%"><br><b>成長</b><br><sub>ツール呼び出しで質量増加：400 回で +25%</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="エラー" width="100%"><br><b>エラー</b><br><sub>ターンがエラーで終わる：両極からジェット</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="惑星" width="100%"><br><b>惑星</b><br><sub>あなた：長押しして放す、または投げる</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>あなた：ダブルクリック；潮汐で引き裂かれる</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>30 秒ほどごとに、穴に曲げられて通過</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="ツール呼び出し" width="100%"><br><b>ツール呼び出し</b><br><sub>呼び出しごと；塊は種類で色分け（緑＝Web）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.jpg" alt="あなた待ち" width="100%"><br><b>あなた待ち</b><br><sub>許可確認や質問が開いている：リングが呼吸</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="サブエージェント" width="100%"><br><b>サブエージェント</b><br><sub>実行中のサブエージェント（最大 3）が小さな穴として周回</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="待機中" width="100%"><br><b>待機中</b><br><sub>Claude があなたを待っている：ディスクはゆっくり</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="長いターン、熱いディスク" width="100%"><br><b>長いターン、熱いディスク</b><br><sub>30 秒を超えるターン；5 分で青白く</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="自転" width="100%"><br><b>自転</b><br><sub>Claude の作業中：影が D 字型につぶれ、円盤の内縁が内側へ</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="成長" width="100%"><br><b>成長</b><br><sub>ツール呼び出しで質量増加：400 回で +25%</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="エラー" width="100%"><br><b>エラー</b><br><sub>ターンがエラーで終わる：両極からジェット</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="惑星" width="100%"><br><b>惑星</b><br><sub>あなた：長押しして放す、または投げる</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>あなた：ダブルクリック；潮汐で引き裂かれる</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>30 秒ほどごとに、穴に曲げられて通過</sub></td></tr>
 </table>
 
 </details>
 
 ## 仕組み
+
+アプリには一切手を加えていません。すべて Claude Code の通常のプラグイン API だけで動いています：3 パスの GPU シェーダーを持つテーマ、ステータスライン、フック。
 
 ```
 hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
@@ -118,7 +126,7 @@ hooks/scenes/black-hole.ts  the GPU shader, three passes
   pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
-  pass 2  buffer (240×150)    trails: each body splats its color, everything fades over ~0.7 s
+  pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
   pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
                               → disk back → arcs → photon ring → trails → planets, star, comet
                               → horizon / neutron star → jets → disk front → subagent holes → tone map
@@ -193,17 +201,16 @@ claude plugin install black-hole-theme@black-hole-theme
 | 設定 | 既定値 | 内容 |
 |---|---|---|
 | Context limit | 400,000 | 満杯とみなすコンテキストサイズ（ハローの大きさ、85% から赤） |
-| Comets | on | 30 秒に一度ほど彗星が通過 |
-| Companion eclipse | on | 伴星とそのレンズ効果の弧 |
-| Planet trails | on | 飛ぶ惑星の後ろに残る淡い軌跡 |
-| Status line | on | プロンプト欄の下の 1 行 |
-| Merge chirp | off | サブエージェントのブラックホールが合体するときに鳴る、短く駆け上がるチャープ音。アプリのスピーカーメニューではなくシステムのスピーカーから再生されます |
+| Comets | オン | 30 秒に一度ほど彗星が通過 |
+| Companion eclipse | オン | 伴星とそのレンズ効果の弧 |
+| Planet trails | オン | 飛ぶ惑星の後ろに残る淡い軌跡 |
+| Status line | オン | プロンプト欄の下の 1 行 |
+| Merge chirp | オフ | サブエージェントのブラックホールが合体するときに鳴る、短く駆け上がるチャープ音。アプリのスピーカーメニューではなくシステムのスピーカーから再生されます |
 
 ## ロードマップ
 
 - [ ] 惑星同士の衝突
 - [ ] モデルごとのコンテキスト上限の設定
-- [ ] シェーダー全体のコメントを英語に統一
 
 ## クレジット
 
@@ -216,4 +223,4 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## ライセンス
 
-[MIT](LICENSE)
+[MIT](../../LICENSE)

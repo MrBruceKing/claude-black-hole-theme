@@ -1,31 +1,31 @@
-// 黑洞：深空星場被重力透鏡彎折、傾斜的吸積盤（內圈轉得比外圈快，克卜勒轉速）、
-// 盤的後半被彎到黑洞上方成一道弧、貼著陰影一圈細光子環；靠近我們那側較亮（都卜勒增亮）。
-// 外掛送進來 8 個數字（上限就是 8 個，所以有幾個是合併的）：
-//   fill 上下文（滿＝設定的上限）：光暈越來越大；85% 起轉紅、90% 全紅並慢慢脈動
-//   calls 工具次數：每呼叫一次，一團物質從盤外緣捲進去，顏色照工具種類，落入時光子環閃一下
-//   mode ＝在忙 1 ＋等你批准 2 ＋快取過期 4：在忙轉快、跑越久內圈越熱越白；等你時光子環呼吸式發亮；
-//        快取過期黑洞塌成中子星（藍白小球、兩道脈衝光束、盤冷卻暗紅），送出訊息變回來
-//   agents 子代理數（最多 3）：一顆一顆小黑洞繞著轉，做完 2.2 秒加速螺旋併入、光環大閃、掀重力波
-//   evts ＝出錯次數 % 32 ＋ 32 ×（壓縮次數 % 32）：出錯兩極噴藍白噴流；壓縮時盤被吞掉再長回來
-//   mass 這場累積的工具次數：黑洞慢慢長大，最多大 25%
-//   fuel 5 小時額度剩多少：用越多盤越稀薄暗淡
-//   look ＝模型（0 Opus 金白、1 Sonnet 翠綠、2 Haiku 冷藍、3 Fable 紫粉）＋ 4 × 最近一次工具種類 ＋ 28 × 關掉的效果
-// 互動（全在 GPU 上，不經過外掛重畫）：
-//   游標是一顆小質量，彎折附近星光；停在盤上時那一區時間變慢（轉慢、偏紅）；按一下放一道重力波
-//   按住生出行星，放手交給真的重力：慢放螺旋被吃、甩快被彈出去，最多 3 顆，飛行時拖淡淡軌跡；也會被小黑洞拉
-//   按兩下丟一顆恆星：靠近 3R 時被潮汐扯成一條亮帶繞進去，被吃掉時觸發潮汐瓦解（盤大亮、光環連閃三下）
-//   6 秒內吃掉 3 顆行星也會觸發潮汐瓦解
-// 1.3.0 起，不加新數字、全在 GPU 上從既有數字推算：
-//   自轉（近似克爾黑洞）：越忙轉越快，陰影接近我們那側壓成 D 字、光子環那側更亮更細、星光被拖著扭、盤內緣往內移，內緣裡只剩墜落光絲
-//   光子環外再兩道細子環，等你批准時第一道跟著呼吸發亮
-//   落入凍結：行星與工具物質團不再直接消失，貼在邊緣越走越慢、轉紅、淡出（外面的人看不到東西穿過視界）
-//   熱點：每送出一則訊息，盤內緣多一顆繞行的亮點，幾分鐘內淡掉（最多 3 顆）
-//   類星體：30 秒內約 8 次以上工具呼叫，或 15 秒內吃掉 3 顆行星：盤爆亮、兩道金色長噴流、周圍被照亮幾秒
-//   超新星：這個畫面累積到第 5、15、50、100 個回合，背景爆一顆超新星，留下一團星雲一直在
-//   壓縮：黑洞先縮、盤被吸進去變暗，接著反彈爆閃、一圈衝擊波掃過星光，盤從內往外長回來、比原本亮
-// 氛圍：每隔半分鐘左右一顆彗星從畫面邊緣劃過，被黑洞彎折，尾巴背向黑洞；
-//   一顆伴星約兩分鐘繞一圈，繞到黑洞後面時被彎成光弧、對齊時變成一整圈（日食）。
-// y 軸朝上（點座標）。
+// Black hole: a deep starfield bent by gravitational lensing, a tilted accretion disk (inner rings turn faster than outer ones, Keplerian),
+// the back half of the disk bent up over the hole as an arc, a thin photon ring hugging the shadow; the side coming toward us is brighter (Doppler beaming).
+// The plugin sends in 8 numbers (8 is the limit, so several are packed together):
+//   fill   context (full = the configured limit): the halo keeps growing; red from 85%, fully red and slowly pulsing at 90%
+//   calls  tool calls: each call sends a clump of matter spiraling in from the rim, colored by tool kind; the photon ring flashes as it falls in
+//   mode   = busy 1 + waiting for approval 2 + cache expired 4: busy spins faster and long turns heat the inner disk white; waiting makes the photon ring breathe;
+//          an expired cache collapses the hole into a neutron star (blue-white ball, two pulsar beams, cooled dull-red disk); a message turns it back
+//   agents subagents (up to 3): small holes in orbit; when one is done it spirals in over 2.2 s, ring flash, gravitational wave
+//   evts   = errors % 32 + 32 × (compactions % 32): an error fires blue-white jets from the poles; compaction swallows the disk and regrows it
+//   mass   tool calls so far this session: the hole slowly grows, up to 25% larger
+//   fuel   5-hour limit left: the more is used, the thinner and dimmer the disk
+//   look   = model (0 Opus gold-white, 1 Sonnet jade, 2 Haiku cold blue, 3 Fable violet-pink) + 4 × kind of the last tool + 28 × switched-off effects
+// Interaction (all on the GPU, no plugin redraw):
+//   the pointer is a small mass that bends nearby starlight; resting on the disk slows time there (slower, redder); a click sends a gravitational wave
+//   press and hold to make a planet, let go and real gravity takes over: slow release spirals in, a fast fling slingshots away; up to 3, faint trails; subagent holes pull too
+//   double-click throws a star: within 3R it is torn into a bright stream that wraps in; when swallowed it triggers a tidal disruption flare (disk flares, ring flashes three times)
+//   eating 3 planets within 6 s also triggers a tidal disruption flare
+// Since 1.3.0, no new numbers: everything below is derived on the GPU from the existing ones:
+//   spin (approximate Kerr): busier spins faster; the near side of the shadow flattens into a D, the ring is brighter and thinner on that side, starlight is dragged, the inner edge moves in, leaving only falling streams inside it
+//   two thin subrings outside the photon ring; the first one breathes along with it while waiting for approval
+//   infall freeze: planets and tool clumps no longer vanish outright; they slow at the edge, redden and fade (nothing is seen crossing the horizon from outside)
+//   hot spots: each message sent adds a bright spot circling the inner edge, fading over a few minutes (up to 3)
+//   quasar: about 8+ tool calls within 30 s, or 3 planets eaten within 15 s: the disk flares, two long golden jets, the surroundings light up for a few seconds
+//   supernova: at the 5th, 15th, 50th and 100th turn on this screen, a star explodes in the background and leaves a nebula that stays
+//   compaction: the hole shrinks first and the disk is sucked in and dims, then it rebounds in a flash, a shock wave sweeps the starlight, and the disk regrows from the inside, brighter
+// Atmosphere: every half minute or so a comet crosses from the edge of the screen, bent by the hole, tail pointing away from it;
+//   a companion star circles about every two minutes; behind the hole it is bent into arcs, and into a full ring when aligned (an eclipse).
+// The y axis points up (point coordinates).
 import {
   PI, abs, atan, step, buffer, clamp, cos, dot, dt, exp, floor, fract, int, length, max, min, mix, mod, picture, pointers, shader, shapes, sin,
   size, smoothstep, sqrt, time, unsigned, values, vec2, vec3, vec4,
@@ -46,13 +46,13 @@ const lo = (h: number) => unsigned(int(h & 0xffff)) / 65536
 const hi = (h: number) => unsigned(int(h >>> 16)) / 65536
 const sat = (x: number) => clamp(x, 0, 1)
 
-// 一顆游標的份量：出現時淡入、離開後一秒內淡出、壓在 App 文字上時減弱
+// How much of a pointer there is: fades in on appear, fades out within a second after leaving, weaker over the app's text
 const hold = (f: { gone: number; age: number; over: number }) =>
   (1 - smoothstep(0, 1, f.gone)) * smoothstep(0, 0.25, f.age) * (1 - 0.4 * f.over)
 
 const CELL = 30
 
-// 星場：每格最多一顆星，亮度多數很暗、少數很亮；閃爍慢而小，不會被當成閃光
+// Starfield: at most one star per cell, mostly faint, a few bright; twinkling is slow and small so it never reads as a flash
 const starsAt = (q: vec2) => {
   const c = vec2(floor(vec2(q / CELL)))
   const h = hash(c.x, c.y)
@@ -69,7 +69,7 @@ const starsAt = (q: vec2) => {
   return vec3(tint * core)
 }
 
-// 深空底色：近黑的藍，帶兩團極淡的星雲
+// Deep-space background: near-black blue with two very faint nebulae
 const spaceAt = (p: vec2) => {
   const u = vec2(p / size)
   const neb1 = exp(-dot(vec2(u - vec2(0.18, 0.78)), vec2(u - vec2(0.18, 0.78))) * 9)
@@ -77,7 +77,7 @@ const spaceAt = (p: vec2) => {
   return vec3(vec3(0.008, 0.009, 0.02) + vec3(0.05, 0.025, 0.09) * neb1 + vec3(0.015, 0.03, 0.06) * neb2)
 }
 
-// 吸積盤上的紋路：角頻率全是整數，繞一圈接得起來，沒有接縫
+// Streaks on the disk: all angular frequencies are integers so they wrap around without a seam
 const streaks = (theta: number, rd: number) => {
   const a = sin(theta * 3 + rd * 4 + 1.7 * sin(theta * 2 - rd * 1.5))
   const b = sin(theta * 5 - rd * 6 + 0.8)
@@ -85,7 +85,7 @@ const streaks = (theta: number, rd: number) => {
   return 0.55 + 0.2 * a + 0.15 * b + 0.1 * c
 }
 
-// 依溫度上色：外圈暗紅、中段琥珀、內圈近白；hot 時整體偏紅
+// Color by temperature: dark red outside, amber mid, near white inside; hot shifts everything redder
 const heat = (t: number, hot: number) => {
   const warm = mix(vec3(0.45, 0.07, 0.02), vec3(1, 0.55, 0.18), sat(t * 1.6))
   const white = mix(warm, vec3(1, 0.93, 0.82), smoothstep(0.55, 1, t))
@@ -93,12 +93,12 @@ const heat = (t: number, hot: number) => {
 }
 
 
-// 合併數字的第 n 位（n＝1、2、4、8…）
+// Bit n of a packed number (n = 1, 2, 4, 8…)
 const bit = (x: number, n: number) => mod(floor(x / n), 2)
 const radius = () => min(size.x, size.y) * 0.095 * (1 + 0.25 * v.mass)
 const center = () => vec2(size.x * 0.75, size.y * 0.66)
 const TILT = -0.16
-// 小黑洞在傾斜盤面上的位置（orb＝軌道半徑，extra＝多轉的角度）
+// Position of a small hole on the tilted disk plane (orb = orbit radius, extra = extra angle)
 const holeAt = (k: number, C: vec2, orb: number, extra: number) => {
   const a = time * 0.22 + k * 2.09 + extra
   const ex = cos(a) * orb
@@ -107,7 +107,7 @@ const holeAt = (k: number, C: vec2, orb: number, extra: number) => {
 }
 
 
-// 第 k 顆小黑洞：回傳（中心 x, y, 半徑, 存在程度）；併入中的那顆沿螺旋縮進大黑洞
+// Small hole k: returns (center x, y, radius, presence); the merging one spirals into the big hole
 const miniAt = (k: number) => {
   const R = radius()
   const C = center()
@@ -125,7 +125,7 @@ const miniAt = (k: number) => {
   const sz = mix(pk, 1 - smoothstep(0.85, 1, kd), dying)
   return vec4(sc.x, sc.y, max(R * 0.24 * sz, 0.5), pk)
 }
-// 併入中那顆的光暈加亮倍數
+// Halo boost for the merging one
 const miniBoost = (k: number) => {
   const ev2 = clock.at(vec2(14, 0))
   const mA = time - ev2.y
@@ -135,23 +135,23 @@ const miniBoost = (k: number) => {
   return 1 + 2.5 * dying * kd * kd
 }
 
-// 緩衝區 clock（17×1），各「時刻」為 0 代表還沒發生（緩衝區一開始全是 0）
-//  0 轉盤相位、轉速、中子星程度、這回合已經忙了幾秒
-//  1 上次看到的工具次數、這團物質出發時刻、從哪個角度捲進來、它的工具種類
-//  2 下一顆行星用哪格、正被拖著的是第幾顆＋1、上次按下的時刻、上次按兩下的時刻
-//  3–7 天體位置（x, y, 狀態改變時刻, 狀態）：3–5 行星、6 恆星、7 彗星
-//      狀態 0 沒有、1 拖著、2 在飛、3 剛被吃、4 正被潮汐扯碎（恆星）
-//  8–12 天體速度（x, y, 彗星：下次出現的時刻）
-//  13 上次看到的出錯數、噴流開始、上次看到的壓縮數、吞盤開始
-//  14 上次看到的子代理數、併入時刻、潮汐瓦解時刻
-//  15 三顆小黑洞的存在程度
-//  16 模型配色（rgb）與配色強度
-//  17 上一格在不在忙、累積回合數、工具呼叫速率（20 秒衰減）、類星體時刻
-//  18 四個超新星時刻（第 5、15、50、100 回合）
-//  19 三顆熱點各自出現的時刻、下一顆用哪格
-//  20–21 整個畫面共用、每格只算一次的數字（省得每個像素重算）：
-//      20 光子環閃光、潮汐瓦解增亮、自轉量、類星體亮度  21 壓縮的收縮、反彈、變暗、重新長出
-//      22 併入閃光、併入重力波強度、壓縮衝擊波強度、出錯噴流強度  23 噴流偏類星體多少、噴流長度、盤被吸入量、盤吞到哪
+// Buffer clock (24×1); a time of 0 means it has not happened yet (the buffer starts as all zeros)
+//  0 disk phase, disk speed, neutron-star blend, seconds busy this turn
+//  1 last seen tool count, when this clump set off, the angle it spirals in from, its tool kind
+//  2 next planet slot, index+1 of the planet being dragged, last press time, last double-click time
+//  3–7 body positions (x, y, time of state change, state): 3–5 planets, 6 star, 7 comet
+//      state 0 none, 1 dragged, 2 flying, 3 just eaten, 4 being torn by tides (star)
+//  8–12 body velocities (x, y; comet: when it next appears)
+//  13 last seen error count, jet start, last seen compaction count, disk swallow start
+//  14 last seen subagent count, merge time, tidal disruption time
+//  15 presence of the three small holes
+//  16 model tint (rgb) and tint strength
+//  17 busy last frame, turns so far, tool call rate (20 s decay), quasar time
+//  18 the four supernova times (turns 5, 15, 50, 100)
+//  19 when each of the three hot spots appeared, next slot
+//  20–23 numbers shared by the whole picture, computed once per frame (so no pixel recomputes them):
+//      20 photon ring flash, tidal disruption boost, spin amount, quasar brightness  21 compaction shrink, rebound, dimming, regrowth
+//      22 merge flash, merge wave strength, compaction shock strength, error jet strength  23 how quasar-like the jet is, jet length, disk inflow, how far the disk is swallowed
 const POS = 3
 const VEL = 8
 const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p): vec4 => {
@@ -193,7 +193,7 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
     return vec4(now, mix(c1.y, time, fired), mix(c1.z, lo(hash(now, 53)) * 2 * PI, fired), mix(c1.w, mod(floor(look / 4), 7), fired))
   }
   if (ci < 2.5) {
-    // 0.35 秒內第二下＝按兩下：不生行星，改丟恆星
+    // A second press within 0.35 s is a double-click: no planet, throw a star instead
     const dbl = fresh * step(0.5, ctl.z) * (1 - step(0.35, time - ctl.z))
     if (dbl > 0.5) return vec4(ctl.x, 0, time, time)
     if (fresh > 0.5) return vec4(mod(ctl.x + 1, 3), ctl.x + 1, time, ctl.w)
@@ -252,14 +252,14 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
     flash = max(flash, max(tdePulse * tOn, cOn * exp(-((cA - 0.85) * (cA - 0.85)) / 0.02)))
     flash = max(flash, mBoom * 1.6)
     const tdeGlow = 1 + 1.3 * tOn * (1 - smoothstep(0, 3.5, tA))
-    // 自轉：越忙越快（0.3～0.9），跑越久再加一點；中子星時不轉
+    // Spin: busier is faster (0.3 to 0.9), plus a little more the longer the turn runs; no spin as a neutron star
     const sp = (0.3 + 0.6 * sat((c0.y - 0.3) / 1.2) + 0.1 * smoothstep(30, 300, c0.w)) * (1 - c0.z)
     const qA = time - c17.w
     const quasar = step(0.5, c17.w) * smoothstep(0, 0.4, qA) * (1 - smoothstep(4, 7, qA))
     return vec4(flash, tdeGlow, sp, quasar)
   }
   if (ci > 18.5) {
-    // 熱點：開始忙（送出訊息）的那一格，在下一格位置記下時刻
+    // Hot spots: on the frame Claude turns busy (a message was sent), record the time in the next slot
     const c17 = clock.at(vec2(17, 0))
     const c19 = clock.at(vec2(19, 0))
     const started = bit(mode, 1) * (1 - step(0.5, c17.x))
@@ -287,7 +287,7 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
     const ended = step(0.5, c17.x) * (1 - busyNow)
     const fired = step(0.5, abs(floor(v.calls + 0.5) - c1.x))
     const rateQ = c17.z * exp(-dt / 20) + fired
-    // 彩蛋：15 秒內吃掉 3 顆行星
+    // Easter egg: 3 planets eaten within 15 s
     let eaten = 0
     for (let i = 0; i < 3; i++) {
       const P = clock.at(vec2(POS + i, 0))
@@ -331,7 +331,7 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
     return vec4(ne, mix(c13.y, time, fe), nc, mix(c13.w, time, fc))
   }
 
-  // 天體：位置格與速度格算同一套，各回自己那一半
+  // Bodies: position cells and velocity cells run the same code, each returns its own half
   const isVel = step(7.5, ci)
   const b = ci - POS - 5 * isVel
   const P = clock.at(vec2(POS + b, 0))
@@ -349,7 +349,7 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
   const mine = (1 - step(0.5, abs(ctl.y - (b + 1)))) * pressing * isPlanet
   const starNew = isStar * step(0.5, ctl.w) * step(t0 + 0.01, ctl.w)
   const cometNew = isComet * (1 - step(0.5, st)) * step(aux, time) * step(4, time) * (1 - bit(flags, 1))
-  // 第一下生出的行星，若緊接著按了第二下，就換成恆星（行星收掉）
+  // If a second press follows the planet made by the first, swap it for a star (the planet is removed)
   const absorbed = isPlanet * step(0.5, st) * (1 - step(2.5, st)) * step(t0, ctl.w) * (1 - step(0.5, ctl.w - t0))
   if (mine > 0.5) {
     t0 = mix(time, P.z, 1 - step(0.5, abs(st - 1)))
@@ -390,7 +390,7 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
       const dd = vec2(pos - C)
       const r2 = dot(dd, dd) + R * R * 0.05
       let acc = vec2(dd * (-GM / (r2 * sqrt(r2))))
-      // 行星彼此也拉一點（三體亂流）
+      // Planets pull on each other a little too (three-body chaos)
       for (let j = 0; j < 3; j++) {
         const Q = clock.at(vec2(POS + j, 0))
         const od = vec2(pos - vec2(Q.x, Q.y))
@@ -398,7 +398,7 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
         const pull = isPlanet * step(0.5, abs(j - b)) * (1 - step(0.5, abs(Q.w - 2)))
         acc = vec2(acc + od * ((-GM * 0.04 * pull) / (o2 * sqrt(o2))))
       }
-      // 小黑洞也有引力（每顆約大黑洞的 12%）
+      // Small holes have gravity too (each about 12% of the big hole)
       for (let j = 0; j < 3; j++) {
         const hp = holeAt(j, C, R * 6.2, 0)
         const hd = vec2(pos - hp)
@@ -416,7 +416,7 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
     } else if (rr < Rs * 1.02) {
       st = 3
       t0 = time
-      // 從外面看永遠穿不過去：只留一點沿著邊緣的橫向漂移，之後越來越慢
+      // From outside it never gets through: only a slight sideways drift along the edge remains, slowing over time
       const dd0 = vec2(pos - C)
       const tn = vec2(vec2(-dd0.y, dd0.x) / max(length(dd0), 1))
       vel = vec2(tn * dot(vel, tn) * 0.25)
@@ -436,7 +436,7 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
   return vec4(mix(vec4(pos.x, pos.y, t0, st), vec4(vel.x, vel.y, aux, 1), isVel))
 })
 
-// 軌跡（480×300，線性取樣；1.1.0 是 240×150，尾巴糊）：每格記一點顏色、逐格衰減；行星淡暖、恆星碎成亮帶、彗星藍尾背向黑洞
+// Trails (480×300, linear sampling; 1.1.0 used 240×150 and the tails were blurry): each cell keeps a little color and fades every frame; planets warm and faint, the star torn into a bright stream, the comet's blue tail pointing away from the hole
 const TW = 480
 const TH = 300
 const trail: Buffer = buffer({ size: [480, 300], float: 16, filter: 'linear' }, (p): vec4 => {
@@ -464,7 +464,7 @@ const trail: Buffer = buffer({ size: [480, 300], float: 16, filter: 'linear' }, 
   return vec4(vec3(prev.x, prev.y, prev.z) * exp(-dt / 0.7) + add * min(1, dt * 20), 1)
 })
 
-// 一顆暗色行星：朝黑洞那一側被盤照亮一道亮邊；stretch 沿指向黑洞方向拉長。回傳（亮邊顏色, 遮住多少）
+// A dark planet: the side facing the hole is lit by the disk as a bright rim; stretch elongates it toward the hole. Returns (rim color, coverage)
 const planet = (pt: vec2, at: vec2, C: vec2, prad: number, stretch: number, redden: number) => {
   const pd = vec2(pt - at)
   const toC = vec2(C - at)
@@ -480,12 +480,12 @@ const planet = (pt: vec2, at: vec2, C: vec2, prad: number, stretch: number, redd
   return vec4(rimC * (lit * 1.3 + glowP), body)
 }
 
-// 工具種類的顏色：1 指令藍、2 寫檔橘、3 網頁綠、4 讀取灰、5 對外紅、6 派工紫（0＝照盤色）
+// Tool kind colors: 1 shell blue, 2 write orange, 3 web green, 4 read gray, 5 outgoing red, 6 delegation purple (0 = disk color)
 const kindColor = (k: number) =>
   k < 1.5 ? vec3(0.35, 0.6, 1) : k < 2.5 ? vec3(1, 0.55, 0.15) : k < 3.5 ? vec3(0.35, 1, 0.5) : k < 4.5 ? vec3(0.82, 0.82, 0.88) : k < 5.5 ? vec3(1, 0.3, 0.25) : vec3(0.72, 0.45, 1)
 
 const world = picture(p => {
-  // 壓縮：先縮、盤被吸進去變暗，0.85 秒反彈爆閃加衝擊波
+  // Compaction: shrink first, disk sucked in and dimmed; rebound flash and shock wave at 0.85 s
   const ev = clock.at(vec2(13, 0))
   const cA0 = time - ev.w
   const cOn0 = step(0.5, ev.w) * (1 - step(5.5, cA0))
@@ -505,7 +505,7 @@ const world = picture(p => {
   const ph = c0.x
   const cm = c0.z
   const Rs = R * mix(1, 0.22, cm)
-  // 這回合忙越久越熱：30 秒開始、5 分鐘到頂
+  // The longer this turn runs, the hotter: starts at 30 s, peaks at 5 minutes
   const heatX = smoothstep(30, 300, c0.w)
   const tint = clock.at(vec2(16, 0))
   const fall = clock.at(vec2(1, 0))
@@ -526,13 +526,13 @@ const world = picture(p => {
   const mBoom = sh3.x
   const tdeGlow = sh.y
 
-  // 重力波：按一下、子代理併入
+  // Gravitational waves: from a click and from a subagent merging
   let pt = vec2(p.point)
   let bend = vec2(0, 0)
   let dil = 0
   const dm = vec2(p.point - C)
   const dmL = length(dm)
-  // 很少發生的效果：整個畫面同一個條件，關著時整段跳過（GPU 不會分歧）
+  // Rare effects: one condition for the whole picture, the whole block is skipped while off (no GPU divergence)
   if (sh3.y > 0.001) {
     const km = (dmL - max(mHit, 0) * 650) / 70
     pt = vec2(pt + vec2(dm / max(dmL, 1)) * (sh3.y * -2 * km * exp(-km * km)))
@@ -543,7 +543,7 @@ const world = picture(p => {
     ksG = exp(-ks * ks)
     pt = vec2(pt + vec2(dm / max(dmL, 1)) * (sh3.z * -2 * ks * ksG))
   }
-  // 每按一下是新的一格，只看前兩格連點時重力波會少（1.2.0 試過，Bruce 反映），所以全看
+  // Each click is a new slot; looking only at the last two dropped waves on rapid clicks (tried in 1.2.0), so check them all
   for (const f of pointers) {
     const dp = vec2(p.point - f.at)
     const dist = length(dp)
@@ -561,11 +561,11 @@ const world = picture(p => {
   const rn = r / R
   const rE = R * 1.45 * (1 - 0.65 * cm)
   const sp = sh.z
-  // 參考系拖曳：越貼近陰影，星光被往旁邊帶得越多（1/r³，不用三角函數；Gemini 草稿的寫法）
+  // Frame dragging: the closer to the shadow, the further starlight is pulled sideways (1/r³, no trig; from Gemini's draft)
   const fd = (sp * 0.38 * (R * R * R)) / max(r * r * r, R * R * R * 0.5)
   const q0 = vec2(C + d * (1 - (rE * rE) / max(r * r, 1)) + vec2(-d.y, d.x) * fd + bend)
 
-  // 自轉把陰影接近我們那側壓成 D 字：r(φ) = 1 − 0.22(−cos φ)³，不轉時就是正圓（Gemini 草稿的寫法）
+  // Spin flattens the near side of the shadow into a D: r(φ) = 1 − 0.22(−cos φ)³, a perfect circle when not spinning (from Gemini's draft)
   const e = vec2(d.x * cos(TILT) + d.y * sin(TILT), -d.x * sin(TILT) + d.y * cos(TILT))
   const eK = vec2(e - vec2(0.11 * sp * R, 0))
   const rK = length(eK) / R
@@ -580,8 +580,8 @@ const world = picture(p => {
 
   const ct = cos(TILT)
   const st = sin(TILT)
-  // 小黑洞（子代理）
-  // 光環與光暈改在 minis（shapes）畫；這裡只留透鏡彎折與黑影
+  // Small holes (subagents)
+  // Rings and halos are drawn in minis (shapes); only lensing and the dark shadow stay here
   let sDark = 0
   let sLens = vec2(0, 0)
   for (let k = 0; k < 3; k++) {
@@ -595,7 +595,7 @@ const world = picture(p => {
   const ql = vec2(q0 + sLens)
   let col = vec3(spaceAt(p.point) + starsAt(ql))
 
-  // 伴星：約 2 分鐘一圈；在黑洞後面時用彎折後的座標畫，自然變成光弧／整圈
+  // Companion star: about 2 minutes per orbit; behind the hole it is drawn at the lensed coordinate, so it naturally becomes arcs or a full ring
   const th = time * 0.052 + 1.3
   const behind = step(0, sin(th))
   const comp = vec2(C + vec2(cos(th) * R * 8.5, sin(th) * R * 0.4 + R * 0.12))
@@ -607,7 +607,7 @@ const world = picture(p => {
 
   col = vec3(col + mix(vec3(1, 0.5, 0.16), vec3(1, 0.18, 0.08), hot) * halo * tdeGlow * (1 + 2.5 * mBoom + 2.5 * quasar))
 
-  // 吸積盤
+  // Accretion disk
   const dc = vec2(e.x, e.y / 0.21)
   const rd = length(dc) / R
   const ang = atan(dc.y, dc.x)
@@ -616,7 +616,7 @@ const world = picture(p => {
   const c1 = fract(phL / (2 * PI))
   const c2 = fract(phL / (2 * PI) + 0.5)
   const w1 = 1 - abs(2 * c1 - 1)
-  // 壓縮時紋路真的被往內吸（不只是被裁掉）
+  // During compaction the streaks are really pulled inward (not just clipped)
   const cPull = sh4.z
   const rdS = rd + cPull * 1.15
   const swirl =
@@ -627,11 +627,11 @@ const world = picture(p => {
     cOn * smoothstep(redge - 0.9, redge - 0.25, rd) * (1 - smoothstep(redge - 0.25, redge + 0.1, rd)) * smoothstep(0.8, 1.1, cA) * (1 - smoothstep(3.8, 5, cA))
   const cDim = sh2.z
   const regrow = sh2.w
-  // 燃料（5 小時額度）：用越多外緣越縮、越暗，快見底時只剩紋路最亮處
+  // Fuel (5-hour limit): the more is used, the more the outer edge shrinks and dims; near empty, only the brightest streaks remain
   const fuel = v.fuel
   const outer = 1 - smoothstep(mix(2.4, 3.8, fuel), mix(3.4, 5.6, fuel), rd)
   const sparse = mix(smoothstep(0.62, 0.9, swirl), 1, smoothstep(0.1, 0.45, fuel))
-  // 盤內緣（ISCO）：轉越快越往內；內緣與陰影之間只剩稀疏的墜落光絲
+  // Inner edge of the disk (ISCO): moves in as spin rises; between it and the shadow only sparse falling streams remain
   const isco = mix(1.95, 1.35, sp)
   const inner = smoothstep(isco - 0.15, isco + 0.15, rd)
   const gap = (1 - inner) * smoothstep(1.0, 1.12, rn2)
@@ -644,15 +644,15 @@ const world = picture(p => {
       (1 - 0.7 * cm) * (1 - 0.25 * dil) * tdeGlow * (1 + 0.5 * regrow + 1.2 * quasar) * cDim +
     cFront * 0.6 * outer * beam * inner
   let diskC = heat(sat(t * (1 - 0.6 * cm) * (1 - 0.35 * dil) * (1 + 0.3 * heatX + 0.5 * quasar)), max(hot, cm))
-  // 模型配色：保留亮度、換色相；忙太久偏藍白
+  // Model tint: keep brightness, change hue; long turns shift toward blue-white
   const lum = dot(diskC, vec3(0.3, 0.55, 0.15))
   diskC = vec3(mix(diskC, vec3(tint.x, tint.y, tint.z) * lum, tint.w * (1 - cm)))
   diskC = vec3(mix(diskC, vec3(0.72, 0.88, 1.4) * lum * 1.35, min(0.92, heatX * (0.35 + 0.65 * t))))
-  // 等你時盤暗下來，讓呼吸的光環跳出來
+  // While waiting for you the disk dims so the breathing ring stands out
   diskC = vec3(diskC * (1 - 0.3 * waiting))
   const arcC = vec3(mix(heat(0.78, hot), vec3(tint.x, tint.y, tint.z) * 0.8, tint.w * (1 - cm)))
 
-  // 工具呼叫捲進去的那團物質：顏色照工具種類；到內緣後凍結、轉紅、淡出
+  // The clump a tool call sends in: colored by tool kind; at the inner edge it freezes, reddens and fades
   const kb = sat(age / 1.8)
   const kk = kb * kb
   const fz = sat((age - 1.8) / 1.4)
@@ -660,7 +660,7 @@ const world = picture(p => {
   const bd = vec2(dc / R - vec2(cos(bA), sin(bA)) * mix(4.8, isco - 0.05, kk))
   const blob = exp(-dot(bd, bd) / (0.16 + 0.2 * (1 - kb) - 0.08 * fz)) * inFlight * (1.2 + 2.2 * kk) * (1 - fz) * (1 - fz)
   const blobC = mix(mix(diskC, kindColor(fall.w), step(0.5, fall.w)), vec3(0.7, 0.084, 0.028), fz)
-  // 熱點改在 spots（shapes）畫
+  // Hot spots are drawn in spots (shapes)
 
   const shadow = (1 - smoothstep(R - 1.2, R + 1.2, rn2 * R)) * (1 - cm) + (1 - smoothstep(Rs - 1.2, Rs + 1.2, r)) * cm
   const back = smoothstep(-2, 2, e.y)
@@ -675,9 +675,9 @@ const world = picture(p => {
   const arcBeam = 1 + 0.5 * -cos(phi)
   col = vec3(col + arcC * (arcTop + arcLow) * arcS * arcBeam * 0.9 * (1 - cm) * mix(0.4, 1, smoothstep(0, 0.4, fuel)))
 
-  // 光子環；等你批准時約 3 秒一次呼吸式發亮
+  // Photon ring; while waiting for approval it breathes about every 3 s
   const breathe = 1 + 3.2 * waiting * (0.5 + 0.5 * s21)
-  // 光子環：轉的時候接近側更亮更細；外面再兩道細子環（光多繞一圈、兩圈），第一道在等你時跟著呼吸
+  // Photon ring: while spinning the near side is brighter and thinner; two thin subrings outside (light that went round once and twice more), the first breathes while waiting
   const appr = kL * sp
   const ring = exp(-((rn2 - 1.035) * (rn2 - 1.035)) / (0.00025 * (1 - 0.45 * appr))) * (1 + 0.7 * appr)
   const u1 = sat(1 - abs(rn2 - 1.07) / max(0.012, 1.3 / R))
@@ -687,20 +687,20 @@ const world = picture(p => {
   const wb = waiting * (0.5 + 0.5 * s21)
   col = vec3(col + vec3(1, 0.9, 0.75) * ring * (1.4 + 2.4 * flash) * breathe * (1 + 0.7 * heatX) * (1 - cm))
   col = vec3(col + vec3(1, 0.86, 0.66) * ((sub1 * (0.35 + 2.6 * wb) + sub2 * (0.15 + 0.5 * wb)) * (1 + 0.5 * appr) * (1 - cm)))
-  // 壓縮反彈後往外跑的一圈衝擊波
+  // Shock wave running outward after the compaction rebound
   col = vec3(col + vec3(0.875, 0.8, 0.725) * (ksG * ksG * ksG * 0.3 * cOn0 * step(0, sA) * (1 - smoothstep(0.2, 1.4, sA))))
   col = vec3(col + vec3(1, 0.66, 0.28) * exp(-max(rn2 - 1, 0) / 0.9) * 0.75 * wb * (1 - cm))
 
-  // 軌跡、恆星碎片、彗星尾
+  // Trails, star debris, comet tail
   const tr = trail.at(vec2(p.point / size * vec2(TW, TH) - vec2(0.5, 0.5)))
   col = vec3(col + vec3(tr.x, tr.y, tr.z))
 
-  // 行星、恆星、彗星頭改在 bodies（shapes）畫：只算它們所在的小方塊，不必每個像素都算
+  // Planets, the star and the comet head are drawn in bodies (shapes): only their own small squares are computed, not every pixel
 
-  // 事件視界：純黑
+  // Event horizon: pure black
   col = vec3(col * (1 - shadow))
 
-  // 中子星
+  // Neutron star
   const nsCore = 1 - smoothstep(Rs * 0.85, Rs * 1.05, r)
   const nsGlow = exp(-r / (Rs * 1.6)) * 0.55
   const ba = 1.25 + 0.45 * sin(time * 2.5)
@@ -711,12 +711,12 @@ const world = picture(p => {
   const beams = exp(-(across * across) / (bw * bw)) * exp(-abs(along) / (R * 4.5)) * step(Rs, r) * (0.55 + 0.25 * sin(time * 5))
   col = vec3(col + (vec3(0.75, 0.88, 1) * (nsCore * 2.2 + nsGlow + beams)) * cm)
 
-  // 出錯噴流
+  // Error jets
   const nrm = vec2(-st, ct)
   const maj = vec2(ct, st)
   const jAl = dot(d, nrm)
   const jAc = dot(d, maj)
-  // 出錯是藍白短噴流，類星體是金色長噴流：共用同一條噴流算式
+  // An error gives short blue-white jets, a quasar long golden ones: they share one jet formula
   const jEnv = sh3.w
   const qk = sh4.x
   const jw = R * mix(0.12, 0.1, qk) + abs(jAl) * mix(0.06, 0.045, qk)
@@ -725,12 +725,12 @@ const world = picture(p => {
   col = vec3(col + mix(vec3(0.55, 0.75, 1), vec3(1, 0.85, 0.6), qk) * jet)
 
 
-  // 盤的前半
+  // Front half of the disk
   const front = 1 - back
   const nearH = 1 - smoothstep(R * 1.05, R * 1.5, r)
   col = vec3(col * (1 - sat(diskI * 1.4) * front * nearH) + (diskC * diskI + blobC * blob) * front)
 
-  // 小黑洞最上層
+  // Small holes on top
   col = vec3(col * (1 - sDark))
 
   const mapped = vec3(vec3(1, 1, 1) - exp(-col * 1.35))
@@ -738,8 +738,8 @@ const world = picture(p => {
 })
 
 
-// 天體（shapes）：每顆只畫自己的小方塊，App 依「可能蓋到的面積」計價，比在 world 逐像素算省很多。
-// 0 左上固定那顆行星、1–3 丟出去的行星、4 恆星、5 彗星頭。畫在最上層（world 已做完色調對應，這裡照同一條曲線）
+// Bodies (shapes): each draws only its own small square; the app charges by the area a shape may cover, much cheaper than per pixel in world.
+// 0 the fixed planet top left, 1–3 thrown planets, 4 the star, 5 the comet head. Drawn on top (world is already tone mapped, so the same curve is applied here)
 const QX = [-1, 1, -1, 1, 1, -1]
 const QY = [-1, -1, 1, -1, 1, 1]
 const tone = (c: vec3) => vec3(vec3(1, 1, 1) - exp(-c * 1.35))
@@ -758,7 +758,7 @@ const bodies = shapes(
     const at = vec2(mix(vec2(P.x, P.y), park, isPark))
     const near = sat((2.4 * R - length(vec2(at - C))) / (1.3 * R)) * step(1.5, P.w) * isPl
     const stretch = 1 + 3 * near * near
-    // 被吃掉的行星（狀態 3）留在邊緣 2.4 秒，越來越淡
+    // An eaten planet (state 3) stays at the edge for 2.4 s, fading
     const fzP = sat((time - P.z) / 2.4)
     const plOn = step(0.5, P.w) * (1 - step(2.5, P.w)) + (1 - step(0.5, abs(P.w - 3))) * (1 - fzP) * (1 - fzP)
     const stOn = (1 - step(0.5, abs(P.w - 2))) + (1 - step(0.5, abs(P.w - 4))) * (1 - smoothstep(0, 1.4, time - P.z))
@@ -805,7 +805,7 @@ const bodies = shapes(
   },
 )
 
-// 小黑洞的光子環與光暈（shapes）：每顆只畫半徑 4.5 倍的方塊，外緣淡出
+// Rings and halos of the small holes (shapes): each draws only a square 4.5 radii wide, fading at the edge
 const minis = shapes(
   { count: 6, instances: 3, cover: 0.2 },
   (vi, k) => {
@@ -831,7 +831,7 @@ const minis = shapes(
   },
 )
 
-// 超新星殘骸（shapes）：第 5、15、50、100 回合各一團，在畫面右半的四個角落；先爆閃，再慢慢長成一團絲狀星雲
+// Supernova remnants (shapes): one each at turns 5, 15, 50, 100, in four corners of the right half; a flash first, then slowly growing into a filamentary nebula
 const NX = [0.88, 0.56, 0.96, 0.62]
 const NY = [0.9, 0.88, 0.3, 0.14]
 const novae = shapes(
@@ -877,7 +877,7 @@ const novae = shapes(
   },
 )
 
-// 熱點（shapes）：每送出一則訊息一顆，繞著盤內緣外側轉，幾分鐘淡掉；轉到黑洞正後方時被陰影擋住
+// Hot spots (shapes): one per message sent, circling just outside the inner edge, fading over minutes; hidden by the shadow when directly behind the hole
 const spots = shapes(
   { count: 6, instances: 3, cover: 0.03 },
   (vi, k) => {
@@ -919,7 +919,7 @@ const spots = shapes(
     const e = vec2(o.x * ct + o.y * st, -o.x * st + o.y * ct)
     const q = vec2(vec2(e.x, e.y / 0.21) / s.a.z)
     const edge = 1 - smoothstep(0.7, 1, max(abs(o.x), abs(o.y)) / s.a.w)
-    // 在黑洞後方、落在 D 字陰影裡的部分被擋住（跟 world 同一條陰影算式）
+    // The part behind the hole that falls inside the D-shaped shadow is hidden (same shadow formula as world)
     const R = s.a.z
     const sp = s.b.w
     const dp = vec2(vec2(s.b.y, s.b.z) + o)

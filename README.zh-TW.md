@@ -10,7 +10,7 @@
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#效能)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
-[English](README.md) | **繁體中文** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
+[English](README.md) | **繁體中文** | [简体中文](docs/i18n/README.zh-CN.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [Español](docs/i18n/README.es.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Português](docs/i18n/README.pt-BR.md) | [Русский](docs/i18n/README.ru.md)
 
 **[▶ 在瀏覽器中試玩](https://mrbruceking.github.io/claude-black-hole-theme/web/)**：同一個場景做成網頁，附按鈕可模擬 Claude 工作。
 
@@ -18,25 +18,37 @@
 
 </div>
 
-如果看完《星際效應》，卡岡圖雅（Gargantua）那顆黑洞一直留在你腦海裡，這個主題就是為你做的。它待在對話後面，安靜地告訴你 Claude 在做什麼：Claude 忙的時候轉快，需要你的時候亮起金色光暈，派出去的子代理繞著它公轉。把游標停在吸積盤上，時間還會變慢，有點像電影裡的米勒星球。
+如果看完《星際效應》，卡岡圖雅（Gargantua）那顆黑洞一直留在你腦海裡，這個主題就是為你做的。把游標停在吸積盤上，時間會變慢，有點像電影裡的米勒星球。
 
 > 這是 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) 的延伸完整版。概念相同：一個陪你工作的黑洞，但長成更完整的樣子：補進更多真實物理現象（自轉黑洞的 D 字陰影、時空拖曳、光子環、潮汐撕裂、熱點、噴流、視界邊緣的重力紅移），而且每個效果都跟著 Claude 當下的狀態變化。不必學任何按鈕：一切都在背景、狀態列和應用程式自己的喇叭選單裡。
 
 ## 狀態列
 
-輸入框下方一行，四個數字一眼看完：哪台電腦、5 小時額度剩多少、context 用量、回合計時（Claude 回完後變成快取倒數）。
+輸入框下方一行，四個數字一眼看完：哪台電腦、5 小時額度剩多少、context 用量、回合計時（Claude 回完後變成快取倒數，剩 5 分鐘時跳出提示）。
 
 ![輸入框下方的狀態列與四個欄位說明](docs/status-line.jpg)
 
 ## 聽聽看
 
-請打開聲音。主題透過 App 自己的喇叭選單發聲：工作時低沉的嗡鳴、偶爾一聲星光鈴響，Claude 完成時響起一段管風琴樂句。
+請打開聲音。工作時低沉的嗡鳴（另有一層高八度，筆電喇叭也聽得到），偶爾一聲星光鈴響；Claude 完成時響起往下回到主音的管風琴樂句（E B A），問你問題時是往上揚的兩個音（B E），壓縮時有一聲往下沉的音和低沉的鐘聲。全部透過**應用程式標題列的喇叭選單**播放，分低、中、高三段，嗡鳴也可以單獨開關。
 
 https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 
 [網頁試玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)按 🔊 也聽得到同樣的聲音。
 
 ## 亮點
+
+| | |
+|---|---|
+| ✋ **需要你時會叫你** | 權限提示或問題在等你時，吸積盤暗下來，光子環外圍泛起溫暖的琥珀色光暈緩緩呼吸，外側還會亮起一道較淡的第二道光環。回到座位上，一眼就看得出來。 |
+| 🧠 **沒有數字的 context 儀表** | context 越滿，光暈越大。到 85% 轉紅，到 90% 緩慢脈動，提醒你該壓縮了。 |
+| ⛽ **5 小時額度就是它的燃料** | 額度用得越多，吸積盤越薄越暗。快見底時只剩最亮的幾道光痕。 |
+| 🕳️ **子代理化為小黑洞公轉** | 每個執行中的子代理（最多三個）都帶著自己的光子環與透鏡效果繞著大黑洞轉。完成時它會在兩秒內螺旋墜入，光子環爆亮、光暈熾燃，並擴散出一道重力波。 |
+| ✴️ **快取變冷就成為中子星** | Claude 上次回答一小時後，prompt 快取已過期：黑洞塌縮成中子星，並掃出脈衝星光束。送出訊息後又變回黑洞。 |
+| 🪐 **丟行星** | 在空白背景上按住不放，游標下會出現一顆行星。輕輕放開，真實的重力會帶著它繞幾圈、越轉越緊，並被潮汐拉長、染紅。**用力甩出去，它會被彈弓效應甩走。** 最多同時三顆，各自拖著淡淡的軌跡；行星之間會互相拉扯，子代理黑洞也會拉它們。你永遠看不到東西穿過視界：落入的行星會貼在邊緣越走越慢、越來越紅，然後淡出，跟遠方觀察者看到的一樣。 |
+
+<details>
+<summary>其餘 16 項效果</summary>
 
 ### 讓你看見 Claude 在做什麼
 
@@ -45,15 +57,10 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 | ⚙️ **工作中或閒置** | Claude 忙碌時吸積盤高速旋轉，等你回應時慢下來緩緩漂移。 |
 | 🔥 **想得越久，燒得越旺** | 一個回合進行 30 秒後內盤開始升溫，五分鐘後發出藍白色光。 |
 | 🎨 **工具呼叫有顏色** | 每次工具呼叫都會從邊緣送進一團物質，依類型上色：shell 藍、寫檔橘、網頁綠、讀取灰、對外訊息紅、委派紫。物質落入時光子環會閃一下。 |
-| ✋ **需要你時會叫你** | 權限提示或問題在等你時，吸積盤暗下來，光子環外圍泛起溫暖的琥珀色光暈緩緩呼吸，外側還會亮起一道較淡的第二道光環。回到座位上，一眼就看得出來。 |
-| 🧠 **沒有數字的 context 儀表** | context 越滿，光暈越大。到 85% 轉紅，到 90% 緩慢脈動，提醒你該壓縮了。 |
-| ⛽ **5 小時額度就是它的燃料** | 額度用得越多，吸積盤越薄越暗。快見底時只剩最亮的幾道光痕。 |
 | 🌈 **每個模型有自己的光色** | Opus 是金白色，Sonnet 是翠綠色，Haiku 是冷藍色，Fable 是紫粉色。切換模型時，吸積盤會慢慢變色。 |
-| 🕳️ **子代理化為小黑洞公轉** | 每個執行中的子代理（最多三個）都帶著自己的光子環與透鏡效果繞著大黑洞轉。完成時它會在兩秒內螺旋墜入，光子環爆亮、光暈熾燃，並擴散出一道重力波。 |
 | ⚠️ **錯誤會噴出噴流** | 回合以錯誤收場時，兩極會各射出一道藍白色噴流。 |
 | 🗜️ **壓縮時先塌縮再反彈** | 黑洞在一秒內縮小、把自己的吸積盤吞進去，接著一閃反彈：一圈衝擊波把星光往外推開，吸積盤從內往外重新長出來，比原本更亮。 |
 | 📈 **隨工作階段成長** | 工具呼叫達 400 次時最多放大 25%。新的工作階段會重新從小開始。 |
-| ✴️ **快取變冷就成為中子星** | Claude 上次回答一小時後，prompt 快取已過期：黑洞塌縮成中子星，並掃出脈衝星光束。送出訊息後又變回黑洞。 |
 | 🌀 **越忙轉越快** | 真實的黑洞都在自轉，這顆也是。Claude 工作時它轉得更快：陰影一側被壓成 D 字形（自轉的克爾黑洞就是這樣），周圍星光被拖著一起轉，吸積盤內緣往內移，縫隙裡只剩幾道細細的墜落光絲。 |
 | 💫 **每則訊息留下一顆熱點** | 你每送出一則訊息，吸積盤內緣外側就多一顆繞著轉的亮點，就像天文學家在銀河系中心黑洞（人馬座 A*）周圍看到的閃焰。幾分鐘內慢慢淡掉，最多同時三顆。 |
 | 🔆 **火力全開變成類星體** | 短時間內連續呼叫八次左右的工具，吸積盤會爆亮，兩道金色長噴流射出，周圍被照亮幾秒。 |
@@ -63,7 +70,6 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 
 | | |
 |---|---|
-| 🪐 **丟行星** | 在空白背景上按住不放，游標下會出現一顆行星。輕輕放開，真實的重力會帶著它繞幾圈、越轉越緊，並被潮汐拉長、染紅。**用力甩出去，它會被彈弓效應甩走。** 最多同時三顆，各自拖著淡淡的軌跡；行星之間會互相拉扯，子代理黑洞也會拉它們。你永遠看不到東西穿過視界：落入的行星會貼在邊緣越走越慢、越來越紅，然後淡出，跟遠方觀察者看到的一樣。 |
 | ⭐ **丟恆星** | 連點兩下：一顆恆星墜入，在三倍半徑內被撕成發光的物質流，繞行後被吞沒，爆出一次潮汐瓦解閃光。 |
 | ⏳ **時間膨脹** | 游標停在吸積盤上時，那裡的時間會變慢：游標周圍轉得更慢、顏色偏紅。點一下會送出重力波。 |
 | 💥 **彩蛋** | 在十五秒內餵它三顆行星。 |
@@ -74,8 +80,8 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 |---|---|
 | ☄️ **彗星** | 大約每半分鐘有一顆彗星橫越畫面，路徑被黑洞彎折，彗尾背向黑洞。 |
 | 🌗 **伴星食** | 一顆伴星每兩分鐘繞行一圈。在黑洞後方時被彎成弧線，正好對齊時成為完整的光環。 |
-| 🎵 **太空音效** | 低沉的嗡鳴（另有一層高八度，筆電喇叭也聽得到），偶爾夾雜星光鈴聲。Claude 完成時有往下回到主音的管風琴樂句（E B A），問你問題時是往上揚的兩個音（B E），壓縮時有一聲往下沉的音和低沉的鐘聲。全部由**應用程式標題列的喇叭選單**控制，分低、中、高三段，嗡鳴也可以單獨開關。 |
-| 📊 **狀態列** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`：你的電腦、5 小時額度剩餘、context 大小，以及回合計時器（之後會變成快取倒數，剩 5 分鐘時跳出提示）。 |
+
+</details>
 
 ## 圖庫：什麼情況出現什麼
 
@@ -89,20 +95,22 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 </table>
 
 <details>
-<summary>更多狀態：在 App 裡、工具呼叫、等你回應、子代理、閒置、回合太久，盤變熱、自轉、長大、出錯、行星、恆星、彗星</summary>
+<summary>更多狀態：工具呼叫、等你回應、子代理、閒置、回合太久，盤變熱、自轉、長大、出錯、行星、恆星、彗星</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="在 App 裡" width="100%"><br><b>在 App 裡</b><br><sub>一直都在：黑洞是對話後面的背景</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具呼叫" width="100%"><br><b>工具呼叫</b><br><sub>每次呼叫工具；物質團依種類上色（綠＝網頁）</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你回應" width="100%"><br><b>等你回應</b><br><sub>權限詢問或問題開著：光環呼吸發亮</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每個執行中的子代理（最多 3）是一顆繞行的小黑洞</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="閒置" width="100%"><br><b>閒置</b><br><sub>Claude 在等你：盤緩緩漂移</sub></td><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盤變熱" width="100%"><br><b>回合太久，盤變熱</b><br><sub>一個回合超過 30 秒；5 分鐘後偏藍白</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="自轉" width="100%"><br><b>自轉</b><br><sub>Claude 工作中：陰影壓成 D 字，盤內緣往內移</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="長大" width="100%"><br><b>長大</b><br><sub>工具次數累積質量：400 次時大 25%</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出錯" width="100%"><br><b>出錯</b><br><sub>回合以錯誤結束：兩極噴流</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>按住空白處，再放手或甩出去</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="恆星" width="100%"><br><b>恆星</b><br><sub>按兩下：恆星被潮汐扯成一條亮帶</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>約每半分鐘一顆，被黑洞彎折</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具呼叫" width="100%"><br><b>工具呼叫</b><br><sub>每次呼叫工具；物質團依種類上色（綠＝網頁）</sub></td><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你回應" width="100%"><br><b>等你回應</b><br><sub>權限詢問或問題開著：光環呼吸發亮</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每個執行中的子代理（最多 3）是一顆繞行的小黑洞</sub></td><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="閒置" width="100%"><br><b>閒置</b><br><sub>Claude 在等你：盤緩緩漂移</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盤變熱" width="100%"><br><b>回合太久，盤變熱</b><br><sub>一個回合超過 30 秒；5 分鐘後偏藍白</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="自轉" width="100%"><br><b>自轉</b><br><sub>Claude 工作中：陰影壓成 D 字，盤內緣往內移</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="長大" width="100%"><br><b>長大</b><br><sub>工具次數累積質量：400 次時大 25%</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出錯" width="100%"><br><b>出錯</b><br><sub>回合以錯誤結束：兩極噴流</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>按住空白處，再放手或甩出去</sub></td><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="恆星" width="100%"><br><b>恆星</b><br><sub>按兩下：恆星被潮汐扯成一條亮帶</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>約每半分鐘一顆，被黑洞彎折</sub></td></tr>
 </table>
 
 </details>
 
 ## 運作原理
+
+完全不改 App 本體，全部走 Claude Code 的標準外掛 API：一個帶三道 GPU 著色器的主題、一行狀態列和幾個 hook。
 
 ```
 hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
@@ -118,7 +126,7 @@ hooks/scenes/black-hole.ts  the GPU shader, three passes
   pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
-  pass 2  buffer (240×150)    trails: each body splats its color, everything fades over ~0.7 s
+  pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
   pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
                               → disk back → arcs → photon ring → trails → planets, star, comet
                               → horizon / neutron star → jets → disk front → subagent holes → tone map
@@ -193,17 +201,16 @@ claude plugin install black-hole-theme@black-hole-theme
 | 設定 | 預設 | 作用 |
 |---|---|---|
 | Context limit | 400,000 | 視為已滿的 context 大小（影響光暈大小，85% 起轉紅） |
-| Comets | on | 大約每半分鐘一顆彗星 |
-| Companion eclipse | on | 伴星及其透鏡弧線 |
-| Planet trails | on | 飛行中行星後方的淡淡軌跡 |
-| Status line | on | 提示框下方的那一行 |
+| Comets | 開 | 大約每半分鐘一顆彗星 |
+| Companion eclipse | 開 | 伴星及其透鏡弧線 |
+| Planet trails | 開 | 飛行中行星後方的淡淡軌跡 |
+| Status line | 開 | 提示框下方的那一行 |
 | Merge chirp | 關 | 子代理黑洞併入時一聲短促上揚的「啾」。走系統喇叭，不受 App 喇叭選單控制，所以預設關閉 |
 
 ## 路線圖
 
 - [ ] 行星之間互相碰撞
 - [ ] 依模型分別設定 context 上限
-- [ ] 著色器全面改用英文註解
 
 ## 致謝
 

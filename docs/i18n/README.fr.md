@@ -4,39 +4,51 @@
 
 **Un trou noir vivant derrière l'application de bureau Claude. Il lit ce que fait Claude (au travail, en attente de vous, quel modèle, combien il reste de votre limite) et le transforme en gravité et en lumière. Les sous-agents l'orbitent, les erreurs projettent des jets, et vous pouvez lui lancer des planètes et des étoiles.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
-[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | **Français** | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
+[English](../../README.md) | [繁體中文](../../README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | **Français** | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
 **[▶ Essayez-le dans votre navigateur](https://mrbruceking.github.io/claude-black-hole-theme/web/)** : la même scène dans une page web, avec des boutons pour simuler le travail de Claude.
 
-![Claude au travail devant le trou noir : les appels d’outils tombent dans le disque, les sous-agents en orbite](docs/preview.webp)
+![Claude au travail devant le trou noir : les appels d’outils tombent dans le disque, les sous-agents en orbite](../../docs/preview.webp)
 
 </div>
 
-Si Gargantua, dans *Interstellar*, ne vous a jamais vraiment quitté, ce thème est pour vous. Le trou noir vit derrière votre conversation et vous dit en silence ce que fait Claude : il tourne plus vite quand Claude travaille, s’illumine d’ambre quand Claude a besoin de vous et garde vos sous-agents en orbite. Posez le pointeur sur le disque et le temps ralentit, un peu comme sur la planète de Miller.
+Si Gargantua, dans *Interstellar*, ne vous a jamais vraiment quitté, ce thème est pour vous. Posez le pointeur sur le disque et le temps ralentit, un peu comme sur la planète de Miller.
 
 > Une version étendue et plus complète de [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). La même idée, un trou noir devant lequel on travaille, mais développée : davantage de vraie physique (l'ombre en D d'un trou en rotation, l'entraînement de l'espace-temps, l'anneau de photons, la rupture par effet de marée, les points chauds, les jets, le décalage gravitationnel vers le rouge à l'horizon), et chaque effet suit ce que Claude fait réellement. Aucun bouton à apprendre : tout se passe dans l'arrière-plan, la ligne d'état et le menu haut-parleur de l'application.
 
 ## La ligne d’état
 
-Sous la zone de saisie, quatre indicateurs d’un coup d’œil : quelle machine, ce qu’il reste de la limite de 5 heures, la taille du contexte, et le chrono du tour qui devient le compte à rebours du cache une fois que Claude a répondu.
+Sous la zone de saisie, quatre indicateurs d’un coup d’œil : quelle machine, ce qu’il reste de la limite de 5 heures, la taille du contexte, et le chrono du tour qui devient le compte à rebours du cache une fois que Claude a répondu, avec une notification à 5 minutes de la fin.
 
-![La ligne d’état sous la zone de saisie, chaque champ annoté](docs/status-line.jpg)
+![La ligne d’état sous la zone de saisie, chaque champ annoté](../../docs/status-line.jpg)
 
 ## Écoutez
 
-Activez le son. Le thème passe par le menu haut-parleur de l’application : un bourdon grave pendant le travail, un carillon stellaire de temps en temps, et un motif d’orgue quand Claude a fini.
+Activez le son. Un bourdon grave pendant le travail (doublé une octave plus haut pour rester audible sur les haut-parleurs d’ordinateur portable), un carillon stellaire de temps en temps, un lent motif d’orgue quand Claude a fini (E B A, qui redescend se poser) ou vous pose une question (B E, ascendant), et une note descendante accompagnée d’une cloche profonde lors de la compaction du contexte. Le tout passe par le **menu haut-parleur de la barre de titre de l’application** : Faible / Moyen / Fort, avec un interrupteur séparé pour le bourdon.
 
 https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 
 La [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) a le même son derrière son bouton 🔊.
 
 ## Points forts
+
+| | |
+|---|---|
+| ✋ **Il vous appelle quand il a besoin de vous** | Tant qu'une demande d'autorisation ou une question attend votre réponse, le disque s'assombrit, une douce lueur ambrée pulse autour de l'anneau de photons et un second anneau plus discret s'illumine juste à l'extérieur. De retour à votre bureau, vous le voyez d'un coup d'œil. |
+| 🧠 **Jauge de contexte sans chiffre** | Le halo grandit à mesure que le contexte se remplit. À partir de 85 %, il vire au rouge ; à partir de 90 %, il pulse lentement, une invitation à compacter. |
+| ⛽ **Votre limite de 5 heures est son carburant** | Plus vous consommez de limite, plus le disque s'amincit et pâlit. Presque à sec, il ne reste que les traînées les plus brillantes. |
+| 🕳️ **Les sous-agents orbitent en petits trous noirs** | Chaque sous-agent en cours (jusqu'à trois) tourne autour du grand trou avec son propre anneau de photons et sa lentille. À la fin, il y tombe en spirale en deux secondes, l'anneau flambe, le halo s'embrase et une onde gravitationnelle se propage. |
+| ✴️ **Le cache froid devient une étoile à neutrons** | Une heure après la dernière réponse de Claude, le cache du prompt a expiré : le trou s'effondre en étoile à neutrons, balayée par des faisceaux de pulsar. Envoyez un message et il redevient un trou noir. |
+| 🪐 **Lancer des planètes** | Maintenez le clic sur l'arrière-plan vide : une planète apparaît sous votre curseur. Relâchez doucement et la vraie gravité lui fait faire quelques tours dans une spirale de plus en plus serrée, étirée et rougie par les marées. **Lancez-la vite et elle repart en fronde gravitationnelle.** Jusqu'à trois à la fois, chacune laissant une traînée discrète ; elles s'attirent entre elles, et les trous des sous-agents les attirent aussi. On ne voit jamais rien franchir l'horizon : une planète qui tombe ralentit, rougit et s'efface au bord, comme le verrait un observateur lointain. |
+
+<details>
+<summary>Les 16 autres effets</summary>
 
 ### Il vous montre ce que fait Claude
 
@@ -45,15 +57,10 @@ La [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) a le 
 | ⚙️ **Au travail ou au repos** | Le disque tourne vite quand Claude est occupé et ralentit jusqu'à dériver quand il vous attend. |
 | 🔥 **Plus il réfléchit, plus il brûle** | Après 30 secondes dans un tour, le disque intérieur chauffe ; après cinq minutes, il rougeoie en blanc bleuté. |
 | 🎨 **Appels d'outils en couleur** | Chaque appel d'outil envoie un amas de matière qui spirale depuis le bord, coloré selon son type : shell en bleu, écriture de fichiers en orange, web en vert, lecture en gris, messages sortants en rouge, délégation en violet. L'anneau de photons s'illumine à sa chute. |
-| ✋ **Il vous appelle quand il a besoin de vous** | Tant qu'une demande d'autorisation ou une question attend votre réponse, le disque s'assombrit, une douce lueur ambrée pulse autour de l'anneau de photons et un second anneau plus discret s'illumine juste à l'extérieur. De retour à votre bureau, vous le voyez d'un coup d'œil. |
-| 🧠 **Jauge de contexte sans chiffre** | Le halo grandit à mesure que le contexte se remplit. À partir de 85 %, il vire au rouge ; à partir de 90 %, il pulse lentement, une invitation à compacter. |
-| ⛽ **Votre limite de 5 heures est son carburant** | Plus vous consommez de limite, plus le disque s'amincit et pâlit. Presque à sec, il ne reste que les traînées les plus brillantes. |
 | 🌈 **Chaque modèle a sa lumière** | Opus brûle en blanc doré, Sonnet en vert jade, Haiku en bleu froid, Fable en rose violacé. Changez de modèle et le disque change lentement de couleur. |
-| 🕳️ **Les sous-agents orbitent en petits trous noirs** | Chaque sous-agent en cours (jusqu'à trois) tourne autour du grand trou avec son propre anneau de photons et sa lentille. À la fin, il y tombe en spirale en deux secondes, l'anneau flambe, le halo s'embrase et une onde gravitationnelle se propage. |
 | ⚠️ **Les erreurs projettent des jets** | Un tour qui se termine en erreur lance deux jets blanc bleuté depuis les pôles. |
 | 🗜️ **La compaction s'effondre puis rebondit** | Le trou rétrécit et avale son propre disque en moins d'une seconde, puis rebondit dans un éclair : une onde de choc fait onduler la lumière des étoiles vers l'extérieur et le disque repousse depuis l'intérieur, plus lumineux qu'avant. |
 | 📈 **Il grandit avec la session** | Jusqu'à 25 % plus grand à 400 appels d'outils. Une nouvelle session repart petite. |
-| ✴️ **Le cache froid devient une étoile à neutrons** | Une heure après la dernière réponse de Claude, le cache du prompt a expiré : le trou s'effondre en étoile à neutrons, balayée par des faisceaux de pulsar. Envoyez un message et il redevient un trou noir. |
 | 🌀 **Plus il est occupé, plus il tourne vite** | Les vrais trous noirs tournent sur eux-mêmes, et celui-ci aussi. Quand Claude travaille, il accélère : son ombre s'aplatit en forme de D d'un côté, comme celle d'un trou noir en rotation (de Kerr), la lumière des étoiles est entraînée autour de lui et le bord intérieur du disque se rapproche, ne laissant que de fins filets tomber dans l'interstice. |
 | 💫 **Chaque message laisse un point chaud** | Chaque message que vous envoyez ajoute un point lumineux en orbite juste au-delà du bord intérieur du disque, comme les éruptions observées autour de Sagittarius A*. Il s'estompe en quelques minutes ; jusqu'à trois à la fois. |
 | 🔆 **À pleine puissance, il devient un quasar** | Environ huit appels d'outils coup sur coup et le disque s'embrase, deux longs jets dorés jaillissent et tout l'environnement s'illumine pendant quelques secondes. |
@@ -63,7 +70,6 @@ La [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) a le 
 
 | | |
 |---|---|
-| 🪐 **Lancer des planètes** | Maintenez le clic sur l'arrière-plan vide : une planète apparaît sous votre curseur. Relâchez doucement et la vraie gravité lui fait faire quelques tours dans une spirale de plus en plus serrée, étirée et rougie par les marées. **Lancez-la vite et elle repart en fronde gravitationnelle.** Jusqu'à trois à la fois, chacune laissant une traînée discrète ; elles s'attirent entre elles, et les trous des sous-agents les attirent aussi. On ne voit jamais rien franchir l'horizon : une planète qui tombe ralentit, rougit et s'efface au bord, comme le verrait un observateur lointain. |
 | ⭐ **Lancer une étoile** | Double-clic : une étoile tombe, est déchirée en un flot lumineux à moins de trois rayons, s'enroule et est avalée dans un éclat de rupture par effet de marée. |
 | ⏳ **Dilatation du temps** | Survolez le disque et le temps y ralentit : il tourne plus lentement et rougit autour de votre pointeur. Un clic envoie une onde gravitationnelle. |
 | 💥 **Œuf de Pâques** | Donnez-lui trois planètes en quinze secondes. |
@@ -74,35 +80,37 @@ La [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) a le 
 |---|---|
 | ☄️ **Comètes** | Environ toutes les demi-minutes, une comète traverse l'écran, sa trajectoire courbée par le trou, sa queue pointant à l'opposé. |
 | 🌗 **Éclipse de la compagne** | Une étoile compagne fait le tour toutes les deux minutes. Derrière le trou, elle est étirée en arcs, et en anneau complet à l'alignement. |
-| 🎵 **Sons de l'espace** | Un bourdonnement grave (doublé une octave plus haut pour rester audible sur les haut-parleurs d'ordinateur portable) et quelques tintements de lumière stellaire. Un lent motif d'orgue quand Claude termine (E B A, qui redescend se poser) ou vous pose une question (B E, ascendant), et une note descendante accompagnée d'une cloche profonde lors de la compaction du contexte. Le tout depuis le **menu haut-parleur de la barre de titre de l'application** (Faible / Moyen / Fort, avec un interrupteur séparé pour le bourdonnement). |
-| 📊 **Ligne d'état** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12` : votre ordinateur, la limite de 5 heures restante, la taille du contexte et un chronomètre de tour qui devient le compte à rebours du cache (notification à 5 minutes de la fin). |
+
+</details>
 
 ## Galerie : qu’est-ce qui déclenche quoi
 
 Captures de la [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/). Les effets du pointeur (la lumière des étoiles courbée autour du curseur, le temps qui ralentit sur le disque, l’onde gravitationnelle au clic) ne se voient qu’en mouvement.
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="Chaque modèle a sa propre lumière" width="100%"><br><b>Chaque modèle a sa propre lumière</b><br><sub>Opus blanc doré, Sonnet vert jade, Haiku bleu froid, Fable rose violet</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Sous-agent terminé" width="100%"><br><b>Sous-agent terminé</b><br><sub>Il plonge en spirale, le halo s’embrase</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Compactage" width="100%"><br><b>Compactage</b><br><sub>Le contexte est compacté : le disque est avalé puis repousse</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexte presque plein" width="100%"><br><b>Contexte presque plein</b><br><sub>Rouge dès 85 % de la limite, pulse dès 90 %</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Environ 8 appels d'outils d'affilée : jets dorés</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Carburant bas" width="100%"><br><b>Carburant bas</b><br><sub>Peu de la limite de 5 h restante : disque fin et terne</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Étoile à neutrons" width="100%"><br><b>Étoile à neutrons</b><br><sub>Une heure après la dernière réponse (cache expiré)</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5e, 15e, 50e et 100e tour : une nébuleuse qui reste</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/models.jpg" alt="Chaque modèle a sa propre lumière" width="100%"><br><b>Chaque modèle a sa propre lumière</b><br><sub>Opus blanc doré, Sonnet vert jade, Haiku bleu froid, Fable rose violet</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="Sous-agent terminé" width="100%"><br><b>Sous-agent terminé</b><br><sub>Il plonge en spirale, le halo s’embrase</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="Compactage" width="100%"><br><b>Compactage</b><br><sub>Le contexte est compacté : le disque est avalé puis repousse</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.jpg" alt="Contexte presque plein" width="100%"><br><b>Contexte presque plein</b><br><sub>Rouge dès 85 % de la limite, pulse dès 90 %</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Environ 8 appels d'outils d'affilée : jets dorés</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="Carburant bas" width="100%"><br><b>Carburant bas</b><br><sub>Peu de la limite de 5 h restante : disque fin et terne</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.jpg" alt="Étoile à neutrons" width="100%"><br><b>Étoile à neutrons</b><br><sub>Une heure après la dernière réponse (cache expiré)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5e, 15e, 50e et 100e tour : une nébuleuse qui reste</sub></td></tr>
 </table>
 
 <details>
-<summary>Autres états : Dans l’app, Appel d’outil, En attente de vous, Sous-agents, Au repos, Tour long, disque chaud, Rotation, Croissance, Erreur, Planètes, Étoile, Comète</summary>
+<summary>Autres états : Appel d’outil, En attente de vous, Sous-agents, Au repos, Tour long, disque chaud, Rotation, Croissance, Erreur, Planètes, Étoile, Comète</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="Dans l’app" width="100%"><br><b>Dans l’app</b><br><sub>Toujours : le fond derrière votre conversation</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Appel d’outil" width="100%"><br><b>Appel d’outil</b><br><sub>Chaque appel ; l’amas prend la couleur du type (vert = web)</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="En attente de vous" width="100%"><br><b>En attente de vous</b><br><sub>Une autorisation ou une question ouverte : l’anneau respire</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Sous-agents" width="100%"><br><b>Sous-agents</b><br><sub>Chaque sous-agent actif (jusqu’à 3) orbite comme un petit trou</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="Au repos" width="100%"><br><b>Au repos</b><br><sub>Claude vous attend : le disque tourne lentement</sub></td><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="Tour long, disque chaud" width="100%"><br><b>Tour long, disque chaud</b><br><sub>Un tour de plus de 30 s ; blanc bleuté après 5 min</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Rotation" width="100%"><br><b>Rotation</b><br><sub>Claude au travail : l'ombre s'aplatit en D, le bord interne se rapproche</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Croissance" width="100%"><br><b>Croissance</b><br><sub>Les appels ajoutent de la masse : +25 % à 400</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Erreur" width="100%"><br><b>Erreur</b><br><sub>Un tour se termine en erreur : jets aux pôles</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planètes" width="100%"><br><b>Planètes</b><br><sub>Vous : maintenez puis relâchez ou lancez</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Étoile" width="100%"><br><b>Étoile</b><br><sub>Vous : double-clic ; les marées la déchirent</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="Comète" width="100%"><br><b>Comète</b><br><sub>Toutes les trente secondes environ, déviée par le trou</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="Appel d’outil" width="100%"><br><b>Appel d’outil</b><br><sub>Chaque appel ; l’amas prend la couleur du type (vert = web)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.jpg" alt="En attente de vous" width="100%"><br><b>En attente de vous</b><br><sub>Une autorisation ou une question ouverte : l’anneau respire</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="Sous-agents" width="100%"><br><b>Sous-agents</b><br><sub>Chaque sous-agent actif (jusqu’à 3) orbite comme un petit trou</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="Au repos" width="100%"><br><b>Au repos</b><br><sub>Claude vous attend : le disque tourne lentement</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="Tour long, disque chaud" width="100%"><br><b>Tour long, disque chaud</b><br><sub>Un tour de plus de 30 s ; blanc bleuté après 5 min</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="Rotation" width="100%"><br><b>Rotation</b><br><sub>Claude au travail : l'ombre s'aplatit en D, le bord interne se rapproche</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="Croissance" width="100%"><br><b>Croissance</b><br><sub>Les appels ajoutent de la masse : +25 % à 400</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="Erreur" width="100%"><br><b>Erreur</b><br><sub>Un tour se termine en erreur : jets aux pôles</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="Planètes" width="100%"><br><b>Planètes</b><br><sub>Vous : maintenez puis relâchez ou lancez</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="Étoile" width="100%"><br><b>Étoile</b><br><sub>Vous : double-clic ; les marées la déchirent</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="Comète" width="100%"><br><b>Comète</b><br><sub>Toutes les trente secondes environ, déviée par le trou</sub></td></tr>
 </table>
 
 </details>
 
 ## Fonctionnement
+
+Rien n’est modifié dans l’application. Tout passe par l’API de plugins standard de Claude Code : un thème avec un shader GPU en trois passes, une ligne d’état et des hooks.
 
 ```
 hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
@@ -118,7 +126,7 @@ hooks/scenes/black-hole.ts  the GPU shader, three passes
   pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
-  pass 2  buffer (240×150)    trails: each body splats its color, everything fades over ~0.7 s
+  pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
   pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
                               → disk back → arcs → photon ring → trails → planets, star, comet
                               → horizon / neutron star → jets → disk front → subagent holes → tone map
@@ -203,7 +211,6 @@ Demandés à l'installation, modifiables à tout moment dans `/config` :
 
 - [ ] Collisions entre planètes
 - [ ] Choisir la limite de contexte par modèle
-- [ ] Commentaires en anglais dans tout le shader
 
 ## Crédits
 
@@ -216,4 +223,4 @@ Demandés à l'installation, modifiables à tout moment dans `/config` :
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](../../LICENSE)
