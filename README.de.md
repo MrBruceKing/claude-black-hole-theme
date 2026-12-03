@@ -20,7 +20,7 @@
 
 Wenn dich Gargantua aus *Interstellar* nicht mehr losgelassen hat, ist das hier für dich. Das Schwarze Loch sitzt hinter deinem Gespräch und zeigt dir still, was Claude gerade tut: Es dreht sich schneller, während Claude arbeitet, glüht bernsteinfarben, wenn Claude dich braucht, und hält deine Subagenten im Orbit. Lass den Zeiger auf der Scheibe ruhen und die Zeit verlangsamt sich, ein bisschen wie auf Millers Planet.
 
-> Eine leichtere, verspieltere Variante von [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). Dieselbe Idee, ein Schwarzes Loch, vor dem du arbeitest, aber gebaut auf **Interaktion und Rückmeldung** statt auf physikalische Genauigkeit. Keine Bedienelemente zum Lernen: Alles steckt im Hintergrund, in der Statuszeile und im Lautsprechermenü der App.
+> Eine erweiterte, vollständigere Variante von [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). Dieselbe Idee, ein Schwarzes Loch, vor dem du arbeitest, aber ausgebaut: mehr echte Physik (der D-förmige Schatten eines rotierenden Lochs, Frame-Dragging, der Photonenring, Gezeitenzerrissenheit, Hotspots, Jets, gravitative Rotverschiebung am Horizont), und jeder Effekt folgt dem, was Claude gerade tut. Keine Bedienelemente zum Lernen: Alles steckt im Hintergrund, in der Statuszeile und im Lautsprechermenü der App.
 
 ## Highlights
 
@@ -82,22 +82,22 @@ Die [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) hat d
 Aufnahmen aus der [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/). Zeiger-Effekte (Sternenlicht, das sich um den Cursor biegt, verlangsamte Zeit auf der Scheibe, die Gravitationswelle beim Klick) sieht man nur in Bewegung.
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="In der App" width="100%"><br><b>In der App</b><br><sub>Immer: der Hintergrund hinter deinem Gespräch</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool-Aufruf" width="100%"><br><b>Tool-Aufruf</b><br><sub>Jeder Aufruf; der Klumpen ist nach Art gefärbt (grün = Web)</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Wartet auf dich" width="100%"><br><b>Wartet auf dich</b><br><sub>Eine Freigabe oder Frage ist offen: der Ring atmet</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagenten" width="100%"><br><b>Subagenten</b><br><sub>Jeder laufende Subagent (bis zu 3) kreist als kleines Loch</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent fertig" width="100%"><br><b>Subagent fertig</b><br><sub>Er stürzt spiralförmig hinein, der Halo flammt auf</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Fehler" width="100%"><br><b>Fehler</b><br><sub>Ein Turn endet mit Fehler: Jets aus den Polen</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Kompaktierung" width="100%"><br><b>Kompaktierung</b><br><sub>Der Kontext wird kompaktiert: die Scheibe wird verschluckt und wächst nach</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planeten" width="100%"><br><b>Planeten</b><br><sub>Du: gedrückt halten, dann loslassen oder schleudern</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Stern" width="100%"><br><b>Stern</b><br><sub>Du: Doppelklick; Gezeiten zerreißen ihn</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Rotation" width="100%"><br><b>Rotation</b><br><sub>Claude arbeitet: der Schatten wird zum D, der Innenrand rückt nach innen</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Etwa 8 Tool-Aufrufe kurz hintereinander: goldene Jets</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5., 15., 50. und 100. Runde: ein Nebel, der bleibt</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="Jedes Modell hat sein eigenes Licht" width="100%"><br><b>Jedes Modell hat sein eigenes Licht</b><br><sub>Opus goldweiß, Sonnet jadegrün, Haiku kaltblau, Fable violettrosa</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent fertig" width="100%"><br><b>Subagent fertig</b><br><sub>Er stürzt spiralförmig hinein, der Halo flammt auf</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Kompaktierung" width="100%"><br><b>Kompaktierung</b><br><sub>Der Kontext wird kompaktiert: die Scheibe wird verschluckt und wächst nach</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Kontext fast voll" width="100%"><br><b>Kontext fast voll</b><br><sub>Rot ab 85 % des Limits, pulsierend ab 90 %</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Etwa 8 Tool-Aufrufe kurz hintereinander: goldene Jets</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Wenig Treibstoff" width="100%"><br><b>Wenig Treibstoff</b><br><sub>Wenig vom 5-Stunden-Limit übrig: dünne, matte Scheibe</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutronenstern" width="100%"><br><b>Neutronenstern</b><br><sub>Eine Stunde nach der letzten Antwort (Cache abgelaufen)</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5., 15., 50. und 100. Runde: ein Nebel, der bleibt</sub></td></tr>
 </table>
 
 <details>
-<summary>Weitere Zustände: Leerlauf, heiße Scheibe, Modellfarben, Kontext, Treibstoff, Wachstum, Neutronenstern, Komet</summary>
+<summary>Weitere Zustände: In der App, Tool-Aufruf, Wartet auf dich, Subagenten, Leerlauf, Langer Turn, heiße Scheibe, Rotation, Wachstum, Fehler, Planeten, Stern, Komet</summary>
 
 <table>
+<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="In der App" width="100%"><br><b>In der App</b><br><sub>Immer: der Hintergrund hinter deinem Gespräch</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool-Aufruf" width="100%"><br><b>Tool-Aufruf</b><br><sub>Jeder Aufruf; der Klumpen ist nach Art gefärbt (grün = Web)</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Wartet auf dich" width="100%"><br><b>Wartet auf dich</b><br><sub>Eine Freigabe oder Frage ist offen: der Ring atmet</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagenten" width="100%"><br><b>Subagenten</b><br><sub>Jeder laufende Subagent (bis zu 3) kreist als kleines Loch</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="Leerlauf" width="100%"><br><b>Leerlauf</b><br><sub>Claude wartet auf dich: die Scheibe treibt langsam</sub></td><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="Langer Turn, heiße Scheibe" width="100%"><br><b>Langer Turn, heiße Scheibe</b><br><sub>Ein Turn über 30 s; nach 5 min blauweiß</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="Jedes Modell hat sein eigenes Licht" width="100%"><br><b>Jedes Modell hat sein eigenes Licht</b><br><sub>Opus goldweiß, Sonnet jadegrün, Haiku kaltblau, Fable violettrosa</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Kontext fast voll" width="100%"><br><b>Kontext fast voll</b><br><sub>Rot ab 85 % des Limits, pulsierend ab 90 %</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Wenig Treibstoff" width="100%"><br><b>Wenig Treibstoff</b><br><sub>Wenig vom 5-Stunden-Limit übrig: dünne, matte Scheibe</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Wachstum" width="100%"><br><b>Wachstum</b><br><sub>Tool-Aufrufe bringen Masse: +25 % bei 400</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutronenstern" width="100%"><br><b>Neutronenstern</b><br><sub>Eine Stunde nach der letzten Antwort (Cache abgelaufen)</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="Komet" width="100%"><br><b>Komet</b><br><sub>Etwa alle halbe Minute, vom Loch abgelenkt</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Rotation" width="100%"><br><b>Rotation</b><br><sub>Claude arbeitet: der Schatten wird zum D, der Innenrand rückt nach innen</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Wachstum" width="100%"><br><b>Wachstum</b><br><sub>Tool-Aufrufe bringen Masse: +25 % bei 400</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Fehler" width="100%"><br><b>Fehler</b><br><sub>Ein Turn endet mit Fehler: Jets aus den Polen</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planeten" width="100%"><br><b>Planeten</b><br><sub>Du: gedrückt halten, dann loslassen oder schleudern</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Stern" width="100%"><br><b>Stern</b><br><sub>Du: Doppelklick; Gezeiten zerreißen ihn</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="Komet" width="100%"><br><b>Komet</b><br><sub>Etwa alle halbe Minute, vom Loch abgelenkt</sub></td></tr>
 </table>
 
 </details>
@@ -152,7 +152,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 | Ton | Nichts | **Weltraumbrummen und Orgelmotiv über das Lautsprechermenü der App** |
 | Statuszeile | Nichts | **Rechner · 5-Stunden-Limit · Kontext · Cache-Countdown** |
 
-Wenn du physikalische Genauigkeit und viele Ansichten willst, nimm das Original. Wenn du etwas Leichteres willst, das auf dich reagiert, nimm dieses.
+Das Original verfolgt jeden Lichtstrahl exakt in der Schwarzschild-Raumzeit und bietet fünf Kameraansichten; dafür nimm das Original. Dieses hier bleibt bei einer komponierten Ansicht und geht in die Breite: mehr physikalische Phänomene und ein Bild, das sich mit jedem Zustand deiner Sitzung ändert.
 
 ## Installation
 
@@ -211,6 +211,7 @@ Werden bei der Installation abgefragt und lassen sich jederzeit in `/config` än
 - Visuelle Vorlagen: öffentliche wissenschaftliche Darstellungen dünner Akkretionsscheiben um ein Schwarzschild-Schwarzes-Loch.
 - `hooks/make-colors.js` stammt aus dem Plugin-Authoring-Kit von Claude Code.
 - Alles andere in diesem Repository ist original.
+- Entwickelt mit Claude (Anthropic) und Gemini (Google). Gemini hat Teile der Rotations-, Frame-Dragging- und Komprimierungseffekte entworfen und den Shader geprüft.
 - Wasserzeichen und Social-Vorschau sind in [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter) gesetzt, einer Open-Source-Schrift (SIL OFL 1.1), die die [taiwanische Raumfahrtagentur](https://www.tasa.org.tw/en-US) bei [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) in Auftrag gab. Kostenlos bei Google Fonts und wie gemacht für alles rund ums All.
 
 ## Lizenz

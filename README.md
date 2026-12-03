@@ -20,7 +20,7 @@
 
 If Gargantua in *Interstellar* stayed with you long after the credits, this one is for you. The black hole sits behind your conversation and quietly tells you what Claude is up to: it spins faster while Claude works, glows amber when Claude needs you, and keeps your subagents in orbit. Rest your pointer on the disk and time slows down, a little like Miller's planet.
 
-> A lighter, more playful take on [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). Same idea, a black hole you work in front of, rebuilt around **interaction and feedback** instead of physical accuracy. No buttons to learn: everything lives in the backdrop, the status line and the app's own speaker menu.
+> An extended take on [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). Same idea, a black hole you work in front of, grown into a fuller version: more of the real physics (a spinning hole's D-shaped shadow, frame dragging, the photon ring, tidal disruption, hot spots, jets, gravitational redshift at the horizon), and every effect driven by what Claude is actually doing. No buttons to learn: everything lives in the backdrop, the status line and the app's own speaker menu.
 
 ## Highlights
 
@@ -82,22 +82,22 @@ The [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) has t
 Captured from the [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/). Pointer effects (stars bending around your cursor, time slowing on the disk, the gravitational wave on click) only show in motion.
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="In the app" width="100%"><br><b>In the app</b><br><sub>Always: the backdrop sits behind your conversation</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool call" width="100%"><br><b>Tool call</b><br><sub>Every tool call; the clump is colored by kind (green = web)</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Waiting for you" width="100%"><br><b>Waiting for you</b><br><sub>A permission prompt or question is open: the ring breathes</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagents" width="100%"><br><b>Subagents</b><br><sub>Each running subagent (up to 3) orbits as a small hole</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent done" width="100%"><br><b>Subagent done</b><br><sub>A subagent finishes: it spirals in, halo flares</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Error" width="100%"><br><b>Error</b><br><sub>A turn ends in an error: jets from the poles</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Compaction" width="100%"><br><b>Compaction</b><br><sub>Context is compacted: the disk is swallowed, then regrows</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planets" width="100%"><br><b>Planets</b><br><sub>Press and hold, then let go or fling</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Star" width="100%"><br><b>Star</b><br><sub>Double-click: it is torn into a stream</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Spin" width="100%"><br><b>Spin</b><br><sub>Claude at work: the shadow flattens into a D, the inner edge moves in</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>About 8 tool calls in quick succession: golden jets</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5th, 15th, 50th, 100th turn: a nebula that stays</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="Each model has its own light" width="100%"><br><b>Each model has its own light</b><br><sub>Opus gold-white, Sonnet jade green, Haiku cold blue, Fable violet-pink</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent done" width="100%"><br><b>Subagent done</b><br><sub>A subagent finishes: it spirals in, halo flares</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Compaction" width="100%"><br><b>Compaction</b><br><sub>Context is compacted: the disk is swallowed, then regrows</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Context nearly full" width="100%"><br><b>Context nearly full</b><br><sub>Context past 85% of the limit: red, pulsing from 90%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>About 8 tool calls in quick succession: golden jets</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Low fuel" width="100%"><br><b>Low fuel</b><br><sub>Little of the 5-hour limit left: thin, dim disk</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutron star" width="100%"><br><b>Neutron star</b><br><sub>An hour after the last answer (cache expired)</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5th, 15th, 50th, 100th turn: a nebula that stays</sub></td></tr>
 </table>
 
 <details>
-<summary>More states: idle, hot disk, model colors, context, fuel, growth, neutron star, comet</summary>
+<summary>More states: In the app, Tool call, Waiting for you, Subagents, Idle, Long turn, hot disk, Spin, Growth, Error, Planets, Star, Comet</summary>
 
 <table>
+<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="In the app" width="100%"><br><b>In the app</b><br><sub>Always: the backdrop sits behind your conversation</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool call" width="100%"><br><b>Tool call</b><br><sub>Every tool call; the clump is colored by kind (green = web)</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Waiting for you" width="100%"><br><b>Waiting for you</b><br><sub>A permission prompt or question is open: the ring breathes</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagents" width="100%"><br><b>Subagents</b><br><sub>Each running subagent (up to 3) orbits as a small hole</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="Idle" width="100%"><br><b>Idle</b><br><sub>Claude is waiting for you: the disk drifts slowly</sub></td><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="Long turn, hot disk" width="100%"><br><b>Long turn, hot disk</b><br><sub>A turn running past 30 s; blue-white after 5 min</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="Each model has its own light" width="100%"><br><b>Each model has its own light</b><br><sub>Opus gold-white, Sonnet jade green, Haiku cold blue, Fable violet-pink</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Context nearly full" width="100%"><br><b>Context nearly full</b><br><sub>Context past 85% of the limit: red, pulsing from 90%</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Low fuel" width="100%"><br><b>Low fuel</b><br><sub>Little of the 5-hour limit left: thin, dim disk</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Growth" width="100%"><br><b>Growth</b><br><sub>Tool calls add mass: up to +25% at 400 calls</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutron star" width="100%"><br><b>Neutron star</b><br><sub>An hour after the last answer (cache expired)</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="Comet" width="100%"><br><b>Comet</b><br><sub>Every half minute or so, bent by the hole</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Spin" width="100%"><br><b>Spin</b><br><sub>Claude at work: the shadow flattens into a D, the inner edge moves in</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Growth" width="100%"><br><b>Growth</b><br><sub>Tool calls add mass: up to +25% at 400 calls</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Error" width="100%"><br><b>Error</b><br><sub>A turn ends in an error: jets from the poles</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planets" width="100%"><br><b>Planets</b><br><sub>Press and hold, then let go or fling</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Star" width="100%"><br><b>Star</b><br><sub>Double-click: it is torn into a stream</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="Comet" width="100%"><br><b>Comet</b><br><sub>Every half minute or so, bent by the hole</sub></td></tr>
 </table>
 
 </details>
@@ -152,7 +152,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 | Sound | None | **Space hum and organ motif via the app's speaker menu** |
 | Status line | None | **Machine · 5h limit · context · cache countdown** |
 
-If you want physical accuracy and many views, use the original. If you want something lighter that reacts to you, use this one.
+The original traces every light ray exactly in Schwarzschild spacetime and offers five camera views; for that, use the original. This one keeps a single composed view and goes wider: more physical phenomena, and a scene that changes with every state of your session.
 
 ## Install
 
@@ -211,6 +211,7 @@ Asked at install, changeable any time in `/config`:
 - Visual references: public scientific renderings of thin accretion disks around a Schwarzschild black hole.
 - `hooks/make-colors.js` comes from Claude Code's plugin-authoring kit.
 - Everything else in this repository is original.
+- Built with Claude (Anthropic) and Gemini (Google). Gemini drafted parts of the spin, frame dragging and compaction effects and reviewed the shader.
 - The watermark and social preview are set in [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), an open-source typeface (SIL OFL 1.1) commissioned by the [Taiwan Space Agency](https://www.tasa.org.tw/en-US) and designed by [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection). Free on Google Fonts, and a natural fit for anything space-themed.
 
 ## License

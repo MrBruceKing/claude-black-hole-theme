@@ -20,7 +20,7 @@
 
 Если Гаргантюа из «Интерстеллара» так и не отпустила вас после титров, эта тема для вас. Чёрная дыра живёт за вашим диалогом и тихо показывает, чем занят Claude: крутится быстрее, пока он работает, загорается янтарным, когда ему нужны вы, и держит ваших субагентов на орбите. Задержите курсор на диске, и время замедлится, немного как на планете Миллер.
 
-> Более лёгкая и игривая версия [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). Та же идея, чёрная дыра, перед которой вы работаете, но построенная на **взаимодействии и обратной связи**, а не на физической точности. Учить нечего: всё живёт на фоне, в строке состояния и в меню динамика самого приложения.
+> Расширенная, более полная версия [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). Та же идея, чёрная дыра, перед которой вы работаете, но развитая дальше: больше настоящей физики (D-образная тень вращающейся дыры, увлечение пространства-времени, фотонное кольцо, приливное разрушение, горячие пятна, джеты, гравитационное красное смещение у горизонта), и каждый эффект следует за тем, что делает Claude. Учить нечего: всё живёт на фоне, в строке состояния и в меню динамика самого приложения.
 
 ## Возможности
 
@@ -82,22 +82,22 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 Снимки из [веб-демо](https://mrbruceking.github.io/claude-black-hole-theme/web/). Эффекты указателя (звёздный свет, огибающий курсор, замедление времени на диске, гравитационная волна по клику) видны только в движении.
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="В приложении" width="100%"><br><b>В приложении</b><br><sub>Всегда: фон за вашим диалогом</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Вызов инструмента" width="100%"><br><b>Вызов инструмента</b><br><sub>Каждый вызов; сгусток окрашен по типу (зелёный = веб)</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Ждёт вас" width="100%"><br><b>Ждёт вас</b><br><sub>Открыт запрос разрешения или вопрос: кольцо «дышит»</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Субагенты" width="100%"><br><b>Субагенты</b><br><sub>Каждый работающий субагент (до 3) — малая дыра на орбите</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Субагент готов" width="100%"><br><b>Субагент готов</b><br><sub>Он падает по спирали, гало вспыхивает</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Ошибка" width="100%"><br><b>Ошибка</b><br><sub>Ход завершился ошибкой: джеты из полюсов</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Сжатие" width="100%"><br><b>Сжатие</b><br><sub>Контекст сжат: диск проглочен и отрастает</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Планеты" width="100%"><br><b>Планеты</b><br><sub>Вы: зажмите и отпустите или бросьте</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Звезда" width="100%"><br><b>Звезда</b><br><sub>Вы: двойной клик; приливы рвут её</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Вращение" width="100%"><br><b>Вращение</b><br><sub>Claude работает: тень сплющивается в букву D, внутренний край диска сдвигается внутрь</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Квазар" width="100%"><br><b>Квазар</b><br><sub>Около 8 вызовов инструментов подряд: золотые джеты</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Сверхновая" width="100%"><br><b>Сверхновая</b><br><sub>5-й, 15-й, 50-й и 100-й ход: остаётся туманность</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="У каждой модели свой свет" width="100%"><br><b>У каждой модели свой свет</b><br><sub>Opus золотисто-белый, Sonnet нефритово-зелёный, Haiku холодный синий, Fable фиолетово-розовый</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Субагент готов" width="100%"><br><b>Субагент готов</b><br><sub>Он падает по спирали, гало вспыхивает</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Сжатие" width="100%"><br><b>Сжатие</b><br><sub>Контекст сжат: диск проглочен и отрастает</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Контекст почти полон" width="100%"><br><b>Контекст почти полон</b><br><sub>Красный с 85% лимита, пульсирует с 90%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Квазар" width="100%"><br><b>Квазар</b><br><sub>Около 8 вызовов инструментов подряд: золотые джеты</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Мало топлива" width="100%"><br><b>Мало топлива</b><br><sub>От 5-часового лимита осталось мало: диск тонкий и тусклый</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Нейтронная звезда" width="100%"><br><b>Нейтронная звезда</b><br><sub>Через час после последнего ответа (кэш истёк)</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Сверхновая" width="100%"><br><b>Сверхновая</b><br><sub>5-й, 15-й, 50-й и 100-й ход: остаётся туманность</sub></td></tr>
 </table>
 
 <details>
-<summary>Другие состояния: ожидание, горячий диск, цвета моделей, контекст, топливо, рост, нейтронная звезда, комета</summary>
+<summary>Другие состояния: В приложении, Вызов инструмента, Ждёт вас, Субагенты, Ожидание, Долгий ход, горячий диск, Вращение, Рост, Ошибка, Планеты, Звезда, Комета</summary>
 
 <table>
+<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="В приложении" width="100%"><br><b>В приложении</b><br><sub>Всегда: фон за вашим диалогом</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Вызов инструмента" width="100%"><br><b>Вызов инструмента</b><br><sub>Каждый вызов; сгусток окрашен по типу (зелёный = веб)</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Ждёт вас" width="100%"><br><b>Ждёт вас</b><br><sub>Открыт запрос разрешения или вопрос: кольцо «дышит»</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Субагенты" width="100%"><br><b>Субагенты</b><br><sub>Каждый работающий субагент (до 3) — малая дыра на орбите</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ожидание" width="100%"><br><b>Ожидание</b><br><sub>Claude ждёт вас: диск медленно дрейфует</sub></td><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="Долгий ход, горячий диск" width="100%"><br><b>Долгий ход, горячий диск</b><br><sub>Ход дольше 30 с; через 5 мин бело-голубой</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="У каждой модели свой свет" width="100%"><br><b>У каждой модели свой свет</b><br><sub>Opus золотисто-белый, Sonnet нефритово-зелёный, Haiku холодный синий, Fable фиолетово-розовый</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Контекст почти полон" width="100%"><br><b>Контекст почти полон</b><br><sub>Красный с 85% лимита, пульсирует с 90%</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Мало топлива" width="100%"><br><b>Мало топлива</b><br><sub>От 5-часового лимита осталось мало: диск тонкий и тусклый</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Рост" width="100%"><br><b>Рост</b><br><sub>Вызовы добавляют массу: +25% к 400</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Нейтронная звезда" width="100%"><br><b>Нейтронная звезда</b><br><sub>Через час после последнего ответа (кэш истёк)</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="Комета" width="100%"><br><b>Комета</b><br><sub>Примерно раз в полминуты, искривлённая дырой</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Вращение" width="100%"><br><b>Вращение</b><br><sub>Claude работает: тень сплющивается в букву D, внутренний край диска сдвигается внутрь</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Рост" width="100%"><br><b>Рост</b><br><sub>Вызовы добавляют массу: +25% к 400</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Ошибка" width="100%"><br><b>Ошибка</b><br><sub>Ход завершился ошибкой: джеты из полюсов</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Планеты" width="100%"><br><b>Планеты</b><br><sub>Вы: зажмите и отпустите или бросьте</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Звезда" width="100%"><br><b>Звезда</b><br><sub>Вы: двойной клик; приливы рвут её</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="Комета" width="100%"><br><b>Комета</b><br><sub>Примерно раз в полминуты, искривлённая дырой</sub></td></tr>
 </table>
 
 </details>
@@ -152,7 +152,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 | Звук | Нет | **Космический гул и органный мотив через меню динамика приложения** |
 | Строка состояния | Нет | **Компьютер · 5-часовой лимит · контекст · обратный отсчёт кэша** |
 
-Если вам нужны физическая точность и много видов, берите оригинал. Если нужно что-то более лёгкое, что реагирует на вас, берите это.
+Оригинал точно трассирует каждый луч света в пространстве-времени Шварцшильда и предлагает пять ракурсов камеры; ради этого берите оригинал. Эта версия держит один выстроенный ракурс и идёт вширь: больше физических явлений и сцена, которая меняется с каждым состоянием вашей сессии.
 
 ## Установка
 
@@ -211,6 +211,7 @@ claude plugin install black-hole-theme@black-hole-theme
 - Визуальные ориентиры: публичные научные визуализации тонких аккреционных дисков вокруг чёрной дыры Шварцшильда.
 - `hooks/make-colors.js` взят из набора для создания плагинов Claude Code.
 - Всё остальное в этом репозитории оригинальное.
+- Сделано вместе с Claude (Anthropic) и Gemini (Google). Gemini набросал часть эффектов вращения, увлечения и сжатия и проверил шейдер.
 - Водяной знак и превью для соцсетей набраны шрифтом [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter): открытый шрифт (SIL OFL 1.1), заказанный [Космическим агентством Тайваня](https://www.tasa.org.tw/en-US) у студии [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection). Бесплатно в Google Fonts, отлично подходит для космической темы.
 
 ## Лицензия

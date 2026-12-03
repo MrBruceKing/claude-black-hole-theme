@@ -20,7 +20,7 @@
 
 〈인터스텔라〉의 가르강튀아가 오래 기억에 남았다면, 이 테마는 당신을 위한 것입니다. 블랙홀은 대화 뒤에서 Claude가 무엇을 하는지 조용히 알려 줍니다: 일할 때는 빠르게 돌고, 당신이 필요할 때는 호박빛으로 빛나며, 서브에이전트를 궤도에 둡니다. 원반 위에 포인터를 올리면 시간이 느려집니다. 밀러 행성처럼요.
 
-> [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)을 더 가볍고 장난스럽게 다시 만들었습니다. 작업하는 화면 앞의 블랙홀이라는 발상은 같지만, 물리적 정확성 대신 **상호작용과 피드백**에 초점을 맞췄습니다. 익힐 버튼은 없습니다. 모든 것이 배경, 상태 표시줄, 앱 자체의 스피커 메뉴 안에 있습니다.
+> [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)을 확장한, 더 완전한 버전입니다. 작업하는 화면 앞의 블랙홀이라는 발상은 같지만, 실제 물리 현상을 더 많이 담았고(회전하는 블랙홀의 D자형 그림자, 시공간 끌림, 광자 고리, 조석 붕괴, 핫스팟, 제트, 사건의 지평선에서의 중력 적색편이) 모든 효과가 Claude의 실제 상태에 따라 바뀝니다. 익힐 버튼은 없습니다. 모든 것이 배경, 상태 표시줄, 앱 자체의 스피커 메뉴 안에 있습니다.
 
 ## 주요 기능
 
@@ -82,22 +82,22 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 [웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서 캡처했습니다. 포인터 효과(커서 주변에서 휘는 별빛, 원반 위에서 느려지는 시간, 클릭 시 중력파)는 움직일 때만 보입니다.
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="앱 안에서" width="100%"><br><b>앱 안에서</b><br><sub>항상: 대화 뒤의 배경</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="도구 호출" width="100%"><br><b>도구 호출</b><br><sub>호출할 때마다; 덩어리는 종류별 색(초록 = 웹)</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>권한 요청이나 질문이 열림: 고리가 숨 쉬듯 빛남</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="서브에이전트" width="100%"><br><b>서브에이전트</b><br><sub>실행 중인 서브에이전트(최대 3)가 작은 블랙홀로 공전</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>끝나면 나선으로 합쳐지고 헤일로가 번쩍</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="오류" width="100%"><br><b>오류</b><br><sub>턴이 오류로 끝남: 양극 제트</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="압축" width="100%"><br><b>압축</b><br><sub>컨텍스트 압축: 원반이 삼켜졌다 다시 자람</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="행성" width="100%"><br><b>행성</b><br><sub>직접: 길게 눌렀다 놓거나 던지기</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="항성" width="100%"><br><b>항성</b><br><sub>직접: 더블클릭; 조석력에 찢어짐</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="자전" width="100%"><br><b>자전</b><br><sub>Claude 작업 중: 그림자가 D자로 눌리고 원반 안쪽 가장자리가 안으로</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="퀘이사" width="100%"><br><b>퀘이사</b><br><sub>짧은 시간에 도구 호출 약 8번: 황금빛 제트</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="초신성" width="100%"><br><b>초신성</b><br><sub>5·15·50·100번째 턴: 성운이 남음</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="모델마다 다른 빛" width="100%"><br><b>모델마다 다른 빛</b><br><sub>Opus 금백색, Sonnet 비취색, Haiku 차가운 파랑, Fable 보라분홍</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>끝나면 나선으로 합쳐지고 헤일로가 번쩍</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="압축" width="100%"><br><b>압축</b><br><sub>컨텍스트 압축: 원반이 삼켜졌다 다시 자람</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>한도의 85%부터 빨강, 90%부터 맥동</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="퀘이사" width="100%"><br><b>퀘이사</b><br><sub>짧은 시간에 도구 호출 약 8번: 황금빛 제트</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="중성자별" width="100%"><br><b>중성자별</b><br><sub>마지막 답변 후 1시간(캐시 만료)</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="초신성" width="100%"><br><b>초신성</b><br><sub>5·15·50·100번째 턴: 성운이 남음</sub></td></tr>
 </table>
 
 <details>
-<summary>더 많은 상태: 대기, 뜨거운 원반, 모델 색, 컨텍스트, 연료, 성장, 중성자별, 혜성</summary>
+<summary>더 많은 상태: 앱 안에서, 도구 호출, 승인 대기, 서브에이전트, 대기, 긴 턴, 뜨거운 원반, 자전, 성장, 오류, 행성, 항성, 혜성</summary>
 
 <table>
+<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="앱 안에서" width="100%"><br><b>앱 안에서</b><br><sub>항상: 대화 뒤의 배경</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="도구 호출" width="100%"><br><b>도구 호출</b><br><sub>호출할 때마다; 덩어리는 종류별 색(초록 = 웹)</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>권한 요청이나 질문이 열림: 고리가 숨 쉬듯 빛남</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="서브에이전트" width="100%"><br><b>서브에이전트</b><br><sub>실행 중인 서브에이전트(최대 3)가 작은 블랙홀로 공전</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="대기" width="100%"><br><b>대기</b><br><sub>Claude가 기다리는 중: 원반이 천천히 돔</sub></td><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>30초를 넘긴 턴; 5분 뒤 청백색</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="모델마다 다른 빛" width="100%"><br><b>모델마다 다른 빛</b><br><sub>Opus 금백색, Sonnet 비취색, Haiku 차가운 파랑, Fable 보라분홍</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>한도의 85%부터 빨강, 90%부터 맥동</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>도구 호출이 질량을 더함: 400회에 +25%</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="중성자별" width="100%"><br><b>중성자별</b><br><sub>마지막 답변 후 1시간(캐시 만료)</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="혜성" width="100%"><br><b>혜성</b><br><sub>30초쯤마다 블랙홀에 휘어지며 지나감</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="자전" width="100%"><br><b>자전</b><br><sub>Claude 작업 중: 그림자가 D자로 눌리고 원반 안쪽 가장자리가 안으로</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>도구 호출이 질량을 더함: 400회에 +25%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="오류" width="100%"><br><b>오류</b><br><sub>턴이 오류로 끝남: 양극 제트</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="행성" width="100%"><br><b>행성</b><br><sub>직접: 길게 눌렀다 놓거나 던지기</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="항성" width="100%"><br><b>항성</b><br><sub>직접: 더블클릭; 조석력에 찢어짐</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="혜성" width="100%"><br><b>혜성</b><br><sub>30초쯤마다 블랙홀에 휘어지며 지나감</sub></td></tr>
 </table>
 
 </details>
@@ -152,7 +152,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 | 소리 | 없음 | **앱 스피커 메뉴로 조절하는 우주 허밍과 오르간 선율** |
 | 상태 표시줄 | 없음 | **컴퓨터 · 5시간 한도 · 컨텍스트 · 캐시 카운트다운** |
 
-물리적 정확성과 다양한 시점이 필요하면 원작을 쓰세요. 더 가볍고 당신에게 반응하는 것을 원하면 이쪽을 쓰세요.
+원작은 슈바르츠실트 시공간에서 모든 광선을 정확히 추적하고 다섯 가지 카메라 시점을 제공합니다. 그것을 원한다면 원작을 쓰세요. 이 버전은 하나의 구도를 지키면서 폭을 넓혔습니다. 더 많은 물리 현상, 그리고 세션의 모든 상태에 따라 바뀌는 화면입니다.
 
 ## 설치
 
@@ -211,6 +211,7 @@ claude plugin install black-hole-theme@black-hole-theme
 - 시각 자료: 슈바르츠실트 블랙홀 주위의 얇은 강착 원반을 다룬 공개 과학 렌더링.
 - `hooks/make-colors.js`는 Claude Code의 plugin-authoring 키트에서 가져왔습니다.
 - 이 저장소의 나머지는 모두 오리지널입니다.
+- Claude(Anthropic)와 Gemini(Google)와 함께 만들었습니다. Gemini는 회전, 시공간 끌림, 압축 효과의 일부 초안을 쓰고 셰이더를 검토했습니다.
 - 워터마크와 소셜 미리보기 서체는 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)입니다. [대만 우주국(TASA)](https://www.tasa.org.tw/en-US)의 의뢰로 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection)가 디자인한 오픈소스 서체(SIL OFL 1.1)로, Google Fonts에서 무료로 쓸 수 있고 우주 테마에 잘 어울립니다.
 
 ## 라이선스

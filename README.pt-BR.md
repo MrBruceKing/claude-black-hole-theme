@@ -20,7 +20,7 @@
 
 Se a Gargântua de *Interestelar* nunca saiu da sua cabeça, isto é para você. O buraco negro fica atrás da sua conversa e mostra, em silêncio, o que o Claude está fazendo: gira mais rápido enquanto o Claude trabalha, brilha em âmbar quando ele precisa de você e mantém seus subagentes em órbita. Deixe o ponteiro sobre o disco e o tempo desacelera, um pouco como no planeta de Miller.
 
-> Uma versão mais leve e mais divertida do [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). A mesma ideia, um buraco negro diante do qual você trabalha, reconstruída em torno de **interação e feedback** em vez de precisão física. Nenhum botão para aprender: tudo vive no fundo da tela, na linha de status e no menu de alto-falante do próprio app.
+> Uma versão estendida e mais completa do [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). A mesma ideia, um buraco negro diante do qual você trabalha, mas ampliada: mais física real (a sombra em forma de D de um buraco em rotação, o arrasto do espaço-tempo, o anel de fótons, a ruptura por maré, pontos quentes, jatos, o desvio gravitacional para o vermelho no horizonte), e cada efeito acompanha o que o Claude está fazendo. Nenhum botão para aprender: tudo vive no fundo da tela, na linha de status e no menu de alto-falante do próprio app.
 
 ## Destaques
 
@@ -82,22 +82,22 @@ A [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) tem o m
 Capturas da [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/). Os efeitos do ponteiro (a luz das estrelas curvando ao redor do cursor, o tempo desacelerando no disco, a onda gravitacional no clique) só aparecem em movimento.
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="No app" width="100%"><br><b>No app</b><br><sub>Sempre: o fundo atrás da sua conversa</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Chamada de ferramenta" width="100%"><br><b>Chamada de ferramenta</b><br><sub>Cada chamada; o aglomerado tem a cor do tipo (verde = web)</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Esperando você" width="100%"><br><b>Esperando você</b><br><sub>Uma permissão ou pergunta aberta: o anel respira</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagentes" width="100%"><br><b>Subagentes</b><br><sub>Cada subagente ativo (até 3) orbita como um buraco pequeno</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagente concluído" width="100%"><br><b>Subagente concluído</b><br><sub>Ele cai em espiral e o halo brilha</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Erro" width="100%"><br><b>Erro</b><br><sub>Um turno termina com erro: jatos dos polos</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Compactação" width="100%"><br><b>Compactação</b><br><sub>O contexto é compactado: o disco é engolido e volta a crescer</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planetas" width="100%"><br><b>Planetas</b><br><sub>Você: segure e solte ou arremesse</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Estrela" width="100%"><br><b>Estrela</b><br><sub>Você: clique duplo; as marés a despedaçam</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Rotação" width="100%"><br><b>Rotação</b><br><sub>Claude trabalhando: a sombra achata em D e a borda interna se aproxima</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Cerca de 8 chamadas de ferramenta seguidas: jatos dourados</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5º, 15º, 50º e 100º turno: uma nebulosa que fica</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="Cada modelo tem sua própria luz" width="100%"><br><b>Cada modelo tem sua própria luz</b><br><sub>Opus branco dourado, Sonnet verde jade, Haiku azul frio, Fable rosa violeta</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagente concluído" width="100%"><br><b>Subagente concluído</b><br><sub>Ele cai em espiral e o halo brilha</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Compactação" width="100%"><br><b>Compactação</b><br><sub>O contexto é compactado: o disco é engolido e volta a crescer</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexto quase cheio" width="100%"><br><b>Contexto quase cheio</b><br><sub>Vermelho a partir de 85% do limite, pulsa a partir de 90%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Cerca de 8 chamadas de ferramenta seguidas: jatos dourados</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Pouco combustível" width="100%"><br><b>Pouco combustível</b><br><sub>Resta pouco do limite de 5 h: disco fino e fraco</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Estrela de nêutrons" width="100%"><br><b>Estrela de nêutrons</b><br><sub>Uma hora após a última resposta (cache expirado)</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5º, 15º, 50º e 100º turno: uma nebulosa que fica</sub></td></tr>
 </table>
 
 <details>
-<summary>Mais estados: ocioso, disco quente, cores dos modelos, contexto, combustível, crescimento, estrela de nêutrons, cometa</summary>
+<summary>Mais estados: No app, Chamada de ferramenta, Esperando você, Subagentes, Ocioso, Turno longo, disco quente, Rotação, Crescimento, Erro, Planetas, Estrela, Cometa</summary>
 
 <table>
+<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="No app" width="100%"><br><b>No app</b><br><sub>Sempre: o fundo atrás da sua conversa</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Chamada de ferramenta" width="100%"><br><b>Chamada de ferramenta</b><br><sub>Cada chamada; o aglomerado tem a cor do tipo (verde = web)</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Esperando você" width="100%"><br><b>Esperando você</b><br><sub>Uma permissão ou pergunta aberta: o anel respira</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagentes" width="100%"><br><b>Subagentes</b><br><sub>Cada subagente ativo (até 3) orbita como um buraco pequeno</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ocioso" width="100%"><br><b>Ocioso</b><br><sub>O Claude está esperando você: o disco gira devagar</sub></td><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="Turno longo, disco quente" width="100%"><br><b>Turno longo, disco quente</b><br><sub>Um turno com mais de 30 s; branco-azulado após 5 min</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="Cada modelo tem sua própria luz" width="100%"><br><b>Cada modelo tem sua própria luz</b><br><sub>Opus branco dourado, Sonnet verde jade, Haiku azul frio, Fable rosa violeta</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexto quase cheio" width="100%"><br><b>Contexto quase cheio</b><br><sub>Vermelho a partir de 85% do limite, pulsa a partir de 90%</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Pouco combustível" width="100%"><br><b>Pouco combustível</b><br><sub>Resta pouco do limite de 5 h: disco fino e fraco</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Crescimento" width="100%"><br><b>Crescimento</b><br><sub>Chamadas somam massa: +25% em 400</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Estrela de nêutrons" width="100%"><br><b>Estrela de nêutrons</b><br><sub>Uma hora após a última resposta (cache expirado)</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="Cometa" width="100%"><br><b>Cometa</b><br><sub>A cada meio minuto mais ou menos, curvado pelo buraco</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Rotação" width="100%"><br><b>Rotação</b><br><sub>Claude trabalhando: a sombra achata em D e a borda interna se aproxima</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Crescimento" width="100%"><br><b>Crescimento</b><br><sub>Chamadas somam massa: +25% em 400</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Erro" width="100%"><br><b>Erro</b><br><sub>Um turno termina com erro: jatos dos polos</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planetas" width="100%"><br><b>Planetas</b><br><sub>Você: segure e solte ou arremesse</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Estrela" width="100%"><br><b>Estrela</b><br><sub>Você: clique duplo; as marés a despedaçam</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="Cometa" width="100%"><br><b>Cometa</b><br><sub>A cada meio minuto mais ou menos, curvado pelo buraco</sub></td></tr>
 </table>
 
 </details>
@@ -152,7 +152,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 | Som | Nada | **Zumbido espacial e motivo de órgão pelo menu de alto-falante do app** |
 | Linha de status | Nada | **Máquina · limite de 5h · contexto · contagem regressiva do cache** |
 
-Se você quer precisão física e muitas vistas, use o original. Se quer algo mais leve que reage a você, use este.
+O original traça cada raio de luz com exatidão no espaço-tempo de Schwarzschild e oferece cinco vistas de câmera; para isso, use o original. Este mantém uma única vista composta e vai em largura: mais fenômenos físicos e uma cena que muda com cada estado da sua sessão.
 
 ## Instalação
 
@@ -211,6 +211,7 @@ Perguntadas na instalação e alteráveis a qualquer momento em `/config`:
 - Referências visuais: renderizações científicas públicas de discos de acreção finos em torno de um buraco negro de Schwarzschild.
 - `hooks/make-colors.js` vem do kit de criação de plugins do Claude Code.
 - Todo o resto neste repositório é original.
+- Feito com Claude (Anthropic) e Gemini (Google). O Gemini rascunhou parte dos efeitos de rotação, arrasto e compactação e revisou o shader.
 - A marca d’água e a prévia social usam [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), uma fonte de código aberto (SIL OFL 1.1) encomendada pela [Agência Espacial de Taiwan](https://www.tasa.org.tw/en-US) e desenhada pela [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection). Grátis no Google Fonts e perfeita para temas espaciais.
 
 ## Licença

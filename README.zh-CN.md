@@ -20,7 +20,7 @@
 
 如果看完《星际穿越》，卡冈图雅（Gargantua）那颗黑洞一直留在你脑海里，这个主题就是为你做的。它待在对话后面，安静地告诉你 Claude 在做什么：Claude 忙的时候转得更快，需要你的时候亮起金色光晕，派出去的子代理绕着它公转。把光标停在吸积盘上，时间还会变慢，有点像电影里的米勒星球。
 
-> 这是 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) 的轻量、好玩版。理念相同：一个陪你工作的黑洞，但改以**交互与反馈**为核心，不追求物理精确。无需学习任何按钮：一切都在背景、状态栏和应用自带的喇叭菜单里。
+> 这是 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) 的延伸完整版。理念相同：一个陪你工作的黑洞，但长成更完整的样子：补进更多真实物理现象（自转黑洞的 D 字阴影、时空拖曳、光子环、潮汐撕裂、热点、喷流、视界边缘的引力红移），而且每个效果都随 Claude 当下的状态变化。无需学习任何按钮：一切都在背景、状态栏和应用自带的喇叭菜单里。
 
 ## 亮点
 
@@ -82,22 +82,22 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 图取自[网页试玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)。光标效果（星光绕着光标弯折、盘上时间变慢、点击的引力波）要动起来才看得到。
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="在 App 里" width="100%"><br><b>在 App 里</b><br><sub>一直都在：黑洞是对话后面的背景</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具调用" width="100%"><br><b>工具调用</b><br><sub>每次调用工具；物质团按种类上色（绿＝网页）</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你批准" width="100%"><br><b>等你批准</b><br><sub>权限询问或问题开着：光环呼吸发亮</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每个运行中的子代理（最多 3）是一颗绕行的小黑洞</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理完成：螺旋并入、光晕大亮</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出错" width="100%"><br><b>出错</b><br><sub>回合以错误结束：两极喷流</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="压缩" width="100%"><br><b>压缩</b><br><sub>上下文被压缩：盘被吞掉再长回来</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>你：按住，再松手或甩出去</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>你：双击，被潮汐扯成一条亮带</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="自转" width="100%"><br><b>自转</b><br><sub>Claude 工作中：阴影压成 D 字形，盘内缘向内移</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="类星体" width="100%"><br><b>类星体</b><br><sub>短时间内约 8 次工具调用：金色长喷流</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、15、50、100 轮：留下一团星云</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="每个模型有自己的光" width="100%"><br><b>每个模型有自己的光</b><br><sub>Opus 金白、Sonnet 翠绿、Haiku 冷蓝、Fable 紫粉</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理完成：螺旋并入、光晕大亮</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="压缩" width="100%"><br><b>压缩</b><br><sub>上下文被压缩：盘被吞掉再长回来</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="上下文快满" width="100%"><br><b>上下文快满</b><br><sub>超过上限 85% 转红，90% 起脉动</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="类星体" width="100%"><br><b>类星体</b><br><sub>短时间内约 8 次工具调用：金色长喷流</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料见底" width="100%"><br><b>燃料见底</b><br><sub>5 小时额度剩不多：盘变稀薄暗淡</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最后一次回复后一小时（缓存过期）</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、15、50、100 轮：留下一团星云</sub></td></tr>
 </table>
 
 <details>
-<summary>更多状态：空闲、盘变热、模型配色、上下文、燃料、长大、中子星、彗星</summary>
+<summary>更多状态：在 App 里、工具调用、等你批准、子代理、空闲、回合太久，盘变热、自转、长大、出错、行星、恒星、彗星</summary>
 
 <table>
+<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="在 App 里" width="100%"><br><b>在 App 里</b><br><sub>一直都在：黑洞是对话后面的背景</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具调用" width="100%"><br><b>工具调用</b><br><sub>每次调用工具；物质团按种类上色（绿＝网页）</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你批准" width="100%"><br><b>等你批准</b><br><sub>权限询问或问题开着：光环呼吸发亮</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每个运行中的子代理（最多 3）是一颗绕行的小黑洞</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="空闲" width="100%"><br><b>空闲</b><br><sub>Claude 在等你：盘慢慢转</sub></td><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盘变热" width="100%"><br><b>回合太久，盘变热</b><br><sub>一个回合超过 30 秒；5 分钟后偏蓝白</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="每个模型有自己的光" width="100%"><br><b>每个模型有自己的光</b><br><sub>Opus 金白、Sonnet 翠绿、Haiku 冷蓝、Fable 紫粉</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="上下文快满" width="100%"><br><b>上下文快满</b><br><sub>超过上限 85% 转红，90% 起脉动</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料见底" width="100%"><br><b>燃料见底</b><br><sub>5 小时额度剩不多：盘变稀薄暗淡</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="长大" width="100%"><br><b>长大</b><br><sub>工具次数累积质量：400 次时大 25%</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最后一次回复后一小时（缓存过期）</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>约每半分钟一颗，被黑洞弯折</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="自转" width="100%"><br><b>自转</b><br><sub>Claude 工作中：阴影压成 D 字形，盘内缘向内移</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="长大" width="100%"><br><b>长大</b><br><sub>工具次数累积质量：400 次时大 25%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出错" width="100%"><br><b>出错</b><br><sub>回合以错误结束：两极喷流</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>你：按住，再松手或甩出去</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>你：双击，被潮汐扯成一条亮带</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>约每半分钟一颗，被黑洞弯折</sub></td></tr>
 </table>
 
 </details>
@@ -152,7 +152,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 | 音效 | 无 | **通过应用喇叭菜单播放太空嗡鸣与管风琴乐句** |
 | 状态栏 | 无 | **电脑 · 5 小时额度 · context · 缓存倒计时** |
 
-想要物理精确和多种视角，请用原版；想要更轻盈、会回应你的版本，就用这个。
+原版在史瓦西时空里精确追踪每一道光，还有五种镜头视角，想要这些请用原版。这个版本守住一个编排好的视角，往广度延伸：更多物理现象，画面随会话的每个状态改变。
 
 ## 安装
 
@@ -211,6 +211,7 @@ claude plugin install black-hole-theme@black-hole-theme
 - 视觉参考：公开的科学图像，描绘史瓦西黑洞周围的薄吸积盘。
 - `hooks/make-colors.js` 来自 Claude Code 的插件开发工具包。
 - 本仓库其余内容均为原创。
+- 由 Claude（Anthropic）与 Gemini（Google）协作开发。Gemini 起草了自转、时空拖曳与压缩效果的部分代码，并审查着色器。
 - 水印与社交预览图使用 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)：由[台湾国家太空中心（TASA）](https://www.tasa.org.tw/en-US)委托 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) 设计的开源字体（SIL OFL 1.1），可在 Google Fonts 免费下载，很适合太空主题。
 
 ## 许可证
