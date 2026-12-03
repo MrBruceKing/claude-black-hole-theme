@@ -43,7 +43,7 @@
 | 🌀 **忙しいほど速く自転する** | 本物のブラックホールと同じように、これも自転しています。Claude が作業しているあいだは回転が速まり、回転する（カー）ブラックホールのように影の片側が D 字型に潰れ、星明かりが周囲へ引きずられ、円盤の内縁が内側へ寄り、隙間を越えて落ち込む細い流れだけが残ります。 |
 | 💫 **メッセージごとにホットスポットが生まれる** | メッセージを送るたび、いて座 A* の周囲で観測されるフレアのように、円盤の内縁すぐ外側を周回する明るい点が加わります。数分かけて薄れ、同時に最大 3 つまで現れます。 |
 | 🔆 **フルパワーでクエーサーに変わる** | 短時間にツール呼び出しが 8 回ほど続くと円盤が激しく輝き、2 本の長い黄金色のジェットが噴き出して、数秒間あたり一面を照らします。 |
-| 🌟 **節目に超新星が残る** | 5、10、30、100 ターン目に遠くの星が爆発し、そのセッションが終わるまで残る小さな星雲が生まれます。 |
+| 🌟 **節目に超新星が残る** | 5、15、50、100 ターン目に遠くの星が爆発し、そのセッションが終わるまで残る小さな星雲が生まれます。 |
 
 ### 遊べること
 
@@ -87,7 +87,7 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 <tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="サブエージェント完了" width="100%"><br><b>サブエージェント完了</b><br><sub>完了すると螺旋を描いて合体、ハローが輝く</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="エラー" width="100%"><br><b>エラー</b><br><sub>ターンがエラーで終わる：両極からジェット</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="コンパクト" width="100%"><br><b>コンパクト</b><br><sub>コンテキスト圧縮：ディスクが飲み込まれ、また育つ</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="惑星" width="100%"><br><b>惑星</b><br><sub>あなた：長押しして放す、または投げる</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>あなた：ダブルクリック；潮汐で引き裂かれる</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="自転" width="100%"><br><b>自転</b><br><sub>Claude の作業中：影が D 字型につぶれ、円盤の内縁が内側へ</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="クエーサー" width="100%"><br><b>クエーサー</b><br><sub>短時間に約 8 回のツール呼び出し：金色のジェット</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>5・10・30・100 ターン目：星雲が残り続ける</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="クエーサー" width="100%"><br><b>クエーサー</b><br><sub>短時間に約 8 回のツール呼び出し：金色のジェット</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>5・15・50・100 ターン目：星雲が残り続ける</sub></td></tr>
 </table>
 
 <details>

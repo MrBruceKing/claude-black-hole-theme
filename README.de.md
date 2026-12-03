@@ -43,7 +43,7 @@ Wenn dich Gargantua aus *Interstellar* nicht mehr losgelassen hat, ist das hier 
 | 🌀 **Je beschäftigter, desto schneller rotiert es** | Echte Schwarze Löcher rotieren, und dieses tut es auch. Während Claude arbeitet, dreht es sich schneller: Der Schatten flacht auf einer Seite zu einem D ab, wie bei einem rotierenden (Kerr-)Schwarzen Loch, Sternenlicht wird mitgerissen, und der innere Rand der Scheibe rückt nach innen, sodass nur dünne Ströme über die Lücke fallen. |
 | 💫 **Jede Nachricht hinterlässt einen Hotspot** | Jede Nachricht, die du sendest, fügt einen hellen Fleck hinzu, der direkt außerhalb des inneren Scheibenrands kreist, wie die Flares um Sagittarius A*. Er verblasst über ein paar Minuten; bis zu drei gleichzeitig. |
 | 🔆 **Volle Leistung macht es zum Quasar** | Etwa acht Tool-Aufrufe kurz hintereinander und die Scheibe flammt auf, zwei lange goldene Jets schießen heraus und die Umgebung leuchtet für ein paar Sekunden auf. |
-| 🌟 **Meilensteine hinterlassen eine Supernova** | Beim 5., 10., 30. und 100. Durchgang explodiert ein ferner Stern und hinterlässt einen kleinen Nebel, der für den Rest der Sitzung bleibt. |
+| 🌟 **Meilensteine hinterlassen eine Supernova** | Beim 5., 15., 50. und 100. Durchgang explodiert ein ferner Stern und hinterlässt einen kleinen Nebel, der für den Rest der Sitzung bleibt. |
 
 ### Zum Spielen
 
@@ -87,7 +87,7 @@ Aufnahmen aus der [Web-Demo](https://mrbruceking.github.io/claude-black-hole-the
 <tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent fertig" width="100%"><br><b>Subagent fertig</b><br><sub>Er stürzt spiralförmig hinein, der Halo flammt auf</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Fehler" width="100%"><br><b>Fehler</b><br><sub>Ein Turn endet mit Fehler: Jets aus den Polen</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Kompaktierung" width="100%"><br><b>Kompaktierung</b><br><sub>Der Kontext wird kompaktiert: die Scheibe wird verschluckt und wächst nach</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planeten" width="100%"><br><b>Planeten</b><br><sub>Du: gedrückt halten, dann loslassen oder schleudern</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Stern" width="100%"><br><b>Stern</b><br><sub>Du: Doppelklick; Gezeiten zerreißen ihn</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Rotation" width="100%"><br><b>Rotation</b><br><sub>Claude arbeitet: der Schatten wird zum D, der Innenrand rückt nach innen</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Etwa 8 Tool-Aufrufe kurz hintereinander: goldene Jets</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5., 10., 30. und 100. Runde: ein Nebel, der bleibt</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Etwa 8 Tool-Aufrufe kurz hintereinander: goldene Jets</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5., 15., 50. und 100. Runde: ein Nebel, der bleibt</sub></td></tr>
 </table>
 
 <details>

@@ -21,7 +21,7 @@
 //   落入凍結：行星與工具物質團不再直接消失，貼在邊緣越走越慢、轉紅、淡出（外面的人看不到東西穿過視界）
 //   熱點：每送出一則訊息，盤內緣多一顆繞行的亮點，幾分鐘內淡掉（最多 3 顆）
 //   類星體：30 秒內約 8 次以上工具呼叫，或 15 秒內吃掉 3 顆行星：盤爆亮、兩道金色長噴流、周圍被照亮幾秒
-//   超新星：這個畫面累積到第 5、10、30、100 個回合，背景爆一顆超新星，留下一團星雲一直在
+//   超新星：這個畫面累積到第 5、15、50、100 個回合，背景爆一顆超新星，留下一團星雲一直在
 //   壓縮：黑洞先縮、盤被吸進去變暗，接著反彈爆閃、一圈衝擊波掃過星光，盤從內往外長回來、比原本亮
 // 氛圍：每隔半分鐘左右一顆彗星從畫面邊緣劃過，被黑洞彎折，尾巴背向黑洞；
 //   一顆伴星約兩分鐘繞一圈，繞到黑洞後面時被彎成光弧、對齊時變成一整圈（日食）。
@@ -147,7 +147,7 @@ const miniBoost = (k: number) => {
 //  15 三顆小黑洞的存在程度
 //  16 模型配色（rgb）與配色強度
 //  17 上一格在不在忙、累積回合數、工具呼叫速率（20 秒衰減）、類星體時刻
-//  18 四個超新星時刻（第 5、10、30、100 回合）
+//  18 四個超新星時刻（第 5、15、50、100 回合）
 //  19 三顆熱點各自出現的時刻、下一顆用哪格
 //  20–21 整個畫面共用、每格只算一次的數字（省得每個像素重算）：
 //      20 光子環閃光、潮汐瓦解增亮、自轉量、類星體亮度  21 壓縮的收縮、反彈、變暗、重新長出
@@ -276,8 +276,8 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
     const c18 = clock.at(vec2(18, 0))
     return vec4(
       mix(c18.x, time, step(4.5, turns) * (1 - step(0.5, c18.x))),
-      mix(c18.y, time + 0.6, step(9.5, turns) * (1 - step(0.5, c18.y))),
-      mix(c18.z, time + 1.2, step(29.5, turns) * (1 - step(0.5, c18.z))),
+      mix(c18.y, time + 0.6, step(14.5, turns) * (1 - step(0.5, c18.y))),
+      mix(c18.z, time + 1.2, step(49.5, turns) * (1 - step(0.5, c18.z))),
       mix(c18.w, time + 1.8, step(99.5, turns) * (1 - step(0.5, c18.w))),
     )
   }
@@ -831,7 +831,7 @@ const minis = shapes(
   },
 )
 
-// 超新星殘骸（shapes）：第 5、10、30、100 回合各一團，在畫面右半的四個角落；先爆閃，再慢慢長成一團絲狀星雲
+// 超新星殘骸（shapes）：第 5、15、50、100 回合各一團，在畫面右半的四個角落；先爆閃，再慢慢長成一團絲狀星雲
 const NX = [0.88, 0.56, 0.96, 0.62]
 const NY = [0.9, 0.88, 0.3, 0.14]
 const novae = shapes(
@@ -862,13 +862,17 @@ const novae = shapes(
     const sz = R * (0.1 + 0.7 * (1 - exp(-a / 9)))
     const dist = sqrt(dd)
     const r = dist / sz
-    const th = atan(v2.y, v2.x + 0.00001)
-    const fl = 0.7 + 0.18 * sin(th * 3 + kk * 3.1 + 1.6 * sin(th * 2 - kk)) + 0.12 * sin(th * 7 + kk) * (0.6 + 0.4 * sin(r * 9 + kk))
-    const shell = exp(-((r - 0.7) * (r - 0.7)) / 0.16) * fl * fl
-    const core = exp(-(r * r) / 0.12)
-    const hue = mix(vec3(1, 0.35, 0.45), vec3(0.45, 0.8, 1), fract(kk * 0.37))
+    const u = vec2(v2.x / sz, v2.y / sz)
+    const w1 = sin(u.x * 4.3 + kk * 1.7 + 1.3 * sin(u.y * 3.1 + kk)) * sin(u.y * 3.9 - kk * 2.3 + 1.3 * sin(u.x * 2.7 - kk))
+    const w2 = sin(u.x * 9.1 + u.y * 5.3 + kk * 0.9 + 2 * w1) * sin(u.y * 8.3 - u.x * 4.1 - kk)
+    const rr = r * (1 + 0.08 * w1)
+    const rim = exp(-((rr - 0.78) * (rr - 0.78)) / 0.06) * (0.7 + 0.3 * w1)
+    const fill = exp(-(rr * rr) / 0.4) * (0.6 + 0.25 * w1 + 0.15 * w2)
+    const core = exp(-(r * r) / 0.05)
+    const rimC = mix(vec3(1, 0.3, 0.35), vec3(1, 0.55, 0.3), fract(kk * 0.37))
+    const fillC = mix(vec3(0.35, 0.75, 1), vec3(0.5, 0.95, 0.8), fract(kk * 0.61))
     const edge = 1 - smoothstep(0.7, 1, dist / s.a.w)
-    const c = vec3((hue * shell * 0.42 + vec3(0.7, 0.85, 1) * core * 0.2) * smoothstep(0.2, 1.5, a) + vec3(1, 0.95, 0.85) * flash)
+    const c = vec3((rimC * rim * 0.32 + fillC * fill * 0.2 + vec3(0.8, 0.9, 1) * core * 0.12) * smoothstep(0.2, 1.5, a) + vec3(1, 0.95, 0.85) * flash)
     return vec4(tone(vec3(c * edge)), 0)
   },
 )

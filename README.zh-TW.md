@@ -43,7 +43,7 @@
 | 🌀 **越忙轉越快** | 真實的黑洞都在自轉，這顆也是。Claude 工作時它轉得更快：陰影一側被壓成 D 字形（自轉的克爾黑洞就是這樣），周圍星光被拖著一起轉，吸積盤內緣往內移，縫隙裡只剩幾道細細的墜落光絲。 |
 | 💫 **每則訊息留下一顆熱點** | 你每送出一則訊息，吸積盤內緣外側就多一顆繞著轉的亮點，就像天文學家在銀河系中心黑洞（人馬座 A*）周圍看到的閃焰。幾分鐘內慢慢淡掉，最多同時三顆。 |
 | 🔆 **火力全開變成類星體** | 短時間內連續呼叫八次左右的工具，吸積盤會爆亮，兩道金色長噴流射出，周圍被照亮幾秒。 |
-| 🌟 **里程碑留下超新星** | 第 5、10、30、100 個回合時，遠方一顆恆星爆炸，留下一團小星雲，整場都在。 |
+| 🌟 **里程碑留下超新星** | 第 5、15、50、100 個回合時，遠方一顆恆星爆炸，留下一團小星雲，整場都在。 |
 
 ### 可以玩的東西
 
@@ -87,7 +87,7 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 <tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理做完：螺旋併入、光暈大亮</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出錯" width="100%"><br><b>出錯</b><br><sub>回合以錯誤結束：兩極噴流</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="壓縮" width="100%"><br><b>壓縮</b><br><sub>context 被壓縮：盤被吞掉再長回來</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>按住空白處，再放手或甩出去</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="恆星" width="100%"><br><b>恆星</b><br><sub>按兩下：恆星被潮汐扯成一條亮帶</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="自轉" width="100%"><br><b>自轉</b><br><sub>Claude 工作中：陰影壓成 D 字，盤內緣往內移</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="類星體" width="100%"><br><b>類星體</b><br><sub>短時間約 8 次工具呼叫：金色長噴流</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、10、30、100 回合：留下一團星雲</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="類星體" width="100%"><br><b>類星體</b><br><sub>短時間約 8 次工具呼叫：金色長噴流</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、15、50、100 回合：留下一團星雲</sub></td></tr>
 </table>
 
 <details>

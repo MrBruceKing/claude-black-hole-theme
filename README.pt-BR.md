@@ -43,7 +43,7 @@ Se a Gargântua de *Interestelar* nunca saiu da sua cabeça, isto é para você.
 | 🌀 **Quanto mais ocupado, mais rápido ele gira** | Buracos negros de verdade giram, e este também. Enquanto o Claude trabalha, ele gira mais rápido: a sombra se achata em formato de D de um lado, como num buraco negro em rotação (de Kerr), a luz das estrelas é arrastada ao redor dele e a borda interna do disco se aproxima, deixando apenas finos filetes caindo pelo vão. |
 | 💫 **Cada mensagem deixa um ponto quente** | Cada mensagem que você envia adiciona um ponto brilhante orbitando logo fora da borda interna do disco, como os clarões vistos ao redor de Sagitário A*. Ele se apaga em alguns minutos; até três ao mesmo tempo. |
 | 🔆 **Potência máxima o transforma num quasar** | Cerca de oito chamadas de ferramenta em rápida sequência e o disco incendeia, dois longos jatos dourados disparam e a vizinhança se ilumina por alguns segundos. |
-| 🌟 **Marcos deixam uma supernova** | No 5º, 10º, 30º e 100º turno, uma estrela distante explode e deixa uma pequena nebulosa que permanece pelo resto da sessão. |
+| 🌟 **Marcos deixam uma supernova** | No 5º, 15º, 50º e 100º turno, uma estrela distante explode e deixa uma pequena nebulosa que permanece pelo resto da sessão. |
 
 ### Para brincar
 
@@ -87,7 +87,7 @@ Capturas da [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web
 <tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagente concluído" width="100%"><br><b>Subagente concluído</b><br><sub>Ele cai em espiral e o halo brilha</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Erro" width="100%"><br><b>Erro</b><br><sub>Um turno termina com erro: jatos dos polos</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Compactação" width="100%"><br><b>Compactação</b><br><sub>O contexto é compactado: o disco é engolido e volta a crescer</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planetas" width="100%"><br><b>Planetas</b><br><sub>Você: segure e solte ou arremesse</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Estrela" width="100%"><br><b>Estrela</b><br><sub>Você: clique duplo; as marés a despedaçam</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Rotação" width="100%"><br><b>Rotação</b><br><sub>Claude trabalhando: a sombra achata em D e a borda interna se aproxima</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Cerca de 8 chamadas de ferramenta seguidas: jatos dourados</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5º, 10º, 30º e 100º turno: uma nebulosa que fica</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Cerca de 8 chamadas de ferramenta seguidas: jatos dourados</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5º, 15º, 50º e 100º turno: uma nebulosa que fica</sub></td></tr>
 </table>
 
 <details>

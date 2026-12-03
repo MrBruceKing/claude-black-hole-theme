@@ -43,7 +43,7 @@ Si Gargantua, dans *Interstellar*, ne vous a jamais vraiment quitté, ce thème 
 | 🌀 **Plus il est occupé, plus il tourne vite** | Les vrais trous noirs tournent sur eux-mêmes, et celui-ci aussi. Quand Claude travaille, il accélère : son ombre s'aplatit en forme de D d'un côté, comme celle d'un trou noir en rotation (de Kerr), la lumière des étoiles est entraînée autour de lui et le bord intérieur du disque se rapproche, ne laissant que de fins filets tomber dans l'interstice. |
 | 💫 **Chaque message laisse un point chaud** | Chaque message que vous envoyez ajoute un point lumineux en orbite juste au-delà du bord intérieur du disque, comme les éruptions observées autour de Sagittarius A*. Il s'estompe en quelques minutes ; jusqu'à trois à la fois. |
 | 🔆 **À pleine puissance, il devient un quasar** | Environ huit appels d'outils coup sur coup et le disque s'embrase, deux longs jets dorés jaillissent et tout l'environnement s'illumine pendant quelques secondes. |
-| 🌟 **Les paliers laissent une supernova** | Aux 5e, 10e, 30e et 100e tours, une étoile lointaine explose et laisse une petite nébuleuse qui reste visible jusqu'à la fin de la session. |
+| 🌟 **Les paliers laissent une supernova** | Aux 5e, 15e, 50e et 100e tours, une étoile lointaine explose et laisse une petite nébuleuse qui reste visible jusqu'à la fin de la session. |
 
 ### De quoi jouer
 
@@ -87,7 +87,7 @@ Captures de la [démo web](https://mrbruceking.github.io/claude-black-hole-theme
 <tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Sous-agent terminé" width="100%"><br><b>Sous-agent terminé</b><br><sub>Il plonge en spirale, le halo s’embrase</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Erreur" width="100%"><br><b>Erreur</b><br><sub>Un tour se termine en erreur : jets aux pôles</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Compactage" width="100%"><br><b>Compactage</b><br><sub>Le contexte est compacté : le disque est avalé puis repousse</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planètes" width="100%"><br><b>Planètes</b><br><sub>Vous : maintenez puis relâchez ou lancez</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Étoile" width="100%"><br><b>Étoile</b><br><sub>Vous : double-clic ; les marées la déchirent</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Rotation" width="100%"><br><b>Rotation</b><br><sub>Claude au travail : l'ombre s'aplatit en D, le bord interne se rapproche</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Environ 8 appels d'outils d'affilée : jets dorés</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5e, 10e, 30e et 100e tour : une nébuleuse qui reste</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Environ 8 appels d'outils d'affilée : jets dorés</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5e, 15e, 50e et 100e tour : une nébuleuse qui reste</sub></td></tr>
 </table>
 
 <details>
