@@ -12,32 +12,54 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-  :root { color-scheme: dark; --ink: #ECEEF8; --muted: #8D93AD; --panel: rgba(11, 13, 24, 0.74); --line: rgba(157, 178, 255, 0.18); --accent: #F2C879; }
+  @font-face { font-family: Orbiter; src: url(fonts/orbiter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; } /* TASA Orbiter, OFL: fonts/OFL.txt */
+  :root { color-scheme: dark; --ink: #ECEEF8; --muted: #8D93AD; --panel: rgba(8, 9, 20, 0.72); --line: rgba(157, 178, 255, 0.16); --accent: #F2C879; --rim: linear-gradient(140deg, rgba(242, 200, 121, 0.7), rgba(157, 178, 255, 0.14) 38%, rgba(157, 178, 255, 0.08) 62%, rgba(186, 120, 255, 0.5)); --hud: Orbiter, system-ui, sans-serif; }
   html, body { margin: 0; height: 100%; background: #020205; color: var(--ink); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  .panel { position: fixed; left: 16px; bottom: 16px; width: min(340px, calc(100vw - 32px)); max-height: calc(100vh - 80px); overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); touch-action: manipulation; box-sizing: border-box; }
-  .panel h1 { margin: 0 0 2px; font-size: 15px; color: var(--accent); font-weight: 600; }
-  .panel p { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
-  .row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
-  .row label { flex: 0 0 96px; color: var(--muted); font-size: 12px; }
-  .row input[type=range], .row select { flex: 1; accent-color: var(--accent); min-width: 0; }
-  .row select { background: rgba(157, 178, 255, 0.08); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px; font: inherit; font-size: 12px; }
-  .row output { flex: 0 0 48px; text-align: right; font-variant-numeric: tabular-nums; font-size: 12px; }
-  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
-  .tools { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-  .tools button { flex: 1 1 auto; text-align: center; padding: 5px 4px; }
-  button { background: rgba(157, 178, 255, 0.08); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; font: inherit; font-size: 12px; cursor: pointer; text-align: left; }
-  button:hover { background: rgba(157, 178, 255, 0.16); }
-  button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
-  .hide { position: absolute; top: 10px; right: 10px; padding: 2px 8px; }
-  .panel.min > :not(.hide):not(h1) { display: none; }
-  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 12px; background: var(--panel); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
-  .repo { position: fixed; right: 16px; bottom: 16px; width: 316px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); touch-action: manipulation; transition: border-color .2s; }
+  .glass { border: 1px solid transparent; background: linear-gradient(var(--panel), var(--panel)) padding-box, var(--rim) border-box; backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+  .panel { position: fixed; left: 16px; bottom: 16px; width: min(348px, calc(100vw - 32px)); max-height: calc(100vh - 80px); overflow: auto; border-radius: 16px; padding: 14px 14px 12px; touch-action: manipulation; box-sizing: border-box; scrollbar-width: thin; scrollbar-color: rgba(157, 178, 255, 0.25) transparent; }
+  .panel header { display: flex; align-items: center; gap: 10px; padding-right: 30px; }
+  .panel header svg { flex: 0 0 auto; }
+  .panel h1 { margin: 0; font: 700 13px/1.2 var(--hud); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  .panel header p { margin: 1px 0 0; color: var(--muted); font-size: 11px; }
+  .sec { display: flex; align-items: center; gap: 8px; margin: 12px 0 6px; font: 600 10px/1 var(--hud); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(157, 178, 255, 0.7); }
+  .sec::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(157, 178, 255, 0.25), transparent); }
+  .models { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .models button { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 2px; text-align: center; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; background: var(--c); box-shadow: 0 0 6px var(--c); }
+  .row { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
+  .row label { flex: 0 0 92px; color: var(--muted); font-size: 12px; }
+  .row output { flex: 0 0 46px; text-align: right; font: 600 12px var(--hud); font-variant-numeric: tabular-nums; color: var(--accent); }
+  input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 16px; margin: 0; background: transparent; --p: 50%; }
+  input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, rgba(242, 200, 121, 0.35), var(--accent) var(--p), rgba(157, 178, 255, 0.16) var(--p)); }
+  input[type=range]::-moz-range-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, rgba(242, 200, 121, 0.35), var(--accent) var(--p), rgba(157, 178, 255, 0.16) var(--p)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4.5px; border-radius: 50%; border: 0; background: radial-gradient(circle, #fff 0 25%, #FFE3A8 45%, #F2C879 70%); box-shadow: 0 0 8px 2px rgba(242, 200, 121, 0.55); }
+  input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; border: 0; background: radial-gradient(circle, #fff 0 25%, #FFE3A8 45%, #F2C879 70%); box-shadow: 0 0 8px 2px rgba(242, 200, 121, 0.55); }
+  input[type=range]:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .tools button { display: flex; align-items: center; gap: 6px; padding: 5px 8px; }
+  button { position: relative; background: linear-gradient(180deg, rgba(157, 178, 255, 0.09), rgba(157, 178, 255, 0.03)); color: var(--ink); border: 1px solid var(--line); border-radius: 9px; padding: 6px 9px; font: inherit; font-size: 12px; cursor: pointer; text-align: left; transition: border-color .15s, background .15s, box-shadow .15s; }
+  button:hover { background: linear-gradient(180deg, rgba(157, 178, 255, 0.17), rgba(157, 178, 255, 0.06)); border-color: rgba(157, 178, 255, 0.34); }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+  button small { display: block; color: var(--muted); font-size: 10.5px; margin-top: 1px; }
+  button.ev::before { content: ""; position: absolute; top: 9px; right: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--c, rgba(157, 178, 255, 0.35)); opacity: 0.35; }
+  button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); background: linear-gradient(180deg, rgba(242, 200, 121, 0.16), rgba(242, 200, 121, 0.04)); box-shadow: 0 0 14px rgba(242, 200, 121, 0.22), inset 0 0 10px rgba(242, 200, 121, 0.08); }
+  button[aria-pressed=true]::before { opacity: 1; box-shadow: 0 0 8px var(--c); animation: led 1.6s ease-in-out infinite; }
+  @keyframes led { 50% { opacity: 0.45; } }
+  .wide { grid-column: 1 / -1; }
+  .hide { position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; padding: 0; text-align: center; line-height: 21px; border-radius: 999px; }
+  .panel.min > :not(.hide):not(header) { display: none; }
+  .panel.min header p { display: none; }
+  @media (max-height: 820px) and (min-width: 601px) { .panel button small { display: none; } .sec { margin: 9px 0 5px; } .row { margin: 5px 0; } }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 12px; padding: 6px 14px; border-radius: 999px; white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
+  .repo { position: fixed; right: 16px; bottom: 16px; width: 316px; border-radius: 16px; overflow: hidden; touch-action: manipulation; transition: box-shadow .2s; }
   .repo a { display: block; color: var(--ink); text-decoration: none; }
-  .repo:hover { border-color: rgba(242, 200, 121, 0.55); }
+  .repo:hover { box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 22px rgba(242, 200, 121, 0.22); }
   .repo img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; }
   .repo .meta { padding: 9px 12px 11px; }
-  .repo b { display: block; font-size: 13px; font-weight: 600; }
+  .repo b { display: block; font: 700 12px/1.3 var(--hud); letter-spacing: 0.12em; text-transform: uppercase; }
   .repo .cta { color: var(--accent); font-size: 12px; margin: 2px 0 6px; }
   .repo .url { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .repo .url svg { flex: 0 0 auto; fill: currentColor; }
@@ -58,8 +80,8 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div class="hint">Hold to pull out a planet, then let go gently or fling it. Double-click to throw a star.</div>
-<div class="repo" id="repo">
+<div class="hint glass">Hold to pull out a planet, then let go gently or fling it. Double-click to throw a star.</div>
+<div class="repo glass" id="repo">
   <a href="https://github.com/MrBruceKing/claude-black-hole-theme#install" target="_blank" rel="noopener">
   <img src="card.jpg" alt="Black Hole Theme on GitHub" width="600" height="300">
   <div class="meta">
@@ -70,33 +92,40 @@
   </a>
   <button class="x" id="repoMin" aria-label="Shrink card">×</button>
 </div>
-<div class="panel" id="panel">
-  <h1>Black Hole Theme</h1>
+<div class="panel glass" id="panel">
+  <header><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><radialGradient id="ring" cx="50%" cy="50%" r="50%"><stop offset="0.55" stop-color="#FFE3A8"/><stop offset="1" stop-color="#F2C879" stop-opacity="0"/></radialGradient></defs><ellipse cx="15" cy="15" rx="14" ry="4.6" fill="none" stroke="#F2C879" stroke-opacity=".9" stroke-width="1.6" transform="rotate(-9 15 15)"/><circle cx="15" cy="15" r="6.2" fill="#020205" stroke="#FFE3A8" stroke-opacity=".8" stroke-width="1"/><path d="M3.6 16.6 A14 4.6 -9 0 0 26.4 13.4" fill="none" stroke="#FFE3A8" stroke-width="1.8" transform="rotate(0 15 15)"/></svg><div><h1>Black Hole Theme</h1><p>Play Claude Code, watch the hole react</p></div></header>
   <button class="hide" id="hide" aria-label="Collapse panel">−</button>
-  <p>The same scene as the Claude Code mod. Simulate what Claude is doing:</p>
-  <div class="row"><label for="model">Model</label><select id="model"><option value="0">Opus</option><option value="1">Sonnet</option><option value="2">Haiku</option><option value="3">Fable</option></select></div>
+  <div class="sec">Model</div>
+  <div class="models" role="radiogroup" aria-label="Model">
+    <button data-model="0" style="--c:#FFE9C2" aria-pressed="true"><i class="dot"></i>Opus</button><button data-model="1" style="--c:#5FE3B0" aria-pressed="false"><i class="dot"></i>Sonnet</button><button data-model="2" style="--c:#8FC4FF" aria-pressed="false"><i class="dot"></i>Haiku</button><button data-model="3" style="--c:#E58CFF" aria-pressed="false"><i class="dot"></i>Fable</button>
+  </div>
+  <div class="sec">Telemetry</div>
   <div class="row"><label for="fill">Context</label><input id="fill" type="range" min="0" max="400" value="120"><output id="fillO">120k</output></div>
   <div class="row"><label for="fuel">5h limit left</label><input id="fuel" type="range" min="0" max="100" value="80"><output id="fuelO">80%</output></div>
   <div class="row"><label for="mass">Tool calls</label><input id="mass" type="range" min="0" max="400" value="0"><output id="massO">0</output></div>
   <div class="row"><label for="turn">Turn running</label><input id="turn" type="range" min="0" max="300" value="0"><output id="turnO">0 s</output></div>
+  <div class="sec">Fire a tool call</div>
   <div class="tools" aria-label="Tool call by kind">
-    <button data-kind="1">Shell</button><button data-kind="2">Write</button><button data-kind="3">Web</button><button data-kind="4">Read</button><button data-kind="5">Send</button><button data-kind="6">Agent</button>
+    <button data-kind="1" style="--c:#5999FF"><i class="dot"></i>Shell</button><button data-kind="2" style="--c:#FF8C26"><i class="dot"></i>Write</button><button data-kind="3" style="--c:#59FF80"><i class="dot"></i>Web</button><button data-kind="4" style="--c:#D1D1E0"><i class="dot"></i>Read</button><button data-kind="5" style="--c:#FF4D40"><i class="dot"></i>Send</button><button data-kind="6" style="--c:#B873FF"><i class="dot"></i>Agent</button>
   </div>
-  <div class="btns">
-    <button id="busy" aria-pressed="false">⚙️ Claude working</button>
-    <button id="wait" aria-pressed="false">✋ Waiting for you</button>
-    <button id="agentAdd">🕳️ Start subagent</button>
-    <button id="agentDone">✅ Subagent done</button>
-    <button id="err">⚠️ Error</button>
-    <button id="compact">🗜️ Compact</button>
-    <button id="cold" aria-pressed="false">✴️ Cache expired</button>
-    <button id="burst">🔥 Burst of tool calls</button>
-    <button id="turnsBtn">🌟 Next milestone (<span id="turns">0</span> turns)</button>
-    <button id="three">🪐 Throw three</button>
-    <button id="star">⭐ Throw a star</button>
-    <button id="comet">☄️ Comet now</button>
-    <button id="sound" aria-pressed="false" style="grid-column: 1 / -1">🔊 Sound: the hum, plus a motif when Claude finishes or asks</button>
+  <div class="sec">What Claude is doing</div>
+  <div class="grid">
+    <button class="ev" id="busy" style="--c:#59FF80" aria-pressed="false">Claude working<small>disk spins up</small></button>
+    <button class="ev" id="wait" style="--c:#F2C879" aria-pressed="false">Waiting for you<small>amber glow</small></button>
+    <button class="ev" id="agentAdd" style="--c:#B873FF">Start subagent<small>a new orbiter</small></button>
+    <button class="ev" id="agentDone" style="--c:#B873FF">Subagent done<small>merger, chirp</small></button>
+    <button class="ev" id="err" style="--c:#FF4D40">Error<small>polar jets</small></button>
+    <button class="ev" id="compact" style="--c:#8FC4FF">Compact<small>collapse, rebound</small></button>
+    <button class="ev" id="cold" style="--c:#BFD8FF" aria-pressed="false">Cache expired<small>neutron star</small></button>
+    <button class="ev" id="burst" style="--c:#FFD27A">Burst of tool calls<small>quasar</small></button>
+    <button class="ev wide" id="turnsBtn" style="--c:#FF9AD5">Next milestone (<span id="turns">0</span> turns)<small>supernova, a nebula that stays</small></button>
   </div>
+  <div class="sec">Throw something in</div>
+  <div class="grid" style="grid-template-columns: repeat(3, 1fr)">
+    <button id="three">🪐 Planets</button><button id="star">⭐ A star</button><button id="comet">☄️ Comet</button>
+  </div>
+  <div class="sec">Sound</div>
+  <button class="ev" id="sound" style="--c:#F2C879; width: 100%" aria-pressed="false">🔊 Turn on sound<small>the hum, plus a motif when Claude finishes or asks</small></button>
 </div>
 <script>
 'use strict'
@@ -582,12 +611,13 @@ const BHS = (() => {
 $('sound').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); BHS.toggle(on) })
 $('busy').addEventListener('click', () => { if (!S.busy) BHS.play('done') })
 $('wait').addEventListener('click', () => { if (S.wait) BHS.play('ask') })
-const slider = (id, fn) => { $(id).addEventListener('input', e => fn(+e.target.value)); fn(+$(id).value) }
+const fillPct = el => el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%')
+const slider = (id, fn) => { $(id).addEventListener('input', e => { fillPct(e.target); fn(+e.target.value) }); fillPct($(id)); fn(+$(id).value) }
 slider('fill', v => { S.fill = v / 400; $('fillO').textContent = v + 'k' })
 slider('fuel', v => { S.fuel = v / 100; $('fuelO').textContent = v + '%' })
 slider('mass', v => { S.mass = v / 400; $('massO').textContent = v })
 slider('turn', v => { S.turn = v; $('turnO').textContent = v + ' s' })
-$('model').addEventListener('change', e => { S.model = +e.target.value })
+document.querySelectorAll('[data-model]').forEach(b => b.addEventListener('click', () => { S.model = +b.dataset.model; document.querySelectorAll('[data-model]').forEach(o => o.setAttribute('aria-pressed', String(o === b))) }))
 document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => toolCall(+b.dataset.kind)))
 $('agentAdd').addEventListener('click', () => { S.agents = Math.min(3, S.agents + 1) })
 $('agentDone').addEventListener('click', () => { if (S.agents > 0) { S.agents--; S.merge = t; setTimeout(() => BHS.chirp(), 1500) } })
