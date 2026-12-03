@@ -1,0 +1,14 @@
+{
+  "name": "black-hole-theme",
+  "owner": {
+    "name": "Bruce King"
+  },
+  "plugins": [
+    {
+      "name": "black-hole-theme",
+      "source": "./",
+      "description": "A living black hole behind the Claude desktop app: it reacts to Claude's work, model and limits, keeps subagents in orbit, fires jets on errors, lets you throw planets and stars at it, and has a status line and space sound."
+    }
+  ],
+  "description": "A living black hole backdrop for the Claude desktop app."
+}

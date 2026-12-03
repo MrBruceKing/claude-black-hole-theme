@@ -1,0 +1,164 @@
+<div align="center">
+
+# Black Hole Theme
+
+**Claude 데스크톱 앱 뒤에서 살아 숨 쉬는 블랙홀. Claude가 하는 일(작업 중인지, 당신을 기다리는지, 어떤 모델인지, 한도가 얼마나 남았는지)을 읽어 중력과 빛으로 바꿉니다. 서브에이전트는 그 주위를 공전하고, 오류는 제트를 뿜고, 행성과 별을 던져 넣을 수도 있습니다.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
+[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
+[![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+
+[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | **한국어** | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
+
+**[▶ 브라우저에서 체험하기](web/index.html)**: 같은 장면을 웹 페이지로 옮겼고, Claude의 작업을 흉내 내는 버튼이 있습니다.
+
+![강착 원반을 두른 블랙홀, 오른쪽에서 공전하는 서브에이전트 블랙홀 두 개](docs/preview.jpg)
+
+</div>
+
+> [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)을 더 가볍고 장난스럽게 다시 만들었습니다. 작업하는 화면 앞의 블랙홀이라는 발상은 같지만, 물리적 정확성 대신 **상호작용과 피드백**에 초점을 맞췄습니다. 익힐 버튼은 없습니다. 모든 것이 배경, 상태 표시줄, 앱 자체의 스피커 메뉴 안에 있습니다.
+
+## 주요 기능
+
+### Claude가 무엇을 하는지 보여 줍니다
+
+| | |
+|---|---|
+| ⚙️ **작업 중 또는 대기 중** | Claude가 바쁠 때 원반이 빠르게 돌고, 당신을 기다릴 때는 천천히 흘러갑니다. |
+| 🔥 **오래 생각할수록 뜨겁게 타오릅니다** | 한 턴이 시작되고 30초가 지나면 안쪽 원반이 달아오르고, 5분이 지나면 청백색으로 빛납니다. |
+| 🎨 **도구 호출을 색으로** | 도구를 호출할 때마다 물질 덩어리가 가장자리에서 나선을 그리며 빨려 들어오고, 종류별로 색이 다릅니다. 셸은 파랑, 파일 쓰기는 주황, 웹은 초록, 읽기는 회색, 외부 발신 메시지는 빨강, 위임은 보라입니다. 덩어리가 떨어질 때 광자 고리가 번쩍입니다. |
+| ✋ **필요하면 부릅니다** | 권한 확인이나 질문이 당신을 기다리는 동안 광자 고리가 천천히 밝아졌다 어두워지기를 반복합니다. 자리로 돌아오면 한눈에 알 수 있습니다. |
+| 🧠 **숫자 없는 컨텍스트 게이지** | 컨텍스트가 차오를수록 후광이 커집니다. 85%부터 붉어지고, 90%부터는 천천히 맥동하며 압축을 권합니다. |
+| ⛽ **5시간 한도가 곧 연료입니다** | 한도를 많이 쓸수록 원반이 얇고 어두워집니다. 거의 바닥나면 가장 밝은 줄기만 남습니다. |
+| 🌈 **모델마다 고유한 빛** | Opus는 금백색, Sonnet은 호박색, Haiku는 차가운 파랑, Fable은 보라빛 분홍으로 탑니다. 모델을 바꾸면 원반 색이 천천히 바뀝니다. |
+| 🕳️ **서브에이전트는 작은 블랙홀로 공전합니다** | 실행 중인 서브에이전트(최대 세 개)가 각자의 광자 고리와 렌즈 효과를 지닌 채 큰 블랙홀을 돕니다. 작업이 끝나면 2초에 걸쳐 나선을 그리며 합쳐지고, 고리가 번쩍이고, 후광이 타오르며 중력파가 퍼져 나갑니다. |
+| ⚠️ **오류는 제트를 뿜습니다** | 오류로 끝난 턴은 양극에서 청백색 제트 두 줄기를 쏘아 냅니다. |
+| 🗜️ **압축은 원반을 삼킵니다** | 원반 전체가 1초도 안 되어 삼켜지고, 이후 천천히 다시 자랍니다. |
+| 📈 **세션과 함께 자랍니다** | 도구 호출 400회에서 최대 25%까지 커집니다. 새 세션은 다시 작게 시작합니다. |
+| ✴️ **식은 캐시는 중성자별이 됩니다** | Claude의 마지막 답변 후 한 시간이 지나면 프롬프트 캐시가 만료됩니다. 블랙홀은 중성자별로 붕괴하고 펄서 빔이 휩쓸고 지나갑니다. 메시지를 보내면 다시 블랙홀이 됩니다. |
+
+### 가지고 놀기
+
+| | |
+|---|---|
+| 🪐 **행성 던지기** | 빈 배경을 길게 누르면 커서 아래에 행성이 나타납니다. 살며시 놓으면 실제 중력이 행성을 점점 조여드는 나선으로 끌고 가고, 조석력에 늘어나며 붉게 변합니다. **빠르게 던지면 스윙바이로 튕겨 나갑니다.** 동시에 세 개까지, 각각 희미한 궤적을 남기며, 서브에이전트 블랙홀도 행성을 끌어당깁니다. |
+| ⭐ **별 던지기** | 더블 클릭하면 별이 떨어져 들어옵니다. 세 반지름 안에서 빛나는 흐름으로 찢기고, 감겨 돌다가 조석 파괴 섬광과 함께 삼켜집니다. |
+| ⏳ **시간 지연** | 원반 위에 마우스를 올리면 그곳의 시간이 느려집니다. 포인터 주변에서 더 느리게 돌고 붉어집니다. 클릭하면 중력파가 퍼집니다. |
+| 💥 **이스터 에그** | 6초 안에 행성 세 개를 먹여 보세요. |
+
+### 분위기
+
+| | |
+|---|---|
+| ☄️ **혜성** | 30초에 한 번쯤 혜성이 화면을 가로지릅니다. 경로는 블랙홀에 휘고, 꼬리는 블랙홀 반대편을 향합니다. |
+| 🌗 **동반성 식** | 2분마다 동반성이 한 바퀴 돕니다. 블랙홀 뒤에서는 호로 휘고, 일직선이 되면 완전한 고리가 됩니다. |
+| 🎵 **우주의 소리** | 깊은 허밍에 가끔 울리는 별빛 종소리, 그리고 Claude가 끝났을 때(A E A E)나 무언가 물을 때(B E) 흐르는 느린 오르간 선율. 모두 **앱 제목 표시줄의 스피커 메뉴**에서 조절하며, 음량은 낮음 / 중간 / 높음이고 허밍만 따로 끌 수 있습니다. |
+| 📊 **상태 표시줄** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: 사용 중인 컴퓨터, 5시간 한도 잔량, 컨텍스트 크기, 그리고 캐시 카운트다운으로 바뀌는 턴 타이머(5분 남으면 토스트 알림). |
+
+## 데모
+
+| 공전하는 서브에이전트 | 오류 제트 | 압축 | 캐시 만료 |
+|---|---|---|---|
+| ![주 블랙홀을 도는 작은 블랙홀 두 개](docs/preview.jpg) | ![양극에서 뿜어 나오는 청백색 제트](docs/error-jet.jpg) | ![원반이 삼켜지고 고리만 남은 모습](docs/compact.jpg) | ![펄서 빔을 내는 중성자별](docs/neutron.jpg) |
+
+## 설치
+
+요구 사항: Claude Code 2.1.287 이상(데스크톱 앱 Code 탭 또는 CLI), 테마 셰이더를 재생할 수 있는 GPU.
+
+**데스크톱 앱**: 프롬프트 입력창 옆의 **+** 클릭 → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. 앱을 완전히 종료한 뒤 다시 엽니다.
+
+**터미널**:
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+테마는 매 세션 시작 때 자동으로 적용되며, `/blackhole`로 다시 적용할 수 있습니다. 소리를 들으려면 제목 표시줄의 스피커를 클릭하세요.
+
+## 설정
+
+설치할 때 묻고, 언제든 `/config`에서 바꿀 수 있습니다.
+
+| 설정 | 기본값 | 기능 |
+|---|---|---|
+| 컨텍스트 한도 | 400,000 | 가득 찬 것으로 간주할 컨텍스트 크기(후광 크기, 85%부터 붉어짐) |
+| 혜성 | 켬 | 30초에 한 번쯤 혜성 등장 |
+| 동반성 식 | 켬 | 동반성과 렌즈로 휜 호 |
+| 행성 궤적 | 켬 | 날아가는 행성 뒤의 희미한 궤적 |
+| 상태 표시줄 | 켬 | 프롬프트 입력창 아래의 줄 |
+
+## 작동 원리
+
+```
+hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
+  fill     context / limit
+  calls    tool calls, mod 1024
+  mode     busy + 2 × waiting for you + 4 × cache expired
+  agents   running subagents, 0 to 3
+  evts     errors + 32 × compactions (each mod 32)
+  mass     tool calls / 400
+  fuel     5-hour limit left
+  look     model + 4 × kind of the last tool + 28 × switched-off effects
+hooks/scenes/black-hole.ts  the GPU shader, three passes
+  pass 1  buffer (17×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
+                              pointer and double-click, 5 bodies (3 planets, a star, a comet:
+                              position, velocity, state), event clocks, subagent presence, model tint
+  pass 2  buffer (240×150)    trails: each body splats its color, everything fades over ~0.7 s
+  pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
+                              → disk back → arcs → photon ring → trails → planets, star, comet
+                              → horizon / neutron star → jets → disk front → subagent holes → tone map
+web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
+```
+
+- **천체는 실제 중력으로 날아갑니다.** 위치와 속도는 버퍼에 저장되어 매 프레임 적분됩니다. 반암시적 오일러 2단계, 주 블랙홀과 각 서브에이전트 블랙홀에서 오는 완화된 1/r² 인력, 느린 궤도가 나선으로 줄어들게 하는 약간의 항력을 씁니다.
+- **여덟 개의 숫자가 한계입니다.** 셰이더가 모드로부터 받을 수 있는 값이 그만큼이라, 여러 신호를 하나로 묶어 GPU에서 풀어 씁니다.
+- **렌즈 효과**는 측지선 적분이 아니라 점질량 편향의 해석식입니다. 동반성은 렌즈로 휜 좌표에 그려지므로, 호와 아인슈타인 고리가 같은 공식에서 공짜로 나옵니다.
+- **원반 회전**은 케플러 회전이며 두 텍스처 층을 교차 페이드해서, 몇 시간이 지나도 가는 고리로 감기지 않습니다.
+- **소리는 파일이 아니라 숫자입니다.** 허밍과 선율은 테마에 선언되어 있어 앱이 직접 합성하고, 앱의 스피커 메뉴가 이를 제어합니다.
+
+## 성능
+
+`claude plugin validate`: **어떤 GPU에서도 30fps로 동작**합니다. 동작 줄이기 설정을 켰거나, 모바일이거나, GPU가 감당하지 못하면 앱이 해당하는 정지 이미지를 대신 보여 줍니다.
+
+## 원작과의 비교
+
+| | claude-desktop-event-horizon | Black Hole Theme |
+|---|---|---|
+| 빛의 경로 | 슈바르츠실트 시공간에서 광선 추적 | 해석적 렌즈 효과 |
+| 시점 | 카메라 뷰 다섯 개를 순환 | 하나의 구성된 뷰와 동반성 식 |
+| 라이트 모드 | 사진 네거티브 | 의도적으로 다크 전용 |
+| 포인터 | 시간 지연, 클릭하면 물질 흐름 공급 | 시간 지연, 클릭하면 파동, **행성과 별 던지기** |
+| Claude 작업 중 | 물질의 흐름, 고리 번쩍임 | **원반 속도, 턴 열기, 색깔 있는 도구 덩어리** |
+| 당신을 기다릴 때 | 없음 | **숨 쉬는 광자 고리** |
+| 모델 / 한도 | 없음 | **모델별 원반 색, 5시간 한도가 줄면 원반이 얇아짐** |
+| 서브에이전트 | 없음 | **공전하는 작은 블랙홀, 끝나면 합쳐짐** |
+| 오류 / 압축 | 없음 | **극 제트 / 원반이 삼켜졌다 다시 자람** |
+| 식은 캐시 | 장면이 적색편이 | **중성자별로 붕괴** |
+| 소리 | 없음 | **앱 스피커 메뉴로 조절하는 우주 허밍과 오르간 선율** |
+| 상태 표시줄 | 없음 | **컴퓨터 · 5시간 한도 · 컨텍스트 · 캐시 카운트다운** |
+
+물리적 정확성과 다양한 시점이 필요하면 원작을 쓰세요. 더 가볍고 당신에게 반응하는 것을 원하면 이쪽을 쓰세요.
+
+## 로드맵
+
+- [ ] 이 README용 애니메이션 GIF
+- [ ] 행성끼리 충돌
+- [ ] 모델별 컨텍스트 한도 설정
+- [ ] 셰이더 전체에 영어 주석
+
+## 크레딧
+
+- 발상, 그리고 그림자 둘레에 컨텍스트 게이지를 두는 아이디어: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) (MIT).
+- 시각 자료: 슈바르츠실트 블랙홀 주위의 얇은 강착 원반을 다룬 공개 과학 렌더링.
+- `hooks/make-colors.js`는 Claude Code의 plugin-authoring 키트에서 가져왔습니다.
+- 이 저장소의 나머지는 모두 오리지널입니다.
+
+## 라이선스
+
+[MIT](LICENSE)

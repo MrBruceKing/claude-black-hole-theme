@@ -1,0 +1,164 @@
+<div align="center">
+
+# Black Hole Theme
+
+**Un trou noir vivant derrière l'application de bureau Claude. Il lit ce que fait Claude (au travail, en attente de vous, quel modèle, combien il reste de votre limite) et le transforme en gravité et en lumière. Les sous-agents l'orbitent, les erreurs projettent des jets, et vous pouvez lui lancer des planètes et des étoiles.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
+[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
+[![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+
+[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | **Français** | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
+
+**[▶ Essayez-le dans votre navigateur](web/index.html)** : la même scène dans une page web, avec des boutons pour simuler le travail de Claude.
+
+![Le trou noir et son disque d'accrétion, deux trous noirs de sous-agents en orbite à droite](docs/preview.jpg)
+
+</div>
+
+> Une version plus légère et plus ludique de [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). La même idée, un trou noir devant lequel on travaille, reconstruite autour de l'**interaction et du retour visuel** plutôt que de la précision physique. Aucun bouton à apprendre : tout se passe dans l'arrière-plan, la ligne d'état et le menu haut-parleur de l'application.
+
+## Points forts
+
+### Il vous montre ce que fait Claude
+
+| | |
+|---|---|
+| ⚙️ **Au travail ou au repos** | Le disque tourne vite quand Claude est occupé et ralentit jusqu'à dériver quand il vous attend. |
+| 🔥 **Plus il réfléchit, plus il brûle** | Après 30 secondes dans un tour, le disque intérieur chauffe ; après cinq minutes, il rougeoie en blanc bleuté. |
+| 🎨 **Appels d'outils en couleur** | Chaque appel d'outil envoie un amas de matière qui spirale depuis le bord, coloré selon son type : shell en bleu, écriture de fichiers en orange, web en vert, lecture en gris, messages sortants en rouge, délégation en violet. L'anneau de photons s'illumine à sa chute. |
+| ✋ **Il vous appelle quand il a besoin de vous** | Tant qu'une demande d'autorisation ou une question attend votre réponse, l'anneau de photons respire, tour à tour plus clair et plus sombre. De retour à votre bureau, vous le voyez d'un coup d'œil. |
+| 🧠 **Jauge de contexte sans chiffre** | Le halo grandit à mesure que le contexte se remplit. À partir de 85 %, il vire au rouge ; à partir de 90 %, il pulse lentement, une invitation à compacter. |
+| ⛽ **Votre limite de 5 heures est son carburant** | Plus vous consommez de limite, plus le disque s'amincit et pâlit. Presque à sec, il ne reste que les traînées les plus brillantes. |
+| 🌈 **Chaque modèle a sa lumière** | Opus brûle en blanc doré, Sonnet en ambre, Haiku en bleu froid, Fable en rose violacé. Changez de modèle et le disque change lentement de couleur. |
+| 🕳️ **Les sous-agents orbitent en petits trous noirs** | Chaque sous-agent en cours (jusqu'à trois) tourne autour du grand trou avec son propre anneau de photons et sa lentille. À la fin, il y tombe en spirale en deux secondes, l'anneau flambe, le halo s'embrase et une onde gravitationnelle se propage. |
+| ⚠️ **Les erreurs projettent des jets** | Un tour qui se termine en erreur lance deux jets blanc bleuté depuis les pôles. |
+| 🗜️ **La compaction dévore le disque** | Le disque entier est avalé en moins d'une seconde, puis repousse lentement. |
+| 📈 **Il grandit avec la session** | Jusqu'à 25 % plus grand à 400 appels d'outils. Une nouvelle session repart petite. |
+| ✴️ **Le cache froid devient une étoile à neutrons** | Une heure après la dernière réponse de Claude, le cache du prompt a expiré : le trou s'effondre en étoile à neutrons, balayée par des faisceaux de pulsar. Envoyez un message et il redevient un trou noir. |
+
+### De quoi jouer
+
+| | |
+|---|---|
+| 🪐 **Lancer des planètes** | Maintenez le clic sur l'arrière-plan vide : une planète apparaît sous votre curseur. Relâchez doucement et la vraie gravité l'entraîne dans une spirale de plus en plus serrée, étirée et rougie par les marées. **Lancez-la vite et elle repart en fronde gravitationnelle.** Jusqu'à trois à la fois, chacune laissant une traînée discrète, et les trous des sous-agents les attirent aussi. |
+| ⭐ **Lancer une étoile** | Double-clic : une étoile tombe, est déchirée en un flot lumineux à moins de trois rayons, s'enroule et est avalée dans un éclat de rupture par effet de marée. |
+| ⏳ **Dilatation du temps** | Survolez le disque et le temps y ralentit : il tourne plus lentement et rougit autour de votre pointeur. Un clic envoie une onde gravitationnelle. |
+| 💥 **Œuf de Pâques** | Donnez-lui trois planètes en six secondes. |
+
+### Ambiance
+
+| | |
+|---|---|
+| ☄️ **Comètes** | Environ toutes les demi-minutes, une comète traverse l'écran, sa trajectoire courbée par le trou, sa queue pointant à l'opposé. |
+| 🌗 **Éclipse de la compagne** | Une étoile compagne fait le tour toutes les deux minutes. Derrière le trou, elle est étirée en arcs, et en anneau complet à l'alignement. |
+| 🎵 **Sons de l'espace** | Un bourdonnement grave, ponctué de tintements de lumière stellaire, et un lent motif d'orgue quand Claude termine (A E A E) ou vous pose une question (B E). Le tout depuis le **menu haut-parleur de la barre de titre de l'application**, volume Faible / Moyen / Fort, le bourdonnement pouvant être coupé séparément. |
+| 📊 **Ligne d'état** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12` : votre ordinateur, la limite de 5 heures restante, la taille du contexte et un chronomètre de tour qui devient le compte à rebours du cache (notification à 5 minutes de la fin). |
+
+## Démo
+
+| Sous-agents en orbite | Jet d'erreur | Compaction | Cache expiré |
+|---|---|---|---|
+| ![Deux petits trous noirs en orbite autour du principal](docs/preview.jpg) | ![Jets blanc bleuté depuis les pôles](docs/error-jet.jpg) | ![Le disque avalé, il ne reste que l'anneau](docs/compact.jpg) | ![Une étoile à neutrons avec des faisceaux de pulsar](docs/neutron.jpg) |
+
+## Installation
+
+Prérequis : Claude Code 2.1.287 ou plus récent (onglet Code de l'application de bureau, ou CLI), un GPU capable d'exécuter des shaders de thème.
+
+**Application de bureau** : cliquez sur **+** à côté de la zone de saisie → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Quittez puis rouvrez l'application.
+
+**Terminal** :
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+Le thème s'applique tout seul au début de chaque session ; `/blackhole` le réapplique. Pour le son, cliquez sur le haut-parleur dans la barre de titre.
+
+## Réglages
+
+Demandés à l'installation, modifiables à tout moment dans `/config` :
+
+| Réglage | Par défaut | Effet |
+|---|---|---|
+| Limite de contexte | 400,000 | Taille de contexte considérée comme pleine (taille du halo, rouge à partir de 85 %) |
+| Comètes | activé | Une comète environ toutes les demi-minutes |
+| Éclipse de la compagne | activé | L'étoile compagne et ses arcs lentillés |
+| Traînées de planètes | activé | Traînées discrètes derrière les planètes en vol |
+| Ligne d'état | activé | La ligne sous la zone de saisie |
+
+## Fonctionnement
+
+```
+hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
+  fill     context / limit
+  calls    tool calls, mod 1024
+  mode     busy + 2 × waiting for you + 4 × cache expired
+  agents   running subagents, 0 to 3
+  evts     errors + 32 × compactions (each mod 32)
+  mass     tool calls / 400
+  fuel     5-hour limit left
+  look     model + 4 × kind of the last tool + 28 × switched-off effects
+hooks/scenes/black-hole.ts  the GPU shader, three passes
+  pass 1  buffer (17×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
+                              pointer and double-click, 5 bodies (3 planets, a star, a comet:
+                              position, velocity, state), event clocks, subagent presence, model tint
+  pass 2  buffer (240×150)    trails: each body splats its color, everything fades over ~0.7 s
+  pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
+                              → disk back → arcs → photon ring → trails → planets, star, comet
+                              → horizon / neutron star → jets → disk front → subagent holes → tone map
+web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
+```
+
+- **Les corps volent selon une vraie gravité.** Positions et vitesses vivent dans le tampon et sont intégrées à chaque image : deux sous-pas d'Euler semi-implicite, une attraction en 1/r² adoucie du trou principal et de chaque trou de sous-agent, et un léger frottement pour que les orbites lentes décroissent en spirale.
+- **Huit nombres, c'est la limite** qu'un shader peut recevoir de son mod : plusieurs signaux sont donc empaquetés en un seul puis dépaquetés sur le GPU.
+- **La lentille** est une déflexion analytique de masse ponctuelle, pas une intégration de géodésiques. L'étoile compagne est dessinée à la coordonnée lentillée, si bien que ses arcs et l'anneau d'Einstein sortent gratuitement de la même formule.
+- **La rotation du disque** est képlérienne, avec deux couches de texture en fondu enchaîné : il ne s'enroule jamais en anneaux fins, même après des heures.
+- **Le son, ce sont des nombres, pas des fichiers.** Le bourdonnement et le motif sont déclarés dans le thème : l'application les synthétise et son propre menu haut-parleur les commande.
+
+## Performances
+
+`claude plugin validate` : **fonctionne sur n'importe quel GPU à 30 i/s**. Avec Réduire les animations activé, sur mobile, ou sur un GPU trop lent, l'application affiche à la place l'image fixe correspondante.
+
+## Comparaison avec l'original
+
+| | claude-desktop-event-horizon | Black Hole Theme |
+|---|---|---|
+| Trajets de la lumière | Lancer de rayons dans l'espace-temps de Schwarzschild | Lentille analytique |
+| Vues | Cinq vues de caméra en alternance | Une vue composée, plus une éclipse de la compagne |
+| Mode clair | Négatif photographique | Sombre uniquement, par choix |
+| Pointeur | Dilatation du temps ; le clic alimente un flux | Dilatation du temps ; le clic envoie une onde ; **lancez planètes et étoiles** |
+| Claude au travail | Flux de matière, éclairs de l'anneau | **Vitesse du disque, chaleur du tour, amas d'outils colorés** |
+| En attente de vous | Rien | **Anneau de photons qui respire** |
+| Modèle / limites | Rien | **Couleur du disque selon le modèle ; le disque s'amincit à mesure que la limite de 5 heures s'épuise** |
+| Sous-agents | Rien | **Petits trous noirs en orbite, qui fusionnent à la fin** |
+| Erreurs / compaction | Rien | **Jets polaires / disque avalé puis régénéré** |
+| Cache froid | Scène décalée vers le rouge | **S'effondre en étoile à neutrons** |
+| Son | Rien | **Bourdonnement spatial et motif d'orgue via le menu haut-parleur de l'application** |
+| Ligne d'état | Rien | **Ordinateur · limite 5h · contexte · compte à rebours du cache** |
+
+Si vous voulez de la précision physique et de nombreuses vues, utilisez l'original. Si vous voulez quelque chose de plus léger qui réagit à vous, utilisez celui-ci.
+
+## Feuille de route
+
+- [ ] GIF animé pour ce README
+- [ ] Collisions entre planètes
+- [ ] Choisir la limite de contexte par modèle
+- [ ] Commentaires en anglais dans tout le shader
+
+## Crédits
+
+- Concept, et l'idée d'une jauge de contexte autour de l'ombre : [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) (MIT).
+- Références visuelles : rendus scientifiques publics de disques d'accrétion minces autour d'un trou noir de Schwarzschild.
+- `hooks/make-colors.js` provient du kit plugin-authoring de Claude Code.
+- Tout le reste de ce dépôt est original.
+
+## Licence
+
+[MIT](LICENSE)

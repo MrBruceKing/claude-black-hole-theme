@@ -1,0 +1,164 @@
+<div align="center">
+
+# Black Hole Theme
+
+**Ein lebendiges Schwarzes Loch hinter der Claude-Desktop-App. Es liest, was Claude gerade tut (arbeiten, auf dich warten, welches Modell, wie viel von deinem Limit übrig ist), und verwandelt es in Schwerkraft und Licht. Subagenten umkreisen es, Fehler feuern Jets, und du kannst Planeten und Sterne hineinwerfen.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
+[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#leistung)
+[![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+
+[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | **Deutsch** | [Português](README.pt-BR.md) | [Русский](README.ru.md)
+
+**[▶ Im Browser ausprobieren](web/index.html)**: dieselbe Szene als Webseite, mit Schaltflächen, die Claudes Arbeit simulieren.
+
+![Das Schwarze Loch mit seiner Akkretionsscheibe, rechts zwei umkreisende Subagenten-Löcher](docs/preview.jpg)
+
+</div>
+
+> Eine leichtere, verspieltere Variante von [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). Dieselbe Idee, ein Schwarzes Loch, vor dem du arbeitest, aber gebaut auf **Interaktion und Rückmeldung** statt auf physikalische Genauigkeit. Keine Bedienelemente zum Lernen: Alles steckt im Hintergrund, in der Statuszeile und im Lautsprechermenü der App.
+
+## Highlights
+
+### Es zeigt dir, was Claude gerade tut
+
+| | |
+|---|---|
+| ⚙️ **Arbeit oder Leerlauf** | Die Scheibe dreht sich schnell, solange Claude beschäftigt ist, und driftet langsam, wenn es auf dich wartet. |
+| 🔥 **Je länger es denkt, desto heißer glüht es** | Ab 30 Sekunden in einem Durchgang heizt sich die innere Scheibe auf; nach fünf Minuten glüht sie blauweiß. |
+| 🎨 **Tool-Aufrufe in Farbe** | Jeder Tool-Aufruf schickt einen Materieklumpen vom Rand spiralförmig nach innen, gefärbt nach Art: Shell blau, Dateischreiben orange, Web grün, Lesen grau, ausgehende Nachrichten rot, Delegation violett. Beim Einfallen blitzt der Photonenring auf. |
+| ✋ **Es ruft dich, wenn es dich braucht** | Solange eine Berechtigungsabfrage oder eine Frage auf dich wartet, wird der Photonenring langsam heller und dunkler. Zurück am Schreibtisch siehst du es auf einen Blick. |
+| 🧠 **Kontextanzeige ohne Zahl** | Der Halo wächst mit dem Kontext. Ab 85 % wird er rot, ab 90 % pulsiert er langsam: ein Hinweis zum Verdichten. |
+| ⛽ **Dein 5-Stunden-Limit ist sein Treibstoff** | Je mehr vom Limit du verbrauchst, desto dünner und dunkler die Scheibe. Fast leer bleiben nur die hellsten Streifen. |
+| 🌈 **Jedes Modell hat sein eigenes Licht** | Opus glüht goldweiß, Sonnet bernsteinfarben, Haiku kaltblau, Fable violettrosa. Wechselst du das Modell, ändert die Scheibe langsam ihre Farbe. |
+| 🕳️ **Subagenten kreisen als kleine Schwarze Löcher** | Jeder laufende Subagent (bis zu drei) umkreist das große Loch mit eigenem Photonenring und eigener Linsenwirkung. Ist er fertig, stürzt er in zwei Sekunden spiralförmig hinein, der Ring flammt auf, der Halo lodert und eine Gravitationswelle rollt hinaus. |
+| ⚠️ **Fehler feuern Jets** | Ein Durchgang, der mit einem Fehler endet, schießt zwei blauweiße Jets aus den Polen. |
+| 🗜️ **Verdichtung frisst die Scheibe** | Die ganze Scheibe wird in unter einer Sekunde verschluckt und wächst dann langsam nach. |
+| 📈 **Es wächst mit der Sitzung** | Bis zu 25 % größer bei 400 Tool-Aufrufen. Eine neue Sitzung beginnt wieder klein. |
+| ✴️ **Kalter Cache wird zum Neutronenstern** | Eine Stunde nach Claudes letzter Antwort ist der Prompt-Cache abgelaufen: Das Loch kollabiert zu einem Neutronenstern mit kreisenden Pulsarstrahlen. Schick eine Nachricht, und es wird wieder ein Schwarzes Loch. |
+
+### Zum Spielen
+
+| | |
+|---|---|
+| 🪐 **Planeten werfen** | Auf dem leeren Hintergrund gedrückt halten: Ein Planet erscheint unter deinem Cursor. Lass sanft los, und echte Schwerkraft zieht ihn in eine sich verengende Spirale, von den Gezeiten gedehnt und gerötet. **Schleudere ihn schnell, und er katapultiert sich davon.** Bis zu drei gleichzeitig, jeder mit einer schwachen Spur, und auch Subagenten-Löcher ziehen an ihnen. |
+| ⭐ **Einen Stern werfen** | Doppelklick: Ein Stern fällt hinein, wird innerhalb von drei Radien zu einem glühenden Strom zerrissen, wickelt sich um das Loch und wird in einem Gezeitenzerreißungs-Blitz verschluckt. |
+| ⏳ **Zeitdilatation** | Fahre über die Scheibe, und die Zeit verlangsamt sich dort: Sie dreht sich langsamer und rötet sich um deinen Zeiger. Ein Klick sendet eine Gravitationswelle. |
+| 💥 **Easter Egg** | Füttere es mit drei Planeten innerhalb von sechs Sekunden. |
+
+### Atmosphäre
+
+| | |
+|---|---|
+| ☄️ **Kometen** | Etwa alle halbe Minute zieht ein Komet über den Bildschirm, seine Bahn vom Loch gekrümmt, sein Schweif vom Loch weg gerichtet. |
+| 🌗 **Begleiter-Finsternis** | Alle zwei Minuten umkreist ein Begleitstern das Loch. Dahinter wird er zu Bögen verbogen, bei Ausrichtung zu einem vollen Ring. |
+| 🎵 **Weltraumklang** | Ein tiefes Brummen mit gelegentlichem Sternenlicht-Klingeln, dazu ein langsames Orgelmotiv, wenn Claude fertig ist (A E A E) oder dich etwas fragt (B E). Alles über das **Lautsprechermenü in der Titelleiste der App**, Low / Mid / High, das Brummen separat schaltbar. |
+| 📊 **Statuszeile** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: dein Rechner, das verbleibende 5-Stunden-Limit, die Kontextgröße und ein Durchgangs-Timer, der zum Cache-Countdown wird (Hinweis bei 5 Minuten Rest). |
+
+## Demo
+
+| Subagenten im Orbit | Fehler-Jet | Verdichtung | Cache abgelaufen |
+|---|---|---|---|
+| ![Zwei kleine Schwarze Löcher umkreisen das Hauptloch](docs/preview.jpg) | ![Blauweiße Jets aus den Polen](docs/error-jet.jpg) | ![Die Scheibe verschluckt, nur der Ring bleibt](docs/compact.jpg) | ![Ein Neutronenstern mit Pulsarstrahlen](docs/neutron.jpg) |
+
+## Installation
+
+Voraussetzungen: Claude Code 2.1.287 oder neuer (Code-Tab der Desktop-App oder CLI), eine GPU, die Theme-Shader abspielt.
+
+**Desktop-App**: Klicke auf **+** neben dem Eingabefeld → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. App beenden und neu öffnen.
+
+**Terminal**:
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+Das Theme wird zu Beginn jeder Sitzung automatisch angewendet; `/blackhole` wendet es erneut an. Für Ton klicke auf den Lautsprecher in der Titelleiste.
+
+## Einstellungen
+
+Werden bei der Installation abgefragt und lassen sich jederzeit in `/config` ändern:
+
+| Einstellung | Standard | Wirkung |
+|---|---|---|
+| Context limit | 400,000 | Kontextgröße, die als voll gilt (Halo-Größe, rot ab 85 %) |
+| Comets | on | Etwa alle halbe Minute ein Komet |
+| Companion eclipse | on | Der Begleitstern und seine gelinsten Bögen |
+| Planet trails | on | Schwache Spuren hinter fliegenden Planeten |
+| Status line | on | Die Zeile unter dem Eingabefeld |
+
+## Funktionsweise
+
+```
+hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
+  fill     context / limit
+  calls    tool calls, mod 1024
+  mode     busy + 2 × waiting for you + 4 × cache expired
+  agents   running subagents, 0 to 3
+  evts     errors + 32 × compactions (each mod 32)
+  mass     tool calls / 400
+  fuel     5-hour limit left
+  look     model + 4 × kind of the last tool + 28 × switched-off effects
+hooks/scenes/black-hole.ts  the GPU shader, three passes
+  pass 1  buffer (17×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
+                              pointer and double-click, 5 bodies (3 planets, a star, a comet:
+                              position, velocity, state), event clocks, subagent presence, model tint
+  pass 2  buffer (240×150)    trails: each body splats its color, everything fades over ~0.7 s
+  pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
+                              → disk back → arcs → photon ring → trails → planets, star, comet
+                              → horizon / neutron star → jets → disk front → subagent holes → tone map
+web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
+```
+
+- **Körper fliegen nach echter Gravitation.** Positionen und Geschwindigkeiten liegen im Buffer und werden pro Frame integriert: zwei semi-implizite Euler-Teilschritte, ein weichgezeichneter 1/r²-Zug vom Hauptloch und von jedem Subagenten-Loch, ein wenig Reibung, damit langsame Bahnen zur Spirale zerfallen.
+- **Acht Zahlen sind das Limit**, das ein Shader von seiner Mod übernehmen darf. Deshalb sind mehrere Signale in eine gepackt und werden auf der GPU entpackt.
+- **Die Linsenwirkung** ist eine analytische Punktmassen-Ablenkung, keine Geodäten-Integration. Der Begleitstern wird an der gelinsten Koordinate gezeichnet, sodass seine Bögen und der Einstein-Ring aus derselben Formel gratis entstehen.
+- **Die Scheibenrotation** ist keplersch, mit zwei überblendenden Texturschichten, damit sie sich auch nach Stunden nicht zu dünnen Ringen aufwickelt.
+- **Ton sind Zahlen, keine Dateien.** Das Brummen und das Motiv sind im Theme deklariert, sodass die App sie synthetisiert und ihr eigenes Lautsprechermenü sie steuert.
+
+## Leistung
+
+`claude plugin validate`: **läuft auf jeder GPU mit 30 fps**. Bei aktivierter Bewegungsreduzierung, auf Mobilgeräten oder auf einer zu langsamen GPU zeigt die App stattdessen das passende Standbild.
+
+## Vergleich mit dem Original
+
+| | claude-desktop-event-horizon | Black Hole Theme |
+|---|---|---|
+| Lichtwege | Raytracing in Schwarzschild-Raumzeit | Analytische Linsenwirkung |
+| Ansichten | Fünf Kameraansichten im Wechsel | Eine komponierte Ansicht, plus Begleiter-Finsternis |
+| Heller Modus | Fotografisches Negativ | Nur dunkel, mit Absicht |
+| Zeiger | Zeitdilatation; Klick füttert einen Strom | Zeitdilatation; Klick sendet eine Welle; **Planeten und Sterne werfen** |
+| Claude bei der Arbeit | Materieströme, Ringblitze | **Scheibentempo, Durchgangshitze, farbige Tool-Klumpen** |
+| Wartet auf dich | Nichts | **Atmender Photonenring** |
+| Modell / Limits | Nichts | **Scheibenfarbe je Modell; Scheibe wird dünner, wenn das 5-Stunden-Limit schwindet** |
+| Subagenten | Nichts | **Kleine Schwarze Löcher im Orbit, die bei Abschluss verschmelzen** |
+| Fehler / Verdichtung | Nichts | **Polare Jets / Scheibe verschluckt und neu gewachsen** |
+| Kalter Cache | Szene rotverschoben | **Kollabiert zum Neutronenstern** |
+| Ton | Nichts | **Weltraumbrummen und Orgelmotiv über das Lautsprechermenü der App** |
+| Statuszeile | Nichts | **Rechner · 5-Stunden-Limit · Kontext · Cache-Countdown** |
+
+Wenn du physikalische Genauigkeit und viele Ansichten willst, nimm das Original. Wenn du etwas Leichteres willst, das auf dich reagiert, nimm dieses.
+
+## Roadmap
+
+- [ ] Animiertes GIF für dieses README
+- [ ] Planeten, die miteinander kollidieren
+- [ ] Kontextlimit pro Modell wählbar
+- [ ] Englische Kommentare im gesamten Shader
+
+## Danksagung
+
+- Konzept und die Idee einer Kontextanzeige um den Schatten: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) (MIT).
+- Visuelle Vorlagen: öffentliche wissenschaftliche Darstellungen dünner Akkretionsscheiben um ein Schwarzschild-Schwarzes-Loch.
+- `hooks/make-colors.js` stammt aus dem Plugin-Authoring-Kit von Claude Code.
+- Alles andere in diesem Repository ist original.
+
+## Lizenz
+
+[MIT](LICENSE)

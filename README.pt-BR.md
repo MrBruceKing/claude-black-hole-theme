@@ -1,0 +1,164 @@
+<div align="center">
+
+# Black Hole Theme
+
+**Um buraco negro vivo atrás do app desktop do Claude. Ele lê o que o Claude está fazendo (trabalhando, esperando por você, qual modelo, quanto sobra do seu limite) e transforma isso em gravidade e luz. Subagentes orbitam ao redor, erros disparam jatos, e você pode jogar planetas e estrelas nele.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
+[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#desempenho)
+[![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+
+[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | **Português** | [Русский](README.ru.md)
+
+**[▶ Experimente no navegador](web/index.html)**: a mesma cena em uma página web, com botões que simulam o Claude trabalhando.
+
+![O buraco negro com seu disco de acreção e dois buracos negros de subagentes orbitando à direita](docs/preview.jpg)
+
+</div>
+
+> Uma versão mais leve e mais divertida do [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). A mesma ideia, um buraco negro diante do qual você trabalha, reconstruída em torno de **interação e feedback** em vez de precisão física. Nenhum botão para aprender: tudo vive no fundo da tela, na linha de status e no menu de alto-falante do próprio app.
+
+## Destaques
+
+### Ele mostra o que o Claude está fazendo
+
+| | |
+|---|---|
+| ⚙️ **Trabalhando ou parado** | O disco gira rápido enquanto o Claude está ocupado e vai à deriva, devagar, quando ele espera por você. |
+| 🔥 **Quanto mais ele pensa, mais quente fica** | A partir de 30 segundos em um turno, o disco interno esquenta; depois de cinco minutos, brilha em branco azulado. |
+| 🎨 **Chamadas de ferramenta em cores** | Cada chamada de ferramenta manda um grumo de matéria em espiral desde a borda, colorido por tipo: shell azul, escrita de arquivos laranja, web verde, leitura cinza, mensagens enviadas vermelho, delegação roxo. O anel de fótons pisca quando ele cai. |
+| ✋ **Ele chama você quando precisa** | Enquanto um pedido de permissão ou uma pergunta espera por você, o anel de fótons "respira", ficando mais claro e mais escuro devagar. De volta à mesa, você percebe num relance. |
+| 🧠 **Medidor de contexto sem número** | O halo cresce conforme o contexto enche. A partir de 85% fica vermelho; a partir de 90% pulsa devagar, um aviso para compactar. |
+| ⛽ **Seu limite de 5 horas é o combustível** | Quanto mais do limite você usa, mais fino e mais escuro o disco. Perto do fim, só restam as faixas mais brilhantes. |
+| 🌈 **Cada modelo tem sua própria luz** | Opus brilha em branco dourado, Sonnet em âmbar, Haiku em azul frio, Fable em rosa violeta. Troque de modelo e o disco muda de cor lentamente. |
+| 🕳️ **Subagentes orbitam como pequenos buracos negros** | Cada subagente em execução (até três) circula o buraco grande com seu próprio anel de fótons e lente gravitacional. Ao terminar, ele entra em espiral em dois segundos, o anel dispara, o halo arde e uma onda gravitacional se espalha. |
+| ⚠️ **Erros disparam jatos** | Um turno que termina em erro lança dois jatos branco-azulados pelos polos. |
+| 🗜️ **A compactação devora o disco** | O disco inteiro é engolido em menos de um segundo e depois volta a crescer devagar. |
+| 📈 **Ele cresce com a sessão** | Até 25% maior com 400 chamadas de ferramenta. Uma nova sessão começa pequena de novo. |
+| ✴️ **Cache frio vira estrela de nêutrons** | Uma hora depois da última resposta do Claude, o cache do prompt expirou: o buraco colapsa em uma estrela de nêutrons com feixes de pulsar varrendo o espaço. Envie uma mensagem e ele volta a ser um buraco negro. |
+
+### Para brincar
+
+| | |
+|---|---|
+| 🪐 **Jogue planetas** | Pressione e segure no fundo vazio: um planeta aparece sob o cursor. Solte com delicadeza e a gravidade de verdade o leva a uma espiral cada vez mais fechada, esticado e avermelhado pelas marés. **Arremesse rápido e ele ganha impulso e escapa.** Até três ao mesmo tempo, cada um deixando um rastro fraco, e os buracos dos subagentes também puxam os planetas. |
+| ⭐ **Jogue uma estrela** | Clique duplo: uma estrela cai, é rasgada em um fluxo brilhante a menos de três raios, se enrola e é engolida em um clarão de ruptura por maré. |
+| ⏳ **Dilatação do tempo** | Passe o mouse sobre o disco e o tempo desacelera ali: ele gira mais devagar e avermelha ao redor do ponteiro. Um clique envia uma onda gravitacional. |
+| 💥 **Easter egg** | Alimente-o com três planetas em seis segundos. |
+
+### Atmosfera
+
+| | |
+|---|---|
+| ☄️ **Cometas** | A cada meio minuto, mais ou menos, um cometa cruza a tela, com a trajetória curvada pelo buraco e a cauda apontando para longe dele. |
+| 🌗 **Eclipse da companheira** | Uma estrela companheira dá uma volta a cada dois minutos. Atrás do buraco, ela se dobra em arcos, e em um anel completo quando alinhada. |
+| 🎵 **Som espacial** | Um zumbido grave com um tilintar ocasional de luz estelar, mais um motivo lento de órgão quando o Claude termina (A E A E) ou pergunta algo (B E). Tudo pelo **menu de alto-falante na barra de título do app**, Low / Mid / High, com o zumbido ativável separadamente. |
+| 📊 **Linha de status** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: seu computador, o limite de 5 horas restante, o tamanho do contexto e um cronômetro do turno que vira a contagem regressiva do cache (aviso aos 5 minutos finais). |
+
+## Demonstração
+
+| Subagentes em órbita | Jato de erro | Compactação | Cache expirado |
+|---|---|---|---|
+| ![Dois pequenos buracos negros orbitando o principal](docs/preview.jpg) | ![Jatos branco-azulados saindo dos polos](docs/error-jet.jpg) | ![O disco engolido, só o anel restante](docs/compact.jpg) | ![Uma estrela de nêutrons com feixes de pulsar](docs/neutron.jpg) |
+
+## Instalação
+
+Requisitos: Claude Code 2.1.287 ou superior (aba Code do app desktop, ou CLI) e uma GPU que rode shaders de tema.
+
+**App desktop**: clique em **+** ao lado da caixa de prompt → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Feche e reabra o app.
+
+**Terminal**:
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+O tema se aplica sozinho no início de cada sessão; `/blackhole` o aplica de novo. Para ter som, clique no alto-falante da barra de título.
+
+## Configurações
+
+Perguntadas na instalação e alteráveis a qualquer momento em `/config`:
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| Context limit | 400,000 | Tamanho de contexto considerado cheio (tamanho do halo, vermelho a partir de 85%) |
+| Comets | on | Um cometa a cada meio minuto, mais ou menos |
+| Companion eclipse | on | A estrela companheira e seus arcos com lente gravitacional |
+| Planet trails | on | Rastros fracos atrás dos planetas em voo |
+| Status line | on | A linha abaixo da caixa de prompt |
+
+## Como funciona
+
+```
+hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
+  fill     context / limit
+  calls    tool calls, mod 1024
+  mode     busy + 2 × waiting for you + 4 × cache expired
+  agents   running subagents, 0 to 3
+  evts     errors + 32 × compactions (each mod 32)
+  mass     tool calls / 400
+  fuel     5-hour limit left
+  look     model + 4 × kind of the last tool + 28 × switched-off effects
+hooks/scenes/black-hole.ts  the GPU shader, three passes
+  pass 1  buffer (17×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
+                              pointer and double-click, 5 bodies (3 planets, a star, a comet:
+                              position, velocity, state), event clocks, subagent presence, model tint
+  pass 2  buffer (240×150)    trails: each body splats its color, everything fades over ~0.7 s
+  pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
+                              → disk back → arcs → photon ring → trails → planets, star, comet
+                              → horizon / neutron star → jets → disk front → subagent holes → tone map
+web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
+```
+
+- **Os corpos voam com gravidade real.** Posições e velocidades ficam no buffer e são integradas a cada quadro: dois subpassos de Euler semi-implícito, uma atração 1/r² suavizada do buraco principal e de cada buraco de subagente, e um pouco de arrasto para que órbitas lentas decaiam em espiral.
+- **Oito números é o limite** que um shader pode receber da sua mod, então vários sinais são empacotados em um só e desempacotados na GPU.
+- **A lente gravitacional** é uma deflexão analítica de massa pontual, não uma integração de geodésicas. A estrela companheira é desenhada na coordenada com lente, então seus arcos e o anel de Einstein saem da mesma fórmula de graça.
+- **A rotação do disco** é kepleriana, com duas camadas de textura em transição suave, para que nunca se enrole em anéis finos, mesmo depois de horas.
+- **Som é número, não arquivo.** O zumbido e o motivo são declarados no tema, então o app os sintetiza e o próprio menu de alto-falante os controla.
+
+## Desempenho
+
+`claude plugin validate`: **roda em qualquer GPU a 30 fps**. Com Reduzir Movimento ativado, no celular ou em uma GPU lenta demais, o app mostra a imagem estática correspondente.
+
+## Comparação com o original
+
+| | claude-desktop-event-horizon | Black Hole Theme |
+|---|---|---|
+| Trajetos da luz | Ray tracing no espaço-tempo de Schwarzschild | Lente analítica |
+| Vistas | Cinco vistas de câmera, em rodízio | Uma vista composta, mais um eclipse da companheira |
+| Modo claro | Negativo fotográfico | Só escuro, por escolha |
+| Ponteiro | Dilatação do tempo; clique alimenta um fluxo | Dilatação do tempo; clique envia uma onda; **jogue planetas e estrelas** |
+| Claude trabalhando | Fluxos de matéria, flashes do anel | **Velocidade do disco, calor do turno, grumos coloridos por ferramenta** |
+| Esperando por você | Nada | **Anel de fótons que respira** |
+| Modelo / limites | Nada | **Cor do disco por modelo; o disco afina conforme o limite de 5 horas acaba** |
+| Subagentes | Nada | **Pequenos buracos negros em órbita, que se fundem ao terminar** |
+| Erros / compactação | Nada | **Jatos polares / disco engolido e recriado** |
+| Cache frio | Cena com desvio para o vermelho | **Colapsa em uma estrela de nêutrons** |
+| Som | Nada | **Zumbido espacial e motivo de órgão pelo menu de alto-falante do app** |
+| Linha de status | Nada | **Máquina · limite de 5h · contexto · contagem regressiva do cache** |
+
+Se você quer precisão física e muitas vistas, use o original. Se quer algo mais leve que reage a você, use este.
+
+## Roteiro
+
+- [ ] GIF animado para este README
+- [ ] Planetas colidindo entre si
+- [ ] Escolher o limite de contexto por modelo
+- [ ] Comentários em inglês em todo o shader
+
+## Créditos
+
+- Conceito e a ideia de um medidor de contexto em volta da sombra: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) (MIT).
+- Referências visuais: renderizações científicas públicas de discos de acreção finos em torno de um buraco negro de Schwarzschild.
+- `hooks/make-colors.js` vem do kit de criação de plugins do Claude Code.
+- Todo o resto neste repositório é original.
+
+## Licença
+
+[MIT](LICENSE)

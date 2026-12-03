@@ -1,0 +1,164 @@
+<div align="center">
+
+# Black Hole Theme
+
+**Claude デスクトップアプリの背後に、生きたブラックホール。Claude が何をしているか（作業中、あなたの返事待ち、使用モデル、利用枠の残り）を読み取り、重力と光に変えます。サブエージェントはその周りを公転し、エラーはジェットを噴き出し、惑星や恒星を投げ込むこともできます。**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
+[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#パフォーマンス)
+[![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+
+[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | **日本語** | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
+
+**[▶ ブラウザで試す](web/index.html)**：同じシーンを Web ページにしたもの。Claude の作業を再現するボタン付き。
+
+![降着円盤を持つブラックホールと、右側を公転する 2 つのサブエージェントのブラックホール](docs/preview.jpg)
+
+</div>
+
+> [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) をより軽く、より遊び心のある形に作り直したものです。発想は同じ、目の前で一緒に働くブラックホールですが、物理的な正確さより**操作とフィードバック**を軸にしています。覚えるボタンはありません。すべて背景、ステータスライン、アプリ自身のスピーカーメニューの中で完結します。
+
+## ハイライト
+
+### Claude の状況が見える
+
+| | |
+|---|---|
+| ⚙️ **作業中か待機中か** | Claude が忙しいあいだは円盤が速く回り、あなたの返事を待つあいだはゆっくり漂います。 |
+| 🔥 **考えるほど熱くなる** | ターン開始から 30 秒で内側の円盤が熱を帯び、5 分後には青白く輝きます。 |
+| 🎨 **ツール呼び出しを色で表示** | ツールを呼ぶたびに、縁から物質の塊が渦を巻いて流れ込みます。色は種類別で、shell は青、ファイル書き込みはオレンジ、Web は緑、読み取りはグレー、外部への送信は赤、委任は紫。落ち込む瞬間にフォトンリングが光ります。 |
+| ✋ **用があるときは呼びかける** | 権限の確認や質問が待っているあいだ、フォトンリングがゆっくり明滅します。席に戻ったとき、ひと目で分かります。 |
+| 🧠 **数字のないコンテキストゲージ** | コンテキストが埋まるほどハローが大きくなります。85% で赤くなり、90% からはゆっくり脈打って、圧縮のタイミングを知らせます。 |
+| ⛽ **5 時間の利用枠が燃料** | 使うほど円盤は薄く暗くなり、残りわずかになると最も明るい筋だけが残ります。 |
+| 🌈 **モデルごとに違う光** | Opus は金白色、Sonnet は琥珀色、Haiku は冷たい青、Fable は紫がかったピンク。モデルを切り替えると、円盤の色がゆっくり変わります。 |
+| 🕳️ **サブエージェントは小さなブラックホールとして公転** | 実行中のサブエージェント（最大 3 つ）は、それぞれ独自のフォトンリングと重力レンズを持って大きなブラックホールを周回します。完了すると 2 秒かけて螺旋を描いて落ち込み、リングが閃き、ハローが燃え上がり、重力波が広がります。 |
+| ⚠️ **エラーはジェットになる** | エラーで終わったターンでは、両極から青白いジェットが 2 本噴き出します。 |
+| 🗜️ **圧縮は円盤を飲み込む** | 円盤全体が 1 秒足らずで飲み込まれ、その後ゆっくり元に戻ります。 |
+| 📈 **セッションとともに成長** | ツール呼び出し 400 回で最大 25% 大きくなります。新しいセッションでは再び小さく始まります。 |
+| ✴️ **キャッシュが冷えると中性子星に** | Claude の最後の回答から 1 時間でプロンプトキャッシュが切れ、ブラックホールは中性子星に崩壊してパルサービームを振り回します。メッセージを送るとブラックホールに戻ります。 |
+
+### 遊べること
+
+| | |
+|---|---|
+| 🪐 **惑星を投げる** | 何もない背景を長押しすると、カーソルの下に惑星が現れます。そっと離すと本物の重力が働き、潮汐で引き伸ばされ赤く染まりながら、きつさを増す螺旋を描いて落ちていきます。**勢いよく弾けばスイングバイで飛び去ります。** 同時に最大 3 つ、それぞれ淡い軌跡を残し、サブエージェントのブラックホールも引力を及ぼします。 |
+| ⭐ **恒星を投げる** | ダブルクリック：恒星が落ち込み、半径 3 つ分の内側で光る流れにちぎられ、巻きついてから潮汐破壊フレアとともに飲み込まれます。 |
+| ⏳ **時間の遅れ** | 円盤の上にカーソルを置くと、そこだけ時間が遅くなります。ポインタの周りは回転がゆっくりになり、赤みを帯びます。クリックすると重力波が広がります。 |
+| 💥 **隠し要素** | 6 秒以内に惑星を 3 つ食べさせてみてください。 |
+
+### 雰囲気
+
+| | |
+|---|---|
+| ☄️ **彗星** | 30 秒に一度ほど彗星が画面を横切り、軌道はブラックホールに曲げられ、尾は反対向きに伸びます。 |
+| 🌗 **伴星の食** | 伴星が 2 分ごとに一周します。ブラックホールの背後では弧状に曲げられ、一直線に並ぶと完全なリングになります。 |
+| 🎵 **宇宙のサウンド** | 低いハムに、ときどき星明かりのチャイム。Claude の完了時（A E A E）や質問時（B E）にはゆったりしたオルガンのモチーフも鳴ります。操作はすべて**アプリのタイトルバーにあるスピーカーメニュー**から、音量は小・中・大、ハムだけを個別にオフにもできます。 |
+| 📊 **ステータスライン** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`：使用中のマシン、5 時間枠の残り、コンテキストサイズ、そしてターンのタイマー（のちにキャッシュのカウントダウンに切り替わり、残り 5 分で通知）。 |
+
+## デモ
+
+| サブエージェントの公転 | エラージェット | 圧縮 | キャッシュ切れ |
+|---|---|---|---|
+| ![主ブラックホールを公転する 2 つの小さなブラックホール](docs/preview.jpg) | ![両極から噴き出す青白いジェット](docs/error-jet.jpg) | ![飲み込まれた円盤とリングだけの姿](docs/compact.jpg) | ![パルサービームを放つ中性子星](docs/neutron.jpg) |
+
+## インストール
+
+必要なもの：Claude Code 2.1.287 以降（デスクトップアプリの Code タブ、または CLI）と、テーマシェーダーを再生できる GPU。
+
+**デスクトップアプリ**：プロンプト欄の横の **+** をクリック → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`。アプリを終了して開き直してください。
+
+**ターミナル**：
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+テーマはセッション開始のたびに自動で適用されます。`/blackhole` で再適用もできます。音を出すには、タイトルバーのスピーカーをクリックしてください。
+
+## 設定
+
+インストール時に尋ねられ、あとから `/config` でいつでも変更できます。
+
+| 設定 | 既定値 | 内容 |
+|---|---|---|
+| Context limit | 400,000 | 満杯とみなすコンテキストサイズ（ハローの大きさ、85% から赤） |
+| Comets | on | 30 秒に一度ほど彗星が通過 |
+| Companion eclipse | on | 伴星とそのレンズ効果の弧 |
+| Planet trails | on | 飛ぶ惑星の後ろに残る淡い軌跡 |
+| Status line | on | プロンプト欄の下の 1 行 |
+
+## 仕組み
+
+```
+hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
+  fill     context / limit
+  calls    tool calls, mod 1024
+  mode     busy + 2 × waiting for you + 4 × cache expired
+  agents   running subagents, 0 to 3
+  evts     errors + 32 × compactions (each mod 32)
+  mass     tool calls / 400
+  fuel     5-hour limit left
+  look     model + 4 × kind of the last tool + 28 × switched-off effects
+hooks/scenes/black-hole.ts  the GPU shader, three passes
+  pass 1  buffer (17×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
+                              pointer and double-click, 5 bodies (3 planets, a star, a comet:
+                              position, velocity, state), event clocks, subagent presence, model tint
+  pass 2  buffer (240×150)    trails: each body splats its color, everything fades over ~0.7 s
+  pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
+                              → disk back → arcs → photon ring → trails → planets, star, comet
+                              → horizon / neutron star → jets → disk front → subagent holes → tone map
+web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
+```
+
+- **天体は本物の重力で飛びます。** 位置と速度はバッファに保持され、毎フレーム積分されます。半陰的オイラー法を 2 サブステップ、主ブラックホールと各サブエージェントのブラックホールからの softening 付き 1/r² の引力、そして遅い軌道が螺旋に崩れるよう少しの抵抗を加えています。
+- **8 つの数値が上限です。** シェーダーが mod から受け取れる数がそれだけなので、複数の信号を 1 つにまとめ、GPU 側で取り出しています。
+- **重力レンズ**は測地線の積分ではなく、点質量の解析的な偏向です。伴星はレンズ後の座標に描かれるので、その弧もアインシュタインリングも同じ式から無料で得られます。
+- **円盤の回転**はケプラー回転で、2 枚のテクスチャ層をクロスフェードさせるため、何時間経っても細いリングに巻き込まれません。
+- **サウンドはファイルではなく数値です。** ハムとモチーフはテーマの中で宣言され、アプリ自身が合成し、アプリのスピーカーメニューで制御されます。
+
+## パフォーマンス
+
+`claude plugin validate`：**どの GPU でも 30 fps で動作します**。視差効果を減らす設定、モバイル、または GPU の性能が足りない場合は、アプリが代わりに対応する静止画を表示します。
+
+## オリジナルとの比較
+
+| | claude-desktop-event-horizon | Black Hole Theme |
+|---|---|---|
+| 光の経路 | シュヴァルツシルト時空でのレイトレーシング | 解析的なレンズ効果 |
+| ビュー | 5 つのカメラビューを巡回 | 構図を決めた 1 つのビューと伴星の食 |
+| ライトモード | 写真のネガ | 意図的にダークのみ |
+| ポインタ | 時間の遅れ、クリックで物質の流れを供給 | 時間の遅れ、クリックで重力波、**惑星と恒星を投げられる** |
+| Claude の作業中 | 物質の流れ、リングの閃光 | **円盤の回転速度、ターンの熱、色付きのツール物質塊** |
+| あなたを待つ間 | なし | **呼吸するフォトンリング** |
+| モデル / 利用枠 | なし | **モデルごとの円盤色、5 時間枠が減ると円盤が薄くなる** |
+| サブエージェント | なし | **公転する小さなブラックホール、完了で合体** |
+| エラー / 圧縮 | なし | **極ジェット / 円盤が飲み込まれ再生** |
+| キャッシュ切れ | シーンが赤方偏移 | **中性子星に崩壊** |
+| サウンド | なし | **アプリのスピーカーメニューで宇宙のハムとオルガンのモチーフ** |
+| ステータスライン | なし | **マシン · 5 時間枠 · コンテキスト · キャッシュのカウントダウン** |
+
+物理的な正確さと多彩なビューが欲しいなら、オリジナルをどうぞ。より軽く、あなたに反応するものが欲しいなら、こちらを。
+
+## ロードマップ
+
+- [ ] この README 用のアニメーション GIF
+- [ ] 惑星同士の衝突
+- [ ] モデルごとのコンテキスト上限の設定
+- [ ] シェーダー全体のコメントを英語に統一
+
+## クレジット
+
+- コンセプトと、影の周りにコンテキストゲージを置くアイデア：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）。
+- ビジュアルの参考：シュヴァルツシルトブラックホールを囲む薄い降着円盤の、公開されている科学的レンダリング。
+- `hooks/make-colors.js` は Claude Code のプラグイン作成キット由来です。
+- このリポジトリのそれ以外はすべてオリジナルです。
+
+## ライセンス
+
+[MIT](LICENSE)

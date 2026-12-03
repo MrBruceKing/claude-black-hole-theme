@@ -1,0 +1,164 @@
+<div align="center">
+
+# Black Hole Theme
+
+**Claude 桌面版背后有一个活着的黑洞。它读取 Claude 正在做什么（工作中、等你回应、用哪个模型、额度还剩多少），再转成引力与光。子代理绕着它公转，报错会喷出喷流，你还可以朝它扔行星和恒星。**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
+[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#性能)
+[![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+
+[English](README.md) | [繁體中文](README.zh-TW.md) | **简体中文** | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
+
+**[▶ 在浏览器中试玩](web/index.html)**：同一个场景做成网页，带按钮可模拟 Claude 工作。
+
+![黑洞与吸积盘，右侧有两个绕行的子代理黑洞](docs/preview.jpg)
+
+</div>
+
+> 这是 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) 的轻量、好玩版。理念相同：一个陪你工作的黑洞，但改以**交互与反馈**为核心，不追求物理精确。无需学习任何按钮：一切都在背景、状态栏和应用自带的喇叭菜单里。
+
+## 亮点
+
+### 让你看见 Claude 在做什么
+
+| | |
+|---|---|
+| ⚙️ **工作中或空闲** | Claude 忙碌时吸积盘高速旋转，等你回应时慢下来缓缓漂移。 |
+| 🔥 **想得越久，烧得越旺** | 一个回合进行 30 秒后内盘开始升温，五分钟后发出蓝白色光。 |
+| 🎨 **工具调用有颜色** | 每次工具调用都会从边缘送进一团物质，按类型着色：shell 蓝、写文件橙、联网绿、读取灰、对外消息红、委派紫。物质落入时光子环会闪一下。 |
+| ✋ **需要你时会叫你** | 权限提示或问题在等你时，光子环会缓慢地忽亮忽暗。回到座位上，一眼就能看出来。 |
+| 🧠 **没有数字的 context 仪表** | context 越满，光晕越大。到 85% 变红，到 90% 缓慢脉动，提醒你该压缩了。 |
+| ⛽ **5 小时额度就是它的燃料** | 额度用得越多，吸积盘越薄越暗。快见底时只剩最亮的几道光痕。 |
+| 🌈 **每个模型有自己的光色** | Opus 是金白色，Sonnet 是琥珀色，Haiku 是冷蓝色，Fable 是紫粉色。切换模型时，吸积盘会慢慢变色。 |
+| 🕳️ **子代理化为小黑洞公转** | 每个运行中的子代理（最多三个）都带着自己的光子环与透镜效果绕着大黑洞转。完成时它会在两秒内螺旋坠入，光子环爆亮、光晕炽燃，并扩散出一道引力波。 |
+| ⚠️ **报错会喷出喷流** | 回合以错误收场时，两极会各射出一道蓝白色喷流。 |
+| 🗜️ **压缩会吞掉吸积盘** | 整个吸积盘在一秒内被吞没，再慢慢长回来。 |
+| 📈 **随会话成长** | 工具调用达 400 次时最多放大 25%。新会话会重新从小开始。 |
+| ✴️ **缓存变冷就成为中子星** | Claude 上次回答一小时后，提示缓存已过期：黑洞坍缩成中子星，并扫出脉冲星光束。发出消息后又变回黑洞。 |
+
+### 可以玩的东西
+
+| | |
+|---|---|
+| 🪐 **扔行星** | 在空白背景上按住不放，光标下会出现一颗行星。轻轻松开，真实的引力会把它拉进越缩越紧的螺旋，并被潮汐拉长、染红。**用力甩出去，它会被弹弓效应甩走。** 最多同时三颗，各自拖着淡淡的轨迹，子代理黑洞也会拉扯它们。 |
+| ⭐ **扔恒星** | 双击：一颗恒星坠入，在三倍半径内被撕成发光的物质流，绕行后被吞没，爆出一次潮汐瓦解耀斑。 |
+| ⏳ **时间膨胀** | 光标停在吸积盘上时，那里的时间会变慢：指针周围转得更慢、颜色偏红。点一下会发出引力波。 |
+| 💥 **彩蛋** | 在六秒内喂它三颗行星。 |
+
+### 氛围
+
+| | |
+|---|---|
+| ☄️ **彗星** | 大约每半分钟有一颗彗星横越画面，路径被黑洞弯折，彗尾背向黑洞。 |
+| 🌗 **伴星食** | 一颗伴星每两分钟绕行一圈。在黑洞后方时被弯成弧线，正好对齐时成为完整的光环。 |
+| 🎵 **太空音效** | 低沉的嗡鸣，偶尔夹杂星光铃声；Claude 完成时（A E A E）或问你问题时（B E）还有缓慢的管风琴乐句。全部由**应用标题栏的喇叭菜单**控制，分低、中、高三档，嗡鸣也可以单独开关。 |
+| 📊 **状态栏** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`：你的电脑、5 小时额度剩余、context 大小，以及回合计时器（之后会变成缓存倒计时，剩 5 分钟时弹出提示）。 |
+
+## 演示
+
+| 子代理公转 | 错误喷流 | 压缩 | 缓存过期 |
+|---|---|---|---|
+| ![两个小黑洞绕着主黑洞公转](docs/preview.jpg) | ![两极射出的蓝白色喷流](docs/error-jet.jpg) | ![吸积盘被吞没，只剩光环](docs/compact.jpg) | ![带有脉冲星光束的中子星](docs/neutron.jpg) |
+
+## 安装
+
+要求：Claude Code 2.1.287 或更高版本（桌面版 Code 标签页或 CLI），以及能播放主题着色器的 GPU。
+
+**桌面版**：点提示框旁的 **+** → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`。退出并重新打开应用。
+
+**终端**：
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+主题会在每个会话开始时自动应用；输入 `/blackhole` 可重新应用。要听音效，请点标题栏的喇叭。
+
+## 设置
+
+安装时会询问，之后可随时在 `/config` 中修改：
+
+| 设置 | 默认 | 作用 |
+|---|---|---|
+| Context limit | 400,000 | 视为已满的 context 大小（影响光晕大小，85% 起变红） |
+| Comets | on | 大约每半分钟一颗彗星 |
+| Companion eclipse | on | 伴星及其透镜弧线 |
+| Planet trails | on | 飞行中行星后方的淡淡轨迹 |
+| Status line | on | 提示框下方的那一行 |
+
+## 工作原理
+
+```
+hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
+  fill     context / limit
+  calls    tool calls, mod 1024
+  mode     busy + 2 × waiting for you + 4 × cache expired
+  agents   running subagents, 0 to 3
+  evts     errors + 32 × compactions (each mod 32)
+  mass     tool calls / 400
+  fuel     5-hour limit left
+  look     model + 4 × kind of the last tool + 28 × switched-off effects
+hooks/scenes/black-hole.ts  the GPU shader, three passes
+  pass 1  buffer (17×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
+                              pointer and double-click, 5 bodies (3 planets, a star, a comet:
+                              position, velocity, state), event clocks, subagent presence, model tint
+  pass 2  buffer (240×150)    trails: each body splats its color, everything fades over ~0.7 s
+  pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
+                              → disk back → arcs → photon ring → trails → planets, star, comet
+                              → horizon / neutron star → jets → disk front → subagent holes → tone map
+web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
+```
+
+- **天体按真实引力飞行。** 位置与速度存在缓冲区里，每一帧积分一次：两个半隐式欧拉子步，主黑洞与每个子代理黑洞各提供一股经软化的 1/r² 引力，再加一点阻力，让慢速轨道衰减成螺旋。
+- **八个数字是上限**，着色器只能从它的 mod 获取这么多，所以多个信号被打包进同一个数字，再在 GPU 上拆开。
+- **透镜效果**采用解析式的点质量偏折，不是测地线积分。伴星画在被透镜扭曲后的坐标上，所以它的弧线与爱因斯坦环都由同一个公式免费得到。
+- **吸积盘旋转**采用开普勒转速，用两层交叉淡入淡出的纹理，即使跑上好几个小时也不会卷成细环。
+- **音效是数字，不是文件。** 嗡鸣与乐句都声明在主题里，由应用自己合成，并交给它的喇叭菜单控制。
+
+## 性能
+
+`claude plugin validate`：**在任何 GPU 上都能以 30 fps 运行**。在“减少动态效果”模式下、移动设备上，或 GPU 太慢时，应用会改为显示对应的静态图片。
+
+## 与原版对比
+
+| | claude-desktop-event-horizon | Black Hole Theme |
+|---|---|---|
+| 光线路径 | 在史瓦西时空中做光线追踪 | 解析式透镜 |
+| 视角 | 五种镜头视角轮播 | 一个编排好的视角，外加伴星食 |
+| 浅色模式 | 照片底片 | 刻意只做深色 |
+| 光标 | 时间膨胀；点击喂出一道物质流 | 时间膨胀；点击发出引力波；**可扔行星与恒星** |
+| Claude 工作时 | 物质流、光环闪光 | **吸积盘转速、回合热度、彩色工具物质团** |
+| 等你回应时 | 无 | **会呼吸的光子环** |
+| 模型 / 额度 | 无 | **每个模型有各自的盘色；5 小时额度耗尽时吸积盘变薄** |
+| 子代理 | 无 | **公转的小黑洞，完成时并入** |
+| 错误 / 压缩 | 无 | **两极喷流 / 吸积盘被吞没后重生** |
+| 缓存变冷 | 场景红移 | **坍缩成中子星** |
+| 音效 | 无 | **通过应用喇叭菜单播放太空嗡鸣与管风琴乐句** |
+| 状态栏 | 无 | **电脑 · 5 小时额度 · context · 缓存倒计时** |
+
+想要物理精确和多种视角，请用原版；想要更轻盈、会回应你的版本，就用这个。
+
+## 路线图
+
+- [ ] 为此 README 制作动态 GIF
+- [ ] 行星之间互相碰撞
+- [ ] 按模型分别设置 context 上限
+- [ ] 着色器全面改用英文注释
+
+## 致谢
+
+- 概念，以及在黑洞阴影周围显示 context 仪表的点子：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）。
+- 视觉参考：公开的科学图像，描绘史瓦西黑洞周围的薄吸积盘。
+- `hooks/make-colors.js` 来自 Claude Code 的插件开发工具包。
+- 本仓库其余内容均为原创。
+
+## 许可证
+
+[MIT](LICENSE)
