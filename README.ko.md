@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -32,7 +32,7 @@
 | ✋ **필요하면 부릅니다** | 권한 확인이나 질문이 당신을 기다리는 동안 광자 고리가 천천히 밝아졌다 어두워지기를 반복합니다. 자리로 돌아오면 한눈에 알 수 있습니다. |
 | 🧠 **숫자 없는 컨텍스트 게이지** | 컨텍스트가 차오를수록 후광이 커집니다. 85%부터 붉어지고, 90%부터는 천천히 맥동하며 압축을 권합니다. |
 | ⛽ **5시간 한도가 곧 연료입니다** | 한도를 많이 쓸수록 원반이 얇고 어두워집니다. 거의 바닥나면 가장 밝은 줄기만 남습니다. |
-| 🌈 **모델마다 고유한 빛** | Opus는 금백색, Sonnet은 호박색, Haiku는 차가운 파랑, Fable은 보라빛 분홍으로 탑니다. 모델을 바꾸면 원반 색이 천천히 바뀝니다. |
+| 🌈 **모델마다 고유한 빛** | Opus는 금백색, Sonnet은 비취색, Haiku는 차가운 파랑, Fable은 보라빛 분홍으로 탑니다. 모델을 바꾸면 원반 색이 천천히 바뀝니다. |
 | 🕳️ **서브에이전트는 작은 블랙홀로 공전합니다** | 실행 중인 서브에이전트(최대 세 개)가 각자의 광자 고리와 렌즈 효과를 지닌 채 큰 블랙홀을 돕니다. 작업이 끝나면 2초에 걸쳐 나선을 그리며 합쳐지고, 고리가 번쩍이고, 후광이 타오르며 중력파가 퍼져 나갑니다. |
 | ⚠️ **오류는 제트를 뿜습니다** | 오류로 끝난 턴은 양극에서 청백색 제트 두 줄기를 쏘아 냅니다. |
 | 🗜️ **압축은 원반을 삼킵니다** | 원반 전체가 1초도 안 되어 삼켜지고, 이후 천천히 다시 자랍니다. |
@@ -85,7 +85,7 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 <summary>더 많은 상태: 대기, 뜨거운 원반, 모델 색, 컨텍스트, 연료, 성장, 중성자별, 혜성</summary>
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="대기" width="100%"><br><b>대기</b><br><sub>Claude가 기다리는 중: 원반이 천천히 돔</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>30초를 넘긴 턴; 5분 뒤 청백색</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="모델마다 다른 빛" width="100%"><br><b>모델마다 다른 빛</b><br><sub>Opus 금백색, Sonnet 호박색, Haiku 차가운 파랑, Fable 보라분홍</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="대기" width="100%"><br><b>대기</b><br><sub>Claude가 기다리는 중: 원반이 천천히 돔</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>30초를 넘긴 턴; 5분 뒤 청백색</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="모델마다 다른 빛" width="100%"><br><b>모델마다 다른 빛</b><br><sub>Opus 금백색, Sonnet 비취색, Haiku 차가운 파랑, Fable 보라분홍</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>한도의 85%부터 빨강, 90%부터 맥동</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>도구 호출이 질량을 더함: 400회에 +25%</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="중성자별" width="100%"><br><b>중성자별</b><br><sub>마지막 답변 후 1시간(캐시 만료)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="혜성" width="100%"><br><b>혜성</b><br><sub>30초쯤마다 블랙홀에 휘어지며 지나감</sub></td><td width="33%" valign="top"></td></tr>
 </table>

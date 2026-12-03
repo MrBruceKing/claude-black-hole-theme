@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#leistung)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -32,7 +32,7 @@
 | ✋ **Es ruft dich, wenn es dich braucht** | Solange eine Berechtigungsabfrage oder eine Frage auf dich wartet, wird der Photonenring langsam heller und dunkler. Zurück am Schreibtisch siehst du es auf einen Blick. |
 | 🧠 **Kontextanzeige ohne Zahl** | Der Halo wächst mit dem Kontext. Ab 85 % wird er rot, ab 90 % pulsiert er langsam: ein Hinweis zum Verdichten. |
 | ⛽ **Dein 5-Stunden-Limit ist sein Treibstoff** | Je mehr vom Limit du verbrauchst, desto dünner und dunkler die Scheibe. Fast leer bleiben nur die hellsten Streifen. |
-| 🌈 **Jedes Modell hat sein eigenes Licht** | Opus glüht goldweiß, Sonnet bernsteinfarben, Haiku kaltblau, Fable violettrosa. Wechselst du das Modell, ändert die Scheibe langsam ihre Farbe. |
+| 🌈 **Jedes Modell hat sein eigenes Licht** | Opus glüht goldweiß, Sonnet jadegrün, Haiku kaltblau, Fable violettrosa. Wechselst du das Modell, ändert die Scheibe langsam ihre Farbe. |
 | 🕳️ **Subagenten kreisen als kleine Schwarze Löcher** | Jeder laufende Subagent (bis zu drei) umkreist das große Loch mit eigenem Photonenring und eigener Linsenwirkung. Ist er fertig, stürzt er in zwei Sekunden spiralförmig hinein, der Ring flammt auf, der Halo lodert und eine Gravitationswelle rollt hinaus. |
 | ⚠️ **Fehler feuern Jets** | Ein Durchgang, der mit einem Fehler endet, schießt zwei blauweiße Jets aus den Polen. |
 | 🗜️ **Verdichtung frisst die Scheibe** | Die ganze Scheibe wird in unter einer Sekunde verschluckt und wächst dann langsam nach. |
@@ -85,7 +85,7 @@ Aufnahmen aus der [Web-Demo](https://mrbruceking.github.io/claude-black-hole-the
 <summary>Weitere Zustände: Leerlauf, heiße Scheibe, Modellfarben, Kontext, Treibstoff, Wachstum, Neutronenstern, Komet</summary>
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Leerlauf" width="100%"><br><b>Leerlauf</b><br><sub>Claude wartet auf dich: die Scheibe treibt langsam</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Langer Turn, heiße Scheibe" width="100%"><br><b>Langer Turn, heiße Scheibe</b><br><sub>Ein Turn über 30 s; nach 5 min blauweiß</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Jedes Modell hat sein eigenes Licht" width="100%"><br><b>Jedes Modell hat sein eigenes Licht</b><br><sub>Opus goldweiß, Sonnet bernsteinfarben, Haiku kaltblau, Fable violettrosa</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Leerlauf" width="100%"><br><b>Leerlauf</b><br><sub>Claude wartet auf dich: die Scheibe treibt langsam</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Langer Turn, heiße Scheibe" width="100%"><br><b>Langer Turn, heiße Scheibe</b><br><sub>Ein Turn über 30 s; nach 5 min blauweiß</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Jedes Modell hat sein eigenes Licht" width="100%"><br><b>Jedes Modell hat sein eigenes Licht</b><br><sub>Opus goldweiß, Sonnet jadegrün, Haiku kaltblau, Fable violettrosa</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Kontext fast voll" width="100%"><br><b>Kontext fast voll</b><br><sub>Rot ab 85 % des Limits, pulsierend ab 90 %</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Wenig Treibstoff" width="100%"><br><b>Wenig Treibstoff</b><br><sub>Wenig vom 5-Stunden-Limit übrig: dünne, matte Scheibe</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Wachstum" width="100%"><br><b>Wachstum</b><br><sub>Tool-Aufrufe bringen Masse: +25 % bei 400</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutronenstern" width="100%"><br><b>Neutronenstern</b><br><sub>Eine Stunde nach der letzten Antwort (Cache abgelaufen)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Komet" width="100%"><br><b>Komet</b><br><sub>Etwa alle halbe Minute, vom Loch abgelenkt</sub></td><td width="33%" valign="top"></td></tr>
 </table>

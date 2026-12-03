@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#性能)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -32,7 +32,7 @@
 | ✋ **需要你时会叫你** | 权限提示或问题在等你时，光子环会缓慢地忽亮忽暗。回到座位上，一眼就能看出来。 |
 | 🧠 **没有数字的 context 仪表** | context 越满，光晕越大。到 85% 变红，到 90% 缓慢脉动，提醒你该压缩了。 |
 | ⛽ **5 小时额度就是它的燃料** | 额度用得越多，吸积盘越薄越暗。快见底时只剩最亮的几道光痕。 |
-| 🌈 **每个模型有自己的光色** | Opus 是金白色，Sonnet 是琥珀色，Haiku 是冷蓝色，Fable 是紫粉色。切换模型时，吸积盘会慢慢变色。 |
+| 🌈 **每个模型有自己的光色** | Opus 是金白色，Sonnet 是翠绿色，Haiku 是冷蓝色，Fable 是紫粉色。切换模型时，吸积盘会慢慢变色。 |
 | 🕳️ **子代理化为小黑洞公转** | 每个运行中的子代理（最多三个）都带着自己的光子环与透镜效果绕着大黑洞转。完成时它会在两秒内螺旋坠入，光子环爆亮、光晕炽燃，并扩散出一道引力波。 |
 | ⚠️ **报错会喷出喷流** | 回合以错误收场时，两极会各射出一道蓝白色喷流。 |
 | 🗜️ **压缩会吞掉吸积盘** | 整个吸积盘在一秒内被吞没，再慢慢长回来。 |
@@ -85,7 +85,7 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 <summary>更多状态：空闲、盘变热、模型配色、上下文、燃料、长大、中子星、彗星</summary>
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="空闲" width="100%"><br><b>空闲</b><br><sub>Claude 在等你：盘慢慢转</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盘变热" width="100%"><br><b>回合太久，盘变热</b><br><sub>一个回合超过 30 秒；5 分钟后偏蓝白</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="每个模型有自己的光" width="100%"><br><b>每个模型有自己的光</b><br><sub>Opus 金白、Sonnet 琥珀、Haiku 冷蓝、Fable 紫粉</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="空闲" width="100%"><br><b>空闲</b><br><sub>Claude 在等你：盘慢慢转</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盘变热" width="100%"><br><b>回合太久，盘变热</b><br><sub>一个回合超过 30 秒；5 分钟后偏蓝白</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="每个模型有自己的光" width="100%"><br><b>每个模型有自己的光</b><br><sub>Opus 金白、Sonnet 翠绿、Haiku 冷蓝、Fable 紫粉</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="上下文快满" width="100%"><br><b>上下文快满</b><br><sub>超过上限 85% 转红，90% 起脉动</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料见底" width="100%"><br><b>燃料见底</b><br><sub>5 小时额度剩不多：盘变稀薄暗淡</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="长大" width="100%"><br><b>长大</b><br><sub>工具次数累积质量：400 次时大 25%</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最后一次回复后一小时（缓存过期）</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>约每半分钟一颗，被黑洞弯折</sub></td><td width="33%" valign="top"></td></tr>
 </table>

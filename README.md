@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -32,7 +32,7 @@
 | ✋ **It calls you when it needs you** | While a permission prompt or a question waits for you, the photon ring slowly pulses brighter and dimmer. Back at your desk, you see it at a glance. |
 | 🧠 **Context gauge without a number** | The halo grows as the context fills. Past 85% it turns red; at 90% it starts to pulse slowly, a nudge to compact. |
 | ⛽ **Your 5-hour limit is its fuel** | The more of the limit you use, the thinner and dimmer the disk. Near empty, only the brightest streaks remain. |
-| 🌈 **Each model has its own light** | Opus burns gold-white, Sonnet amber, Haiku cold blue, Fable violet-pink. Switch models and the disk slowly changes color. |
+| 🌈 **Each model has its own light** | Opus burns gold-white, Sonnet jade green, Haiku cold blue, Fable violet-pink. Switch models and the disk slowly changes color. |
 | 🕳️ **Subagents orbit as small black holes** | Each running subagent (up to three) circles the big hole with its own photon ring and lensing. When it finishes it spirals in over two seconds, the ring flares, the halo blazes and a gravitational wave rolls out. |
 | ⚠️ **Errors fire jets** | A turn that ends in an error shoots two blue-white jets out of the poles. |
 | 🗜️ **Compaction eats the disk** | The whole disk is swallowed in under a second, then slowly grows back. |
@@ -85,7 +85,7 @@ Captured from the [web demo](https://mrbruceking.github.io/claude-black-hole-the
 <summary>More states: idle, hot disk, model colors, context, fuel, growth, neutron star, comet</summary>
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Idle" width="100%"><br><b>Idle</b><br><sub>Claude is waiting for you: the disk drifts slowly</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Long turn, hot disk" width="100%"><br><b>Long turn, hot disk</b><br><sub>A turn running past 30 s; blue-white after 5 min</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Each model has its own light" width="100%"><br><b>Each model has its own light</b><br><sub>Opus gold-white, Sonnet amber, Haiku cold blue, Fable violet-pink</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Idle" width="100%"><br><b>Idle</b><br><sub>Claude is waiting for you: the disk drifts slowly</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Long turn, hot disk" width="100%"><br><b>Long turn, hot disk</b><br><sub>A turn running past 30 s; blue-white after 5 min</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Each model has its own light" width="100%"><br><b>Each model has its own light</b><br><sub>Opus gold-white, Sonnet jade green, Haiku cold blue, Fable violet-pink</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Context nearly full" width="100%"><br><b>Context nearly full</b><br><sub>Context past 85% of the limit: red, pulsing from 90%</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Low fuel" width="100%"><br><b>Low fuel</b><br><sub>Little of the 5-hour limit left: thin, dim disk</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Growth" width="100%"><br><b>Growth</b><br><sub>Tool calls add mass: up to +25% at 400 calls</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutron star" width="100%"><br><b>Neutron star</b><br><sub>An hour after the last answer (cache expired)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Comet" width="100%"><br><b>Comet</b><br><sub>Every half minute or so, bent by the hole</sub></td><td width="33%" valign="top"></td></tr>
 </table>

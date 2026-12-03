@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#パフォーマンス)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -32,7 +32,7 @@
 | ✋ **用があるときは呼びかける** | 権限の確認や質問が待っているあいだ、フォトンリングがゆっくり明滅します。席に戻ったとき、ひと目で分かります。 |
 | 🧠 **数字のないコンテキストゲージ** | コンテキストが埋まるほどハローが大きくなります。85% で赤くなり、90% からはゆっくり脈打って、圧縮のタイミングを知らせます。 |
 | ⛽ **5 時間の利用枠が燃料** | 使うほど円盤は薄く暗くなり、残りわずかになると最も明るい筋だけが残ります。 |
-| 🌈 **モデルごとに違う光** | Opus は金白色、Sonnet は琥珀色、Haiku は冷たい青、Fable は紫がかったピンク。モデルを切り替えると、円盤の色がゆっくり変わります。 |
+| 🌈 **モデルごとに違う光** | Opus は金白色、Sonnet は翡翠色色、Haiku は冷たい青、Fable は紫がかったピンク。モデルを切り替えると、円盤の色がゆっくり変わります。 |
 | 🕳️ **サブエージェントは小さなブラックホールとして公転** | 実行中のサブエージェント（最大 3 つ）は、それぞれ独自のフォトンリングと重力レンズを持って大きなブラックホールを周回します。完了すると 2 秒かけて螺旋を描いて落ち込み、リングが閃き、ハローが燃え上がり、重力波が広がります。 |
 | ⚠️ **エラーはジェットになる** | エラーで終わったターンでは、両極から青白いジェットが 2 本噴き出します。 |
 | 🗜️ **圧縮は円盤を飲み込む** | 円盤全体が 1 秒足らずで飲み込まれ、その後ゆっくり元に戻ります。 |
@@ -85,7 +85,7 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 <summary>その他の状態：待機、熱いディスク、モデルの色、コンテキスト、燃料、成長、中性子星、彗星</summary>
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="待機中" width="100%"><br><b>待機中</b><br><sub>Claude があなたを待っている：ディスクはゆっくり</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="長いターン、熱いディスク" width="100%"><br><b>長いターン、熱いディスク</b><br><sub>30 秒を超えるターン；5 分で青白く</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="モデルごとの光" width="100%"><br><b>モデルごとの光</b><br><sub>Opus は金白、Sonnet は琥珀、Haiku は冷たい青、Fable は紫ピンク</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="待機中" width="100%"><br><b>待機中</b><br><sub>Claude があなたを待っている：ディスクはゆっくり</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="長いターン、熱いディスク" width="100%"><br><b>長いターン、熱いディスク</b><br><sub>30 秒を超えるターン；5 分で青白く</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="モデルごとの光" width="100%"><br><b>モデルごとの光</b><br><sub>Opus は金白、Sonnet は翡翠色、Haiku は冷たい青、Fable は紫ピンク</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="コンテキスト残りわずか" width="100%"><br><b>コンテキスト残りわずか</b><br><sub>上限の 85% で赤、90% から脈動</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料切れ間近" width="100%"><br><b>燃料切れ間近</b><br><sub>5 時間枠の残りが少ない：ディスクが薄暗く</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="成長" width="100%"><br><b>成長</b><br><sub>ツール呼び出しで質量増加：400 回で +25%</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中性子星" width="100%"><br><b>中性子星</b><br><sub>最後の回答から 1 時間（キャッシュ期限切れ）</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>30 秒ほどごとに、穴に曲げられて通過</sub></td><td width="33%" valign="top"></td></tr>
 </table>

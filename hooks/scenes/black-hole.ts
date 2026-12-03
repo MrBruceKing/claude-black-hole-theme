@@ -9,7 +9,7 @@
 //   evts ＝出錯次數 % 32 ＋ 32 ×（壓縮次數 % 32）：出錯兩極噴藍白噴流；壓縮時盤被吞掉再長回來
 //   mass 這場累積的工具次數：黑洞慢慢長大，最多大 25%
 //   fuel 5 小時額度剩多少：用越多盤越稀薄暗淡
-//   look ＝模型（0 Opus 金白、1 Sonnet 琥珀、2 Haiku 冷藍、3 Fable 紫粉）＋ 4 × 最近一次工具種類 ＋ 28 × 關掉的效果
+//   look ＝模型（0 Opus 金白、1 Sonnet 翠綠、2 Haiku 冷藍、3 Fable 紫粉）＋ 4 × 最近一次工具種類 ＋ 28 × 關掉的效果
 // 互動（全在 GPU 上，不經過外掛重畫）：
 //   游標是一顆小質量，彎折附近星光；停在盤上時那一區時間變慢（轉慢、偏紅）；按一下放一道重力波
 //   按住生出行星，放手交給真的重力：慢放螺旋被吃、甩快被彈出去，最多 3 顆，飛行時拖淡淡軌跡；也會被小黑洞拉
@@ -188,8 +188,8 @@ const clock: Buffer = buffer({ size: [17, 1], float: 32, filter: 'nearest' }, (p
   }
   if (ci > 15.5) {
     const model = mod(look, 4)
-    const tc = model < 0.5 ? vec3(1, 1, 1) : model < 1.5 ? vec3(1.25, 0.72, 0.32) : model < 2.5 ? vec3(0.32, 0.68, 1.55) : vec3(1.15, 0.5, 1.2)
-    const amt = step(0.5, model) * 0.82
+    const tc = model < 0.5 ? vec3(1, 1, 1) : model < 1.5 ? vec3(0.45, 1.25, 0.95) : model < 2.5 ? vec3(0.32, 0.68, 1.55) : vec3(1.15, 0.5, 1.2)
+    const amt = step(0.5, model) * (model > 0.5 && model < 1.5 ? 0.85 : 0.82)
     const c16 = clock.at(vec2(16, 0))
     const k = mix(min(1, dt * 0.5), 1, step(c16.x + c16.y + c16.z, 0.001))
     return vec4(mix(vec3(c16.x, c16.y, c16.z), tc, k), mix(c16.w, amt, k))

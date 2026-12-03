@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -32,7 +32,7 @@
 | ✋ **Il vous appelle quand il a besoin de vous** | Tant qu'une demande d'autorisation ou une question attend votre réponse, l'anneau de photons respire, tour à tour plus clair et plus sombre. De retour à votre bureau, vous le voyez d'un coup d'œil. |
 | 🧠 **Jauge de contexte sans chiffre** | Le halo grandit à mesure que le contexte se remplit. À partir de 85 %, il vire au rouge ; à partir de 90 %, il pulse lentement, une invitation à compacter. |
 | ⛽ **Votre limite de 5 heures est son carburant** | Plus vous consommez de limite, plus le disque s'amincit et pâlit. Presque à sec, il ne reste que les traînées les plus brillantes. |
-| 🌈 **Chaque modèle a sa lumière** | Opus brûle en blanc doré, Sonnet en ambre, Haiku en bleu froid, Fable en rose violacé. Changez de modèle et le disque change lentement de couleur. |
+| 🌈 **Chaque modèle a sa lumière** | Opus brûle en blanc doré, Sonnet en vert jade, Haiku en bleu froid, Fable en rose violacé. Changez de modèle et le disque change lentement de couleur. |
 | 🕳️ **Les sous-agents orbitent en petits trous noirs** | Chaque sous-agent en cours (jusqu'à trois) tourne autour du grand trou avec son propre anneau de photons et sa lentille. À la fin, il y tombe en spirale en deux secondes, l'anneau flambe, le halo s'embrase et une onde gravitationnelle se propage. |
 | ⚠️ **Les erreurs projettent des jets** | Un tour qui se termine en erreur lance deux jets blanc bleuté depuis les pôles. |
 | 🗜️ **La compaction dévore le disque** | Le disque entier est avalé en moins d'une seconde, puis repousse lentement. |
@@ -85,7 +85,7 @@ Captures de la [démo web](https://mrbruceking.github.io/claude-black-hole-theme
 <summary>Autres états : repos, disque chaud, couleurs des modèles, contexte, carburant, croissance, étoile à neutrons, comète</summary>
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Au repos" width="100%"><br><b>Au repos</b><br><sub>Claude vous attend : le disque tourne lentement</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Tour long, disque chaud" width="100%"><br><b>Tour long, disque chaud</b><br><sub>Un tour de plus de 30 s ; blanc bleuté après 5 min</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Chaque modèle a sa propre lumière" width="100%"><br><b>Chaque modèle a sa propre lumière</b><br><sub>Opus blanc doré, Sonnet ambre, Haiku bleu froid, Fable rose violet</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Au repos" width="100%"><br><b>Au repos</b><br><sub>Claude vous attend : le disque tourne lentement</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Tour long, disque chaud" width="100%"><br><b>Tour long, disque chaud</b><br><sub>Un tour de plus de 30 s ; blanc bleuté après 5 min</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Chaque modèle a sa propre lumière" width="100%"><br><b>Chaque modèle a sa propre lumière</b><br><sub>Opus blanc doré, Sonnet vert jade, Haiku bleu froid, Fable rose violet</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexte presque plein" width="100%"><br><b>Contexte presque plein</b><br><sub>Rouge dès 85 % de la limite, pulse dès 90 %</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Carburant bas" width="100%"><br><b>Carburant bas</b><br><sub>Peu de la limite de 5 h restante : disque fin et terne</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Croissance" width="100%"><br><b>Croissance</b><br><sub>Les appels ajoutent de la masse : +25 % à 400</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Étoile à neutrons" width="100%"><br><b>Étoile à neutrons</b><br><sub>Une heure après la dernière réponse (cache expiré)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Comète" width="100%"><br><b>Comète</b><br><sub>Toutes les trente secondes environ, déviée par le trou</sub></td><td width="33%" valign="top"></td></tr>
 </table>

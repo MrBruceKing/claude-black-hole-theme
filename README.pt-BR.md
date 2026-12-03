@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#desempenho)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -32,7 +32,7 @@
 | ✋ **Ele chama você quando precisa** | Enquanto um pedido de permissão ou uma pergunta espera por você, o anel de fótons "respira", ficando mais claro e mais escuro devagar. De volta à mesa, você percebe num relance. |
 | 🧠 **Medidor de contexto sem número** | O halo cresce conforme o contexto enche. A partir de 85% fica vermelho; a partir de 90% pulsa devagar, um aviso para compactar. |
 | ⛽ **Seu limite de 5 horas é o combustível** | Quanto mais do limite você usa, mais fino e mais escuro o disco. Perto do fim, só restam as faixas mais brilhantes. |
-| 🌈 **Cada modelo tem sua própria luz** | Opus brilha em branco dourado, Sonnet em âmbar, Haiku em azul frio, Fable em rosa violeta. Troque de modelo e o disco muda de cor lentamente. |
+| 🌈 **Cada modelo tem sua própria luz** | Opus brilha em branco dourado, Sonnet em verde jade, Haiku em azul frio, Fable em rosa violeta. Troque de modelo e o disco muda de cor lentamente. |
 | 🕳️ **Subagentes orbitam como pequenos buracos negros** | Cada subagente em execução (até três) circula o buraco grande com seu próprio anel de fótons e lente gravitacional. Ao terminar, ele entra em espiral em dois segundos, o anel dispara, o halo arde e uma onda gravitacional se espalha. |
 | ⚠️ **Erros disparam jatos** | Um turno que termina em erro lança dois jatos branco-azulados pelos polos. |
 | 🗜️ **A compactação devora o disco** | O disco inteiro é engolido em menos de um segundo e depois volta a crescer devagar. |
@@ -85,7 +85,7 @@ Capturas da [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web
 <summary>Mais estados: ocioso, disco quente, cores dos modelos, contexto, combustível, crescimento, estrela de nêutrons, cometa</summary>
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ocioso" width="100%"><br><b>Ocioso</b><br><sub>O Claude está esperando você: o disco gira devagar</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Turno longo, disco quente" width="100%"><br><b>Turno longo, disco quente</b><br><sub>Um turno com mais de 30 s; branco-azulado após 5 min</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Cada modelo tem sua própria luz" width="100%"><br><b>Cada modelo tem sua própria luz</b><br><sub>Opus branco dourado, Sonnet âmbar, Haiku azul frio, Fable rosa violeta</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ocioso" width="100%"><br><b>Ocioso</b><br><sub>O Claude está esperando você: o disco gira devagar</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Turno longo, disco quente" width="100%"><br><b>Turno longo, disco quente</b><br><sub>Um turno com mais de 30 s; branco-azulado após 5 min</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Cada modelo tem sua própria luz" width="100%"><br><b>Cada modelo tem sua própria luz</b><br><sub>Opus branco dourado, Sonnet verde jade, Haiku azul frio, Fable rosa violeta</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexto quase cheio" width="100%"><br><b>Contexto quase cheio</b><br><sub>Vermelho a partir de 85% do limite, pulsa a partir de 90%</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Pouco combustível" width="100%"><br><b>Pouco combustível</b><br><sub>Resta pouco do limite de 5 h: disco fino e fraco</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Crescimento" width="100%"><br><b>Crescimento</b><br><sub>Chamadas somam massa: +25% em 400</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Estrela de nêutrons" width="100%"><br><b>Estrela de nêutrons</b><br><sub>Uma hora após a última resposta (cache expirado)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Cometa" width="100%"><br><b>Cometa</b><br><sub>A cada meio minuto mais ou menos, curvado pelo buraco</sub></td><td width="33%" valign="top"></td></tr>
 </table>

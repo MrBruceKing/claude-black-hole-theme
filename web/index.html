@@ -224,7 +224,7 @@ const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl
 const UL = {}; const U = n => UL[n] ?? (UL[n] = gl.getUniformLocation(prog, n))
 
 // ---- state (mirrors the mod's GPU buffer) ----
-const TINTS = [[1, 1, 1, 0], [1.25, 0.72, 0.32, 0.82], [0.32, 0.68, 1.55, 0.82], [1.15, 0.5, 1.2, 0.82]]
+const TINTS = [[1, 1, 1, 0], [0.45, 1.25, 0.95, 0.85], [0.32, 0.68, 1.55, 0.82], [1.15, 0.5, 1.2, 0.82]]
 const S = { ph: 0, omega: 0.3, cm: 0, cold: 0, busy: 0, wait: 0, fill: 0.3, fuel: 0.8, mass: 0, turn: 0, agents: 0, pres: [0, 0, 0], tint: [1, 1, 1, 0], model: 0,
   blobAt: -99, blobFrom: 0, blobKind: 0, jet: -99, compact: -99, merge: -99, tde: -99, nextComet: 4 }
 // bodies 0-2 planets, 3 star, 4 comet. st: 0 none, 1 held, 2 flying, 3 eaten, 4 being torn (star)

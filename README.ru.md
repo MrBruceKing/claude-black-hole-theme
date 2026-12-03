@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#производительность)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -32,7 +32,7 @@
 | ✋ **Она зовёт вас, когда нужна** | Пока запрос разрешения или вопрос ждёт вашего ответа, фотонное кольцо медленно «дышит», становясь то ярче, то тусклее. Вернувшись к столу, вы увидите это с первого взгляда. |
 | 🧠 **Индикатор контекста без цифр** | Ореол растёт по мере заполнения контекста. С 85% он краснеет, с 90% медленно пульсирует: пора сжать контекст. |
 | ⛽ **Ваш 5-часовой лимит служит ей топливом** | Чем больше лимита вы тратите, тем тоньше и тусклее диск. Почти на нуле остаются только самые яркие штрихи. |
-| 🌈 **У каждой модели свой свет** | Opus горит золотисто-белым, Sonnet янтарным, Haiku холодно-синим, Fable фиолетово-розовым. Смените модель, и диск плавно изменит цвет. |
+| 🌈 **У каждой модели свой свет** | Opus горит золотисто-белым, Sonnet нефритово-зелёным, Haiku холодно-синим, Fable фиолетово-розовым. Смените модель, и диск плавно изменит цвет. |
 | 🕳️ **Субагенты вращаются как маленькие чёрные дыры** | Каждый работающий субагент (до трёх) обращается вокруг большой дыры со своим фотонным кольцом и линзированием. Закончив, он за две секунды по спирали падает внутрь: кольцо вспыхивает, ореол пылает, и расходится гравитационная волна. |
 | ⚠️ **Ошибки выпускают джеты** | Ход, закончившийся ошибкой, выстреливает из полюсов два сине-белых джета. |
 | 🗜️ **Сжатие контекста съедает диск** | Весь диск поглощается меньше чем за секунду, затем медленно отрастает заново. |
@@ -85,7 +85,7 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 <summary>Другие состояния: ожидание, горячий диск, цвета моделей, контекст, топливо, рост, нейтронная звезда, комета</summary>
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ожидание" width="100%"><br><b>Ожидание</b><br><sub>Claude ждёт вас: диск медленно дрейфует</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Долгий ход, горячий диск" width="100%"><br><b>Долгий ход, горячий диск</b><br><sub>Ход дольше 30 с; через 5 мин бело-голубой</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="У каждой модели свой свет" width="100%"><br><b>У каждой модели свой свет</b><br><sub>Opus золотисто-белый, Sonnet янтарный, Haiku холодный синий, Fable фиолетово-розовый</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ожидание" width="100%"><br><b>Ожидание</b><br><sub>Claude ждёт вас: диск медленно дрейфует</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Долгий ход, горячий диск" width="100%"><br><b>Долгий ход, горячий диск</b><br><sub>Ход дольше 30 с; через 5 мин бело-голубой</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="У каждой модели свой свет" width="100%"><br><b>У каждой модели свой свет</b><br><sub>Opus золотисто-белый, Sonnet нефритово-зелёный, Haiku холодный синий, Fable фиолетово-розовый</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Контекст почти полон" width="100%"><br><b>Контекст почти полон</b><br><sub>Красный с 85% лимита, пульсирует с 90%</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Мало топлива" width="100%"><br><b>Мало топлива</b><br><sub>От 5-часового лимита осталось мало: диск тонкий и тусклый</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Рост" width="100%"><br><b>Рост</b><br><sub>Вызовы добавляют массу: +25% к 400</sub></td></tr>
 <tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Нейтронная звезда" width="100%"><br><b>Нейтронная звезда</b><br><sub>Через час после последнего ответа (кэш истёк)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Комета" width="100%"><br><b>Комета</b><br><sub>Примерно раз в полминуты, искривлённая дырой</sub></td><td width="33%" valign="top"></td></tr>
 </table>
