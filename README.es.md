@@ -61,7 +61,7 @@
 
 | Subagentes en órbita | Chorro de error | Compactación | Caché caducada |
 |---|---|---|---|
-| ![Dos pequeños agujeros negros orbitando el principal](docs/preview.jpg) | ![Chorros blanco azulados desde los polos](docs/error-jet.jpg) | ![El disco engullido, solo queda el anillo](docs/compact.jpg) | ![Una estrella de neutrones con haces de púlsar](docs/neutron.jpg) |
+| ![Dos pequeños agujeros negros orbitando el principal](docs/subagents.jpg) | ![Chorros blanco azulados desde los polos](docs/error-jet.jpg) | ![El disco engullido, solo queda el anillo](docs/compact.jpg) | ![Una estrella de neutrones con haces de púlsar](docs/neutron.jpg) |
 
 ## Instalación
 

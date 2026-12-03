@@ -61,7 +61,7 @@
 
 | 子代理公转 | 错误喷流 | 压缩 | 缓存过期 |
 |---|---|---|---|
-| ![两个小黑洞绕着主黑洞公转](docs/preview.jpg) | ![两极射出的蓝白色喷流](docs/error-jet.jpg) | ![吸积盘被吞没，只剩光环](docs/compact.jpg) | ![带有脉冲星光束的中子星](docs/neutron.jpg) |
+| ![两个小黑洞绕着主黑洞公转](docs/subagents.jpg) | ![两极射出的蓝白色喷流](docs/error-jet.jpg) | ![吸积盘被吞没，只剩光环](docs/compact.jpg) | ![带有脉冲星光束的中子星](docs/neutron.jpg) |
 
 ## 安装
 

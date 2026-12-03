@@ -61,7 +61,7 @@
 
 | Subagenten im Orbit | Fehler-Jet | Verdichtung | Cache abgelaufen |
 |---|---|---|---|
-| ![Zwei kleine Schwarze Löcher umkreisen das Hauptloch](docs/preview.jpg) | ![Blauweiße Jets aus den Polen](docs/error-jet.jpg) | ![Die Scheibe verschluckt, nur der Ring bleibt](docs/compact.jpg) | ![Ein Neutronenstern mit Pulsarstrahlen](docs/neutron.jpg) |
+| ![Zwei kleine Schwarze Löcher umkreisen das Hauptloch](docs/subagents.jpg) | ![Blauweiße Jets aus den Polen](docs/error-jet.jpg) | ![Die Scheibe verschluckt, nur der Ring bleibt](docs/compact.jpg) | ![Ein Neutronenstern mit Pulsarstrahlen](docs/neutron.jpg) |
 
 ## Installation
 

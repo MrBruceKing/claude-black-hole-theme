@@ -61,7 +61,7 @@
 
 | 공전하는 서브에이전트 | 오류 제트 | 압축 | 캐시 만료 |
 |---|---|---|---|
-| ![주 블랙홀을 도는 작은 블랙홀 두 개](docs/preview.jpg) | ![양극에서 뿜어 나오는 청백색 제트](docs/error-jet.jpg) | ![원반이 삼켜지고 고리만 남은 모습](docs/compact.jpg) | ![펄서 빔을 내는 중성자별](docs/neutron.jpg) |
+| ![주 블랙홀을 도는 작은 블랙홀 두 개](docs/subagents.jpg) | ![양극에서 뿜어 나오는 청백색 제트](docs/error-jet.jpg) | ![원반이 삼켜지고 고리만 남은 모습](docs/compact.jpg) | ![펄서 빔을 내는 중성자별](docs/neutron.jpg) |
 
 ## 설치
 

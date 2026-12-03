@@ -14,7 +14,7 @@
 
 **[▶ Try it in your browser](web/index.html)**: the same scene in a web page, with buttons to simulate Claude working.
 
-![The black hole with its accretion disk, two subagent black holes orbiting on the right](docs/preview.jpg)
+![A Claude conversation in front of the black hole, with subagents orbiting it](docs/preview.jpg)
 
 </div>
 
@@ -61,7 +61,7 @@
 
 | Subagents in orbit | Error jet | Compaction | Cache expired |
 |---|---|---|---|
-| ![Two small black holes orbiting the main one](docs/preview.jpg) | ![Blue-white jets from the poles](docs/error-jet.jpg) | ![The disk swallowed, only the ring left](docs/compact.jpg) | ![A neutron star with pulsar beams](docs/neutron.jpg) |
+| ![Two small black holes orbiting the main one](docs/subagents.jpg) | ![Blue-white jets from the poles](docs/error-jet.jpg) | ![The disk swallowed, only the ring left](docs/compact.jpg) | ![A neutron star with pulsar beams](docs/neutron.jpg) |
 
 ## Install
 

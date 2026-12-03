@@ -61,7 +61,7 @@
 
 | 子代理公轉 | 錯誤噴流 | 壓縮 | 快取過期 |
 |---|---|---|---|
-| ![兩個小黑洞繞著主黑洞公轉](docs/preview.jpg) | ![兩極射出的藍白色噴流](docs/error-jet.jpg) | ![吸積盤被吞沒，只剩光環](docs/compact.jpg) | ![帶有脈衝星光束的中子星](docs/neutron.jpg) |
+| ![兩個小黑洞繞著主黑洞公轉](docs/subagents.jpg) | ![兩極射出的藍白色噴流](docs/error-jet.jpg) | ![吸積盤被吞沒，只剩光環](docs/compact.jpg) | ![帶有脈衝星光束的中子星](docs/neutron.jpg) |
 
 ## 安裝
 

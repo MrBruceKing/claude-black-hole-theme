@@ -61,7 +61,7 @@
 
 | Sous-agents en orbite | Jet d'erreur | Compaction | Cache expiré |
 |---|---|---|---|
-| ![Deux petits trous noirs en orbite autour du principal](docs/preview.jpg) | ![Jets blanc bleuté depuis les pôles](docs/error-jet.jpg) | ![Le disque avalé, il ne reste que l'anneau](docs/compact.jpg) | ![Une étoile à neutrons avec des faisceaux de pulsar](docs/neutron.jpg) |
+| ![Deux petits trous noirs en orbite autour du principal](docs/subagents.jpg) | ![Jets blanc bleuté depuis les pôles](docs/error-jet.jpg) | ![Le disque avalé, il ne reste que l'anneau](docs/compact.jpg) | ![Une étoile à neutrons avec des faisceaux de pulsar](docs/neutron.jpg) |
 
 ## Installation
 

@@ -61,7 +61,7 @@
 
 | Subagentes em órbita | Jato de erro | Compactação | Cache expirado |
 |---|---|---|---|
-| ![Dois pequenos buracos negros orbitando o principal](docs/preview.jpg) | ![Jatos branco-azulados saindo dos polos](docs/error-jet.jpg) | ![O disco engolido, só o anel restante](docs/compact.jpg) | ![Uma estrela de nêutrons com feixes de pulsar](docs/neutron.jpg) |
+| ![Dois pequenos buracos negros orbitando o principal](docs/subagents.jpg) | ![Jatos branco-azulados saindo dos polos](docs/error-jet.jpg) | ![O disco engolido, só o anel restante](docs/compact.jpg) | ![Uma estrela de nêutrons com feixes de pulsar](docs/neutron.jpg) |
 
 ## Instalação
 
