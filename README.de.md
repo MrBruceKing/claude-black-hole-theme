@@ -12,9 +12,9 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | **Deutsch** | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
-**[▶ Im Browser ausprobieren](web/index.html)**: dieselbe Szene als Webseite, mit Schaltflächen, die Claudes Arbeit simulieren.
+**[▶ Im Browser ausprobieren](https://mrbruceking.github.io/claude-black-hole-theme/web/)**: dieselbe Szene als Webseite, mit Schaltflächen, die Claudes Arbeit simulieren.
 
-![Das Schwarze Loch mit seiner Akkretionsscheibe, rechts zwei umkreisende Subagenten-Löcher](docs/preview.jpg)
+![Claude arbeitet vor dem Schwarzen Loch: Tool-Aufrufe fallen in die Scheibe, Subagenten kreisen darum](docs/preview.webp)
 
 </div>
 
@@ -57,18 +57,24 @@
 | 🎵 **Weltraumklang** | Ein tiefes Brummen mit gelegentlichem Sternenlicht-Klingeln, dazu ein langsames Orgelmotiv, wenn Claude fertig ist (A E A E) oder dich etwas fragt (B E). Alles über das **Lautsprechermenü in der Titelleiste der App**, Low / Mid / High, das Brummen separat schaltbar. |
 | 📊 **Statuszeile** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: dein Rechner, das verbleibende 5-Stunden-Limit, die Kontextgröße und ein Durchgangs-Timer, der zum Cache-Countdown wird (Hinweis bei 5 Minuten Rest). |
 
+### Die Statuszeile
+
+Unter dem Eingabefeld vier Werte auf einen Blick: welcher Rechner, was vom 5-Stunden-Limit übrig ist, die Kontextgröße und der Zug-Timer, der nach Claudes Antwort zum Cache-Countdown wird.
+
+![Die Statuszeile unter dem Eingabefeld, jedes Feld beschriftet](docs/status-line.jpg)
+
 ## Galerie: was was auslöst
 
-Aufnahmen aus der [Web-Demo](web/index.html). Zeiger-Effekte (Sternenlicht, das sich um den Cursor biegt, verlangsamte Zeit auf der Scheibe, die Gravitationswelle beim Klick) sieht man nur in Bewegung.
+Aufnahmen aus der [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/). Zeiger-Effekte (Sternenlicht, das sich um den Cursor biegt, verlangsamte Zeit auf der Scheibe, die Gravitationswelle beim Klick) sieht man nur in Bewegung.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="In der App" width="100%"><br><b>In der App</b><br><sub>Auslöser: Immer: der Hintergrund hinter deinem Gespräch</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Leerlauf" width="100%"><br><b>Leerlauf</b><br><sub>Auslöser: Claude wartet auf dich: die Scheibe treibt langsam</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Langer Turn, heiße Scheibe" width="100%"><br><b>Langer Turn, heiße Scheibe</b><br><sub>Auslöser: Ein Turn über 30 s; nach 5 min blauweiß</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool-Aufruf" width="100%"><br><b>Tool-Aufruf</b><br><sub>Auslöser: Jeder Aufruf; der Klumpen ist nach Art gefärbt (grün = Web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Wartet auf dich" width="100%"><br><b>Wartet auf dich</b><br><sub>Auslöser: Eine Freigabe oder Frage ist offen: der Ring atmet</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Kontext fast voll" width="100%"><br><b>Kontext fast voll</b><br><sub>Auslöser: Rot ab 85 % des Limits, pulsierend ab 90 %</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Wenig Treibstoff" width="100%"><br><b>Wenig Treibstoff</b><br><sub>Auslöser: Wenig vom 5-Stunden-Limit übrig: dünne, matte Scheibe</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Auslöser: Modell Sonnet: Bernstein</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Auslöser: Modell Haiku: kaltes Blau</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Auslöser: Modell Fable: Violett-Rosa (Opus ist goldweiß)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagenten" width="100%"><br><b>Subagenten</b><br><sub>Auslöser: Jeder laufende Subagent (bis zu 3) kreist als kleines Loch</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.jpg" alt="Subagent fertig" width="100%"><br><b>Subagent fertig</b><br><sub>Auslöser: Er stürzt spiralförmig hinein, der Halo flammt auf</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.jpg" alt="Fehler" width="100%"><br><b>Fehler</b><br><sub>Auslöser: Ein Turn endet mit Fehler: Jets aus den Polen</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.jpg" alt="Kompaktierung" width="100%"><br><b>Kompaktierung</b><br><sub>Auslöser: Der Kontext wird kompaktiert: die Scheibe wird verschluckt und wächst nach</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Wachstum" width="100%"><br><b>Wachstum</b><br><sub>Auslöser: Tool-Aufrufe bringen Masse: +25 % bei 400</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutronenstern" width="100%"><br><b>Neutronenstern</b><br><sub>Auslöser: Eine Stunde nach der letzten Antwort (Cache abgelaufen)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.jpg" alt="Planeten" width="100%"><br><b>Planeten</b><br><sub>Auslöser: Du: gedrückt halten, dann loslassen oder schleudern</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.jpg" alt="Stern" width="100%"><br><b>Stern</b><br><sub>Auslöser: Du: Doppelklick; Gezeiten zerreißen ihn</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.jpg" alt="Komet" width="100%"><br><b>Komet</b><br><sub>Auslöser: Etwa alle halbe Minute, vom Loch abgelenkt</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="In der App" width="100%"><br><b>In der App</b><br><sub>Immer: der Hintergrund hinter deinem Gespräch</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Leerlauf" width="100%"><br><b>Leerlauf</b><br><sub>Claude wartet auf dich: die Scheibe treibt langsam</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Langer Turn, heiße Scheibe" width="100%"><br><b>Langer Turn, heiße Scheibe</b><br><sub>Ein Turn über 30 s; nach 5 min blauweiß</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool-Aufruf" width="100%"><br><b>Tool-Aufruf</b><br><sub>Jeder Aufruf; der Klumpen ist nach Art gefärbt (grün = Web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Wartet auf dich" width="100%"><br><b>Wartet auf dich</b><br><sub>Eine Freigabe oder Frage ist offen: der Ring atmet</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Kontext fast voll" width="100%"><br><b>Kontext fast voll</b><br><sub>Rot ab 85 % des Limits, pulsierend ab 90 %</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Wenig Treibstoff" width="100%"><br><b>Wenig Treibstoff</b><br><sub>Wenig vom 5-Stunden-Limit übrig: dünne, matte Scheibe</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Modell Sonnet: Bernstein</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Modell Haiku: kaltes Blau</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Modell Fable: Violett-Rosa (Opus ist goldweiß)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagenten" width="100%"><br><b>Subagenten</b><br><sub>Jeder laufende Subagent (bis zu 3) kreist als kleines Loch</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent fertig" width="100%"><br><b>Subagent fertig</b><br><sub>Er stürzt spiralförmig hinein, der Halo flammt auf</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Fehler" width="100%"><br><b>Fehler</b><br><sub>Ein Turn endet mit Fehler: Jets aus den Polen</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Kompaktierung" width="100%"><br><b>Kompaktierung</b><br><sub>Der Kontext wird kompaktiert: die Scheibe wird verschluckt und wächst nach</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Wachstum" width="100%"><br><b>Wachstum</b><br><sub>Tool-Aufrufe bringen Masse: +25 % bei 400</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutronenstern" width="100%"><br><b>Neutronenstern</b><br><sub>Eine Stunde nach der letzten Antwort (Cache abgelaufen)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planeten" width="100%"><br><b>Planeten</b><br><sub>Du: gedrückt halten, dann loslassen oder schleudern</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Stern" width="100%"><br><b>Stern</b><br><sub>Du: Doppelklick; Gezeiten zerreißen ihn</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Komet" width="100%"><br><b>Komet</b><br><sub>Etwa alle halbe Minute, vom Loch abgelenkt</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
 </table>
 
 ## Installation
@@ -155,7 +161,6 @@ Wenn du physikalische Genauigkeit und viele Ansichten willst, nimm das Original.
 
 ## Roadmap
 
-- [ ] Animiertes GIF für dieses README
 - [ ] Planeten, die miteinander kollidieren
 - [ ] Kontextlimit pro Modell wählbar
 - [ ] Englische Kommentare im gesamten Shader

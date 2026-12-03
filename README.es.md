@@ -12,9 +12,9 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | **Español** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
-**[▶ Pruébalo en el navegador](web/index.html)**: la misma escena en una página web, con botones para simular que Claude trabaja.
+**[▶ Pruébalo en el navegador](https://mrbruceking.github.io/claude-black-hole-theme/web/)**: la misma escena en una página web, con botones para simular que Claude trabaja.
 
-![El agujero negro con su disco de acreción y dos agujeros negros de subagentes orbitando a la derecha](docs/preview.jpg)
+![Claude trabajando frente al agujero negro: las llamadas a herramientas caen al disco mientras los subagentes orbitan](docs/preview.webp)
 
 </div>
 
@@ -57,18 +57,24 @@
 | 🎵 **Sonido espacial** | Un zumbido grave con algún tintineo de luz estelar, y un lento motivo de órgano cuando Claude termina (A E A E) o te pregunta algo (B E). Todo desde el **menú de altavoz de la barra de título de la aplicación**, volumen Bajo / Medio / Alto, con el zumbido desactivable por separado. |
 | 📊 **Línea de estado** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: tu equipo, el límite de 5 horas restante, el tamaño del contexto y un cronómetro del turno que se convierte en la cuenta atrás de la caché (aviso emergente a 5 minutos del final). |
 
+### La línea de estado
+
+Bajo el cuadro de texto, cuatro lecturas de un vistazo: qué equipo, cuánto queda del límite de 5 horas, el tamaño del contexto y el cronómetro del turno, que pasa a ser la cuenta atrás de la caché cuando Claude responde.
+
+![La línea de estado bajo el cuadro de texto, con cada campo explicado](docs/status-line.jpg)
+
 ## Galería: qué provoca qué
 
-Capturas de la [demo web](web/index.html). Los efectos del puntero (la luz de las estrellas curvándose alrededor del cursor, el tiempo que se ralentiza en el disco, la onda gravitacional al hacer clic) solo se ven en movimiento.
+Capturas de la [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/). Los efectos del puntero (la luz de las estrellas curvándose alrededor del cursor, el tiempo que se ralentiza en el disco, la onda gravitacional al hacer clic) solo se ven en movimiento.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="En la app" width="100%"><br><b>En la app</b><br><sub>Se activa: Siempre: el fondo detrás de tu conversación</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="En reposo" width="100%"><br><b>En reposo</b><br><sub>Se activa: Claude te espera: el disco gira despacio</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Turno largo, disco caliente" width="100%"><br><b>Turno largo, disco caliente</b><br><sub>Se activa: Un turno de más de 30 s; blanco azulado a los 5 min</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Llamada a herramienta" width="100%"><br><b>Llamada a herramienta</b><br><sub>Se activa: Cada llamada; el grumo toma el color del tipo (verde = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Esperándote" width="100%"><br><b>Esperándote</b><br><sub>Se activa: Un permiso o una pregunta abiertos: el anillo respira</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexto casi lleno" width="100%"><br><b>Contexto casi lleno</b><br><sub>Se activa: Rojo desde el 85% del límite, late desde el 90%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Poco combustible" width="100%"><br><b>Poco combustible</b><br><sub>Se activa: Queda poco del límite de 5 h: disco fino y tenue</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Se activa: Modelo Sonnet: ámbar</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Se activa: Modelo Haiku: azul frío</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Se activa: Modelo Fable: violeta rosado (Opus es blanco dorado)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagentes" width="100%"><br><b>Subagentes</b><br><sub>Se activa: Cada subagente activo (hasta 3) orbita como un agujero pequeño</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.jpg" alt="Subagente terminado" width="100%"><br><b>Subagente terminado</b><br><sub>Se activa: Al terminar cae en espiral y el halo destella</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.jpg" alt="Error" width="100%"><br><b>Error</b><br><sub>Se activa: Un turno termina en error: chorros desde los polos</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.jpg" alt="Compactación" width="100%"><br><b>Compactación</b><br><sub>Se activa: Se compacta el contexto: el disco es tragado y vuelve a crecer</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Crecimiento" width="100%"><br><b>Crecimiento</b><br><sub>Se activa: Las llamadas suman masa: +25% a las 400</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Estrella de neutrones" width="100%"><br><b>Estrella de neutrones</b><br><sub>Se activa: Una hora después de la última respuesta (caché caducada)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.jpg" alt="Planetas" width="100%"><br><b>Planetas</b><br><sub>Se activa: Tú: mantén pulsado y suelta o lanza</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.jpg" alt="Estrella" width="100%"><br><b>Estrella</b><br><sub>Se activa: Tú: doble clic; las mareas la desgarran</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.jpg" alt="Cometa" width="100%"><br><b>Cometa</b><br><sub>Se activa: Cada medio minuto más o menos, curvado por el agujero</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="En la app" width="100%"><br><b>En la app</b><br><sub>Siempre: el fondo detrás de tu conversación</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="En reposo" width="100%"><br><b>En reposo</b><br><sub>Claude te espera: el disco gira despacio</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Turno largo, disco caliente" width="100%"><br><b>Turno largo, disco caliente</b><br><sub>Un turno de más de 30 s; blanco azulado a los 5 min</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Llamada a herramienta" width="100%"><br><b>Llamada a herramienta</b><br><sub>Cada llamada; el grumo toma el color del tipo (verde = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Esperándote" width="100%"><br><b>Esperándote</b><br><sub>Un permiso o una pregunta abiertos: el anillo respira</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexto casi lleno" width="100%"><br><b>Contexto casi lleno</b><br><sub>Rojo desde el 85% del límite, late desde el 90%</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Poco combustible" width="100%"><br><b>Poco combustible</b><br><sub>Queda poco del límite de 5 h: disco fino y tenue</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Modelo Sonnet: ámbar</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Modelo Haiku: azul frío</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Modelo Fable: violeta rosado (Opus es blanco dorado)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagentes" width="100%"><br><b>Subagentes</b><br><sub>Cada subagente activo (hasta 3) orbita como un agujero pequeño</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagente terminado" width="100%"><br><b>Subagente terminado</b><br><sub>Al terminar cae en espiral y el halo destella</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Error" width="100%"><br><b>Error</b><br><sub>Un turno termina en error: chorros desde los polos</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Compactación" width="100%"><br><b>Compactación</b><br><sub>Se compacta el contexto: el disco es tragado y vuelve a crecer</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Crecimiento" width="100%"><br><b>Crecimiento</b><br><sub>Las llamadas suman masa: +25% a las 400</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Estrella de neutrones" width="100%"><br><b>Estrella de neutrones</b><br><sub>Una hora después de la última respuesta (caché caducada)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planetas" width="100%"><br><b>Planetas</b><br><sub>Tú: mantén pulsado y suelta o lanza</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Estrella" width="100%"><br><b>Estrella</b><br><sub>Tú: doble clic; las mareas la desgarran</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Cometa" width="100%"><br><b>Cometa</b><br><sub>Cada medio minuto más o menos, curvado por el agujero</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
 </table>
 
 ## Instalación
@@ -155,7 +161,6 @@ Si buscas exactitud física y muchas vistas, usa el original. Si prefieres algo 
 
 ## Hoja de ruta
 
-- [ ] GIF animado para este README
 - [ ] Planetas que chocan entre sí
 - [ ] Elegir el límite de contexto por modelo
 - [ ] Comentarios en inglés en todo el shader

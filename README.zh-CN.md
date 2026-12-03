@@ -12,9 +12,9 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | **简体中文** | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
-**[▶ 在浏览器中试玩](web/index.html)**：同一个场景做成网页，带按钮可模拟 Claude 工作。
+**[▶ 在浏览器中试玩](https://mrbruceking.github.io/claude-black-hole-theme/web/)**：同一个场景做成网页，带按钮可模拟 Claude 工作。
 
-![黑洞与吸积盘，右侧有两个绕行的子代理黑洞](docs/preview.jpg)
+![Claude 在黑洞前工作：工具调用落入吸积盘，子代理绕着黑洞运行](docs/preview.webp)
 
 </div>
 
@@ -57,18 +57,24 @@
 | 🎵 **太空音效** | 低沉的嗡鸣，偶尔夹杂星光铃声；Claude 完成时（A E A E）或问你问题时（B E）还有缓慢的管风琴乐句。全部由**应用标题栏的喇叭菜单**控制，分低、中、高三档，嗡鸣也可以单独开关。 |
 | 📊 **状态栏** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`：你的电脑、5 小时额度剩余、context 大小，以及回合计时器（之后会变成缓存倒计时，剩 5 分钟时弹出提示）。 |
 
+### 状态栏
+
+输入框下方一行，四个数字一眼看完：哪台电脑、5 小时额度剩多少、上下文用量、回合计时（Claude 回复后变成缓存倒计时）。
+
+![输入框下方的状态栏与四个字段说明](docs/status-line.jpg)
+
 ## 图库：什么情况出现什么
 
-图取自[网页试玩版](web/index.html)。光标效果（星光绕着光标弯折、盘上时间变慢、点击的引力波）要动起来才看得到。
+图取自[网页试玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)。光标效果（星光绕着光标弯折、盘上时间变慢、点击的引力波）要动起来才看得到。
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="在 App 里" width="100%"><br><b>在 App 里</b><br><sub>触发: 一直都在：黑洞是对话后面的背景</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="空闲" width="100%"><br><b>空闲</b><br><sub>触发: Claude 在等你：盘慢慢转</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盘变热" width="100%"><br><b>回合太久，盘变热</b><br><sub>触发: 一个回合超过 30 秒；5 分钟后偏蓝白</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具调用" width="100%"><br><b>工具调用</b><br><sub>触发: 每次调用工具；物质团按种类上色（绿＝网页）</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你批准" width="100%"><br><b>等你批准</b><br><sub>触发: 权限询问或问题开着：光环呼吸发亮</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="上下文快满" width="100%"><br><b>上下文快满</b><br><sub>触发: 超过上限 85% 转红，90% 起脉动</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料见底" width="100%"><br><b>燃料见底</b><br><sub>触发: 5 小时额度剩不多：盘变稀薄暗淡</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>触发: 本次会话用 Sonnet：琥珀色</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>触发: 本次会话用 Haiku：冷蓝</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>触发: 本次会话用 Fable：紫粉（Opus 是金白）</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>触发: 每个运行中的子代理（最多 3）是一颗绕行的小黑洞</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.jpg" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>触发: 子代理完成：螺旋并入、光晕大亮</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.jpg" alt="出错" width="100%"><br><b>出错</b><br><sub>触发: 回合以错误结束：两极喷流</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.jpg" alt="压缩" width="100%"><br><b>压缩</b><br><sub>触发: 上下文被压缩：盘被吞掉再长回来</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="长大" width="100%"><br><b>长大</b><br><sub>触发: 工具次数累积质量：400 次时大 25%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>触发: 最后一次回复后一小时（缓存过期）</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.jpg" alt="行星" width="100%"><br><b>行星</b><br><sub>触发: 你：按住，再松手或甩出去</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.jpg" alt="恒星" width="100%"><br><b>恒星</b><br><sub>触发: 你：双击，被潮汐扯成一条亮带</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.jpg" alt="彗星" width="100%"><br><b>彗星</b><br><sub>触发: 约每半分钟一颗，被黑洞弯折</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="在 App 里" width="100%"><br><b>在 App 里</b><br><sub>一直都在：黑洞是对话后面的背景</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="空闲" width="100%"><br><b>空闲</b><br><sub>Claude 在等你：盘慢慢转</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盘变热" width="100%"><br><b>回合太久，盘变热</b><br><sub>一个回合超过 30 秒；5 分钟后偏蓝白</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具调用" width="100%"><br><b>工具调用</b><br><sub>每次调用工具；物质团按种类上色（绿＝网页）</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你批准" width="100%"><br><b>等你批准</b><br><sub>权限询问或问题开着：光环呼吸发亮</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="上下文快满" width="100%"><br><b>上下文快满</b><br><sub>超过上限 85% 转红，90% 起脉动</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料见底" width="100%"><br><b>燃料见底</b><br><sub>5 小时额度剩不多：盘变稀薄暗淡</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>本次会话用 Sonnet：琥珀色</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>本次会话用 Haiku：冷蓝</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>本次会话用 Fable：紫粉（Opus 是金白）</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每个运行中的子代理（最多 3）是一颗绕行的小黑洞</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理完成：螺旋并入、光晕大亮</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出错" width="100%"><br><b>出错</b><br><sub>回合以错误结束：两极喷流</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="压缩" width="100%"><br><b>压缩</b><br><sub>上下文被压缩：盘被吞掉再长回来</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="长大" width="100%"><br><b>长大</b><br><sub>工具次数累积质量：400 次时大 25%</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最后一次回复后一小时（缓存过期）</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>你：按住，再松手或甩出去</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>你：双击，被潮汐扯成一条亮带</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>约每半分钟一颗，被黑洞弯折</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
 </table>
 
 ## 安装
@@ -155,7 +161,6 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 ## 路线图
 
-- [ ] 为此 README 制作动态 GIF
 - [ ] 行星之间互相碰撞
 - [ ] 按模型分别设置 context 上限
 - [ ] 着色器全面改用英文注释

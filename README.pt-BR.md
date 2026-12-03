@@ -12,9 +12,9 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | **Português** | [Русский](README.ru.md)
 
-**[▶ Experimente no navegador](web/index.html)**: a mesma cena em uma página web, com botões que simulam o Claude trabalhando.
+**[▶ Experimente no navegador](https://mrbruceking.github.io/claude-black-hole-theme/web/)**: a mesma cena em uma página web, com botões que simulam o Claude trabalhando.
 
-![O buraco negro com seu disco de acreção e dois buracos negros de subagentes orbitando à direita](docs/preview.jpg)
+![Claude trabalhando diante do buraco negro: chamadas de ferramentas caem no disco enquanto subagentes orbitam](docs/preview.webp)
 
 </div>
 
@@ -57,18 +57,24 @@
 | 🎵 **Som espacial** | Um zumbido grave com um tilintar ocasional de luz estelar, mais um motivo lento de órgão quando o Claude termina (A E A E) ou pergunta algo (B E). Tudo pelo **menu de alto-falante na barra de título do app**, Low / Mid / High, com o zumbido ativável separadamente. |
 | 📊 **Linha de status** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: seu computador, o limite de 5 horas restante, o tamanho do contexto e um cronômetro do turno que vira a contagem regressiva do cache (aviso aos 5 minutos finais). |
 
+### A linha de status
+
+Abaixo da caixa de texto, quatro leituras de relance: qual máquina, quanto resta do limite de 5 horas, o tamanho do contexto e o cronômetro do turno, que vira a contagem regressiva do cache quando o Claude responde.
+
+![A linha de status abaixo da caixa de texto, com cada campo explicado](docs/status-line.jpg)
+
 ## Galeria: o que dispara o quê
 
-Capturas da [demo web](web/index.html). Os efeitos do ponteiro (a luz das estrelas curvando ao redor do cursor, o tempo desacelerando no disco, a onda gravitacional no clique) só aparecem em movimento.
+Capturas da [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/). Os efeitos do ponteiro (a luz das estrelas curvando ao redor do cursor, o tempo desacelerando no disco, a onda gravitacional no clique) só aparecem em movimento.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="No app" width="100%"><br><b>No app</b><br><sub>Gatilho: Sempre: o fundo atrás da sua conversa</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ocioso" width="100%"><br><b>Ocioso</b><br><sub>Gatilho: O Claude está esperando você: o disco gira devagar</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Turno longo, disco quente" width="100%"><br><b>Turno longo, disco quente</b><br><sub>Gatilho: Um turno com mais de 30 s; branco-azulado após 5 min</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Chamada de ferramenta" width="100%"><br><b>Chamada de ferramenta</b><br><sub>Gatilho: Cada chamada; o aglomerado tem a cor do tipo (verde = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Esperando você" width="100%"><br><b>Esperando você</b><br><sub>Gatilho: Uma permissão ou pergunta aberta: o anel respira</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexto quase cheio" width="100%"><br><b>Contexto quase cheio</b><br><sub>Gatilho: Vermelho a partir de 85% do limite, pulsa a partir de 90%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Pouco combustível" width="100%"><br><b>Pouco combustível</b><br><sub>Gatilho: Resta pouco do limite de 5 h: disco fino e fraco</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Gatilho: Modelo Sonnet: âmbar</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Gatilho: Modelo Haiku: azul frio</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Gatilho: Modelo Fable: violeta-rosado (Opus é branco-dourado)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagentes" width="100%"><br><b>Subagentes</b><br><sub>Gatilho: Cada subagente ativo (até 3) orbita como um buraco pequeno</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.jpg" alt="Subagente concluído" width="100%"><br><b>Subagente concluído</b><br><sub>Gatilho: Ele cai em espiral e o halo brilha</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.jpg" alt="Erro" width="100%"><br><b>Erro</b><br><sub>Gatilho: Um turno termina com erro: jatos dos polos</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.jpg" alt="Compactação" width="100%"><br><b>Compactação</b><br><sub>Gatilho: O contexto é compactado: o disco é engolido e volta a crescer</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Crescimento" width="100%"><br><b>Crescimento</b><br><sub>Gatilho: Chamadas somam massa: +25% em 400</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Estrela de nêutrons" width="100%"><br><b>Estrela de nêutrons</b><br><sub>Gatilho: Uma hora após a última resposta (cache expirado)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.jpg" alt="Planetas" width="100%"><br><b>Planetas</b><br><sub>Gatilho: Você: segure e solte ou arremesse</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.jpg" alt="Estrela" width="100%"><br><b>Estrela</b><br><sub>Gatilho: Você: clique duplo; as marés a despedaçam</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.jpg" alt="Cometa" width="100%"><br><b>Cometa</b><br><sub>Gatilho: A cada meio minuto mais ou menos, curvado pelo buraco</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="No app" width="100%"><br><b>No app</b><br><sub>Sempre: o fundo atrás da sua conversa</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ocioso" width="100%"><br><b>Ocioso</b><br><sub>O Claude está esperando você: o disco gira devagar</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Turno longo, disco quente" width="100%"><br><b>Turno longo, disco quente</b><br><sub>Um turno com mais de 30 s; branco-azulado após 5 min</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Chamada de ferramenta" width="100%"><br><b>Chamada de ferramenta</b><br><sub>Cada chamada; o aglomerado tem a cor do tipo (verde = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Esperando você" width="100%"><br><b>Esperando você</b><br><sub>Uma permissão ou pergunta aberta: o anel respira</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexto quase cheio" width="100%"><br><b>Contexto quase cheio</b><br><sub>Vermelho a partir de 85% do limite, pulsa a partir de 90%</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Pouco combustível" width="100%"><br><b>Pouco combustível</b><br><sub>Resta pouco do limite de 5 h: disco fino e fraco</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Modelo Sonnet: âmbar</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Modelo Haiku: azul frio</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Modelo Fable: violeta-rosado (Opus é branco-dourado)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagentes" width="100%"><br><b>Subagentes</b><br><sub>Cada subagente ativo (até 3) orbita como um buraco pequeno</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagente concluído" width="100%"><br><b>Subagente concluído</b><br><sub>Ele cai em espiral e o halo brilha</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Erro" width="100%"><br><b>Erro</b><br><sub>Um turno termina com erro: jatos dos polos</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Compactação" width="100%"><br><b>Compactação</b><br><sub>O contexto é compactado: o disco é engolido e volta a crescer</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Crescimento" width="100%"><br><b>Crescimento</b><br><sub>Chamadas somam massa: +25% em 400</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Estrela de nêutrons" width="100%"><br><b>Estrela de nêutrons</b><br><sub>Uma hora após a última resposta (cache expirado)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planetas" width="100%"><br><b>Planetas</b><br><sub>Você: segure e solte ou arremesse</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Estrela" width="100%"><br><b>Estrela</b><br><sub>Você: clique duplo; as marés a despedaçam</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Cometa" width="100%"><br><b>Cometa</b><br><sub>A cada meio minuto mais ou menos, curvado pelo buraco</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
 </table>
 
 ## Instalação
@@ -155,7 +161,6 @@ Se você quer precisão física e muitas vistas, use o original. Se quer algo ma
 
 ## Roteiro
 
-- [ ] GIF animado para este README
 - [ ] Planetas colidindo entre si
 - [ ] Escolher o limite de contexto por modelo
 - [ ] Comentários em inglês em todo o shader

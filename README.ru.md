@@ -12,9 +12,9 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | **Русский**
 
-**[▶ Попробовать в браузере](web/index.html)**: та же сцена на веб-странице, с кнопками, которые имитируют работу Claude.
+**[▶ Попробовать в браузере](https://mrbruceking.github.io/claude-black-hole-theme/web/)**: та же сцена на веб-странице, с кнопками, которые имитируют работу Claude.
 
-![Чёрная дыра с аккреционным диском, справа вращаются две чёрные дыры субагентов](docs/preview.jpg)
+![Claude работает на фоне чёрной дыры: вызовы инструментов падают в диск, субагенты кружат вокруг](docs/preview.webp)
 
 </div>
 
@@ -57,18 +57,24 @@
 | 🎵 **Космический звук** | Глубокий гул с редким звоном звёздного света, а также медленный органный мотив, когда Claude заканчивает (A E A E) или задаёт вопрос (B E). Всё управляется через **меню динамика в заголовке окна приложения**, Low / Mid / High, гул можно включать отдельно. |
 | 📊 **Строка состояния** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: ваш компьютер, остаток 5-часового лимита, размер контекста и таймер хода, который превращается в обратный отсчёт кэша (уведомление за 5 минут до конца). |
 
+### Строка состояния
+
+Под полем ввода четыре показателя с одного взгляда: какой компьютер, сколько осталось от 5-часового лимита, размер контекста и таймер хода, который после ответа Claude превращается в обратный отсчёт кэша.
+
+![Строка состояния под полем ввода с подписями к каждому полю](docs/status-line.jpg)
+
 ## Галерея: что что вызывает
 
-Снимки из [веб-демо](web/index.html). Эффекты указателя (звёздный свет, огибающий курсор, замедление времени на диске, гравитационная волна по клику) видны только в движении.
+Снимки из [веб-демо](https://mrbruceking.github.io/claude-black-hole-theme/web/). Эффекты указателя (звёздный свет, огибающий курсор, замедление времени на диске, гравитационная волна по клику) видны только в движении.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="В приложении" width="100%"><br><b>В приложении</b><br><sub>Когда: Всегда: фон за вашим диалогом</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ожидание" width="100%"><br><b>Ожидание</b><br><sub>Когда: Claude ждёт вас: диск медленно дрейфует</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Долгий ход, горячий диск" width="100%"><br><b>Долгий ход, горячий диск</b><br><sub>Когда: Ход дольше 30 с; через 5 мин бело-голубой</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Вызов инструмента" width="100%"><br><b>Вызов инструмента</b><br><sub>Когда: Каждый вызов; сгусток окрашен по типу (зелёный = веб)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Ждёт вас" width="100%"><br><b>Ждёт вас</b><br><sub>Когда: Открыт запрос разрешения или вопрос: кольцо «дышит»</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Контекст почти полон" width="100%"><br><b>Контекст почти полон</b><br><sub>Когда: Красный с 85% лимита, пульсирует с 90%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Мало топлива" width="100%"><br><b>Мало топлива</b><br><sub>Когда: От 5-часового лимита осталось мало: диск тонкий и тусклый</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Когда: Модель Sonnet: янтарный</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Когда: Модель Haiku: холодный синий</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Когда: Модель Fable: фиолетово-розовый (Opus — золотисто-белый)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Субагенты" width="100%"><br><b>Субагенты</b><br><sub>Когда: Каждый работающий субагент (до 3) — малая дыра на орбите</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.jpg" alt="Субагент готов" width="100%"><br><b>Субагент готов</b><br><sub>Когда: Он падает по спирали, гало вспыхивает</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.jpg" alt="Ошибка" width="100%"><br><b>Ошибка</b><br><sub>Когда: Ход завершился ошибкой: джеты из полюсов</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.jpg" alt="Сжатие" width="100%"><br><b>Сжатие</b><br><sub>Когда: Контекст сжат: диск проглочен и отрастает</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Рост" width="100%"><br><b>Рост</b><br><sub>Когда: Вызовы добавляют массу: +25% к 400</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Нейтронная звезда" width="100%"><br><b>Нейтронная звезда</b><br><sub>Когда: Через час после последнего ответа (кэш истёк)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.jpg" alt="Планеты" width="100%"><br><b>Планеты</b><br><sub>Когда: Вы: зажмите и отпустите или бросьте</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.jpg" alt="Звезда" width="100%"><br><b>Звезда</b><br><sub>Когда: Вы: двойной клик; приливы рвут её</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.jpg" alt="Комета" width="100%"><br><b>Комета</b><br><sub>Когда: Примерно раз в полминуты, искривлённая дырой</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="В приложении" width="100%"><br><b>В приложении</b><br><sub>Всегда: фон за вашим диалогом</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ожидание" width="100%"><br><b>Ожидание</b><br><sub>Claude ждёт вас: диск медленно дрейфует</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Долгий ход, горячий диск" width="100%"><br><b>Долгий ход, горячий диск</b><br><sub>Ход дольше 30 с; через 5 мин бело-голубой</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Вызов инструмента" width="100%"><br><b>Вызов инструмента</b><br><sub>Каждый вызов; сгусток окрашен по типу (зелёный = веб)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Ждёт вас" width="100%"><br><b>Ждёт вас</b><br><sub>Открыт запрос разрешения или вопрос: кольцо «дышит»</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Контекст почти полон" width="100%"><br><b>Контекст почти полон</b><br><sub>Красный с 85% лимита, пульсирует с 90%</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Мало топлива" width="100%"><br><b>Мало топлива</b><br><sub>От 5-часового лимита осталось мало: диск тонкий и тусклый</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Модель Sonnet: янтарный</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Модель Haiku: холодный синий</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Модель Fable: фиолетово-розовый (Opus — золотисто-белый)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Субагенты" width="100%"><br><b>Субагенты</b><br><sub>Каждый работающий субагент (до 3) — малая дыра на орбите</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Субагент готов" width="100%"><br><b>Субагент готов</b><br><sub>Он падает по спирали, гало вспыхивает</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Ошибка" width="100%"><br><b>Ошибка</b><br><sub>Ход завершился ошибкой: джеты из полюсов</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Сжатие" width="100%"><br><b>Сжатие</b><br><sub>Контекст сжат: диск проглочен и отрастает</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Рост" width="100%"><br><b>Рост</b><br><sub>Вызовы добавляют массу: +25% к 400</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Нейтронная звезда" width="100%"><br><b>Нейтронная звезда</b><br><sub>Через час после последнего ответа (кэш истёк)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Планеты" width="100%"><br><b>Планеты</b><br><sub>Вы: зажмите и отпустите или бросьте</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Звезда" width="100%"><br><b>Звезда</b><br><sub>Вы: двойной клик; приливы рвут её</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Комета" width="100%"><br><b>Комета</b><br><sub>Примерно раз в полминуты, искривлённая дырой</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
 </table>
 
 ## Установка
@@ -155,7 +161,6 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 ## Планы
 
-- [ ] Анимированный GIF для этого README
 - [ ] Столкновения планет друг с другом
 - [ ] Выбор лимита контекста для каждой модели
 - [ ] Комментарии на английском по всему шейдеру

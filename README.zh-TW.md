@@ -12,9 +12,9 @@
 
 [English](README.md) | **繁體中文** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
-**[▶ 在瀏覽器中試玩](web/index.html)**：同一個場景做成網頁，附按鈕可模擬 Claude 工作。
+**[▶ 在瀏覽器中試玩](https://mrbruceking.github.io/claude-black-hole-theme/web/)**：同一個場景做成網頁，附按鈕可模擬 Claude 工作。
 
-![黑洞與吸積盤，右側有兩個繞行的子代理黑洞](docs/preview.jpg)
+![Claude 在黑洞前工作：工具呼叫落入吸積盤，子代理繞著黑洞運行](docs/preview.webp)
 
 </div>
 
@@ -28,7 +28,7 @@
 |---|---|
 | ⚙️ **工作中或閒置** | Claude 忙碌時吸積盤高速旋轉，等你回應時慢下來緩緩漂移。 |
 | 🔥 **想得越久，燒得越旺** | 一個回合進行 30 秒後內盤開始升溫，五分鐘後發出藍白色光。 |
-| 🎨 **工具呼叫有顏色** | 每次工具呼叫都會從邊緣送進一團物質，依類型上色：shell 藍、寫檔橘、網路綠、讀取灰、對外訊息紅、委派紫。物質落入時光子環會閃一下。 |
+| 🎨 **工具呼叫有顏色** | 每次工具呼叫都會從邊緣送進一團物質，依類型上色：shell 藍、寫檔橘、網頁綠、讀取灰、對外訊息紅、委派紫。物質落入時光子環會閃一下。 |
 | ✋ **需要你時會叫你** | 權限提示或問題在等你時，光子環會緩慢地忽亮忽暗。回到座位上，一眼就看得出來。 |
 | 🧠 **沒有數字的 context 儀表** | context 越滿，光暈越大。到 85% 轉紅，到 90% 緩慢脈動，提醒你該壓縮了。 |
 | ⛽ **5 小時額度就是它的燃料** | 額度用得越多，吸積盤越薄越暗。快見底時只剩最亮的幾道光痕。 |
@@ -37,7 +37,7 @@
 | ⚠️ **錯誤會噴出噴流** | 回合以錯誤收場時，兩極會各射出一道藍白色噴流。 |
 | 🗜️ **壓縮會吞掉吸積盤** | 整個吸積盤在一秒內被吞沒，再慢慢長回來。 |
 | 📈 **隨工作階段成長** | 工具呼叫達 400 次時最多放大 25%。新的工作階段會重新從小開始。 |
-| ✴️ **快取變冷就成為中子星** | Claude 上次回答一小時後，提示快取已過期：黑洞塌縮成中子星，並掃出脈衝星光束。送出訊息後又變回黑洞。 |
+| ✴️ **快取變冷就成為中子星** | Claude 上次回答一小時後，prompt 快取已過期：黑洞塌縮成中子星，並掃出脈衝星光束。送出訊息後又變回黑洞。 |
 
 ### 可以玩的東西
 
@@ -45,7 +45,7 @@
 |---|---|
 | 🪐 **丟行星** | 在空白背景上按住不放，游標下會出現一顆行星。輕輕放開，真實的重力會把它拉進越縮越緊的螺旋，並被潮汐拉長、染紅。**用力甩出去，它會被彈弓效應甩走。** 最多同時三顆，各自拖著淡淡的軌跡，子代理黑洞也會拉扯它們。 |
 | ⭐ **丟恆星** | 連點兩下：一顆恆星墜入，在三倍半徑內被撕成發光的物質流，繞行後被吞沒，爆出一次潮汐瓦解閃光。 |
-| ⏳ **時間膨脹** | 游標停在吸積盤上時，那裡的時間會變慢：指標周圍轉得更慢、顏色偏紅。點一下會送出重力波。 |
+| ⏳ **時間膨脹** | 游標停在吸積盤上時，那裡的時間會變慢：游標周圍轉得更慢、顏色偏紅。點一下會送出重力波。 |
 | 💥 **彩蛋** | 在六秒內餵它三顆行星。 |
 
 ### 氛圍
@@ -57,23 +57,29 @@
 | 🎵 **太空音效** | 低沉的嗡鳴，偶爾夾雜星光鈴聲；Claude 完成時（A E A E）或問你問題時（B E）還有緩慢的管風琴樂句。全部由**應用程式標題列的喇叭選單**控制，分低、中、高三段，嗡鳴也可以單獨開關。 |
 | 📊 **狀態列** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`：你的電腦、5 小時額度剩餘、context 大小，以及回合計時器（之後會變成快取倒數，剩 5 分鐘時跳出提示）。 |
 
+### 狀態列
+
+輸入框下方一行，四個數字一眼看完：哪台電腦、5 小時額度剩多少、context 用量、回合計時（Claude 回完後變成快取倒數）。
+
+![輸入框下方的狀態列與四個欄位說明](docs/status-line.jpg)
+
 ## 圖庫：什麼情況出現什麼
 
-圖取自[網頁試玩版](web/index.html)。游標效果（星光繞著游標彎、盤上時間變慢、點一下的重力波）要動起來才看得到。
+圖取自[網頁試玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)。游標效果（星光繞著游標彎、盤上時間變慢、點一下的重力波）要動起來才看得到。
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="在 App 裡" width="100%"><br><b>在 App 裡</b><br><sub>觸發: 一直都在：黑洞是對話後面的背景</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="閒置" width="100%"><br><b>閒置</b><br><sub>觸發: Claude 在等你：盤慢慢轉</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盤變熱" width="100%"><br><b>回合太久，盤變熱</b><br><sub>觸發: 一個回合超過 30 秒；5 分鐘後偏藍白</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具呼叫" width="100%"><br><b>工具呼叫</b><br><sub>觸發: 每次呼叫工具；物質團依種類上色（綠＝網頁）</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你批准" width="100%"><br><b>等你批准</b><br><sub>觸發: 權限詢問或問題開著：光環呼吸發亮</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="上下文快滿" width="100%"><br><b>上下文快滿</b><br><sub>觸發: 超過上限 85% 轉紅，90% 起脈動</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料見底" width="100%"><br><b>燃料見底</b><br><sub>觸發: 5 小時額度剩不多：盤變稀薄暗淡</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>觸發: 這場用 Sonnet：琥珀色</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>觸發: 這場用 Haiku：冷藍</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>觸發: 這場用 Fable：紫粉（Opus 是金白）</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>觸發: 每個執行中的子代理（最多 3）是一顆繞行的小黑洞</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.jpg" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>觸發: 子代理做完：螺旋併入、光暈大亮</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.jpg" alt="出錯" width="100%"><br><b>出錯</b><br><sub>觸發: 回合以錯誤結束：兩極噴流</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.jpg" alt="壓縮" width="100%"><br><b>壓縮</b><br><sub>觸發: 上下文被壓縮：盤被吞掉再長回來</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="長大" width="100%"><br><b>長大</b><br><sub>觸發: 工具次數累積質量：400 次時大 25%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>觸發: 最後一次回覆後一小時（快取過期）</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.jpg" alt="行星" width="100%"><br><b>行星</b><br><sub>觸發: 你：按住，再放手或甩出去</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.jpg" alt="恆星" width="100%"><br><b>恆星</b><br><sub>觸發: 你：按兩下，被潮汐扯成一條亮帶</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.jpg" alt="彗星" width="100%"><br><b>彗星</b><br><sub>觸發: 約每半分鐘一顆，被黑洞彎折</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="在 App 裡" width="100%"><br><b>在 App 裡</b><br><sub>一直都在：黑洞是對話後面的背景</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="閒置" width="100%"><br><b>閒置</b><br><sub>Claude 在等你：盤緩緩漂移</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盤變熱" width="100%"><br><b>回合太久，盤變熱</b><br><sub>一個回合超過 30 秒；5 分鐘後偏藍白</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具呼叫" width="100%"><br><b>工具呼叫</b><br><sub>每次呼叫工具；物質團依種類上色（綠＝網頁）</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你回應" width="100%"><br><b>等你回應</b><br><sub>權限詢問或問題開著：光環呼吸發亮</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="context 快滿" width="100%"><br><b>context 快滿</b><br><sub>超過上限 85% 轉紅，90% 起脈動</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料見底" width="100%"><br><b>燃料見底</b><br><sub>5 小時額度剩不多：盤變稀薄暗淡</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>本工作階段用 Sonnet：琥珀色</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>本工作階段用 Haiku：冷藍</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>本工作階段用 Fable：紫粉（Opus 是金白）</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每個執行中的子代理（最多 3）是一顆繞行的小黑洞</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理做完：螺旋併入、光暈大亮</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出錯" width="100%"><br><b>出錯</b><br><sub>回合以錯誤結束：兩極噴流</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="壓縮" width="100%"><br><b>壓縮</b><br><sub>context 被壓縮：盤被吞掉再長回來</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="長大" width="100%"><br><b>長大</b><br><sub>工具次數累積質量：400 次時大 25%</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最後一次回覆後一小時（快取過期）</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>按住空白處，再放手或甩出去</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="恆星" width="100%"><br><b>恆星</b><br><sub>按兩下：恆星被潮汐扯成一條亮帶</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>約每半分鐘一顆，被黑洞彎折</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
 </table>
 
 ## 安裝
 
-需求：Claude Code 2.1.287 或更新版本（桌面版 Code 分頁或 CLI），以及能播放主題著色器的 GPU。
+需求：Claude Code 2.1.287 或更新版本，以及能執行主題著色器的 GPU。黑洞顯示在桌面版的 Code 分頁；安裝可以在 App 裡做，也可以用終端機。
 
 **桌面版**：點提示框旁的 **+** → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`。結束並重新開啟應用程式。
 
@@ -124,15 +130,15 @@ hooks/scenes/black-hole.ts  the GPU shader, three passes
 web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
 ```
 
-- **天體依真實重力飛行。** 位置與速度存在緩衝區裡，每一幀積分一次：兩個半隱式歐拉子步，主黑洞與每個子代理黑洞各提供一股經軟化的 1/r² 引力，再加一點阻力，讓慢速軌道衰減成螺旋。
-- **八個數字是上限**，著色器只能從它的 mod 取得這麼多，所以多個訊號被打包進同一個數字，再於 GPU 上拆開。
-- **透鏡效果**採用解析式的點質量偏折，不是測地線積分。伴星畫在被透鏡扭曲後的座標上，所以它的弧線與愛因斯坦環都由同一條公式免費得到。
+- **天體依真實重力飛行。** 位置與速度存在緩衝區裡，每一幀積分一次：兩個半隱式尤拉子步階，主黑洞與每個子代理黑洞各提供一股經軟化的 1/r² 引力，再加一點阻力，讓慢速軌道衰減成螺旋。
+- **著色器最多只能從外掛接收八個數字**，所以多個訊號先打包進同一個數字，再到 GPU 上拆開。
+- **透鏡效果**採用解析式的點質量偏折，不是測地線積分。伴星畫在被透鏡扭曲後的座標上，所以它的弧線與愛因斯坦環都由同一條公式順帶算出，不必另外計算。
 - **吸積盤旋轉**採克卜勒轉速，用兩層交叉淡入淡出的紋理，即使跑上好幾個小時也不會捲成細環。
 - **音效是數字，不是檔案。** 嗡鳴與樂句都宣告在主題裡，由應用程式自己合成，並交給它的喇叭選單控制。
 
 ## 效能
 
-`claude plugin validate`：**在任何 GPU 上都能以 30 fps 執行**。在「減少動態效果」模式下、行動裝置上，或 GPU 太慢時，應用程式會改顯示對應的靜態圖片。
+`claude plugin validate` 給它最高一級評等：**「在任何 GPU 上都能以 30 fps 執行」**。開啟「減少動態效果」、在行動裝置上，或 GPU 跟不上時，應用程式會改顯示對應的靜態圖片。
 
 ## 與原版比較
 
@@ -155,7 +161,6 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 ## 路線圖
 
-- [ ] 為此 README 製作動態 GIF
 - [ ] 行星之間互相碰撞
 - [ ] 依模型分別設定 context 上限
 - [ ] 著色器全面改用英文註解

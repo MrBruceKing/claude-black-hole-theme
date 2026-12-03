@@ -12,9 +12,9 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | **한국어** | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
-**[▶ 브라우저에서 체험하기](web/index.html)**: 같은 장면을 웹 페이지로 옮겼고, Claude의 작업을 흉내 내는 버튼이 있습니다.
+**[▶ 브라우저에서 체험하기](https://mrbruceking.github.io/claude-black-hole-theme/web/)**: 같은 장면을 웹 페이지로 옮겼고, Claude의 작업을 흉내 내는 버튼이 있습니다.
 
-![강착 원반을 두른 블랙홀, 오른쪽에서 공전하는 서브에이전트 블랙홀 두 개](docs/preview.jpg)
+![블랙홀 앞에서 일하는 Claude: 도구 호출이 원반으로 떨어지고 서브에이전트가 공전한다](docs/preview.webp)
 
 </div>
 
@@ -57,18 +57,24 @@
 | 🎵 **우주의 소리** | 깊은 허밍에 가끔 울리는 별빛 종소리, 그리고 Claude가 끝났을 때(A E A E)나 무언가 물을 때(B E) 흐르는 느린 오르간 선율. 모두 **앱 제목 표시줄의 스피커 메뉴**에서 조절하며, 음량은 낮음 / 중간 / 높음이고 허밍만 따로 끌 수 있습니다. |
 | 📊 **상태 표시줄** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: 사용 중인 컴퓨터, 5시간 한도 잔량, 컨텍스트 크기, 그리고 캐시 카운트다운으로 바뀌는 턴 타이머(5분 남으면 토스트 알림). |
 
+### 상태 표시줄
+
+입력창 아래 한 줄에서 네 가지를 한눈에: 어느 컴퓨터인지, 5시간 한도 잔량, 컨텍스트 크기, 턴 타이머(Claude가 답한 뒤에는 캐시 카운트다운으로 바뀜).
+
+![입력창 아래 상태 표시줄과 각 항목 설명](docs/status-line.jpg)
+
 ## 갤러리: 무엇이 무엇을 일으키나
 
-[웹 데모](web/index.html)에서 캡처했습니다. 포인터 효과(커서 주변에서 휘는 별빛, 원반 위에서 느려지는 시간, 클릭 시 중력파)는 움직일 때만 보입니다.
+[웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서 캡처했습니다. 포인터 효과(커서 주변에서 휘는 별빛, 원반 위에서 느려지는 시간, 클릭 시 중력파)는 움직일 때만 보입니다.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="앱 안에서" width="100%"><br><b>앱 안에서</b><br><sub>트리거: 항상: 대화 뒤의 배경</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="대기" width="100%"><br><b>대기</b><br><sub>트리거: Claude가 기다리는 중: 원반이 천천히 돔</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>트리거: 30초를 넘긴 턴; 5분 뒤 청백색</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="도구 호출" width="100%"><br><b>도구 호출</b><br><sub>트리거: 호출할 때마다; 덩어리는 종류별 색(초록 = 웹)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>트리거: 권한 요청이나 질문이 열림: 고리가 숨 쉬듯 빛남</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>트리거: 한도의 85%부터 빨강, 90%부터 맥동</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>트리거: 5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>트리거: 모델이 Sonnet: 호박색</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>트리거: 모델이 Haiku: 차가운 파랑</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>트리거: 모델이 Fable: 보라분홍(Opus는 금백색)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="서브에이전트" width="100%"><br><b>서브에이전트</b><br><sub>트리거: 실행 중인 서브에이전트(최대 3)가 작은 블랙홀로 공전</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.jpg" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>트리거: 끝나면 나선으로 합쳐지고 헤일로가 번쩍</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.jpg" alt="오류" width="100%"><br><b>오류</b><br><sub>트리거: 턴이 오류로 끝남: 양극 제트</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.jpg" alt="압축" width="100%"><br><b>압축</b><br><sub>트리거: 컨텍스트 압축: 원반이 삼켜졌다 다시 자람</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>트리거: 도구 호출이 질량을 더함: 400회에 +25%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="중성자별" width="100%"><br><b>중성자별</b><br><sub>트리거: 마지막 답변 후 1시간(캐시 만료)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.jpg" alt="행성" width="100%"><br><b>행성</b><br><sub>트리거: 직접: 길게 눌렀다 놓거나 던지기</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.jpg" alt="항성" width="100%"><br><b>항성</b><br><sub>트리거: 직접: 더블클릭; 조석력에 찢어짐</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.jpg" alt="혜성" width="100%"><br><b>혜성</b><br><sub>트리거: 30초쯤마다 블랙홀에 휘어지며 지나감</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="앱 안에서" width="100%"><br><b>앱 안에서</b><br><sub>항상: 대화 뒤의 배경</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="대기" width="100%"><br><b>대기</b><br><sub>Claude가 기다리는 중: 원반이 천천히 돔</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>30초를 넘긴 턴; 5분 뒤 청백색</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="도구 호출" width="100%"><br><b>도구 호출</b><br><sub>호출할 때마다; 덩어리는 종류별 색(초록 = 웹)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>권한 요청이나 질문이 열림: 고리가 숨 쉬듯 빛남</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>한도의 85%부터 빨강, 90%부터 맥동</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>모델이 Sonnet: 호박색</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>모델이 Haiku: 차가운 파랑</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>모델이 Fable: 보라분홍(Opus는 금백색)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="서브에이전트" width="100%"><br><b>서브에이전트</b><br><sub>실행 중인 서브에이전트(최대 3)가 작은 블랙홀로 공전</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>끝나면 나선으로 합쳐지고 헤일로가 번쩍</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="오류" width="100%"><br><b>오류</b><br><sub>턴이 오류로 끝남: 양극 제트</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="압축" width="100%"><br><b>압축</b><br><sub>컨텍스트 압축: 원반이 삼켜졌다 다시 자람</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>도구 호출이 질량을 더함: 400회에 +25%</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="중성자별" width="100%"><br><b>중성자별</b><br><sub>마지막 답변 후 1시간(캐시 만료)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="행성" width="100%"><br><b>행성</b><br><sub>직접: 길게 눌렀다 놓거나 던지기</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="항성" width="100%"><br><b>항성</b><br><sub>직접: 더블클릭; 조석력에 찢어짐</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="혜성" width="100%"><br><b>혜성</b><br><sub>30초쯤마다 블랙홀에 휘어지며 지나감</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
 </table>
 
 ## 설치
@@ -155,7 +161,6 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 ## 로드맵
 
-- [ ] 이 README용 애니메이션 GIF
 - [ ] 행성끼리 충돌
 - [ ] 모델별 컨텍스트 한도 설정
 - [ ] 셰이더 전체에 영어 주석

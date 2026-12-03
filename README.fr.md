@@ -12,9 +12,9 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | **Français** | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
-**[▶ Essayez-le dans votre navigateur](web/index.html)** : la même scène dans une page web, avec des boutons pour simuler le travail de Claude.
+**[▶ Essayez-le dans votre navigateur](https://mrbruceking.github.io/claude-black-hole-theme/web/)** : la même scène dans une page web, avec des boutons pour simuler le travail de Claude.
 
-![Le trou noir et son disque d'accrétion, deux trous noirs de sous-agents en orbite à droite](docs/preview.jpg)
+![Claude au travail devant le trou noir : les appels d’outils tombent dans le disque, les sous-agents en orbite](docs/preview.webp)
 
 </div>
 
@@ -57,18 +57,24 @@
 | 🎵 **Sons de l'espace** | Un bourdonnement grave, ponctué de tintements de lumière stellaire, et un lent motif d'orgue quand Claude termine (A E A E) ou vous pose une question (B E). Le tout depuis le **menu haut-parleur de la barre de titre de l'application**, volume Faible / Moyen / Fort, le bourdonnement pouvant être coupé séparément. |
 | 📊 **Ligne d'état** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12` : votre ordinateur, la limite de 5 heures restante, la taille du contexte et un chronomètre de tour qui devient le compte à rebours du cache (notification à 5 minutes de la fin). |
 
+### La ligne d’état
+
+Sous la zone de saisie, quatre indicateurs d’un coup d’œil : quelle machine, ce qu’il reste de la limite de 5 heures, la taille du contexte, et le chrono du tour qui devient le compte à rebours du cache une fois que Claude a répondu.
+
+![La ligne d’état sous la zone de saisie, chaque champ annoté](docs/status-line.jpg)
+
 ## Galerie : qu’est-ce qui déclenche quoi
 
-Captures de la [démo web](web/index.html). Les effets du pointeur (la lumière des étoiles courbée autour du curseur, le temps qui ralentit sur le disque, l’onde gravitationnelle au clic) ne se voient qu’en mouvement.
+Captures de la [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/). Les effets du pointeur (la lumière des étoiles courbée autour du curseur, le temps qui ralentit sur le disque, l’onde gravitationnelle au clic) ne se voient qu’en mouvement.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="Dans l’app" width="100%"><br><b>Dans l’app</b><br><sub>Déclencheur: Toujours : le fond derrière votre conversation</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Au repos" width="100%"><br><b>Au repos</b><br><sub>Déclencheur: Claude vous attend : le disque tourne lentement</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Tour long, disque chaud" width="100%"><br><b>Tour long, disque chaud</b><br><sub>Déclencheur: Un tour de plus de 30 s ; blanc bleuté après 5 min</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Appel d’outil" width="100%"><br><b>Appel d’outil</b><br><sub>Déclencheur: Chaque appel ; l’amas prend la couleur du type (vert = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="En attente de vous" width="100%"><br><b>En attente de vous</b><br><sub>Déclencheur: Une autorisation ou une question ouverte : l’anneau respire</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexte presque plein" width="100%"><br><b>Contexte presque plein</b><br><sub>Déclencheur: Rouge dès 85 % de la limite, pulse dès 90 %</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Carburant bas" width="100%"><br><b>Carburant bas</b><br><sub>Déclencheur: Peu de la limite de 5 h restante : disque fin et terne</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Déclencheur: Modèle Sonnet : ambre</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Déclencheur: Modèle Haiku : bleu froid</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Déclencheur: Modèle Fable : violet rosé (Opus est blanc doré)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Sous-agents" width="100%"><br><b>Sous-agents</b><br><sub>Déclencheur: Chaque sous-agent actif (jusqu’à 3) orbite comme un petit trou</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.jpg" alt="Sous-agent terminé" width="100%"><br><b>Sous-agent terminé</b><br><sub>Déclencheur: Il plonge en spirale, le halo s’embrase</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.jpg" alt="Erreur" width="100%"><br><b>Erreur</b><br><sub>Déclencheur: Un tour se termine en erreur : jets aux pôles</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.jpg" alt="Compactage" width="100%"><br><b>Compactage</b><br><sub>Déclencheur: Le contexte est compacté : le disque est avalé puis repousse</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Croissance" width="100%"><br><b>Croissance</b><br><sub>Déclencheur: Les appels ajoutent de la masse : +25 % à 400</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Étoile à neutrons" width="100%"><br><b>Étoile à neutrons</b><br><sub>Déclencheur: Une heure après la dernière réponse (cache expiré)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.jpg" alt="Planètes" width="100%"><br><b>Planètes</b><br><sub>Déclencheur: Vous : maintenez puis relâchez ou lancez</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.jpg" alt="Étoile" width="100%"><br><b>Étoile</b><br><sub>Déclencheur: Vous : double-clic ; les marées la déchirent</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.jpg" alt="Comète" width="100%"><br><b>Comète</b><br><sub>Déclencheur: Toutes les trente secondes environ, déviée par le trou</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="Dans l’app" width="100%"><br><b>Dans l’app</b><br><sub>Toujours : le fond derrière votre conversation</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Au repos" width="100%"><br><b>Au repos</b><br><sub>Claude vous attend : le disque tourne lentement</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Tour long, disque chaud" width="100%"><br><b>Tour long, disque chaud</b><br><sub>Un tour de plus de 30 s ; blanc bleuté après 5 min</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Appel d’outil" width="100%"><br><b>Appel d’outil</b><br><sub>Chaque appel ; l’amas prend la couleur du type (vert = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="En attente de vous" width="100%"><br><b>En attente de vous</b><br><sub>Une autorisation ou une question ouverte : l’anneau respire</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexte presque plein" width="100%"><br><b>Contexte presque plein</b><br><sub>Rouge dès 85 % de la limite, pulse dès 90 %</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Carburant bas" width="100%"><br><b>Carburant bas</b><br><sub>Peu de la limite de 5 h restante : disque fin et terne</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Modèle Sonnet : ambre</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Modèle Haiku : bleu froid</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Modèle Fable : violet rosé (Opus est blanc doré)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Sous-agents" width="100%"><br><b>Sous-agents</b><br><sub>Chaque sous-agent actif (jusqu’à 3) orbite comme un petit trou</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Sous-agent terminé" width="100%"><br><b>Sous-agent terminé</b><br><sub>Il plonge en spirale, le halo s’embrase</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Erreur" width="100%"><br><b>Erreur</b><br><sub>Un tour se termine en erreur : jets aux pôles</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Compactage" width="100%"><br><b>Compactage</b><br><sub>Le contexte est compacté : le disque est avalé puis repousse</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Croissance" width="100%"><br><b>Croissance</b><br><sub>Les appels ajoutent de la masse : +25 % à 400</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Étoile à neutrons" width="100%"><br><b>Étoile à neutrons</b><br><sub>Une heure après la dernière réponse (cache expiré)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planètes" width="100%"><br><b>Planètes</b><br><sub>Vous : maintenez puis relâchez ou lancez</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Étoile" width="100%"><br><b>Étoile</b><br><sub>Vous : double-clic ; les marées la déchirent</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Comète" width="100%"><br><b>Comète</b><br><sub>Toutes les trente secondes environ, déviée par le trou</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
 </table>
 
 ## Installation
@@ -155,7 +161,6 @@ Si vous voulez de la précision physique et de nombreuses vues, utilisez l'origi
 
 ## Feuille de route
 
-- [ ] GIF animé pour ce README
 - [ ] Collisions entre planètes
 - [ ] Choisir la limite de contexte par modèle
 - [ ] Commentaires en anglais dans tout le shader
