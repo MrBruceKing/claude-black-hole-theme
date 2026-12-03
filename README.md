@@ -22,6 +22,20 @@ If Gargantua in *Interstellar* stayed with you long after the credits, this one 
 
 > An extended take on [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). Same idea, a black hole you work in front of, grown into a fuller version: more of the real physics (a spinning hole's D-shaped shadow, frame dragging, the photon ring, tidal disruption, hot spots, jets, gravitational redshift at the horizon), and every effect driven by what Claude is actually doing. No buttons to learn: everything lives in the backdrop, the status line and the app's own speaker menu.
 
+## The status line
+
+Under the prompt box, four readings at a glance: which machine, the 5-hour limit left, context size, and the turn timer that turns into the cache countdown.
+
+![The status line under the prompt box, labeled](docs/status-line.jpg)
+
+## Hear it
+
+Turn your sound on. The theme plays through the app's own speaker menu: a deep hum while you work, a starlight chime now and then, and an organ motif when Claude finishes.
+
+https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+
+The [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) has the same sound behind its 🔊 button.
+
 ## Highlights
 
 ### It shows you what Claude is doing
@@ -61,21 +75,7 @@ If Gargantua in *Interstellar* stayed with you long after the credits, this one 
 | ☄️ **Comets** | Every half minute or so a comet crosses the screen, its path bent by the hole, its tail pointing away from it. |
 | 🌗 **Companion eclipse** | A companion star circles every two minutes. Behind the hole it is bent into arcs, and into a full ring when aligned. |
 | 🎵 **Space sound** | A deep hum (with a layer an octave up, so laptop speakers carry it too) and the odd starlight chime. A slow organ motif when Claude finishes (E B A, falling home) or asks you something (B E, rising), and a sinking tone with a deep bell when the context is compacted. Controlled from the **speaker menu in the app's title bar** (Low / Mid / High, plus a separate switch for the hum). |
-| 📊 **Status line** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: your computer, the 5-hour limit left, context size, and a turn timer that becomes the cache countdown once Claude answers (with a toast at 5 minutes left). [Close-up below](#the-status-line). |
-
-### The status line
-
-Under the prompt box, four readings at a glance: which machine, the 5-hour limit left, context size, and the turn timer that turns into the cache countdown.
-
-![The status line under the prompt box, labeled](docs/status-line.jpg)
-
-### Hear it
-
-Turn your sound on. The theme plays through the app's own speaker menu: a deep hum while you work, a starlight chime now and then, and an organ motif when Claude finishes.
-
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
-
-The [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) has the same sound behind its 🔊 button.
+| 📊 **Status line** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: your computer, the 5-hour limit left, context size, and a turn timer that becomes the cache countdown once Claude answers (with a toast at 5 minutes left). [Close-up above](#the-status-line). |
 
 ## Gallery: what triggers what
 

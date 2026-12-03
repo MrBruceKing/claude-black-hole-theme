@@ -22,6 +22,20 @@ Si Gargantúa, de *Interstellar*, se te quedó grabado, esto es para ti. El aguj
 
 > Una versión ampliada y más completa de [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). La misma idea, un agujero negro frente al que trabajas, pero desarrollada: más física real (la sombra en forma de D de un agujero en rotación, el arrastre del espacio-tiempo, el anillo de fotones, la disrupción por marea, puntos calientes, chorros, el corrimiento al rojo gravitacional en el horizonte), y cada efecto responde a lo que Claude está haciendo. No hay botones que aprender: todo vive en el fondo, la línea de estado y el menú de altavoz de la propia aplicación.
 
+## La línea de estado
+
+Bajo el cuadro de texto, cuatro lecturas de un vistazo: qué equipo, cuánto queda del límite de 5 horas, el tamaño del contexto y el cronómetro del turno, que pasa a ser la cuenta atrás de la caché cuando Claude responde.
+
+![La línea de estado bajo el cuadro de texto, con cada campo explicado](docs/status-line.jpg)
+
+## Escúchalo
+
+Activa el sonido. El tema suena por el propio menú de altavoz de la app: un zumbido grave mientras trabajas, alguna campanilla estelar y un motivo de órgano cuando Claude termina.
+
+https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+
+La [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) tiene el mismo sonido tras su botón 🔊.
+
 ## Características
 
 ### Te muestra lo que hace Claude
@@ -62,20 +76,6 @@ Si Gargantúa, de *Interstellar*, se te quedó grabado, esto es para ti. El aguj
 | 🌗 **Eclipse de la compañera** | Una estrella compañera da una vuelta cada dos minutos. Detrás del agujero se curva en arcos, y en un anillo completo cuando se alinea. |
 | 🎵 **Sonido espacial** | Un zumbido grave (con una capa una octava más alta para que también se oiga en altavoces de portátil) y algún tintineo de luz estelar. Un lento motivo de órgano cuando Claude termina (E B A, descendiendo a reposo) o te pregunta algo (B E, ascendente), y un tono descendente con una campana profunda cuando se compacta el contexto. Todo desde el **menú de altavoz de la barra de título de la aplicación** (Bajo / Medio / Alto, además de un interruptor independiente para el zumbido). |
 | 📊 **Línea de estado** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: tu equipo, el límite de 5 horas restante, el tamaño del contexto y un cronómetro del turno que se convierte en la cuenta atrás de la caché (aviso emergente a 5 minutos del final). |
-
-### La línea de estado
-
-Bajo el cuadro de texto, cuatro lecturas de un vistazo: qué equipo, cuánto queda del límite de 5 horas, el tamaño del contexto y el cronómetro del turno, que pasa a ser la cuenta atrás de la caché cuando Claude responde.
-
-![La línea de estado bajo el cuadro de texto, con cada campo explicado](docs/status-line.jpg)
-
-### Escúchalo
-
-Activa el sonido. El tema suena por el propio menú de altavoz de la app: un zumbido grave mientras trabajas, alguna campanilla estelar y un motivo de órgano cuando Claude termina.
-
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
-
-La [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) tiene el mismo sonido tras su botón 🔊.
 
 ## Galería: qué provoca qué
 

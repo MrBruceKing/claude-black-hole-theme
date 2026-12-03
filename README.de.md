@@ -22,6 +22,20 @@ Wenn dich Gargantua aus *Interstellar* nicht mehr losgelassen hat, ist das hier 
 
 > Eine erweiterte, vollständigere Variante von [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). Dieselbe Idee, ein Schwarzes Loch, vor dem du arbeitest, aber ausgebaut: mehr echte Physik (der D-förmige Schatten eines rotierenden Lochs, Frame-Dragging, der Photonenring, Gezeitenzerrissenheit, Hotspots, Jets, gravitative Rotverschiebung am Horizont), und jeder Effekt folgt dem, was Claude gerade tut. Keine Bedienelemente zum Lernen: Alles steckt im Hintergrund, in der Statuszeile und im Lautsprechermenü der App.
 
+## Die Statuszeile
+
+Unter dem Eingabefeld vier Werte auf einen Blick: welcher Rechner, was vom 5-Stunden-Limit übrig ist, die Kontextgröße und der Zug-Timer, der nach Claudes Antwort zum Cache-Countdown wird.
+
+![Die Statuszeile unter dem Eingabefeld, jedes Feld beschriftet](docs/status-line.jpg)
+
+## Hören
+
+Ton an. Das Theme spielt über das Lautsprechermenü der App: ein tiefes Brummen während der Arbeit, ab und zu ein Sternenglöckchen und ein Orgelmotiv, wenn Claude fertig ist.
+
+https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+
+Die [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) hat denselben Klang hinter ihrem 🔊-Knopf.
+
 ## Highlights
 
 ### Es zeigt dir, was Claude gerade tut
@@ -62,20 +76,6 @@ Wenn dich Gargantua aus *Interstellar* nicht mehr losgelassen hat, ist das hier 
 | 🌗 **Begleiter-Finsternis** | Alle zwei Minuten umkreist ein Begleitstern das Loch. Dahinter wird er zu Bögen verbogen, bei Ausrichtung zu einem vollen Ring. |
 | 🎵 **Weltraumklang** | Ein tiefes Brummen (mit einer Schicht eine Oktave höher, damit auch Laptop-Lautsprecher es übertragen) und gelegentliches Sternenlicht-Klingeln. Ein langsames Orgelmotiv, wenn Claude fertig ist (E B A, absteigend nach Hause) oder dich etwas fragt (B E, ansteigend), sowie ein absinkender Ton mit einer tiefen Glocke beim Verdichten des Kontexts. Gesteuert über das **Lautsprechermenü in der Titelleiste der App** (Low / Mid / High, plus ein eigener Schalter für das Brummen). |
 | 📊 **Statuszeile** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: dein Rechner, das verbleibende 5-Stunden-Limit, die Kontextgröße und ein Durchgangs-Timer, der zum Cache-Countdown wird (Hinweis bei 5 Minuten Rest). |
-
-### Die Statuszeile
-
-Unter dem Eingabefeld vier Werte auf einen Blick: welcher Rechner, was vom 5-Stunden-Limit übrig ist, die Kontextgröße und der Zug-Timer, der nach Claudes Antwort zum Cache-Countdown wird.
-
-![Die Statuszeile unter dem Eingabefeld, jedes Feld beschriftet](docs/status-line.jpg)
-
-### Hören
-
-Ton an. Das Theme spielt über das Lautsprechermenü der App: ein tiefes Brummen während der Arbeit, ab und zu ein Sternenglöckchen und ein Orgelmotiv, wenn Claude fertig ist.
-
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
-
-Die [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) hat denselben Klang hinter ihrem 🔊-Knopf.
 
 ## Galerie: was was auslöst
 

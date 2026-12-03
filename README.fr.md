@@ -22,6 +22,20 @@ Si Gargantua, dans *Interstellar*, ne vous a jamais vraiment quitté, ce thème 
 
 > Une version étendue et plus complète de [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). La même idée, un trou noir devant lequel on travaille, mais développée : davantage de vraie physique (l'ombre en D d'un trou en rotation, l'entraînement de l'espace-temps, l'anneau de photons, la rupture par effet de marée, les points chauds, les jets, le décalage gravitationnel vers le rouge à l'horizon), et chaque effet suit ce que Claude fait réellement. Aucun bouton à apprendre : tout se passe dans l'arrière-plan, la ligne d'état et le menu haut-parleur de l'application.
 
+## La ligne d’état
+
+Sous la zone de saisie, quatre indicateurs d’un coup d’œil : quelle machine, ce qu’il reste de la limite de 5 heures, la taille du contexte, et le chrono du tour qui devient le compte à rebours du cache une fois que Claude a répondu.
+
+![La ligne d’état sous la zone de saisie, chaque champ annoté](docs/status-line.jpg)
+
+## Écoutez
+
+Activez le son. Le thème passe par le menu haut-parleur de l’application : un bourdon grave pendant le travail, un carillon stellaire de temps en temps, et un motif d’orgue quand Claude a fini.
+
+https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+
+La [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) a le même son derrière son bouton 🔊.
+
 ## Points forts
 
 ### Il vous montre ce que fait Claude
@@ -62,20 +76,6 @@ Si Gargantua, dans *Interstellar*, ne vous a jamais vraiment quitté, ce thème 
 | 🌗 **Éclipse de la compagne** | Une étoile compagne fait le tour toutes les deux minutes. Derrière le trou, elle est étirée en arcs, et en anneau complet à l'alignement. |
 | 🎵 **Sons de l'espace** | Un bourdonnement grave (doublé une octave plus haut pour rester audible sur les haut-parleurs d'ordinateur portable) et quelques tintements de lumière stellaire. Un lent motif d'orgue quand Claude termine (E B A, qui redescend se poser) ou vous pose une question (B E, ascendant), et une note descendante accompagnée d'une cloche profonde lors de la compaction du contexte. Le tout depuis le **menu haut-parleur de la barre de titre de l'application** (Faible / Moyen / Fort, avec un interrupteur séparé pour le bourdonnement). |
 | 📊 **Ligne d'état** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12` : votre ordinateur, la limite de 5 heures restante, la taille du contexte et un chronomètre de tour qui devient le compte à rebours du cache (notification à 5 minutes de la fin). |
-
-### La ligne d’état
-
-Sous la zone de saisie, quatre indicateurs d’un coup d’œil : quelle machine, ce qu’il reste de la limite de 5 heures, la taille du contexte, et le chrono du tour qui devient le compte à rebours du cache une fois que Claude a répondu.
-
-![La ligne d’état sous la zone de saisie, chaque champ annoté](docs/status-line.jpg)
-
-### Écoutez
-
-Activez le son. Le thème passe par le menu haut-parleur de l’application : un bourdon grave pendant le travail, un carillon stellaire de temps en temps, et un motif d’orgue quand Claude a fini.
-
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
-
-La [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) a le même son derrière son bouton 🔊.
 
 ## Galerie : qu’est-ce qui déclenche quoi
 
