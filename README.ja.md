@@ -68,44 +68,21 @@
 画像は[Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/)から。ポインター効果（カーソル周りで曲がる星の光、ディスク上で遅くなる時間、クリックの重力波）は動きの中でだけ見えます。
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="アプリの中で" width="100%"><br><b>アプリの中で</b><br><sub>常時：会話の背景にブラックホール</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="待機中" width="100%"><br><b>待機中</b><br><sub>Claude があなたを待っている：ディスクはゆっくり</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="長いターン、熱いディスク" width="100%"><br><b>長いターン、熱いディスク</b><br><sub>30 秒を超えるターン；5 分で青白く</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="ツール呼び出し" width="100%"><br><b>ツール呼び出し</b><br><sub>呼び出しごと；塊は種類で色分け（緑＝Web）</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="あなた待ち" width="100%"><br><b>あなた待ち</b><br><sub>許可確認や質問が開いている：リングが呼吸</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="コンテキスト残りわずか" width="100%"><br><b>コンテキスト残りわずか</b><br><sub>上限の 85% で赤、90% から脈動</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料切れ間近" width="100%"><br><b>燃料切れ間近</b><br><sub>5 時間枠の残りが少ない：ディスクが薄暗く</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>モデルが Sonnet：琥珀</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>モデルが Haiku：冷たい青</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>モデルが Fable：紫ピンク（Opus は金白）</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="サブエージェント" width="100%"><br><b>サブエージェント</b><br><sub>実行中のサブエージェント（最大 3）が小さな穴として周回</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="サブエージェント完了" width="100%"><br><b>サブエージェント完了</b><br><sub>完了すると螺旋を描いて合体、ハローが輝く</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="エラー" width="100%"><br><b>エラー</b><br><sub>ターンがエラーで終わる：両極からジェット</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="コンパクト" width="100%"><br><b>コンパクト</b><br><sub>コンテキスト圧縮：ディスクが飲み込まれ、また育つ</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="成長" width="100%"><br><b>成長</b><br><sub>ツール呼び出しで質量増加：400 回で +25%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中性子星" width="100%"><br><b>中性子星</b><br><sub>最後の回答から 1 時間（キャッシュ期限切れ）</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="惑星" width="100%"><br><b>惑星</b><br><sub>あなた：長押しして放す、または投げる</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>あなた：ダブルクリック；潮汐で引き裂かれる</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>30 秒ほどごとに、穴に曲げられて通過</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="アプリの中で" width="100%"><br><b>アプリの中で</b><br><sub>常時：会話の背景にブラックホール</sub></td><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="ツール呼び出し" width="100%"><br><b>ツール呼び出し</b><br><sub>呼び出しごと；塊は種類で色分け（緑＝Web）</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="あなた待ち" width="100%"><br><b>あなた待ち</b><br><sub>許可確認や質問が開いている：リングが呼吸</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="サブエージェント" width="100%"><br><b>サブエージェント</b><br><sub>実行中のサブエージェント（最大 3）が小さな穴として周回</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="サブエージェント完了" width="100%"><br><b>サブエージェント完了</b><br><sub>完了すると螺旋を描いて合体、ハローが輝く</sub></td><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="エラー" width="100%"><br><b>エラー</b><br><sub>ターンがエラーで終わる：両極からジェット</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="コンパクト" width="100%"><br><b>コンパクト</b><br><sub>コンテキスト圧縮：ディスクが飲み込まれ、また育つ</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="惑星" width="100%"><br><b>惑星</b><br><sub>あなた：長押しして放す、または投げる</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>あなた：ダブルクリック；潮汐で引き裂かれる</sub></td></tr>
 </table>
 
-## インストール
+<details>
+<summary>その他の状態：待機、熱いディスク、モデルの色、コンテキスト、燃料、成長、中性子星、彗星</summary>
 
-必要なもの：Claude Code 2.1.287 以降（デスクトップアプリの Code タブ、または CLI）と、テーマシェーダーを再生できる GPU。
+<table>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="待機中" width="100%"><br><b>待機中</b><br><sub>Claude があなたを待っている：ディスクはゆっくり</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="長いターン、熱いディスク" width="100%"><br><b>長いターン、熱いディスク</b><br><sub>30 秒を超えるターン；5 分で青白く</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="モデルごとの光" width="100%"><br><b>モデルごとの光</b><br><sub>Opus は金白、Sonnet は琥珀、Haiku は冷たい青、Fable は紫ピンク</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="コンテキスト残りわずか" width="100%"><br><b>コンテキスト残りわずか</b><br><sub>上限の 85% で赤、90% から脈動</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料切れ間近" width="100%"><br><b>燃料切れ間近</b><br><sub>5 時間枠の残りが少ない：ディスクが薄暗く</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="成長" width="100%"><br><b>成長</b><br><sub>ツール呼び出しで質量増加：400 回で +25%</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中性子星" width="100%"><br><b>中性子星</b><br><sub>最後の回答から 1 時間（キャッシュ期限切れ）</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>30 秒ほどごとに、穴に曲げられて通過</sub></td><td width="33%" valign="top"></td></tr>
+</table>
 
-**デスクトップアプリ**：プロンプト欄の横の **+** をクリック → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`。アプリを終了して開き直してください。
-
-**ターミナル**：
-
-```bash
-claude plugin marketplace add MrBruceKing/claude-black-hole-theme
-```
-
-```bash
-claude plugin install black-hole-theme@black-hole-theme
-```
-
-テーマはセッション開始のたびに自動で適用されます。`/blackhole` で再適用もできます。音を出すには、タイトルバーのスピーカーをクリックしてください。
-
-## 設定
-
-インストール時に尋ねられ、あとから `/config` でいつでも変更できます。
-
-| 設定 | 既定値 | 内容 |
-|---|---|---|
-| Context limit | 400,000 | 満杯とみなすコンテキストサイズ（ハローの大きさ、85% から赤） |
-| Comets | on | 30 秒に一度ほど彗星が通過 |
-| Companion eclipse | on | 伴星とそのレンズ効果の弧 |
-| Planet trails | on | 飛ぶ惑星の後ろに残る淡い軌跡 |
-| Status line | on | プロンプト欄の下の 1 行 |
+</details>
 
 ## 仕組み
 
@@ -159,6 +136,38 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 物理的な正確さと多彩なビューが欲しいなら、オリジナルをどうぞ。より軽く、あなたに反応するものが欲しいなら、こちらを。
 
+## インストール
+
+必要なもの：Claude Code 2.1.287 以降（デスクトップアプリの Code タブ、または CLI）と、テーマシェーダーを再生できる GPU。
+
+**デスクトップアプリ**：プロンプト欄の横の **+** をクリック → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`。アプリを終了して開き直してください。
+
+**ターミナル**：
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+テーマはセッション開始のたびに自動で適用されます。`/blackhole` で再適用もできます。音を出すには、タイトルバーのスピーカーをクリックしてください。
+
+通常の Claude Code プラグインで、アプリ本体は変更しません。別のテーマを選べばオフになり、削除は `claude plugin uninstall black-hole-theme@black-hole-theme`。
+
+## 設定
+
+インストール時に尋ねられ、あとから `/config` でいつでも変更できます。
+
+| 設定 | 既定値 | 内容 |
+|---|---|---|
+| Context limit | 400,000 | 満杯とみなすコンテキストサイズ（ハローの大きさ、85% から赤） |
+| Comets | on | 30 秒に一度ほど彗星が通過 |
+| Companion eclipse | on | 伴星とそのレンズ効果の弧 |
+| Planet trails | on | 飛ぶ惑星の後ろに残る淡い軌跡 |
+| Status line | on | プロンプト欄の下の 1 行 |
+
 ## ロードマップ
 
 - [ ] 惑星同士の衝突
@@ -171,6 +180,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 - ビジュアルの参考：シュヴァルツシルトブラックホールを囲む薄い降着円盤の、公開されている科学的レンダリング。
 - `hooks/make-colors.js` は Claude Code のプラグイン作成キット由来です。
 - このリポジトリのそれ以外はすべてオリジナルです。
+- 透かしとソーシャルプレビューの書体は [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)。[台湾国家宇宙センター（TASA）](https://www.tasa.org.tw/en-US)の依頼で [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) がデザインしたオープンソース書体（SIL OFL 1.1）で、Google Fonts から無料で使えます。宇宙ものにぴったりです。
 
 ## ライセンス
 

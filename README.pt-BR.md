@@ -68,44 +68,21 @@ Abaixo da caixa de texto, quatro leituras de relance: qual máquina, quanto rest
 Capturas da [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/). Os efeitos do ponteiro (a luz das estrelas curvando ao redor do cursor, o tempo desacelerando no disco, a onda gravitacional no clique) só aparecem em movimento.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="No app" width="100%"><br><b>No app</b><br><sub>Sempre: o fundo atrás da sua conversa</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ocioso" width="100%"><br><b>Ocioso</b><br><sub>O Claude está esperando você: o disco gira devagar</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Turno longo, disco quente" width="100%"><br><b>Turno longo, disco quente</b><br><sub>Um turno com mais de 30 s; branco-azulado após 5 min</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Chamada de ferramenta" width="100%"><br><b>Chamada de ferramenta</b><br><sub>Cada chamada; o aglomerado tem a cor do tipo (verde = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Esperando você" width="100%"><br><b>Esperando você</b><br><sub>Uma permissão ou pergunta aberta: o anel respira</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexto quase cheio" width="100%"><br><b>Contexto quase cheio</b><br><sub>Vermelho a partir de 85% do limite, pulsa a partir de 90%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Pouco combustível" width="100%"><br><b>Pouco combustível</b><br><sub>Resta pouco do limite de 5 h: disco fino e fraco</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Modelo Sonnet: âmbar</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Modelo Haiku: azul frio</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Modelo Fable: violeta-rosado (Opus é branco-dourado)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagentes" width="100%"><br><b>Subagentes</b><br><sub>Cada subagente ativo (até 3) orbita como um buraco pequeno</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagente concluído" width="100%"><br><b>Subagente concluído</b><br><sub>Ele cai em espiral e o halo brilha</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Erro" width="100%"><br><b>Erro</b><br><sub>Um turno termina com erro: jatos dos polos</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Compactação" width="100%"><br><b>Compactação</b><br><sub>O contexto é compactado: o disco é engolido e volta a crescer</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Crescimento" width="100%"><br><b>Crescimento</b><br><sub>Chamadas somam massa: +25% em 400</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Estrela de nêutrons" width="100%"><br><b>Estrela de nêutrons</b><br><sub>Uma hora após a última resposta (cache expirado)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planetas" width="100%"><br><b>Planetas</b><br><sub>Você: segure e solte ou arremesse</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Estrela" width="100%"><br><b>Estrela</b><br><sub>Você: clique duplo; as marés a despedaçam</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Cometa" width="100%"><br><b>Cometa</b><br><sub>A cada meio minuto mais ou menos, curvado pelo buraco</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="No app" width="100%"><br><b>No app</b><br><sub>Sempre: o fundo atrás da sua conversa</sub></td><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Chamada de ferramenta" width="100%"><br><b>Chamada de ferramenta</b><br><sub>Cada chamada; o aglomerado tem a cor do tipo (verde = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Esperando você" width="100%"><br><b>Esperando você</b><br><sub>Uma permissão ou pergunta aberta: o anel respira</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagentes" width="100%"><br><b>Subagentes</b><br><sub>Cada subagente ativo (até 3) orbita como um buraco pequeno</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagente concluído" width="100%"><br><b>Subagente concluído</b><br><sub>Ele cai em espiral e o halo brilha</sub></td><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Erro" width="100%"><br><b>Erro</b><br><sub>Um turno termina com erro: jatos dos polos</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Compactação" width="100%"><br><b>Compactação</b><br><sub>O contexto é compactado: o disco é engolido e volta a crescer</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planetas" width="100%"><br><b>Planetas</b><br><sub>Você: segure e solte ou arremesse</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Estrela" width="100%"><br><b>Estrela</b><br><sub>Você: clique duplo; as marés a despedaçam</sub></td></tr>
 </table>
 
-## Instalação
+<details>
+<summary>Mais estados: ocioso, disco quente, cores dos modelos, contexto, combustível, crescimento, estrela de nêutrons, cometa</summary>
 
-Requisitos: Claude Code 2.1.287 ou superior (aba Code do app desktop, ou CLI) e uma GPU que rode shaders de tema.
+<table>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ocioso" width="100%"><br><b>Ocioso</b><br><sub>O Claude está esperando você: o disco gira devagar</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Turno longo, disco quente" width="100%"><br><b>Turno longo, disco quente</b><br><sub>Um turno com mais de 30 s; branco-azulado após 5 min</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Cada modelo tem sua própria luz" width="100%"><br><b>Cada modelo tem sua própria luz</b><br><sub>Opus branco dourado, Sonnet âmbar, Haiku azul frio, Fable rosa violeta</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexto quase cheio" width="100%"><br><b>Contexto quase cheio</b><br><sub>Vermelho a partir de 85% do limite, pulsa a partir de 90%</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Pouco combustível" width="100%"><br><b>Pouco combustível</b><br><sub>Resta pouco do limite de 5 h: disco fino e fraco</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Crescimento" width="100%"><br><b>Crescimento</b><br><sub>Chamadas somam massa: +25% em 400</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Estrela de nêutrons" width="100%"><br><b>Estrela de nêutrons</b><br><sub>Uma hora após a última resposta (cache expirado)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Cometa" width="100%"><br><b>Cometa</b><br><sub>A cada meio minuto mais ou menos, curvado pelo buraco</sub></td><td width="33%" valign="top"></td></tr>
+</table>
 
-**App desktop**: clique em **+** ao lado da caixa de prompt → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Feche e reabra o app.
-
-**Terminal**:
-
-```bash
-claude plugin marketplace add MrBruceKing/claude-black-hole-theme
-```
-
-```bash
-claude plugin install black-hole-theme@black-hole-theme
-```
-
-O tema se aplica sozinho no início de cada sessão; `/blackhole` o aplica de novo. Para ter som, clique no alto-falante da barra de título.
-
-## Configurações
-
-Perguntadas na instalação e alteráveis a qualquer momento em `/config`:
-
-| Configuração | Padrão | O que faz |
-|---|---|---|
-| Context limit | 400,000 | Tamanho de contexto considerado cheio (tamanho do halo, vermelho a partir de 85%) |
-| Comets | on | Um cometa a cada meio minuto, mais ou menos |
-| Companion eclipse | on | A estrela companheira e seus arcos com lente gravitacional |
-| Planet trails | on | Rastros fracos atrás dos planetas em voo |
-| Status line | on | A linha abaixo da caixa de prompt |
+</details>
 
 ## Como funciona
 
@@ -159,6 +136,38 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 Se você quer precisão física e muitas vistas, use o original. Se quer algo mais leve que reage a você, use este.
 
+## Instalação
+
+Requisitos: Claude Code 2.1.287 ou superior (aba Code do app desktop, ou CLI) e uma GPU que rode shaders de tema.
+
+**App desktop**: clique em **+** ao lado da caixa de prompt → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Feche e reabra o app.
+
+**Terminal**:
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+O tema se aplica sozinho no início de cada sessão; `/blackhole` o aplica de novo. Para ter som, clique no alto-falante da barra de título.
+
+É um plugin comum do Claude Code e não modifica o app. Escolha outro tema para desligá-lo, ou remova com `claude plugin uninstall black-hole-theme@black-hole-theme`.
+
+## Configurações
+
+Perguntadas na instalação e alteráveis a qualquer momento em `/config`:
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| Context limit | 400,000 | Tamanho de contexto considerado cheio (tamanho do halo, vermelho a partir de 85%) |
+| Comets | on | Um cometa a cada meio minuto, mais ou menos |
+| Companion eclipse | on | A estrela companheira e seus arcos com lente gravitacional |
+| Planet trails | on | Rastros fracos atrás dos planetas em voo |
+| Status line | on | A linha abaixo da caixa de prompt |
+
 ## Roteiro
 
 - [ ] Planetas colidindo entre si
@@ -171,6 +180,7 @@ Se você quer precisão física e muitas vistas, use o original. Se quer algo ma
 - Referências visuais: renderizações científicas públicas de discos de acreção finos em torno de um buraco negro de Schwarzschild.
 - `hooks/make-colors.js` vem do kit de criação de plugins do Claude Code.
 - Todo o resto neste repositório é original.
+- A marca d’água e a prévia social usam [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), uma fonte de código aberto (SIL OFL 1.1) encomendada pela [Agência Espacial de Taiwan](https://www.tasa.org.tw/en-US) e desenhada pela [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection). Grátis no Google Fonts e perfeita para temas espaciais.
 
 ## Licença
 

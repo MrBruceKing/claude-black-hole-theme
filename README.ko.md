@@ -68,44 +68,21 @@
 [웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서 캡처했습니다. 포인터 효과(커서 주변에서 휘는 별빛, 원반 위에서 느려지는 시간, 클릭 시 중력파)는 움직일 때만 보입니다.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="앱 안에서" width="100%"><br><b>앱 안에서</b><br><sub>항상: 대화 뒤의 배경</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="대기" width="100%"><br><b>대기</b><br><sub>Claude가 기다리는 중: 원반이 천천히 돔</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>30초를 넘긴 턴; 5분 뒤 청백색</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="도구 호출" width="100%"><br><b>도구 호출</b><br><sub>호출할 때마다; 덩어리는 종류별 색(초록 = 웹)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>권한 요청이나 질문이 열림: 고리가 숨 쉬듯 빛남</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>한도의 85%부터 빨강, 90%부터 맥동</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>모델이 Sonnet: 호박색</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>모델이 Haiku: 차가운 파랑</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>모델이 Fable: 보라분홍(Opus는 금백색)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="서브에이전트" width="100%"><br><b>서브에이전트</b><br><sub>실행 중인 서브에이전트(최대 3)가 작은 블랙홀로 공전</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>끝나면 나선으로 합쳐지고 헤일로가 번쩍</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="오류" width="100%"><br><b>오류</b><br><sub>턴이 오류로 끝남: 양극 제트</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="압축" width="100%"><br><b>압축</b><br><sub>컨텍스트 압축: 원반이 삼켜졌다 다시 자람</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>도구 호출이 질량을 더함: 400회에 +25%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="중성자별" width="100%"><br><b>중성자별</b><br><sub>마지막 답변 후 1시간(캐시 만료)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="행성" width="100%"><br><b>행성</b><br><sub>직접: 길게 눌렀다 놓거나 던지기</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="항성" width="100%"><br><b>항성</b><br><sub>직접: 더블클릭; 조석력에 찢어짐</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="혜성" width="100%"><br><b>혜성</b><br><sub>30초쯤마다 블랙홀에 휘어지며 지나감</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="앱 안에서" width="100%"><br><b>앱 안에서</b><br><sub>항상: 대화 뒤의 배경</sub></td><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="도구 호출" width="100%"><br><b>도구 호출</b><br><sub>호출할 때마다; 덩어리는 종류별 색(초록 = 웹)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>권한 요청이나 질문이 열림: 고리가 숨 쉬듯 빛남</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="서브에이전트" width="100%"><br><b>서브에이전트</b><br><sub>실행 중인 서브에이전트(최대 3)가 작은 블랙홀로 공전</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>끝나면 나선으로 합쳐지고 헤일로가 번쩍</sub></td><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="오류" width="100%"><br><b>오류</b><br><sub>턴이 오류로 끝남: 양극 제트</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="압축" width="100%"><br><b>압축</b><br><sub>컨텍스트 압축: 원반이 삼켜졌다 다시 자람</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="행성" width="100%"><br><b>행성</b><br><sub>직접: 길게 눌렀다 놓거나 던지기</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="항성" width="100%"><br><b>항성</b><br><sub>직접: 더블클릭; 조석력에 찢어짐</sub></td></tr>
 </table>
 
-## 설치
+<details>
+<summary>더 많은 상태: 대기, 뜨거운 원반, 모델 색, 컨텍스트, 연료, 성장, 중성자별, 혜성</summary>
 
-요구 사항: Claude Code 2.1.287 이상(데스크톱 앱 Code 탭 또는 CLI), 테마 셰이더를 재생할 수 있는 GPU.
+<table>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="대기" width="100%"><br><b>대기</b><br><sub>Claude가 기다리는 중: 원반이 천천히 돔</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>30초를 넘긴 턴; 5분 뒤 청백색</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="모델마다 다른 빛" width="100%"><br><b>모델마다 다른 빛</b><br><sub>Opus 금백색, Sonnet 호박색, Haiku 차가운 파랑, Fable 보라분홍</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>한도의 85%부터 빨강, 90%부터 맥동</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>도구 호출이 질량을 더함: 400회에 +25%</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="중성자별" width="100%"><br><b>중성자별</b><br><sub>마지막 답변 후 1시간(캐시 만료)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="혜성" width="100%"><br><b>혜성</b><br><sub>30초쯤마다 블랙홀에 휘어지며 지나감</sub></td><td width="33%" valign="top"></td></tr>
+</table>
 
-**데스크톱 앱**: 프롬프트 입력창 옆의 **+** 클릭 → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. 앱을 완전히 종료한 뒤 다시 엽니다.
-
-**터미널**:
-
-```bash
-claude plugin marketplace add MrBruceKing/claude-black-hole-theme
-```
-
-```bash
-claude plugin install black-hole-theme@black-hole-theme
-```
-
-테마는 매 세션 시작 때 자동으로 적용되며, `/blackhole`로 다시 적용할 수 있습니다. 소리를 들으려면 제목 표시줄의 스피커를 클릭하세요.
-
-## 설정
-
-설치할 때 묻고, 언제든 `/config`에서 바꿀 수 있습니다.
-
-| 설정 | 기본값 | 기능 |
-|---|---|---|
-| 컨텍스트 한도 | 400,000 | 가득 찬 것으로 간주할 컨텍스트 크기(후광 크기, 85%부터 붉어짐) |
-| 혜성 | 켬 | 30초에 한 번쯤 혜성 등장 |
-| 동반성 식 | 켬 | 동반성과 렌즈로 휜 호 |
-| 행성 궤적 | 켬 | 날아가는 행성 뒤의 희미한 궤적 |
-| 상태 표시줄 | 켬 | 프롬프트 입력창 아래의 줄 |
+</details>
 
 ## 작동 원리
 
@@ -159,6 +136,38 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 물리적 정확성과 다양한 시점이 필요하면 원작을 쓰세요. 더 가볍고 당신에게 반응하는 것을 원하면 이쪽을 쓰세요.
 
+## 설치
+
+요구 사항: Claude Code 2.1.287 이상(데스크톱 앱 Code 탭 또는 CLI), 테마 셰이더를 재생할 수 있는 GPU.
+
+**데스크톱 앱**: 프롬프트 입력창 옆의 **+** 클릭 → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. 앱을 완전히 종료한 뒤 다시 엽니다.
+
+**터미널**:
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+테마는 매 세션 시작 때 자동으로 적용되며, `/blackhole`로 다시 적용할 수 있습니다. 소리를 들으려면 제목 표시줄의 스피커를 클릭하세요.
+
+일반 Claude Code 플러그인이며 앱 자체는 수정하지 않습니다. 다른 테마를 고르면 꺼지고, 제거는 `claude plugin uninstall black-hole-theme@black-hole-theme`.
+
+## 설정
+
+설치할 때 묻고, 언제든 `/config`에서 바꿀 수 있습니다.
+
+| 설정 | 기본값 | 기능 |
+|---|---|---|
+| 컨텍스트 한도 | 400,000 | 가득 찬 것으로 간주할 컨텍스트 크기(후광 크기, 85%부터 붉어짐) |
+| 혜성 | 켬 | 30초에 한 번쯤 혜성 등장 |
+| 동반성 식 | 켬 | 동반성과 렌즈로 휜 호 |
+| 행성 궤적 | 켬 | 날아가는 행성 뒤의 희미한 궤적 |
+| 상태 표시줄 | 켬 | 프롬프트 입력창 아래의 줄 |
+
 ## 로드맵
 
 - [ ] 행성끼리 충돌
@@ -171,6 +180,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 - 시각 자료: 슈바르츠실트 블랙홀 주위의 얇은 강착 원반을 다룬 공개 과학 렌더링.
 - `hooks/make-colors.js`는 Claude Code의 plugin-authoring 키트에서 가져왔습니다.
 - 이 저장소의 나머지는 모두 오리지널입니다.
+- 워터마크와 소셜 미리보기 서체는 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)입니다. [대만 우주국(TASA)](https://www.tasa.org.tw/en-US)의 의뢰로 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection)가 디자인한 오픈소스 서체(SIL OFL 1.1)로, Google Fonts에서 무료로 쓸 수 있고 우주 테마에 잘 어울립니다.
 
 ## 라이선스
 

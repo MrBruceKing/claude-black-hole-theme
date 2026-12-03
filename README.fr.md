@@ -68,44 +68,21 @@ Sous la zone de saisie, quatre indicateurs d’un coup d’œil : quelle machine
 Captures de la [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/). Les effets du pointeur (la lumière des étoiles courbée autour du curseur, le temps qui ralentit sur le disque, l’onde gravitationnelle au clic) ne se voient qu’en mouvement.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="Dans l’app" width="100%"><br><b>Dans l’app</b><br><sub>Toujours : le fond derrière votre conversation</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Au repos" width="100%"><br><b>Au repos</b><br><sub>Claude vous attend : le disque tourne lentement</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Tour long, disque chaud" width="100%"><br><b>Tour long, disque chaud</b><br><sub>Un tour de plus de 30 s ; blanc bleuté après 5 min</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Appel d’outil" width="100%"><br><b>Appel d’outil</b><br><sub>Chaque appel ; l’amas prend la couleur du type (vert = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="En attente de vous" width="100%"><br><b>En attente de vous</b><br><sub>Une autorisation ou une question ouverte : l’anneau respire</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexte presque plein" width="100%"><br><b>Contexte presque plein</b><br><sub>Rouge dès 85 % de la limite, pulse dès 90 %</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Carburant bas" width="100%"><br><b>Carburant bas</b><br><sub>Peu de la limite de 5 h restante : disque fin et terne</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Modèle Sonnet : ambre</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Modèle Haiku : bleu froid</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Modèle Fable : violet rosé (Opus est blanc doré)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Sous-agents" width="100%"><br><b>Sous-agents</b><br><sub>Chaque sous-agent actif (jusqu’à 3) orbite comme un petit trou</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Sous-agent terminé" width="100%"><br><b>Sous-agent terminé</b><br><sub>Il plonge en spirale, le halo s’embrase</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Erreur" width="100%"><br><b>Erreur</b><br><sub>Un tour se termine en erreur : jets aux pôles</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Compactage" width="100%"><br><b>Compactage</b><br><sub>Le contexte est compacté : le disque est avalé puis repousse</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Croissance" width="100%"><br><b>Croissance</b><br><sub>Les appels ajoutent de la masse : +25 % à 400</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Étoile à neutrons" width="100%"><br><b>Étoile à neutrons</b><br><sub>Une heure après la dernière réponse (cache expiré)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planètes" width="100%"><br><b>Planètes</b><br><sub>Vous : maintenez puis relâchez ou lancez</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Étoile" width="100%"><br><b>Étoile</b><br><sub>Vous : double-clic ; les marées la déchirent</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Comète" width="100%"><br><b>Comète</b><br><sub>Toutes les trente secondes environ, déviée par le trou</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="Dans l’app" width="100%"><br><b>Dans l’app</b><br><sub>Toujours : le fond derrière votre conversation</sub></td><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Appel d’outil" width="100%"><br><b>Appel d’outil</b><br><sub>Chaque appel ; l’amas prend la couleur du type (vert = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="En attente de vous" width="100%"><br><b>En attente de vous</b><br><sub>Une autorisation ou une question ouverte : l’anneau respire</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Sous-agents" width="100%"><br><b>Sous-agents</b><br><sub>Chaque sous-agent actif (jusqu’à 3) orbite comme un petit trou</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Sous-agent terminé" width="100%"><br><b>Sous-agent terminé</b><br><sub>Il plonge en spirale, le halo s’embrase</sub></td><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Erreur" width="100%"><br><b>Erreur</b><br><sub>Un tour se termine en erreur : jets aux pôles</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Compactage" width="100%"><br><b>Compactage</b><br><sub>Le contexte est compacté : le disque est avalé puis repousse</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planètes" width="100%"><br><b>Planètes</b><br><sub>Vous : maintenez puis relâchez ou lancez</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Étoile" width="100%"><br><b>Étoile</b><br><sub>Vous : double-clic ; les marées la déchirent</sub></td></tr>
 </table>
 
-## Installation
+<details>
+<summary>Autres états : repos, disque chaud, couleurs des modèles, contexte, carburant, croissance, étoile à neutrons, comète</summary>
 
-Prérequis : Claude Code 2.1.287 ou plus récent (onglet Code de l'application de bureau, ou CLI), un GPU capable d'exécuter des shaders de thème.
+<table>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Au repos" width="100%"><br><b>Au repos</b><br><sub>Claude vous attend : le disque tourne lentement</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Tour long, disque chaud" width="100%"><br><b>Tour long, disque chaud</b><br><sub>Un tour de plus de 30 s ; blanc bleuté après 5 min</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Chaque modèle a sa propre lumière" width="100%"><br><b>Chaque modèle a sa propre lumière</b><br><sub>Opus blanc doré, Sonnet ambre, Haiku bleu froid, Fable rose violet</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Contexte presque plein" width="100%"><br><b>Contexte presque plein</b><br><sub>Rouge dès 85 % de la limite, pulse dès 90 %</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Carburant bas" width="100%"><br><b>Carburant bas</b><br><sub>Peu de la limite de 5 h restante : disque fin et terne</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Croissance" width="100%"><br><b>Croissance</b><br><sub>Les appels ajoutent de la masse : +25 % à 400</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Étoile à neutrons" width="100%"><br><b>Étoile à neutrons</b><br><sub>Une heure après la dernière réponse (cache expiré)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Comète" width="100%"><br><b>Comète</b><br><sub>Toutes les trente secondes environ, déviée par le trou</sub></td><td width="33%" valign="top"></td></tr>
+</table>
 
-**Application de bureau** : cliquez sur **+** à côté de la zone de saisie → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Quittez puis rouvrez l'application.
-
-**Terminal** :
-
-```bash
-claude plugin marketplace add MrBruceKing/claude-black-hole-theme
-```
-
-```bash
-claude plugin install black-hole-theme@black-hole-theme
-```
-
-Le thème s'applique tout seul au début de chaque session ; `/blackhole` le réapplique. Pour le son, cliquez sur le haut-parleur dans la barre de titre.
-
-## Réglages
-
-Demandés à l'installation, modifiables à tout moment dans `/config` :
-
-| Réglage | Par défaut | Effet |
-|---|---|---|
-| Limite de contexte | 400,000 | Taille de contexte considérée comme pleine (taille du halo, rouge à partir de 85 %) |
-| Comètes | activé | Une comète environ toutes les demi-minutes |
-| Éclipse de la compagne | activé | L'étoile compagne et ses arcs lentillés |
-| Traînées de planètes | activé | Traînées discrètes derrière les planètes en vol |
-| Ligne d'état | activé | La ligne sous la zone de saisie |
+</details>
 
 ## Fonctionnement
 
@@ -159,6 +136,38 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 Si vous voulez de la précision physique et de nombreuses vues, utilisez l'original. Si vous voulez quelque chose de plus léger qui réagit à vous, utilisez celui-ci.
 
+## Installation
+
+Prérequis : Claude Code 2.1.287 ou plus récent (onglet Code de l'application de bureau, ou CLI), un GPU capable d'exécuter des shaders de thème.
+
+**Application de bureau** : cliquez sur **+** à côté de la zone de saisie → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Quittez puis rouvrez l'application.
+
+**Terminal** :
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+Le thème s'applique tout seul au début de chaque session ; `/blackhole` le réapplique. Pour le son, cliquez sur le haut-parleur dans la barre de titre.
+
+C’est un plugin Claude Code ordinaire, qui ne modifie pas l’application. Choisissez un autre thème pour le désactiver, ou supprimez-le avec `claude plugin uninstall black-hole-theme@black-hole-theme`.
+
+## Réglages
+
+Demandés à l'installation, modifiables à tout moment dans `/config` :
+
+| Réglage | Par défaut | Effet |
+|---|---|---|
+| Limite de contexte | 400,000 | Taille de contexte considérée comme pleine (taille du halo, rouge à partir de 85 %) |
+| Comètes | activé | Une comète environ toutes les demi-minutes |
+| Éclipse de la compagne | activé | L'étoile compagne et ses arcs lentillés |
+| Traînées de planètes | activé | Traînées discrètes derrière les planètes en vol |
+| Ligne d'état | activé | La ligne sous la zone de saisie |
+
 ## Feuille de route
 
 - [ ] Collisions entre planètes
@@ -171,6 +180,7 @@ Si vous voulez de la précision physique et de nombreuses vues, utilisez l'origi
 - Références visuelles : rendus scientifiques publics de disques d'accrétion minces autour d'un trou noir de Schwarzschild.
 - `hooks/make-colors.js` provient du kit plugin-authoring de Claude Code.
 - Tout le reste de ce dépôt est original.
+- Le filigrane et l’aperçu social utilisent [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), une police open source (SIL OFL 1.1) commandée par l’[Agence spatiale de Taïwan](https://www.tasa.org.tw/en-US) et dessinée par [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection). Gratuite sur Google Fonts, idéale pour tout ce qui touche à l’espace.
 
 ## Licence
 

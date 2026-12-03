@@ -68,44 +68,21 @@
 Снимки из [веб-демо](https://mrbruceking.github.io/claude-black-hole-theme/web/). Эффекты указателя (звёздный свет, огибающий курсор, замедление времени на диске, гравитационная волна по клику) видны только в движении.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="В приложении" width="100%"><br><b>В приложении</b><br><sub>Всегда: фон за вашим диалогом</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ожидание" width="100%"><br><b>Ожидание</b><br><sub>Claude ждёт вас: диск медленно дрейфует</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Долгий ход, горячий диск" width="100%"><br><b>Долгий ход, горячий диск</b><br><sub>Ход дольше 30 с; через 5 мин бело-голубой</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Вызов инструмента" width="100%"><br><b>Вызов инструмента</b><br><sub>Каждый вызов; сгусток окрашен по типу (зелёный = веб)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Ждёт вас" width="100%"><br><b>Ждёт вас</b><br><sub>Открыт запрос разрешения или вопрос: кольцо «дышит»</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Контекст почти полон" width="100%"><br><b>Контекст почти полон</b><br><sub>Красный с 85% лимита, пульсирует с 90%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Мало топлива" width="100%"><br><b>Мало топлива</b><br><sub>От 5-часового лимита осталось мало: диск тонкий и тусклый</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Модель Sonnet: янтарный</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Модель Haiku: холодный синий</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Модель Fable: фиолетово-розовый (Opus — золотисто-белый)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Субагенты" width="100%"><br><b>Субагенты</b><br><sub>Каждый работающий субагент (до 3) — малая дыра на орбите</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Субагент готов" width="100%"><br><b>Субагент готов</b><br><sub>Он падает по спирали, гало вспыхивает</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Ошибка" width="100%"><br><b>Ошибка</b><br><sub>Ход завершился ошибкой: джеты из полюсов</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Сжатие" width="100%"><br><b>Сжатие</b><br><sub>Контекст сжат: диск проглочен и отрастает</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Рост" width="100%"><br><b>Рост</b><br><sub>Вызовы добавляют массу: +25% к 400</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Нейтронная звезда" width="100%"><br><b>Нейтронная звезда</b><br><sub>Через час после последнего ответа (кэш истёк)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Планеты" width="100%"><br><b>Планеты</b><br><sub>Вы: зажмите и отпустите или бросьте</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Звезда" width="100%"><br><b>Звезда</b><br><sub>Вы: двойной клик; приливы рвут её</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Комета" width="100%"><br><b>Комета</b><br><sub>Примерно раз в полминуты, искривлённая дырой</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="В приложении" width="100%"><br><b>В приложении</b><br><sub>Всегда: фон за вашим диалогом</sub></td><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Вызов инструмента" width="100%"><br><b>Вызов инструмента</b><br><sub>Каждый вызов; сгусток окрашен по типу (зелёный = веб)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Ждёт вас" width="100%"><br><b>Ждёт вас</b><br><sub>Открыт запрос разрешения или вопрос: кольцо «дышит»</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Субагенты" width="100%"><br><b>Субагенты</b><br><sub>Каждый работающий субагент (до 3) — малая дыра на орбите</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Субагент готов" width="100%"><br><b>Субагент готов</b><br><sub>Он падает по спирали, гало вспыхивает</sub></td><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Ошибка" width="100%"><br><b>Ошибка</b><br><sub>Ход завершился ошибкой: джеты из полюсов</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Сжатие" width="100%"><br><b>Сжатие</b><br><sub>Контекст сжат: диск проглочен и отрастает</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Планеты" width="100%"><br><b>Планеты</b><br><sub>Вы: зажмите и отпустите или бросьте</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Звезда" width="100%"><br><b>Звезда</b><br><sub>Вы: двойной клик; приливы рвут её</sub></td></tr>
 </table>
 
-## Установка
+<details>
+<summary>Другие состояния: ожидание, горячий диск, цвета моделей, контекст, топливо, рост, нейтронная звезда, комета</summary>
 
-Требования: Claude Code 2.1.287 или новее (вкладка Code в настольном приложении или CLI), видеокарта, способная воспроизводить шейдеры тем.
+<table>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Ожидание" width="100%"><br><b>Ожидание</b><br><sub>Claude ждёт вас: диск медленно дрейфует</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Долгий ход, горячий диск" width="100%"><br><b>Долгий ход, горячий диск</b><br><sub>Ход дольше 30 с; через 5 мин бело-голубой</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="У каждой модели свой свет" width="100%"><br><b>У каждой модели свой свет</b><br><sub>Opus золотисто-белый, Sonnet янтарный, Haiku холодный синий, Fable фиолетово-розовый</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Контекст почти полон" width="100%"><br><b>Контекст почти полон</b><br><sub>Красный с 85% лимита, пульсирует с 90%</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Мало топлива" width="100%"><br><b>Мало топлива</b><br><sub>От 5-часового лимита осталось мало: диск тонкий и тусклый</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Рост" width="100%"><br><b>Рост</b><br><sub>Вызовы добавляют массу: +25% к 400</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Нейтронная звезда" width="100%"><br><b>Нейтронная звезда</b><br><sub>Через час после последнего ответа (кэш истёк)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Комета" width="100%"><br><b>Комета</b><br><sub>Примерно раз в полминуты, искривлённая дырой</sub></td><td width="33%" valign="top"></td></tr>
+</table>
 
-**Настольное приложение**: нажмите **+** рядом с полем ввода → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Закройте и снова откройте приложение.
-
-**Терминал**:
-
-```bash
-claude plugin marketplace add MrBruceKing/claude-black-hole-theme
-```
-
-```bash
-claude plugin install black-hole-theme@black-hole-theme
-```
-
-Тема применяется сама в начале каждой сессии; `/blackhole` применяет её заново. Чтобы включить звук, нажмите на динамик в заголовке окна.
-
-## Настройки
-
-Запрашиваются при установке, их можно изменить в любой момент в `/config`:
-
-| Настройка | По умолчанию | Что делает |
-|---|---|---|
-| Context limit | 400,000 | Размер контекста, считающийся полным (размер ореола, красный с 85%) |
-| Comets | on | Комета примерно раз в полминуты |
-| Companion eclipse | on | Звезда-спутник и её линзированные дуги |
-| Planet trails | on | Слабые следы за летящими планетами |
-| Status line | on | Строка под полем ввода |
+</details>
 
 ## Как это работает
 
@@ -159,6 +136,38 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 Если вам нужны физическая точность и много видов, берите оригинал. Если нужно что-то более лёгкое, что реагирует на вас, берите это.
 
+## Установка
+
+Требования: Claude Code 2.1.287 или новее (вкладка Code в настольном приложении или CLI), видеокарта, способная воспроизводить шейдеры тем.
+
+**Настольное приложение**: нажмите **+** рядом с полем ввода → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Закройте и снова откройте приложение.
+
+**Терминал**:
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+Тема применяется сама в начале каждой сессии; `/blackhole` применяет её заново. Чтобы включить звук, нажмите на динамик в заголовке окна.
+
+Это обычный плагин Claude Code, приложение он не изменяет. Выберите другую тему, чтобы выключить его, или удалите командой `claude plugin uninstall black-hole-theme@black-hole-theme`.
+
+## Настройки
+
+Запрашиваются при установке, их можно изменить в любой момент в `/config`:
+
+| Настройка | По умолчанию | Что делает |
+|---|---|---|
+| Context limit | 400,000 | Размер контекста, считающийся полным (размер ореола, красный с 85%) |
+| Comets | on | Комета примерно раз в полминуты |
+| Companion eclipse | on | Звезда-спутник и её линзированные дуги |
+| Planet trails | on | Слабые следы за летящими планетами |
+| Status line | on | Строка под полем ввода |
+
 ## Планы
 
 - [ ] Столкновения планет друг с другом
@@ -171,6 +180,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 - Визуальные ориентиры: публичные научные визуализации тонких аккреционных дисков вокруг чёрной дыры Шварцшильда.
 - `hooks/make-colors.js` взят из набора для создания плагинов Claude Code.
 - Всё остальное в этом репозитории оригинальное.
+- Водяной знак и превью для соцсетей набраны шрифтом [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter): открытый шрифт (SIL OFL 1.1), заказанный [Космическим агентством Тайваня](https://www.tasa.org.tw/en-US) у студии [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection). Бесплатно в Google Fonts, отлично подходит для космической темы.
 
 ## Лицензия
 

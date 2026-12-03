@@ -68,44 +68,21 @@ Under the prompt box, four readings at a glance: which machine, the 5-hour limit
 Captured from the [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/). Pointer effects (stars bending around your cursor, time slowing on the disk, the gravitational wave on click) only show in motion.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="In the app" width="100%"><br><b>In the app</b><br><sub>Always: the backdrop sits behind your conversation</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Idle" width="100%"><br><b>Idle</b><br><sub>Claude is waiting for you: the disk drifts slowly</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Long turn, hot disk" width="100%"><br><b>Long turn, hot disk</b><br><sub>A turn running past 30 s; blue-white after 5 min</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool call" width="100%"><br><b>Tool call</b><br><sub>Every tool call; the clump is colored by kind (green = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Waiting for you" width="100%"><br><b>Waiting for you</b><br><sub>A permission prompt or question is open: the ring breathes</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Context nearly full" width="100%"><br><b>Context nearly full</b><br><sub>Context past 85% of the limit: red, pulsing from 90%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Low fuel" width="100%"><br><b>Low fuel</b><br><sub>Little of the 5-hour limit left: thin, dim disk</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Session model is Sonnet: amber</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Session model is Haiku: cold blue</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Session model is Fable: violet-pink (Opus is gold-white)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagents" width="100%"><br><b>Subagents</b><br><sub>Each running subagent (up to 3) orbits as a small hole</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent done" width="100%"><br><b>Subagent done</b><br><sub>A subagent finishes: it spirals in, halo flares</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Error" width="100%"><br><b>Error</b><br><sub>A turn ends in an error: jets from the poles</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Compaction" width="100%"><br><b>Compaction</b><br><sub>Context is compacted: the disk is swallowed, then regrows</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Growth" width="100%"><br><b>Growth</b><br><sub>Tool calls add mass: up to +25% at 400 calls</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutron star" width="100%"><br><b>Neutron star</b><br><sub>An hour after the last answer (cache expired)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planets" width="100%"><br><b>Planets</b><br><sub>Press and hold, then let go or fling</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Star" width="100%"><br><b>Star</b><br><sub>Double-click: it is torn into a stream</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Comet" width="100%"><br><b>Comet</b><br><sub>Every half minute or so, bent by the hole</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="In the app" width="100%"><br><b>In the app</b><br><sub>Always: the backdrop sits behind your conversation</sub></td><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool call" width="100%"><br><b>Tool call</b><br><sub>Every tool call; the clump is colored by kind (green = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Waiting for you" width="100%"><br><b>Waiting for you</b><br><sub>A permission prompt or question is open: the ring breathes</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagents" width="100%"><br><b>Subagents</b><br><sub>Each running subagent (up to 3) orbits as a small hole</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent done" width="100%"><br><b>Subagent done</b><br><sub>A subagent finishes: it spirals in, halo flares</sub></td><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Error" width="100%"><br><b>Error</b><br><sub>A turn ends in an error: jets from the poles</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Compaction" width="100%"><br><b>Compaction</b><br><sub>Context is compacted: the disk is swallowed, then regrows</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planets" width="100%"><br><b>Planets</b><br><sub>Press and hold, then let go or fling</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Star" width="100%"><br><b>Star</b><br><sub>Double-click: it is torn into a stream</sub></td></tr>
 </table>
 
-## Install
+<details>
+<summary>More states: idle, hot disk, model colors, context, fuel, growth, neutron star, comet</summary>
 
-Requirements: Claude Code 2.1.287 or later, and a GPU that can run theme shaders. The backdrop shows in the desktop app's Code tab; you can install it from the app or from the terminal.
+<table>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Idle" width="100%"><br><b>Idle</b><br><sub>Claude is waiting for you: the disk drifts slowly</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Long turn, hot disk" width="100%"><br><b>Long turn, hot disk</b><br><sub>A turn running past 30 s; blue-white after 5 min</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Each model has its own light" width="100%"><br><b>Each model has its own light</b><br><sub>Opus gold-white, Sonnet amber, Haiku cold blue, Fable violet-pink</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Context nearly full" width="100%"><br><b>Context nearly full</b><br><sub>Context past 85% of the limit: red, pulsing from 90%</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Low fuel" width="100%"><br><b>Low fuel</b><br><sub>Little of the 5-hour limit left: thin, dim disk</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Growth" width="100%"><br><b>Growth</b><br><sub>Tool calls add mass: up to +25% at 400 calls</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutron star" width="100%"><br><b>Neutron star</b><br><sub>An hour after the last answer (cache expired)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Comet" width="100%"><br><b>Comet</b><br><sub>Every half minute or so, bent by the hole</sub></td><td width="33%" valign="top"></td></tr>
+</table>
 
-**Desktop app**: click **+** next to the prompt box → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Quit and reopen the app.
-
-**Terminal**:
-
-```bash
-claude plugin marketplace add MrBruceKing/claude-black-hole-theme
-```
-
-```bash
-claude plugin install black-hole-theme@black-hole-theme
-```
-
-The theme applies itself at the start of every session; `/blackhole` re-applies it. For sound, click the speaker in the title bar.
-
-## Settings
-
-Asked at install, changeable any time in `/config`:
-
-| Setting | Default | What it does |
-|---|---|---|
-| Context limit | 400,000 | Context size treated as full (halo size, red from 85%) |
-| Comets | on | A comet every half minute or so |
-| Companion eclipse | on | The companion star and its lensed arcs |
-| Planet trails | on | Faint trails behind flying planets |
-| Status line | on | The line under the prompt box |
+</details>
 
 ## How it works
 
@@ -159,6 +136,38 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 If you want physical accuracy and many views, use the original. If you want something lighter that reacts to you, use this one.
 
+## Install
+
+Requirements: Claude Code 2.1.287 or later, and a GPU that can run theme shaders. The backdrop shows in the desktop app's Code tab; you can install it from the app or from the terminal.
+
+**Desktop app**: click **+** next to the prompt box → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Quit and reopen the app.
+
+**Terminal**:
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+The theme applies itself at the start of every session; `/blackhole` re-applies it. For sound, click the speaker in the title bar.
+
+It is a regular Claude Code plugin and does not modify the app itself. Pick another theme to switch it off, or remove it with `claude plugin uninstall black-hole-theme@black-hole-theme`.
+
+## Settings
+
+Asked at install, changeable any time in `/config`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| Context limit | 400,000 | Context size treated as full (halo size, red from 85%) |
+| Comets | on | A comet every half minute or so |
+| Companion eclipse | on | The companion star and its lensed arcs |
+| Planet trails | on | Faint trails behind flying planets |
+| Status line | on | The line under the prompt box |
+
 ## Roadmap
 
 - [ ] Planets colliding with each other
@@ -171,6 +180,7 @@ If you want physical accuracy and many views, use the original. If you want some
 - Visual references: public scientific renderings of thin accretion disks around a Schwarzschild black hole.
 - `hooks/make-colors.js` comes from Claude Code's plugin-authoring kit.
 - Everything else in this repository is original.
+- The watermark and social preview are set in [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), an open-source typeface (SIL OFL 1.1) commissioned by the [Taiwan Space Agency](https://www.tasa.org.tw/en-US) and designed by [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection). Free on Google Fonts, and a natural fit for anything space-themed.
 
 ## License
 

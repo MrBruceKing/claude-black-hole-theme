@@ -25,6 +25,12 @@
   .hide { position: absolute; top: 10px; right: 10px; padding: 2px 8px; }
   .panel.min > :not(.hide):not(h1) { display: none; }
   .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 12px; background: var(--panel); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 600px) {
+    .hint { white-space: normal; text-align: center; width: calc(100vw - 48px); font-size: 12px; border-radius: 14px; }
+    .panel { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 48vh; padding: 12px; }
+    .panel.min { width: auto; }
+    .panel .row label { flex-basis: 84px; }
+  }
 </style>
 </head>
 <body>
@@ -53,6 +59,7 @@
     <button id="three">🪐 Throw three</button>
     <button id="star">⭐ Throw a star</button>
     <button id="comet">☄️ Comet now</button>
+    <button id="sound" aria-pressed="false" style="grid-column: 1 / -1">🔊 Sound: the hum, plus a motif when Claude finishes or asks</button>
   </div>
 </div>
 <script>
@@ -65,7 +72,7 @@ const FS = `#version 300 es
 precision highp float;
 precision highp int;
 out vec4 outColor;
-uniform vec2 uSize; uniform float uDpr; uniform float uTime;
+uniform vec2 uSize; uniform vec3 uLay; uniform float uDpr; uniform float uTime;
 uniform float uPh, uCm, uFill, uBusy, uMass, uFlash, uGlow, uDil, uFuel, uHeat, uWait;
 uniform vec4 uTint;           // model color rgb, strength
 uniform vec4 uPtr;            // x, y, hover weight
@@ -107,8 +114,8 @@ vec2 holeAt(float k, vec2 C, float orb, float extra) {
 }
 void main() {
   vec2 P = gl_FragCoord.xy / uDpr;
-  float R = min(uSize.x, uSize.y) * 0.095 * (1.0 + 0.25 * uMass);
-  vec2 C = vec2(uSize.x * 0.75, uSize.y * 0.66);
+  float R = min(uSize.x, uSize.y) * uLay.z * (1.0 + 0.25 * uMass);
+  vec2 C = uSize * uLay.xy;
   float hot = smoothstep(0.85, 0.9, uFill); float cm = uCm; float Rs = R * mix(1.0, 0.22, cm);
   vec2 pt = P;
   for (int i = 0; i < 4; i++) { vec4 w = uWave[i]; vec2 dp = P - w.xy; float dist = length(dp); float k = (dist - w.z * 560.0) / 46.0;
@@ -226,7 +233,9 @@ let next = 0, held = -1, lastPress = -9
 const ptr = { x: -9999, y: -9999, w: 0, inside: false, down: false, vx: 0, vy: 0, ts: 0 }
 const waves = []
 let W = 0, H = 0, dpr = 1, last = performance.now() / 1000, t = 0
-const geo = () => { const R = Math.min(W, H) * 0.095 * (1 + 0.25 * S.mass); return { R, C: [W * 0.75, H * 0.66], GM: 100 * R * R * R } }
+// Landscape: hole to the right of the conversation. Portrait (phones): centered, a bit larger, above the panel.
+const lay = () => H > W * 1.1 ? [0.5, 0.62, 0.13] : [0.75, 0.66, 0.095]
+const geo = () => { const L = lay(), R = Math.min(W, H) * L[2] * (1 + 0.25 * S.mass); return { R, C: [W * L[0], H * L[1]], GM: 100 * R * R * R } }
 const holeAt = (k, C, orb) => { const a = t * 0.22 + k * 2.09, ex = Math.cos(a) * orb, ey = Math.sin(a) * orb * 0.33, ct = Math.cos(-0.16), st = Math.sin(-0.16); return [C[0] + ex * ct - ey * st, C[1] + ex * st + ey * ct] }
 function resize() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); gl.viewport(0, 0, canvas.width, canvas.height) }
 addEventListener('resize', resize); resize()
@@ -324,7 +333,7 @@ function frame(nowMs) {
   flash = Math.max(flash, cOn * Math.exp(-((cA - 0.85) ** 2) / 0.02))
   const heatX = Math.max(0, Math.min(1, (S.turn - 30) / 270)), hx = heatX * heatX * (3 - 2 * heatX)
 
-  gl.uniform2f(U('uSize'), W, H); gl.uniform1f(U('uDpr'), dpr); gl.uniform1f(U('uTime'), t)
+  gl.uniform2f(U('uSize'), W, H); gl.uniform3f(U('uLay'), ...lay()); gl.uniform1f(U('uDpr'), dpr); gl.uniform1f(U('uTime'), t)
   gl.uniform1f(U('uPh'), S.ph); gl.uniform1f(U('uCm'), S.cm); gl.uniform1f(U('uFill'), S.fill); gl.uniform1f(U('uBusy'), S.busy)
   gl.uniform1f(U('uMass'), S.mass); gl.uniform1f(U('uFlash'), Math.min(1.5, flash)); gl.uniform1f(U('uGlow'), 1 + 1.3 * tOn * (1 - Math.min(1, tA / 3.5)))
   gl.uniform1f(U('uDil'), ptr.down ? 0 : ptr.w); gl.uniform1f(U('uFuel'), S.fuel); gl.uniform1f(U('uHeat'), hx); gl.uniform1f(U('uWait'), S.wait)
@@ -359,6 +368,62 @@ requestAnimationFrame(frame)
 const $ = id => document.getElementById(id)
 const toggle = (id, key) => $(id).addEventListener('click', () => { S[key] = S[key] ? 0 : 1; $(id).setAttribute('aria-pressed', String(!!S[key])) })
 toggle('busy', 'busy'); toggle('cold', 'cold'); toggle('wait', 'wait')
+// ---- sound: the same notes the mod hands to the app's speaker menu ----
+// Ambience: A1 sine + E2 triangle drones under low-pass filters with slow tremolo, the odd bell (A5 E6 B5 E5).
+// Cues: an organ-like motif, fundamental plus the octave below; "done" A E A E, "ask" B E.
+const BHS = (() => {
+  const hz = n => { const m = /^([A-G])(\d)$/.exec(n); return 440 * 2 ** (({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + 12 * (+m[2] + 1) - 69) / 12) }
+  const buses = new WeakMap()
+  function bus(ctx) {
+    if (buses.has(ctx)) return buses.get(ctx)
+    const out = ctx.createGain(); out.gain.value = 0.9; out.connect(ctx.destination)
+    const verb = ctx.createConvolver(), len = ctx.sampleRate * 3, ir = ctx.createBuffer(2, len, ctx.sampleRate)
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (rnd() * 2 - 1) * (1 - i / len) ** 3 }
+    verb.buffer = ir; verb.connect(out)
+    const b = { out, verb }; buses.set(ctx, b); return b
+  }
+  function send(ctx, node, wet) {
+    const { out, verb } = bus(ctx), d = ctx.createGain(), w = ctx.createGain()
+    d.gain.value = 1 - wet * 0.5; w.gain.value = wet; node.connect(d).connect(out); node.connect(w).connect(verb)
+  }
+  function note(ctx, wave, f, t, gain, attack, release, wet) {
+    const o = ctx.createOscillator(), g = ctx.createGain()
+    o.type = wave; o.frequency.value = f
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + attack + release)
+    o.connect(g); send(ctx, g, wet); o.start(t); o.stop(t + attack + release + 0.1)
+  }
+  function bell(ctx, t, n) { [[1, 1], [2.76, 0.4], [5.4, 0.2]].forEach(([k, a]) => note(ctx, 'sine', hz(n) * k, t, 0.05 * a, 0.01, 2.5 / k, 0.7)) }
+  function drone(ctx, t, wave, n, gain, cut, trem, depth) {
+    const o = ctx.createOscillator(), fl = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain()
+    o.type = wave; o.frequency.value = hz(n); fl.type = 'lowpass'; fl.frequency.value = cut
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain * (1 - depth / 2), t + 2)
+    lfo.frequency.value = trem; lg.gain.value = gain * depth / 2; lfo.connect(lg).connect(g.gain)
+    o.connect(fl).connect(g); send(ctx, g, 0.7); o.start(t); lfo.start(t)
+  }
+  // The A2 layer is an octave above the hum, so laptop and phone speakers still hear it
+  function ambience(ctx, t) { drone(ctx, t, 'sine', 'A1', 0.16, 180, 0.07, 0.4); drone(ctx, t, 'triangle', 'E2', 0.05, 260, 0.11, 0.6); drone(ctx, t, 'sine', 'A2', 0.05, 400, 0.07, 0.4) }
+  const MOTIF = { done: [['A4', 'E5', 'A4', 'E5'], ['A3', 'E4', 'A3', 'E4']], ask: [['B4', 'E5'], ['B3', 'E4']] }
+  function cue(ctx, kind, t) {
+    const [hi, lo] = MOTIF[kind]
+    hi.forEach((n, i) => note(ctx, 'sine', hz(n), t + i * 0.62, 0.2, 0.06, 1.1, 0.55))
+    lo.forEach((n, i) => note(ctx, 'sine', hz(n), t + i * 0.62, 0.14, 0.08, 1.1, 0.55))
+  }
+  const BELLS = ['A5', 'E6', 'B5', 'E5']
+  let live = null, timer = 0
+  function chimeLoop() { if (!live) return; bell(live, live.currentTime + 0.05, BELLS[Math.floor(Math.random() * 4)]); timer = setTimeout(chimeLoop, 6000 + Math.random() * 10000) }
+  return {
+    bell, ambience, cue, BELLS,
+    toggle(on) {
+      if (on && !live) { live = new AudioContext(); ambience(live, live.currentTime); timer = setTimeout(chimeLoop, 3000) }
+      else if (!on && live) { clearTimeout(timer); live.close(); live = null }
+    },
+    play(kind) { if (live) cue(live, kind, live.currentTime + 0.05) },
+  }
+})()
+$('sound').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); BHS.toggle(on) })
+$('busy').addEventListener('click', () => { if (!S.busy) BHS.play('done') })
+$('wait').addEventListener('click', () => { if (S.wait) BHS.play('ask') })
 const slider = (id, fn) => { $(id).addEventListener('input', e => fn(+e.target.value)); fn(+$(id).value) }
 slider('fill', v => { S.fill = v / 400; $('fillO').textContent = v + 'k' })
 slider('fuel', v => { S.fuel = v / 100; $('fuelO').textContent = v + '%' })
@@ -380,6 +445,9 @@ $('three').addEventListener('click', () => {
 $('star').addEventListener('click', () => { const { R, C } = geo(); launchStar(C[0] - 4.5 * R, C[1] + 2.2 * R) })
 $('comet').addEventListener('click', () => { if (bodies[4].st !== 2) spawnComet() })
 $('hide').addEventListener('click', () => { const m = $('panel').classList.toggle('min'); $('hide').textContent = m ? '+' : '−' })
+// Phones: start with the panel folded so the hole is visible; touch wording for the hint
+if (innerWidth < 600) $('hide').click()
+if (matchMedia('(pointer: coarse)').matches) document.querySelector('.hint').textContent = 'Touch and hold for a planet, then let go or fling it. Double-tap for a star.'
 </script>
 </body>
 </html>

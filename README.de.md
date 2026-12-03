@@ -68,44 +68,21 @@ Unter dem Eingabefeld vier Werte auf einen Blick: welcher Rechner, was vom 5-Stu
 Aufnahmen aus der [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/). Zeiger-Effekte (Sternenlicht, das sich um den Cursor biegt, verlangsamte Zeit auf der Scheibe, die Gravitationswelle beim Klick) sieht man nur in Bewegung.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="In der App" width="100%"><br><b>In der App</b><br><sub>Immer: der Hintergrund hinter deinem Gespräch</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Leerlauf" width="100%"><br><b>Leerlauf</b><br><sub>Claude wartet auf dich: die Scheibe treibt langsam</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Langer Turn, heiße Scheibe" width="100%"><br><b>Langer Turn, heiße Scheibe</b><br><sub>Ein Turn über 30 s; nach 5 min blauweiß</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool-Aufruf" width="100%"><br><b>Tool-Aufruf</b><br><sub>Jeder Aufruf; der Klumpen ist nach Art gefärbt (grün = Web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Wartet auf dich" width="100%"><br><b>Wartet auf dich</b><br><sub>Eine Freigabe oder Frage ist offen: der Ring atmet</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Kontext fast voll" width="100%"><br><b>Kontext fast voll</b><br><sub>Rot ab 85 % des Limits, pulsierend ab 90 %</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Wenig Treibstoff" width="100%"><br><b>Wenig Treibstoff</b><br><sub>Wenig vom 5-Stunden-Limit übrig: dünne, matte Scheibe</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>Modell Sonnet: Bernstein</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>Modell Haiku: kaltes Blau</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>Modell Fable: Violett-Rosa (Opus ist goldweiß)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagenten" width="100%"><br><b>Subagenten</b><br><sub>Jeder laufende Subagent (bis zu 3) kreist als kleines Loch</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent fertig" width="100%"><br><b>Subagent fertig</b><br><sub>Er stürzt spiralförmig hinein, der Halo flammt auf</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Fehler" width="100%"><br><b>Fehler</b><br><sub>Ein Turn endet mit Fehler: Jets aus den Polen</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Kompaktierung" width="100%"><br><b>Kompaktierung</b><br><sub>Der Kontext wird kompaktiert: die Scheibe wird verschluckt und wächst nach</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Wachstum" width="100%"><br><b>Wachstum</b><br><sub>Tool-Aufrufe bringen Masse: +25 % bei 400</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutronenstern" width="100%"><br><b>Neutronenstern</b><br><sub>Eine Stunde nach der letzten Antwort (Cache abgelaufen)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planeten" width="100%"><br><b>Planeten</b><br><sub>Du: gedrückt halten, dann loslassen oder schleudern</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Stern" width="100%"><br><b>Stern</b><br><sub>Du: Doppelklick; Gezeiten zerreißen ihn</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Komet" width="100%"><br><b>Komet</b><br><sub>Etwa alle halbe Minute, vom Loch abgelenkt</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="In der App" width="100%"><br><b>In der App</b><br><sub>Immer: der Hintergrund hinter deinem Gespräch</sub></td><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool-Aufruf" width="100%"><br><b>Tool-Aufruf</b><br><sub>Jeder Aufruf; der Klumpen ist nach Art gefärbt (grün = Web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Wartet auf dich" width="100%"><br><b>Wartet auf dich</b><br><sub>Eine Freigabe oder Frage ist offen: der Ring atmet</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagenten" width="100%"><br><b>Subagenten</b><br><sub>Jeder laufende Subagent (bis zu 3) kreist als kleines Loch</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent fertig" width="100%"><br><b>Subagent fertig</b><br><sub>Er stürzt spiralförmig hinein, der Halo flammt auf</sub></td><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Fehler" width="100%"><br><b>Fehler</b><br><sub>Ein Turn endet mit Fehler: Jets aus den Polen</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Kompaktierung" width="100%"><br><b>Kompaktierung</b><br><sub>Der Kontext wird kompaktiert: die Scheibe wird verschluckt und wächst nach</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planeten" width="100%"><br><b>Planeten</b><br><sub>Du: gedrückt halten, dann loslassen oder schleudern</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Stern" width="100%"><br><b>Stern</b><br><sub>Du: Doppelklick; Gezeiten zerreißen ihn</sub></td></tr>
 </table>
 
-## Installation
+<details>
+<summary>Weitere Zustände: Leerlauf, heiße Scheibe, Modellfarben, Kontext, Treibstoff, Wachstum, Neutronenstern, Komet</summary>
 
-Voraussetzungen: Claude Code 2.1.287 oder neuer (Code-Tab der Desktop-App oder CLI), eine GPU, die Theme-Shader abspielt.
+<table>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Leerlauf" width="100%"><br><b>Leerlauf</b><br><sub>Claude wartet auf dich: die Scheibe treibt langsam</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Langer Turn, heiße Scheibe" width="100%"><br><b>Langer Turn, heiße Scheibe</b><br><sub>Ein Turn über 30 s; nach 5 min blauweiß</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Jedes Modell hat sein eigenes Licht" width="100%"><br><b>Jedes Modell hat sein eigenes Licht</b><br><sub>Opus goldweiß, Sonnet bernsteinfarben, Haiku kaltblau, Fable violettrosa</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Kontext fast voll" width="100%"><br><b>Kontext fast voll</b><br><sub>Rot ab 85 % des Limits, pulsierend ab 90 %</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Wenig Treibstoff" width="100%"><br><b>Wenig Treibstoff</b><br><sub>Wenig vom 5-Stunden-Limit übrig: dünne, matte Scheibe</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Wachstum" width="100%"><br><b>Wachstum</b><br><sub>Tool-Aufrufe bringen Masse: +25 % bei 400</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutronenstern" width="100%"><br><b>Neutronenstern</b><br><sub>Eine Stunde nach der letzten Antwort (Cache abgelaufen)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Komet" width="100%"><br><b>Komet</b><br><sub>Etwa alle halbe Minute, vom Loch abgelenkt</sub></td><td width="33%" valign="top"></td></tr>
+</table>
 
-**Desktop-App**: Klicke auf **+** neben dem Eingabefeld → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. App beenden und neu öffnen.
-
-**Terminal**:
-
-```bash
-claude plugin marketplace add MrBruceKing/claude-black-hole-theme
-```
-
-```bash
-claude plugin install black-hole-theme@black-hole-theme
-```
-
-Das Theme wird zu Beginn jeder Sitzung automatisch angewendet; `/blackhole` wendet es erneut an. Für Ton klicke auf den Lautsprecher in der Titelleiste.
-
-## Einstellungen
-
-Werden bei der Installation abgefragt und lassen sich jederzeit in `/config` ändern:
-
-| Einstellung | Standard | Wirkung |
-|---|---|---|
-| Context limit | 400,000 | Kontextgröße, die als voll gilt (Halo-Größe, rot ab 85 %) |
-| Comets | on | Etwa alle halbe Minute ein Komet |
-| Companion eclipse | on | Der Begleitstern und seine gelinsten Bögen |
-| Planet trails | on | Schwache Spuren hinter fliegenden Planeten |
-| Status line | on | Die Zeile unter dem Eingabefeld |
+</details>
 
 ## Funktionsweise
 
@@ -159,6 +136,38 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 Wenn du physikalische Genauigkeit und viele Ansichten willst, nimm das Original. Wenn du etwas Leichteres willst, das auf dich reagiert, nimm dieses.
 
+## Installation
+
+Voraussetzungen: Claude Code 2.1.287 oder neuer (Code-Tab der Desktop-App oder CLI), eine GPU, die Theme-Shader abspielt.
+
+**Desktop-App**: Klicke auf **+** neben dem Eingabefeld → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. App beenden und neu öffnen.
+
+**Terminal**:
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+Das Theme wird zu Beginn jeder Sitzung automatisch angewendet; `/blackhole` wendet es erneut an. Für Ton klicke auf den Lautsprecher in der Titelleiste.
+
+Es ist ein normales Claude-Code-Plugin und verändert die App selbst nicht. Ein anderes Theme wählen schaltet es ab, entfernen mit `claude plugin uninstall black-hole-theme@black-hole-theme`.
+
+## Einstellungen
+
+Werden bei der Installation abgefragt und lassen sich jederzeit in `/config` ändern:
+
+| Einstellung | Standard | Wirkung |
+|---|---|---|
+| Context limit | 400,000 | Kontextgröße, die als voll gilt (Halo-Größe, rot ab 85 %) |
+| Comets | on | Etwa alle halbe Minute ein Komet |
+| Companion eclipse | on | Der Begleitstern und seine gelinsten Bögen |
+| Planet trails | on | Schwache Spuren hinter fliegenden Planeten |
+| Status line | on | Die Zeile unter dem Eingabefeld |
+
 ## Roadmap
 
 - [ ] Planeten, die miteinander kollidieren
@@ -171,6 +180,7 @@ Wenn du physikalische Genauigkeit und viele Ansichten willst, nimm das Original.
 - Visuelle Vorlagen: öffentliche wissenschaftliche Darstellungen dünner Akkretionsscheiben um ein Schwarzschild-Schwarzes-Loch.
 - `hooks/make-colors.js` stammt aus dem Plugin-Authoring-Kit von Claude Code.
 - Alles andere in diesem Repository ist original.
+- Wasserzeichen und Social-Vorschau sind in [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter) gesetzt, einer Open-Source-Schrift (SIL OFL 1.1), die die [taiwanische Raumfahrtagentur](https://www.tasa.org.tw/en-US) bei [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) in Auftrag gab. Kostenlos bei Google Fonts und wie gemacht für alles rund ums All.
 
 ## Lizenz
 

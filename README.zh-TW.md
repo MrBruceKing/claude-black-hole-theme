@@ -68,44 +68,21 @@
 圖取自[網頁試玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)。游標效果（星光繞著游標彎、盤上時間變慢、點一下的重力波）要動起來才看得到。
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="在 App 裡" width="100%"><br><b>在 App 裡</b><br><sub>一直都在：黑洞是對話後面的背景</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="閒置" width="100%"><br><b>閒置</b><br><sub>Claude 在等你：盤緩緩漂移</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盤變熱" width="100%"><br><b>回合太久，盤變熱</b><br><sub>一個回合超過 30 秒；5 分鐘後偏藍白</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具呼叫" width="100%"><br><b>工具呼叫</b><br><sub>每次呼叫工具；物質團依種類上色（綠＝網頁）</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你回應" width="100%"><br><b>等你回應</b><br><sub>權限詢問或問題開著：光環呼吸發亮</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="context 快滿" width="100%"><br><b>context 快滿</b><br><sub>超過上限 85% 轉紅，90% 起脈動</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料見底" width="100%"><br><b>燃料見底</b><br><sub>5 小時額度剩不多：盤變稀薄暗淡</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>本工作階段用 Sonnet：琥珀色</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>本工作階段用 Haiku：冷藍</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>本工作階段用 Fable：紫粉（Opus 是金白）</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每個執行中的子代理（最多 3）是一顆繞行的小黑洞</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理做完：螺旋併入、光暈大亮</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出錯" width="100%"><br><b>出錯</b><br><sub>回合以錯誤結束：兩極噴流</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="壓縮" width="100%"><br><b>壓縮</b><br><sub>context 被壓縮：盤被吞掉再長回來</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="長大" width="100%"><br><b>長大</b><br><sub>工具次數累積質量：400 次時大 25%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最後一次回覆後一小時（快取過期）</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>按住空白處，再放手或甩出去</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="恆星" width="100%"><br><b>恆星</b><br><sub>按兩下：恆星被潮汐扯成一條亮帶</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>約每半分鐘一顆，被黑洞彎折</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="在 App 裡" width="100%"><br><b>在 App 裡</b><br><sub>一直都在：黑洞是對話後面的背景</sub></td><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具呼叫" width="100%"><br><b>工具呼叫</b><br><sub>每次呼叫工具；物質團依種類上色（綠＝網頁）</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你回應" width="100%"><br><b>等你回應</b><br><sub>權限詢問或問題開著：光環呼吸發亮</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每個執行中的子代理（最多 3）是一顆繞行的小黑洞</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理做完：螺旋併入、光暈大亮</sub></td><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出錯" width="100%"><br><b>出錯</b><br><sub>回合以錯誤結束：兩極噴流</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="壓縮" width="100%"><br><b>壓縮</b><br><sub>context 被壓縮：盤被吞掉再長回來</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>按住空白處，再放手或甩出去</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="恆星" width="100%"><br><b>恆星</b><br><sub>按兩下：恆星被潮汐扯成一條亮帶</sub></td></tr>
 </table>
 
-## 安裝
+<details>
+<summary>更多狀態：閒置、盤變熱、模型配色、context、燃料、長大、中子星、彗星</summary>
 
-需求：Claude Code 2.1.287 或更新版本，以及能執行主題著色器的 GPU。黑洞顯示在桌面版的 Code 分頁；安裝可以在 App 裡做，也可以用終端機。
+<table>
+<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="閒置" width="100%"><br><b>閒置</b><br><sub>Claude 在等你：盤緩緩漂移</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盤變熱" width="100%"><br><b>回合太久，盤變熱</b><br><sub>一個回合超過 30 秒；5 分鐘後偏藍白</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="每個模型有自己的光" width="100%"><br><b>每個模型有自己的光</b><br><sub>Opus 金白、Sonnet 琥珀、Haiku 冷藍、Fable 紫粉</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="context 快滿" width="100%"><br><b>context 快滿</b><br><sub>超過上限 85% 轉紅，90% 起脈動</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料見底" width="100%"><br><b>燃料見底</b><br><sub>5 小時額度剩不多：盤變稀薄暗淡</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="長大" width="100%"><br><b>長大</b><br><sub>工具次數累積質量：400 次時大 25%</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最後一次回覆後一小時（快取過期）</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>約每半分鐘一顆，被黑洞彎折</sub></td><td width="33%" valign="top"></td></tr>
+</table>
 
-**桌面版**：點提示框旁的 **+** → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`。結束並重新開啟應用程式。
-
-**終端機**：
-
-```bash
-claude plugin marketplace add MrBruceKing/claude-black-hole-theme
-```
-
-```bash
-claude plugin install black-hole-theme@black-hole-theme
-```
-
-主題會在每個工作階段開始時自動套用；輸入 `/blackhole` 可重新套用。要聽音效，請點標題列的喇叭。
-
-## 設定
-
-安裝時會詢問，之後可隨時在 `/config` 修改：
-
-| 設定 | 預設 | 作用 |
-|---|---|---|
-| Context limit | 400,000 | 視為已滿的 context 大小（影響光暈大小，85% 起轉紅） |
-| Comets | on | 大約每半分鐘一顆彗星 |
-| Companion eclipse | on | 伴星及其透鏡弧線 |
-| Planet trails | on | 飛行中行星後方的淡淡軌跡 |
-| Status line | on | 提示框下方的那一行 |
+</details>
 
 ## 運作原理
 
@@ -159,6 +136,38 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 想要物理精確和多種視角，請用原版；想要更輕盈、會回應你的版本，就用這個。
 
+## 安裝
+
+需求：Claude Code 2.1.287 或更新版本，以及能執行主題著色器的 GPU。黑洞顯示在桌面版的 Code 分頁；安裝可以在 App 裡做，也可以用終端機。
+
+**桌面版**：點提示框旁的 **+** → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`。結束並重新開啟應用程式。
+
+**終端機**：
+
+```bash
+claude plugin marketplace add MrBruceKing/claude-black-hole-theme
+```
+
+```bash
+claude plugin install black-hole-theme@black-hole-theme
+```
+
+主題會在每個工作階段開始時自動套用；輸入 `/blackhole` 可重新套用。要聽音效，請點標題列的喇叭。
+
+這是一般的 Claude Code 外掛，不會改動 App 本體。換別的主題就會關掉；要移除就跑 `claude plugin uninstall black-hole-theme@black-hole-theme`。
+
+## 設定
+
+安裝時會詢問，之後可隨時在 `/config` 修改：
+
+| 設定 | 預設 | 作用 |
+|---|---|---|
+| Context limit | 400,000 | 視為已滿的 context 大小（影響光暈大小，85% 起轉紅） |
+| Comets | on | 大約每半分鐘一顆彗星 |
+| Companion eclipse | on | 伴星及其透鏡弧線 |
+| Planet trails | on | 飛行中行星後方的淡淡軌跡 |
+| Status line | on | 提示框下方的那一行 |
+
 ## 路線圖
 
 - [ ] 行星之間互相碰撞
@@ -171,6 +180,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 - 視覺參考：公開的科學圖像，描繪史瓦西黑洞周圍的薄吸積盤。
 - `hooks/make-colors.js` 來自 Claude Code 的外掛開發工具包。
 - 本儲存庫其餘內容皆為原創。
+- 浮水印與社群預覽圖使用 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)：[國家太空中心（TASA）](https://www.tasa.org.tw/en-US)委託 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) 設計的台灣開源字體（SIL OFL 1.1），Google Fonts 免費下載，做太空主題特別合適。
 
 ## 授權
 
