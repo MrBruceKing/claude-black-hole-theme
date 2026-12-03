@@ -57,11 +57,19 @@
 | 🎵 **우주의 소리** | 깊은 허밍에 가끔 울리는 별빛 종소리, 그리고 Claude가 끝났을 때(A E A E)나 무언가 물을 때(B E) 흐르는 느린 오르간 선율. 모두 **앱 제목 표시줄의 스피커 메뉴**에서 조절하며, 음량은 낮음 / 중간 / 높음이고 허밍만 따로 끌 수 있습니다. |
 | 📊 **상태 표시줄** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: 사용 중인 컴퓨터, 5시간 한도 잔량, 컨텍스트 크기, 그리고 캐시 카운트다운으로 바뀌는 턴 타이머(5분 남으면 토스트 알림). |
 
-## 데모
+## 갤러리: 무엇이 무엇을 일으키나
 
-| 공전하는 서브에이전트 | 오류 제트 | 압축 | 캐시 만료 |
-|---|---|---|---|
-| ![주 블랙홀을 도는 작은 블랙홀 두 개](docs/subagents.jpg) | ![양극에서 뿜어 나오는 청백색 제트](docs/error-jet.jpg) | ![원반이 삼켜지고 고리만 남은 모습](docs/compact.jpg) | ![펄서 빔을 내는 중성자별](docs/neutron.jpg) |
+[웹 데모](web/index.html)에서 캡처했습니다. 포인터 효과(커서 주변에서 휘는 별빛, 원반 위에서 느려지는 시간, 클릭 시 중력파)는 움직일 때만 보입니다.
+
+<table>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="앱 안에서" width="100%"><br><b>앱 안에서</b><br><sub>트리거: 항상: 대화 뒤의 배경</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="대기" width="100%"><br><b>대기</b><br><sub>트리거: Claude가 기다리는 중: 원반이 천천히 돔</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>트리거: 30초를 넘긴 턴; 5분 뒤 청백색</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="도구 호출" width="100%"><br><b>도구 호출</b><br><sub>트리거: 호출할 때마다; 덩어리는 종류별 색(초록 = 웹)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>트리거: 권한 요청이나 질문이 열림: 고리가 숨 쉬듯 빛남</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>트리거: 한도의 85%부터 빨강, 90%부터 맥동</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>트리거: 5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>트리거: 모델이 Sonnet: 호박색</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>트리거: 모델이 Haiku: 차가운 파랑</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>트리거: 모델이 Fable: 보라분홍(Opus는 금백색)</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="서브에이전트" width="100%"><br><b>서브에이전트</b><br><sub>트리거: 실행 중인 서브에이전트(최대 3)가 작은 블랙홀로 공전</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.jpg" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>트리거: 끝나면 나선으로 합쳐지고 헤일로가 번쩍</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.jpg" alt="오류" width="100%"><br><b>오류</b><br><sub>트리거: 턴이 오류로 끝남: 양극 제트</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.jpg" alt="압축" width="100%"><br><b>압축</b><br><sub>트리거: 컨텍스트 압축: 원반이 삼켜졌다 다시 자람</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>트리거: 도구 호출이 질량을 더함: 400회에 +25%</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="중성자별" width="100%"><br><b>중성자별</b><br><sub>트리거: 마지막 답변 후 1시간(캐시 만료)</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.jpg" alt="행성" width="100%"><br><b>행성</b><br><sub>트리거: 직접: 길게 눌렀다 놓거나 던지기</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.jpg" alt="항성" width="100%"><br><b>항성</b><br><sub>트리거: 직접: 더블클릭; 조석력에 찢어짐</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/comet.jpg" alt="혜성" width="100%"><br><b>혜성</b><br><sub>트리거: 30초쯤마다 블랙홀에 휘어지며 지나감</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+</table>
 
 ## 설치
 

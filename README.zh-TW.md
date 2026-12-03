@@ -57,11 +57,19 @@
 | 🎵 **太空音效** | 低沉的嗡鳴，偶爾夾雜星光鈴聲；Claude 完成時（A E A E）或問你問題時（B E）還有緩慢的管風琴樂句。全部由**應用程式標題列的喇叭選單**控制，分低、中、高三段，嗡鳴也可以單獨開關。 |
 | 📊 **狀態列** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`：你的電腦、5 小時額度剩餘、context 大小，以及回合計時器（之後會變成快取倒數，剩 5 分鐘時跳出提示）。 |
 
-## 展示
+## 圖庫：什麼情況出現什麼
 
-| 子代理公轉 | 錯誤噴流 | 壓縮 | 快取過期 |
-|---|---|---|---|
-| ![兩個小黑洞繞著主黑洞公轉](docs/subagents.jpg) | ![兩極射出的藍白色噴流](docs/error-jet.jpg) | ![吸積盤被吞沒，只剩光環](docs/compact.jpg) | ![帶有脈衝星光束的中子星](docs/neutron.jpg) |
+圖取自[網頁試玩版](web/index.html)。游標效果（星光繞著游標彎、盤上時間變慢、點一下的重力波）要動起來才看得到。
+
+<table>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="在 App 裡" width="100%"><br><b>在 App 裡</b><br><sub>觸發: 一直都在：黑洞是對話後面的背景</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="閒置" width="100%"><br><b>閒置</b><br><sub>觸發: Claude 在等你：盤慢慢轉</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盤變熱" width="100%"><br><b>回合太久，盤變熱</b><br><sub>觸發: 一個回合超過 30 秒；5 分鐘後偏藍白</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具呼叫" width="100%"><br><b>工具呼叫</b><br><sub>觸發: 每次呼叫工具；物質團依種類上色（綠＝網頁）</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你批准" width="100%"><br><b>等你批准</b><br><sub>觸發: 權限詢問或問題開著：光環呼吸發亮</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="上下文快滿" width="100%"><br><b>上下文快滿</b><br><sub>觸發: 超過上限 85% 轉紅，90% 起脈動</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料見底" width="100%"><br><b>燃料見底</b><br><sub>觸發: 5 小時額度剩不多：盤變稀薄暗淡</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>觸發: 這場用 Sonnet：琥珀色</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>觸發: 這場用 Haiku：冷藍</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>觸發: 這場用 Fable：紫粉（Opus 是金白）</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>觸發: 每個執行中的子代理（最多 3）是一顆繞行的小黑洞</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.jpg" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>觸發: 子代理做完：螺旋併入、光暈大亮</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.jpg" alt="出錯" width="100%"><br><b>出錯</b><br><sub>觸發: 回合以錯誤結束：兩極噴流</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.jpg" alt="壓縮" width="100%"><br><b>壓縮</b><br><sub>觸發: 上下文被壓縮：盤被吞掉再長回來</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="長大" width="100%"><br><b>長大</b><br><sub>觸發: 工具次數累積質量：400 次時大 25%</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>觸發: 最後一次回覆後一小時（快取過期）</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.jpg" alt="行星" width="100%"><br><b>行星</b><br><sub>觸發: 你：按住，再放手或甩出去</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.jpg" alt="恆星" width="100%"><br><b>恆星</b><br><sub>觸發: 你：按兩下，被潮汐扯成一條亮帶</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/comet.jpg" alt="彗星" width="100%"><br><b>彗星</b><br><sub>觸發: 約每半分鐘一顆，被黑洞彎折</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+</table>
 
 ## 安裝
 

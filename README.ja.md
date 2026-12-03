@@ -57,11 +57,19 @@
 | 🎵 **宇宙のサウンド** | 低いハムに、ときどき星明かりのチャイム。Claude の完了時（A E A E）や質問時（B E）にはゆったりしたオルガンのモチーフも鳴ります。操作はすべて**アプリのタイトルバーにあるスピーカーメニュー**から、音量は小・中・大、ハムだけを個別にオフにもできます。 |
 | 📊 **ステータスライン** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`：使用中のマシン、5 時間枠の残り、コンテキストサイズ、そしてターンのタイマー（のちにキャッシュのカウントダウンに切り替わり、残り 5 分で通知）。 |
 
-## デモ
+## ギャラリー：何が起きると何が見えるか
 
-| サブエージェントの公転 | エラージェット | 圧縮 | キャッシュ切れ |
-|---|---|---|---|
-| ![主ブラックホールを公転する 2 つの小さなブラックホール](docs/subagents.jpg) | ![両極から噴き出す青白いジェット](docs/error-jet.jpg) | ![飲み込まれた円盤とリングだけの姿](docs/compact.jpg) | ![パルサービームを放つ中性子星](docs/neutron.jpg) |
+画像は[Web デモ](web/index.html)から。ポインター効果（カーソル周りで曲がる星の光、ディスク上で遅くなる時間、クリックの重力波）は動きの中でだけ見えます。
+
+<table>
+<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="アプリの中で" width="100%"><br><b>アプリの中で</b><br><sub>きっかけ: 常時：会話の背景にブラックホール</sub></td><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="待機中" width="100%"><br><b>待機中</b><br><sub>きっかけ: Claude があなたを待っている：ディスクはゆっくり</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="長いターン、熱いディスク" width="100%"><br><b>長いターン、熱いディスク</b><br><sub>きっかけ: 30 秒を超えるターン；5 分で青白く</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="ツール呼び出し" width="100%"><br><b>ツール呼び出し</b><br><sub>きっかけ: 呼び出しごと；塊は種類で色分け（緑＝Web）</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="あなた待ち" width="100%"><br><b>あなた待ち</b><br><sub>きっかけ: 許可確認や質問が開いている：リングが呼吸</sub></td><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="コンテキスト残りわずか" width="100%"><br><b>コンテキスト残りわずか</b><br><sub>きっかけ: 上限の 85% で赤、90% から脈動</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料切れ間近" width="100%"><br><b>燃料切れ間近</b><br><sub>きっかけ: 5 時間枠の残りが少ない：ディスクが薄暗く</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-sonnet.jpg" alt="Sonnet" width="100%"><br><b>Sonnet</b><br><sub>きっかけ: モデルが Sonnet：琥珀</sub></td><td width="33%" valign="top"><img src="docs/gallery/model-haiku.jpg" alt="Haiku" width="100%"><br><b>Haiku</b><br><sub>きっかけ: モデルが Haiku：冷たい青</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/model-fable.jpg" alt="Fable" width="100%"><br><b>Fable</b><br><sub>きっかけ: モデルが Fable：紫ピンク（Opus は金白）</sub></td><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="サブエージェント" width="100%"><br><b>サブエージェント</b><br><sub>きっかけ: 実行中のサブエージェント（最大 3）が小さな穴として周回</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.jpg" alt="サブエージェント完了" width="100%"><br><b>サブエージェント完了</b><br><sub>きっかけ: 完了すると螺旋を描いて合体、ハローが輝く</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/error-jet.jpg" alt="エラー" width="100%"><br><b>エラー</b><br><sub>きっかけ: ターンがエラーで終わる：両極からジェット</sub></td><td width="33%" valign="top"><img src="docs/gallery/compact.jpg" alt="コンパクト" width="100%"><br><b>コンパクト</b><br><sub>きっかけ: コンテキスト圧縮：ディスクが飲み込まれ、また育つ</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="成長" width="100%"><br><b>成長</b><br><sub>きっかけ: ツール呼び出しで質量増加：400 回で +25%</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中性子星" width="100%"><br><b>中性子星</b><br><sub>きっかけ: 最後の回答から 1 時間（キャッシュ期限切れ）</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.jpg" alt="惑星" width="100%"><br><b>惑星</b><br><sub>きっかけ: あなた：長押しして放す、または投げる</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.jpg" alt="恒星" width="100%"><br><b>恒星</b><br><sub>きっかけ: あなた：ダブルクリック；潮汐で引き裂かれる</sub></td></tr>
+<tr><td width="33%" valign="top"><img src="docs/gallery/comet.jpg" alt="彗星" width="100%"><br><b>彗星</b><br><sub>きっかけ: 30 秒ほどごとに、穴に曲げられて通過</sub></td><td width="33%" valign="top"></td><td width="33%" valign="top"></td></tr>
+</table>
 
 ## インストール
 
