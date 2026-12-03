@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Hole Theme</title>
+<meta name="description" content="A living black hole behind the Claude desktop app. Play with it here: throw planets and stars, simulate Claude at work.">
+<meta property="og:title" content="Black Hole Theme for Claude">
+<meta property="og:description" content="A living black hole behind the Claude desktop app. Play with it here: throw planets and stars, simulate Claude at work.">
+<meta property="og:image" content="https://mrbruceking.github.io/claude-black-hole-theme/docs/social-preview.png">
+<meta property="og:url" content="https://mrbruceking.github.io/claude-black-hole-theme/web/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { color-scheme: dark; --ink: #ECEEF8; --muted: #8D93AD; --panel: rgba(11, 13, 24, 0.74); --line: rgba(157, 178, 255, 0.18); --accent: #F2C879; }
   html, body { margin: 0; height: 100%; background: #020205; color: var(--ink); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
@@ -56,6 +63,8 @@
     <button id="err">⚠️ Error</button>
     <button id="compact">🗜️ Compact</button>
     <button id="cold" aria-pressed="false">✴️ Cache expired</button>
+    <button id="burst">🔥 Burst of tool calls</button>
+    <button id="turnsBtn">🌟 Next milestone (<span id="turns">0</span> turns)</button>
     <button id="three">🪐 Throw three</button>
     <button id="star">⭐ Throw a star</button>
     <button id="comet">☄️ Comet now</button>
@@ -85,6 +94,10 @@ uniform vec3 uPres; uniform float uAgents;
 uniform vec4 uBlob;           // age, from angle, on, kind
 uniform vec4 uEv;             // jet age, compact age, merge age
 uniform vec3 uEvOn;
+uniform float uSpin;          // 0..1: how fast the hole spins (busier = faster, flatter shadow)
+uniform float uQuasar;        // seconds since a quasar burst (large = none)
+uniform vec3 uSpots;          // hot spots: seconds since each of the last three messages (large = none)
+uniform vec4 uNova[4];        // supernova remnants: x, y, seconds since it went off, on
 const float PI = 3.14159265;
 float sat(float x) { return clamp(x, 0.0, 1.0); }
 uint hashu(int x, int y) { uint h = uint(x) * 0x27d4eb2du + uint(y) * 0x165667b1u + 977u; h ^= h >> 15; h *= 0x2c1b3c6du; h ^= h >> 12; h *= 0x297a2d39u; h ^= h >> 15; return h; }
@@ -112,12 +125,30 @@ vec2 holeAt(float k, vec2 C, float orb, float extra) {
   float a = uTime * 0.22 + k * 2.09 + extra; float ex = cos(a) * orb; float ey = sin(a) * orb * 0.33; float ct = cos(-0.16), st = sin(-0.16);
   return C + vec2(ex * ct - ey * st, ex * st + ey * ct);
 }
+// A supernova remnant: a flash, then a slowly growing filamentary cloud that stays
+vec3 nova(vec2 P, vec4 n, float R, float k) {
+  vec2 v = P - n.xy; float a = n.z;
+  float flash = exp(-(a - 0.25) * (a - 0.25) / 0.08) * exp(-dot(v, v) / (R * R * 0.02)) * 3.0 + exp(-a * 0.9) * exp(-dot(v, v) / (R * R * 0.6)) * 0.5;
+  float s = R * (0.1 + 0.7 * (1.0 - exp(-a / 9.0)));
+  float r = length(v) / s; float th = atan(v.y, v.x + 0.00001);
+  float fil = 0.7 + 0.18 * sin(th * 3.0 + k * 3.1 + 1.6 * sin(th * 2.0 - k)) + 0.12 * sin(th * 7.0 + k) * (0.6 + 0.4 * sin(r * 9.0 + k));
+  float shell = exp(-(r - 0.7) * (r - 0.7) / 0.16) * fil * fil;
+  float core = exp(-r * r / 0.12);
+  vec3 hue = mix(vec3(1.0, 0.35, 0.45), vec3(0.45, 0.8, 1.0), fract(k * 0.37));
+  return (hue * shell * 0.42 + vec3(0.7, 0.85, 1.0) * core * 0.2) * smoothstep(0.2, 1.5, a) + vec3(1.0, 0.95, 0.85) * flash;
+}
 void main() {
   vec2 P = gl_FragCoord.xy / uDpr;
-  float R = min(uSize.x, uSize.y) * uLay.z * (1.0 + 0.25 * uMass);
+  // Compaction: the hole contracts while the disk is swallowed, then rebounds with a flash and a shock wave
+  float cA0 = uEv.y; float cOn0 = uEvOn.y;
+  float collapse = cOn0 * smoothstep(0.0, 0.8, cA0) * (1.0 - smoothstep(0.85, 1.0, cA0));
+  float sA = cA0 - 0.85; float rebound = cOn0 * step(0.0, sA) * exp(-sA * 2.5);
+  float R = min(uSize.x, uSize.y) * uLay.z * (1.0 + 0.25 * uMass) * (1.0 - 0.14 * collapse + 0.1 * rebound);
   vec2 C = uSize * uLay.xy;
   float hot = smoothstep(0.85, 0.9, uFill); float cm = uCm; float Rs = R * mix(1.0, 0.22, cm);
   vec2 pt = P;
+  { vec2 dm = P - C; float dl = length(dm); float ks = (dl - max(sA, 0.0) * 700.0) / 60.0;
+    pt += dm / max(dl, 1.0) * (24.0 * cOn0 * step(0.0, sA) * (1.0 - smoothstep(0.2, 2.2, sA)) * -2.0 * ks * exp(-ks * ks)); }
   for (int i = 0; i < 4; i++) { vec4 w = uWave[i]; vec2 dp = P - w.xy; float dist = length(dp); float k = (dist - w.z * 560.0) / 46.0;
     pt += dp / max(dist, 1.0) * (13.0 * w.w * (1.0 - smoothstep(0.1, 1.0, w.z)) * -2.0 * k * exp(-k * k)); }
   float mA = uEv.z; float mHit = mA - 2.2; float mBoom = uEvOn.z * step(0.0, mHit) * (1.0 - smoothstep(0.0, 1.2, mHit));
@@ -128,10 +159,19 @@ void main() {
   float dil = exp(-dot(dpp, dpp) / (R * R * 2.6)) * uDil;
   vec2 d = pt - C; float r = length(d); float rn = r / R;
   float rE = R * 1.45 * (1.0 - 0.65 * cm);
-  vec2 q0 = C + d * (1.0 - (rE * rE) / max(r * r, 1.0)) + bend;
-  float haloR = R * (2.4 + 3.2 * uFill); float o = max(r - R, 0.0) / haloR;
-  float halo = exp(-o * o) * (0.06 + 0.22 * uFill) * (1.0 + 0.25 * hot * sin(uTime * 2.1));
+  // Frame dragging: a spinning hole twists the lensed starfield, more the closer to the shadow
+  // (1/r^3 sideways shift: no trig needed; idea from Gemini's draft)
+  float sp = uSpin * (1.0 - cm);
+  float fd = sp * 0.38 * (R * R * R) / max(r * r * r, R * R * R * 0.5);
+  vec2 q0 = C + d * (1.0 - (rE * rE) / max(r * r, 1.0)) + vec2(-d.y, d.x) * fd + bend;
+  // Spin flattens the shadow on the approaching side into a D (as in Kerr): r(phi) = 1 - 0.22 (-cos phi)^3,
+  // smooth with no extra trig, and a plain circle at zero spin (Gemini's draft)
   float ct = cos(-0.16); float st = sin(-0.16);
+  vec2 e = vec2(d.x * ct + d.y * st, -d.x * st + d.y * ct);
+  vec2 eK = e - vec2(0.11 * sp * R, 0.0); float rK = length(eK) / R; float exK = eK.x / max(rK * R, 1.0);
+  float kL = max(-exK, 0.0); float rn2 = rK / (1.0 - 0.22 * sp * kL * kL * kL);
+  float haloR = R * (2.4 + 4.4 * uFill) * (1.0 - 0.6 * collapse); float o = max(rn2 - 1.0, 0.0) * R / haloR;
+  float halo = exp(-o * o) * (0.05 + 0.36 * uFill) * (1.0 + 0.3 * hot * sin(uTime * 2.1)) * (1.0 + 3.0 * rebound);
   vec3 sCol = vec3(0.0); float sDark = 0.0; vec2 sLens = vec2(0.0);
   for (int k = 0; k < 3; k++) {
     float pk0 = k == 0 ? uPres.x : k == 1 ? uPres.y : uPres.z; float alive = step(float(k) + 0.5, uAgents);
@@ -146,46 +186,77 @@ void main() {
   }
   vec2 ql = q0 + sLens;
   vec3 col = spaceAt(P) + starsAt(ql);
+  for (int i = 0; i < 4; i++) { vec4 nv = uNova[i]; vec2 nd = P - nv.xy; if (nv.w > 0.5 && nv.z > 0.0 && dot(nd, nd) < R * R * 2.4) col += nova(P, nv, R, float(i) + 1.0); }
   // companion star: lensed into arcs and a ring when it passes behind
   float th = uTime * 0.052 + 1.3; float behind = step(0.0, sin(th));
   vec2 comp = C + vec2(cos(th) * R * 8.5, sin(th) * R * 0.4 + R * 0.12);
   vec2 cq = mix(P, ql, behind) - comp; float cqq = dot(cq, cq) / (R * R * 0.0121);
   col += vec3(1.0, 0.93, 0.82) * (exp(-cqq) * 2.4 + exp(-cqq * 0.06) * 0.2);
   col += mix(vec3(1.0, 0.5, 0.16), vec3(1.0, 0.18, 0.08), hot) * halo * uGlow * (1.0 + 2.5 * mBoom);
-  vec2 e = vec2(d.x * ct + d.y * st, -d.x * st + d.y * ct);
   vec2 dc = vec2(e.x, e.y / 0.21); float rd = length(dc) / R; float ang = atan(dc.y, dc.x);
   float rate = 1.5 / (rd * sqrt(rd) * 0.6 + 0.4); float phL = uPh * (1.0 - 0.6 * dil);
   float c1 = fract(phL / (2.0 * PI)); float c2 = fract(phL / (2.0 * PI) + 0.5); float w1 = 1.0 - abs(2.0 * c1 - 1.0);
-  float swirl = w1 * streaks(ang + phL * 0.5 + c1 * 2.0 * PI * rate, rd) + (1.0 - w1) * streaks(ang + phL * 0.5 + c2 * 2.0 * PI * rate, rd);
-  float cA = uEv.y; float redge = mix(mix(5.6, 1.9, sat(cA / 0.8)), 5.6, smoothstep(0.8, 5.0, cA));
+  float cA = uEv.y; float cPull = uEvOn.y * smoothstep(0.0, 0.78, cA) * (1.0 - smoothstep(0.8, 1.3, cA)); float rdS = rd + cPull * 1.15;
+  float swirl = w1 * streaks(ang + phL * 0.5 + c1 * 2.0 * PI * rate, rdS) + (1.0 - w1) * streaks(ang + phL * 0.5 + c2 * 2.0 * PI * rate, rdS);
+  float redge = mix(mix(5.6, 1.9, sat(cA / 0.8)), 5.6, smoothstep(0.8, 5.0, cA));
+  float cFront = uEvOn.y * smoothstep(redge - 0.9, redge - 0.25, rd) * (1.0 - smoothstep(redge - 0.25, redge + 0.1, rd)) * smoothstep(0.8, 1.1, cA) * (1.0 - smoothstep(3.8, 5.0, cA));
+  float cDim = 1.0 - 0.75 * uEvOn.y * sat(cA / 0.8) * sat(cA / 0.8) * (1.0 - smoothstep(0.76, 0.88, cA));
   float eatM = mix(1.0, 1.0 - smoothstep(redge - 0.4, redge, rd), uEvOn.y);
   float fuel = uFuel;
   float outer = 1.0 - smoothstep(mix(2.4, 3.8, fuel), mix(3.4, 5.6, fuel), rd);
   float sparse = mix(smoothstep(0.62, 0.9, swirl), 1.0, smoothstep(0.1, 0.45, fuel));
-  float inner = smoothstep(1.75, 2.05, rd); float t = sat((5.4 - rd) / 3.6); float beam = 1.0 + 0.65 * -cos(ang);
-  float lively = (0.85 + 0.3 * uBusy) * (1.0 + 0.5 * uHeat * t);
-  float diskI = inner * outer * sparse * swirl * beam * (0.55 + 1.1 * t * t) * lively * eatM * mix(0.35, 1.0, smoothstep(0.0, 0.5, fuel)) * (1.0 - 0.7 * cm) * (1.0 - 0.25 * dil) * uGlow;
-  vec3 diskC = heat(sat(t * (1.0 - 0.6 * cm) * (1.0 - 0.35 * dil) * (1.0 + 0.3 * uHeat)), max(hot, cm));
+  // Inner edge (ISCO): moves in as the hole spins faster; inside it only thin streams plunge in
+  float isco = mix(1.95, 1.35, sp);
+  float inner = smoothstep(isco - 0.15, isco + 0.15, rd); float t = sat((5.4 - rd) / 3.6); float beam = 1.0 + 0.65 * -cos(ang);
+  float gap = (1.0 - inner) * smoothstep(1.0, 1.12, rn2);
+  float fil = 0.0;
+  if (gap > 0.001) fil = smoothstep(0.66, 0.98, 0.55 * sin(ang * 5.0 + rd * 13.0 + phL * 2.2) + 0.45 * sin(ang * 8.0 + rd * 21.0 + phL * 3.1 + 1.4)) * gap * (0.35 + 0.3 * sp);
+  float lively = (0.85 + 0.3 * uBusy) * (1.0 + 1.0 * uHeat * t);
+  float quasar = smoothstep(0.0, 0.4, uQuasar) * (1.0 - smoothstep(4.0, 7.0, uQuasar));
+  float regrow = uEvOn.y * smoothstep(0.9, 1.5, uEv.y) * (1.0 - smoothstep(2.5, 5.5, uEv.y));
+  float diskI = (inner * swirl + fil) * outer * sparse * beam * (0.55 + 1.1 * t * t) * lively * eatM * mix(0.35, 1.0, smoothstep(0.0, 0.5, fuel)) * (1.0 - 0.7 * cm) * (1.0 - 0.25 * dil) * uGlow * (1.0 + 0.5 * regrow + 1.2 * quasar) * cDim + cFront * 0.6 * outer * beam * inner;
+  vec3 diskC = heat(sat(t * (1.0 - 0.6 * cm) * (1.0 - 0.35 * dil) * (1.0 + 0.3 * uHeat + 0.5 * quasar)), max(hot, cm));
   float lum = dot(diskC, vec3(0.3, 0.55, 0.15));
   diskC = mix(diskC, uTint.rgb * lum, uTint.w * (1.0 - cm));
-  diskC = mix(diskC, vec3(0.72, 0.88, 1.4) * lum * 1.35, 0.8 * uHeat * t);
+  diskC = mix(diskC, vec3(0.72, 0.88, 1.4) * lum * 1.35, min(0.92, uHeat * (0.35 + 0.65 * t)));
   diskC *= 1.0 - 0.3 * uWait;
   vec3 arcC = mix(heat(0.78, hot), uTint.rgb * 0.8, uTint.w * (1.0 - cm));
-  float kb = sat(uBlob.x / 1.8); float kk = kb * kb; float bA = uBlob.y - kk * 3.0 * PI;
-  vec2 bd = dc / R - vec2(cos(bA), sin(bA)) * mix(4.8, 1.9, kk);
-  float blob = exp(-dot(bd, bd) / (0.09 + 0.12 * (1.0 - kb))) * uBlob.z * (0.9 + 1.6 * kk);
-  vec3 blobC = mix(diskC, kindColor(uBlob.w), step(0.5, uBlob.w));
-  float shadow = (1.0 - smoothstep(R - 1.2, R + 1.2, r)) * (1.0 - cm) + (1.0 - smoothstep(Rs - 1.2, Rs + 1.2, r)) * cm;
+  // Tool clump: spirals in, then freezes at the inner edge, reddening and fading (no one outside sees it cross)
+  float kb = sat(uBlob.x / 1.8); float kk = kb * kb; float fz = sat((uBlob.x - 1.8) / 1.4);
+  float bA = uBlob.y - kk * 3.0 * PI - 0.7 * (1.0 - exp(-max(uBlob.x - 1.8, 0.0) * 2.5));
+  vec2 bd = dc / R - vec2(cos(bA), sin(bA)) * mix(4.8, isco - 0.05, kk);
+  float blob = exp(-dot(bd, bd) / (0.16 + 0.2 * (1.0 - kb) - 0.08 * fz)) * uBlob.z * (1.2 + 2.2 * kk) * (1.0 - fz) * (1.0 - fz);
+  vec3 blobC = mix(mix(diskC, kindColor(uBlob.w), step(0.5, uBlob.w)), vec3(1.0, 0.12, 0.04) * 0.7, fz);
+  // Hot spots: one per message sent, circling just outside the inner edge, fading over a few minutes
+  vec3 spotC = vec3(0.0);
+  for (int i = 0; i < 3; i++) {
+    float sa = uSpots[i]; if (sa > 300.0) continue;
+    float a = float(i) * 2.1 + 1.0 - sa * 1.25; vec2 sv = dc / R - vec2(cos(a), sin(a)) * (isco + 0.25);
+    spotC += vec3(1.0, 0.92, 0.78) * exp(-dot(sv, sv) / 0.035) * (0.9 + 1.5 * exp(-sa * 1.5)) * exp(-sa / 120.0) * smoothstep(0.0, 0.3, sa);
+  }
+  spotC *= beam * (1.0 - cm) * (1.0 - 0.3 * uWait);
+  // Spin flattens the shadow on the approaching side (a D shape, as in Kerr); sd is the signed distance to its edge
+  float shadow = (1.0 - smoothstep(R - 1.2, R + 1.2, rn2 * R)) * (1.0 - cm) + (1.0 - smoothstep(Rs - 1.2, Rs + 1.2, r)) * cm;
   float back = smoothstep(-2.0, 2.0, e.y);
-  col += (diskC * diskI + blobC * blob) * back * (1.0 - shadow);
+  col += (diskC * diskI + blobC * blob + spotC) * back * (1.0 - shadow);
   float phi = atan(e.y, e.x); float up = smoothstep(-0.35, 0.55, e.y / max(r, 1.0)); float dn = smoothstep(-0.35, 0.55, -e.y / max(r, 1.0));
-  float arcTop = smoothstep(1.03, 1.07, rn) * (1.0 - smoothstep(1.16, 1.42, rn)) * up;
-  float arcLow = smoothstep(1.02, 1.06, rn) * (1.0 - smoothstep(1.12, 1.3, rn)) * dn * 0.45;
+  float arcTop = smoothstep(1.03, 1.07, rn2) * (1.0 - smoothstep(1.16, 1.42, rn2)) * up;
+  float arcLow = smoothstep(1.02, 1.06, rn2) * (1.0 - smoothstep(1.12, 1.3, rn2)) * dn * 0.45;
   col += arcC * (arcTop + arcLow) * (0.8 + 0.2 * sin(phi * 3.0 - uPh * 1.1)) * (1.0 + 0.5 * -cos(phi)) * 0.9 * (1.0 - cm) * mix(0.4, 1.0, smoothstep(0.0, 0.4, fuel));
   float breathe = 1.0 + 3.2 * uWait * (0.5 + 0.5 * sin(uTime * 2.1));
-  float ring = exp(-((rn - 1.035) * (rn - 1.035)) / 0.00025);
-  col += vec3(1.0, 0.9, 0.75) * ring * (1.4 + 2.4 * max(uFlash, mBoom * 1.6)) * breathe * (1.0 - cm);
-  col += vec3(1.0, 0.66, 0.28) * exp(-max(r - R, 0.0) / (R * 0.9)) * 0.75 * uWait * (0.5 + 0.5 * sin(uTime * 2.1)) * (1.0 - cm);
+  // Photon ring, brighter and thinner on the approaching side when spinning, plus two fainter sub-rings
+  // (light that went once and twice more around the hole); the second lights up while Claude waits for you
+  float appr = kL * sp;
+  float ring = exp(-((rn2 - 1.035) * (rn2 - 1.035)) / (0.00025 * (1.0 - 0.45 * appr))) * (1.0 + 0.7 * appr);
+  float u1 = sat(1.0 - abs(rn2 - 1.07) / max(0.012, 1.3 / R)); float u2 = sat(1.0 - abs(rn2 - 1.105) / max(0.009, 1.0 / R));
+  float sub1 = u1 * u1 * u1; float sub2 = u2 * u2 * u2;
+  float wb = uWait * (0.5 + 0.5 * sin(uTime * 2.1));
+  col += vec3(1.0, 0.9, 0.75) * ring * (1.4 + 2.4 * max(uFlash, mBoom * 1.6)) * breathe * (1.0 + 0.7 * uHeat) * (1.0 - cm);
+  col += vec3(1.0, 0.86, 0.66) * (sub1 * (0.35 + 2.6 * wb) + sub2 * (0.15 + 0.5 * wb)) * (1.0 + 0.5 * appr) * (1.0 - cm);
+  // Compaction shock wave: a thin shell of light racing outward after the rebound
+  { float sr = max(sA, 0.0) * 700.0; float sw = (r - sr) / (6.0 + max(sA, 0.0) * 16.0);
+    col += mix(vec3(1.0, 0.75, 0.45), vec3(0.75, 0.85, 1.0), 0.5) * exp(-sw * sw) * 0.3 * (1.0 - shadow) * cOn0 * step(0.0, sA) * (1.0 - smoothstep(0.2, 1.4, sA)); }
+  col += vec3(1.0, 0.66, 0.28) * exp(-max(rn2 - 1.0, 0.0) / 0.9) * 0.75 * uWait * (0.5 + 0.5 * sin(uTime * 2.1)) * (1.0 - cm);
   // trails: planets warm and faint, the torn star bright, the comet's tail blue
   for (int i = 0; i < ${5 * NT}; i++) {
     vec4 s = uTrail[i]; if (s.z <= 0.0) continue;
@@ -210,8 +281,12 @@ void main() {
   float jw = R * 0.12 + abs(jAl) * 0.06; float jL = R * (1.5 + 6.5 * smoothstep(0.0, 0.6, jA));
   float jEnv = uEvOn.x * smoothstep(0.0, 0.25, jA) * (1.0 - smoothstep(1.2, 2.8, jA));
   col += vec3(0.55, 0.75, 1.0) * exp(-(jAc * jAc) / (jw * jw)) * exp(-abs(jAl) / jL) * smoothstep(R * 0.9, R * 1.4, abs(jAl)) * jEnv * 1.6;
+  // Quasar: long golden jets and the whole neighbourhood lit up for a few seconds
+  { float qw = R * 0.1 + abs(jAl) * 0.045; float qL = R * (2.0 + 9.0 * smoothstep(0.0, 1.0, uQuasar));
+    col += vec3(1.0, 0.85, 0.6) * exp(-(jAc * jAc) / (qw * qw)) * exp(-abs(jAl) / qL) * smoothstep(R * 0.9, R * 1.4, abs(jAl)) * quasar * 1.4;
+    col += mix(vec3(1.0, 0.6, 0.25), uTint.rgb, uTint.w * 0.6) * exp(-r / (R * 6.0)) * 0.22 * quasar * (1.0 - cm) * (1.0 - shadow); }
   float front = 1.0 - back; float near = 1.0 - smoothstep(R * 1.05, R * 1.5, r);
-  col = col * (1.0 - sat(diskI * 1.4) * front * near) + (diskC * diskI + blobC * blob) * front;
+  col = col * (1.0 - sat(diskI * 1.4) * front * near) + (diskC * diskI + blobC * blob + spotC) * front;
   col = col * (1.0 - sDark) + sCol * (1.0 - sDark);
   outColor = vec4(vec3(1.0) - exp(-col * 1.35), 1.0);
 }`
@@ -227,7 +302,10 @@ const UL = {}; const U = n => UL[n] ?? (UL[n] = gl.getUniformLocation(prog, n))
 // ---- state (mirrors the mod's GPU buffer) ----
 const TINTS = [[1, 1, 1, 0], [0.45, 1.25, 0.95, 0.85], [0.32, 0.68, 1.55, 0.82], [1.15, 0.5, 1.2, 0.82]]
 const S = { ph: 0, omega: 0.3, cm: 0, cold: 0, busy: 0, wait: 0, fill: 0.3, fuel: 0.8, mass: 0, turn: 0, agents: 0, pres: [0, 0, 0], tint: [1, 1, 1, 0], model: 0,
-  blobAt: -99, blobFrom: 0, blobKind: 0, jet: -99, compact: -99, merge: -99, tde: -99, nextComet: 4 }
+  blobAt: -99, blobFrom: 0, blobKind: 0, jet: -99, compact: -99, merge: -99, tde: -99, nextComet: 4,
+  quasar: -99, qRate: 0, turns: 0, spots: [-999, -999, -999], nextSpot: 0, novae: [] }
+const MILESTONES = [5, 10, 30, 100]
+const NOVA_AT = [[0.88, 0.9], [0.56, 0.88], [0.96, 0.3], [0.62, 0.14]]
 // bodies 0-2 planets, 3 star, 4 comet. st: 0 none, 1 held, 2 flying, 3 eaten, 4 being torn (star)
 const bodies = [0, 1, 2, 3, 4].map(() => ({ x: 0, y: 0, vx: 0, vy: 0, st: 0, t0: -100, trail: [] }))
 let next = 0, held = -1, lastPress = -9
@@ -270,7 +348,7 @@ const release = () => {
   if (held >= 0 && bodies[held].st === 1) {
     const p = bodies[held], { C, GM } = geo()
     p.vx = ptr.vx; p.vy = ptr.vy
-    if (Math.hypot(p.vx, p.vy) < 120) { const dx = p.x - C[0], dy = p.y - C[1], r0 = Math.max(Math.hypot(dx, dy), 1), v = Math.sqrt(GM / r0) * 0.8; p.vx = dy / r0 * v; p.vy = -dx / r0 * v }
+    if (Math.hypot(p.vx, p.vy) < 120) { const dx = p.x - C[0], dy = p.y - C[1], r0 = Math.max(Math.hypot(dx, dy), 1), v = Math.sqrt(GM / r0) * 0.9; p.vx = dy / r0 * v; p.vy = -dx / r0 * v }
     p.st = 2; p.t0 = t
   }
   held = -1
@@ -292,21 +370,31 @@ function stepBodies(dt) {
   bodies.forEach((p, i) => {
     if (p.st === 1) { p.x = ptr.x; p.y = ptr.y; return }
     if (p.st === 2 || p.st === 4) {
-      const h = Math.min(dt, 0.05) / 2, drag = p.st === 4 ? 0.6 : i === 4 ? 0 : 0.1
+      const h = Math.min(dt, 0.05) / 2, drag = p.st === 4 ? 0.6 : i === 4 ? 0 : 0.05
       for (let k = 0; k < 2; k++) {
         const dx = p.x - C[0], dy = p.y - C[1], r2 = dx * dx + dy * dy + R * R * 0.05, f = -GM / (r2 * Math.sqrt(r2))
         let ax = dx * f, ay = dy * f
+        // planets pull on each other a little (three-body wobble)
+        if (i < 3) for (const o of bodies.slice(0, 3)) if (o !== p && o.st === 2) { const ox = p.x - o.x, oy = p.y - o.y, o2 = ox * ox + oy * oy + R * R * 0.2, g = -GM * 0.04 / (o2 * Math.sqrt(o2)); ax += ox * g; ay += oy * g }
         for (let j = 0; j < S.agents; j++) { const hp = holeAt(j, C, R * 6.2), hx = p.x - hp[0], hy = p.y - hp[1], h2 = hx * hx + hy * hy + R * R * 0.09, g = -GM * 0.12 / (h2 * Math.sqrt(h2)); ax += hx * g; ay += hy * g }
         p.vx = (p.vx + ax * h) * (1 - drag * h); p.vy = (p.vy + ay * h) * (1 - drag * h); p.x += p.vx * h; p.y += p.vy * h
       }
       const rr = Math.hypot(p.x - C[0], p.y - C[1])
-      if (rr < Rs * 1.02 || t - p.t0 > 90) { p.st = 3; p.t0 = t; if (i === 3 && t - S.tde > 1) S.tde = t }
+      if (t - p.t0 > 90) { p.st = 0; p.t0 = -100 }
+      else if (rr < Rs * 1.02) { p.st = 3; p.t0 = t; if (i === 3 && t - S.tde > 1) S.tde = t
+        // seen from outside it never crosses: keep a slow sideways creep along the horizon
+        const dx = p.x - C[0], dy = p.y - C[1], l = Math.max(Math.hypot(dx, dy), 1), tv = (p.vx * -dy + p.vy * dx) / l; p.cx = -dy / l * tv * 0.25; p.cy = dx / l * tv * 0.25 }
       else if (p.x < -300 || p.x > W + 300 || p.y < -300 || p.y > H + 300) { p.st = 0; p.t0 = -100 }
       else if (i === 3 && p.st === 2 && rr < R * 3.2) { p.st = 4; p.t0 = t }
-    } else if (p.st === 3 && t - p.t0 > 0.9) p.st = 0
+    } else if (p.st === 3) {
+      const k = Math.exp(-(t - p.t0) * 2.2); p.x += (p.cx || 0) * k * dt; p.y += (p.cy || 0) * k * dt
+      const fx = p.x - C[0], fy = p.y - C[1], fl = Math.max(Math.hypot(fx, fy), 1); p.x = C[0] + fx / fl * Rs * 1.02; p.y = C[1] + fy / fl * Rs * 1.02
+      if (t - p.t0 > (p === bodies[3] ? 0.9 : 2.4)) p.st = 0
+    }
   })
-  const eaten = bodies.slice(0, 3).filter(p => (p.st === 0 || p.st === 3) && p.t0 > 0.5 && p.t0 > t - 6).length
-  if (eaten >= 3 && t - S.tde > 10) S.tde = t
+  // easter egg: three planets swallowed within 15 s turn the hole into a quasar
+  const eaten = bodies.slice(0, 3).filter(p => (p.st === 0 || p.st === 3) && p.t0 > 0.5 && p.t0 > t - 15).length
+  if (eaten >= 3 && t - S.quasar > 20) S.quasar = t
   // trails: one sample every 0.07 s, fading over about a second
   bodies.forEach(p => {
     const flying = p.st === 2 || p.st === 4
@@ -341,8 +429,14 @@ function frame(nowMs) {
   gl.uniform4f(U('uTint'), ...S.tint); gl.uniform4f(U('uPtr'), ptr.x, ptr.y, ptr.w, 0)
   const wv = new Float32Array(16); waves.forEach((w, i) => { const a = t - w.t; wv.set([w.x, w.y, a, a < 1 ? 1 : 0], i * 4) }); gl.uniform4fv(U('uWave'), wv)
   const pv = new Float32Array(12)
-  bodies.slice(0, 3).forEach((p, i) => { const on = p.st === 1 || p.st === 2 ? 1 : 0, near = p.st === 2 ? Math.max(0, Math.min(1, (2.4 * R - Math.hypot(p.x - C[0], p.y - C[1])) / (1.3 * R))) : 0; pv.set([p.x, p.y, on, near], i * 4) })
+  bodies.slice(0, 3).forEach((p, i) => { const fz = p.st === 3 ? Math.min(1, (t - p.t0) / 2.4) : 0, on = p.st === 1 || p.st === 2 ? 1 : p.st === 3 ? (1 - fz) * (1 - fz) : 0, near = p.st === 2 ? Math.max(0, Math.min(1, (2.4 * R - Math.hypot(p.x - C[0], p.y - C[1])) / (1.3 * R))) : p.st === 3 ? 1 : 0; pv.set([p.x, p.y, on, near], i * 4) })
   gl.uniform4fv(U('uPlanet'), pv)
+  const busyBlend = Math.max(0, Math.min(1, (S.omega - 0.3) / 1.2))
+  gl.uniform1f(U('uSpin'), 0.3 + 0.6 * busyBlend + 0.1 * hx)
+  S.qRate *= Math.exp(-dt / 20)
+  gl.uniform1f(U('uQuasar'), t - S.quasar)
+  gl.uniform3f(U('uSpots'), ...S.spots.map(s => t - s))
+  const nv = new Float32Array(16); S.novae.forEach((n, i) => nv.set([W * NOVA_AT[i][0], H * NOVA_AT[i][1], t - n, 1], i * 4)); gl.uniform4fv(U('uNova'), nv)
   const sb = bodies[3], sOn = sb.st === 2 ? 1 : sb.st === 4 ? Math.max(0, 1 - (t - sb.t0) / 1.4) : 0
   gl.uniform4f(U('uStar'), sb.x, sb.y, sOn, 0)
   const kb = bodies[4]; gl.uniform4f(U('uComet'), kb.x, kb.y, kb.st === 2 ? 1 : 0, 0)
@@ -357,7 +451,7 @@ function frame(nowMs) {
   })
   gl.uniform4fv(U('uTrail'), tv)
   gl.uniform3f(U('uPres'), ...S.pres); gl.uniform1f(U('uAgents'), S.agents)
-  gl.uniform4f(U('uBlob'), bAge, S.blobFrom, bAge >= 0 && bAge < 1.8 ? 1 : 0, S.blobKind)
+  gl.uniform4f(U('uBlob'), bAge, S.blobFrom, bAge >= 0 && bAge < 3.2 ? 1 : 0, S.blobKind)
   gl.uniform4f(U('uEv'), t - S.jet, cA, t - S.merge, 0)
   gl.uniform3f(U('uEvOn'), t - S.jet < 3 ? 1 : 0, cOn, t - S.merge < 4.2 ? 1 : 0)
   gl.drawArrays(gl.TRIANGLES, 0, 3)
@@ -369,6 +463,19 @@ requestAnimationFrame(frame)
 const $ = id => document.getElementById(id)
 const toggle = (id, key) => $(id).addEventListener('click', () => { S[key] = S[key] ? 0 : 1; $(id).setAttribute('aria-pressed', String(!!S[key])) })
 toggle('busy', 'busy'); toggle('cold', 'cold'); toggle('wait', 'wait')
+// A turn starts when Claude starts working (a hot spot joins the disk) and ends when it stops; milestones leave a supernova
+function turnStart() { S.spots[S.nextSpot] = t; S.nextSpot = (S.nextSpot + 1) % 3 }
+function turnEnd(n = 1) {
+  let lag = 0; for (let k = 0; k < n; k++) { S.turns++; if (MILESTONES.includes(S.turns) && S.novae.length < 4) { S.novae.push(t + lag); lag += 0.6 } }
+  $('turns').textContent = S.turns
+}
+$('busy').addEventListener('click', () => { if (S.busy) turnStart(); else turnEnd() })
+$('turnsBtn').addEventListener('click', () => { const nx = MILESTONES.find(m => m > S.turns); turnEnd(nx ? nx - S.turns : 1) })
+function toolCall(kind) {
+  S.blobAt = t; S.blobFrom = Math.random() * Math.PI * 2; S.blobKind = kind
+  S.qRate += 1; if (S.qRate >= 5.5 && t - S.quasar > 20) S.quasar = t
+}
+$('burst').addEventListener('click', () => { for (let i = 0; i < 10; i++) setTimeout(() => toolCall(1 + i % 6), i * 220) })
 // ---- sound: the same notes the mod hands to the app's speaker menu ----
 // Ambience: A1 sine + E2 triangle drones under low-pass filters with slow tremolo, the odd bell (A5 E6 B5 E5).
 // Cues: an organ-like motif, fundamental plus the octave below; "done" A E A E, "ask" B E.
@@ -394,7 +501,7 @@ const BHS = (() => {
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + attack + release)
     o.connect(g); send(ctx, g, wet); o.start(t); o.stop(t + attack + release + 0.1)
   }
-  function bell(ctx, t, n) { [[1, 1], [2.76, 0.4], [5.4, 0.2]].forEach(([k, a]) => note(ctx, 'sine', hz(n) * k, t, 0.05 * a, 0.01, 2.5 / k, 0.7)) }
+  function bell(ctx, t, n, gain = 0.03) { [[1, 1], [2.76, 0.4], [5.4, 0.2]].forEach(([k, a]) => note(ctx, 'sine', hz(n) * k, t, gain * a, 0.01, 2.5 / k, 0.7)) }
   function drone(ctx, t, wave, n, gain, cut, trem, depth) {
     const o = ctx.createOscillator(), fl = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain()
     o.type = wave; o.frequency.value = hz(n); fl.type = 'lowpass'; fl.frequency.value = cut
@@ -404,22 +511,41 @@ const BHS = (() => {
   }
   // The A2 layer is an octave above the hum, so laptop and phone speakers still hear it
   function ambience(ctx, t) { drone(ctx, t, 'sine', 'A1', 0.16, 180, 0.07, 0.4); drone(ctx, t, 'triangle', 'E2', 0.05, 260, 0.11, 0.6); drone(ctx, t, 'sine', 'A2', 0.05, 400, 0.07, 0.4) }
-  const MOTIF = { done: [['A4', 'E5', 'A4', 'E5'], ['A3', 'E4', 'A3', 'E4']], ask: [['B4', 'E5'], ['B3', 'E4']] }
+  // done falls home to A (it sounds finished); ask rises and hangs (a question)
+  const MOTIF = { done: [['E5', 'B4', 'A4'], ['E4', 'B3', 'A3']], ask: [['B4', 'E5'], ['B3', 'E4']] }
+  // compact: a tone sinking two octaves as the disk is swallowed, over a low swell that peaks at the rebound
+  function compact(ctx, t) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'
+    o.frequency.setValueAtTime(hz('E5'), t); o.frequency.exponentialRampToValueAtTime(hz('E3'), t + 0.85)
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.14, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.95)
+    o.connect(g); send(ctx, g, 0.5); o.start(t); o.stop(t + 1)
+    note(ctx, 'sine', hz('A2'), t, 0.18, 0.8, 1.6, 0.6)
+  }
+  // merge chirp: like LIGO's, a sine sweeping up faster and faster, then a short ring-down
+  function chirp(ctx, t) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), T = 0.45; o.type = 'sine'
+    o.frequency.setValueAtTime(110, t)
+    const c = new Float32Array(32); for (let i = 0; i < 32; i++) c[i] = 110 + 330 * (i / 31) ** 3; o.frequency.setValueCurveAtTime(c, t, T)
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.03, t + 0.02); g.gain.exponentialRampToValueAtTime(0.13, t + T); g.gain.exponentialRampToValueAtTime(0.0001, t + T + 0.25)
+    o.connect(g); send(ctx, g, 0.5); o.start(t); o.stop(t + T + 0.3)
+  }
   function cue(ctx, kind, t) {
+    if (kind === 'compact') return compact(ctx, t)
     const [hi, lo] = MOTIF[kind]
     hi.forEach((n, i) => note(ctx, 'sine', hz(n), t + i * 0.62, 0.2, 0.06, 1.1, 0.55))
     lo.forEach((n, i) => note(ctx, 'sine', hz(n), t + i * 0.62, 0.14, 0.08, 1.1, 0.55))
   }
   const BELLS = ['A5', 'E6', 'B5', 'E5']
   let live = null, timer = 0
-  function chimeLoop() { if (!live) return; bell(live, live.currentTime + 0.05, BELLS[Math.floor(Math.random() * 4)]); timer = setTimeout(chimeLoop, 6000 + Math.random() * 10000) }
+  function chimeLoop() { if (!live) return; bell(live, live.currentTime + 0.05, BELLS[Math.floor(Math.random() * 4)]); timer = setTimeout(chimeLoop, 10000 + Math.random() * 15000) }
   return {
-    bell, ambience, cue, BELLS,
+    bell, ambience, cue, chirp, BELLS,
     toggle(on) {
       if (on && !live) { live = new AudioContext(); ambience(live, live.currentTime); timer = setTimeout(chimeLoop, 3000) }
       else if (!on && live) { clearTimeout(timer); live.close(); live = null }
     },
     play(kind) { if (live) cue(live, kind, live.currentTime + 0.05) },
+    chirp() { if (live) chirp(live, live.currentTime + 0.02) },
   }
 })()
 $('sound').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); BHS.toggle(on) })
@@ -431,15 +557,15 @@ slider('fuel', v => { S.fuel = v / 100; $('fuelO').textContent = v + '%' })
 slider('mass', v => { S.mass = v / 400; $('massO').textContent = v })
 slider('turn', v => { S.turn = v; $('turnO').textContent = v + ' s' })
 $('model').addEventListener('change', e => { S.model = +e.target.value })
-document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => { S.blobAt = t; S.blobFrom = Math.random() * Math.PI * 2; S.blobKind = +b.dataset.kind }))
+document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => toolCall(+b.dataset.kind)))
 $('agentAdd').addEventListener('click', () => { S.agents = Math.min(3, S.agents + 1) })
-$('agentDone').addEventListener('click', () => { if (S.agents > 0) { S.agents--; S.merge = t } })
+$('agentDone').addEventListener('click', () => { if (S.agents > 0) { S.agents--; S.merge = t; setTimeout(() => BHS.chirp(), 1500) } })
 $('err').addEventListener('click', () => { S.jet = t })
-$('compact').addEventListener('click', () => { S.compact = t; $('fill').value = 40; $('fill').dispatchEvent(new Event('input')) })
+$('compact').addEventListener('click', () => { S.compact = t; BHS.play('compact'); $('fill').value = 40; $('fill').dispatchEvent(new Event('input')) })
 $('three').addEventListener('click', () => {
   const { R, C, GM } = geo()
   bodies.slice(0, 3).forEach((p, i) => {
-    const a = 2.2 + i * 0.5, r0 = R * (4 + i), x = C[0] + Math.cos(a) * r0, y = C[1] + Math.sin(a) * r0, v = Math.sqrt(GM / r0) * 0.7
+    const a = 2.2 + i * 0.5, r0 = R * (4 + i), x = C[0] + Math.cos(a) * r0, y = C[1] + Math.sin(a) * r0, v = Math.sqrt(GM / r0) * 0.9
     Object.assign(p, { x, y, vx: (y - C[1]) / r0 * v, vy: -(x - C[0]) / r0 * v, st: 2, t0: t, trail: [] })
   })
 })

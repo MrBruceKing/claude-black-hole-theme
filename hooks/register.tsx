@@ -109,13 +109,26 @@ const BH_SOUND: ThemeSetArgs['sound'] = {
     layers: [
       { wave: 'sine', notes: ['A1'], drone: true, gain: 0.16, filter: { type: 'lowpass', hz: 180 }, tremolo: { hz: 0.07, depth: 0.4 } },
       { wave: 'triangle', notes: ['E2'], drone: true, gain: 0.05, filter: { type: 'lowpass', hz: 260 }, tremolo: { hz: 0.11, depth: 0.6 } },
-      { wave: 'bell', notes: ['A5', 'E6', 'B5', 'E5'], scatter: 0.06, gain: 0.05, attack: 0.01, release: 2.5 },
+      // An octave above the hum, so laptop speakers (which can't play 55 Hz) still carry it
+      { wave: 'sine', notes: ['A2'], drone: true, gain: 0.05, filter: { type: 'lowpass', hz: 400 }, tremolo: { hz: 0.07, depth: 0.4 } },
+      // Rarer and softer than before, so a chime isn't mistaken for Claude finishing
+      { wave: 'bell', notes: ['A5', 'E6', 'B5', 'E5'], scatter: 0.04, gain: 0.03, attack: 0.01, release: 2.5 },
     ],
     reverb: 0.7,
   },
   cues: {
-    done: MOTIF(['A4', 'E5', 'A4', 'E5'], ['A3', 'E4', 'A3', 'E4']),
+    // done falls home to A, so it sounds finished; ask rises and hangs, like a question
+    done: MOTIF(['E5', 'B4', 'A4'], ['E4', 'B3', 'A3']),
     ask: MOTIF(['B4', 'E5'], ['B3', 'E4']),
+    // compaction: a tone sinking two octaves as the disk is swallowed, over a low swell that peaks at the rebound
+    // (cue layers all start together and attack is a fade-in, not a delay, so the swell does the timing)
+    compact: {
+      layers: [
+        { wave: 'sine', notes: ['E5'], glide: -24, attack: 0.03, release: 0.9, gain: 0.22 },
+        { wave: 'sine', notes: ['A2'], attack: 0.8, release: 1.6, gain: 0.22 },
+      ],
+      reverb: 0.5,
+    },
   },
 }
 
@@ -224,6 +237,7 @@ export const register: Register = (on, options) => {
   let warnedFor = 0
   // Settings (asked at install, changeable in /config)
   const limit = Number(options.contextLimit) > 10_000 ? Number(options.contextLimit) : LIMIT
+  const chirp = options.mergeChirp === true
   const flags = (options.comets === false ? 1 : 0) + (options.eclipse === false ? 2 : 0) + (options.trails === false ? 4 : 0)
   const showStatus = options.statusLine !== false
 
@@ -284,7 +298,11 @@ export const register: Register = (on, options) => {
   on('turn.complete', async ($, e, next) => {
     const r = await next(e)
     const id = e.agentId
-    if (id !== undefined) await update($, agents, a => a.filter(x => x !== id))
+    if (id !== undefined) {
+      await update($, agents, a => a.filter(x => x !== id))
+      // Opt-in: a gravitational-wave chirp as the small hole merges (the file starts with 1.75 s of silence to line up)
+      if (chirp) void $.audio.play({ asset: 'sounds/merge-chirp.wav' }, { gain: 0.6 }).catch(() => {})
+    }
     if (id === undefined) {
       await update($, busy, () => 0)
       if (e.reason === 'error') await update($, errs, n => (n + 1) % 1024)

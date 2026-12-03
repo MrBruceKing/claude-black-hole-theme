@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.3-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#性能)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -31,24 +31,28 @@
 | ⚙️ **工作中或空闲** | Claude 忙碌时吸积盘高速旋转，等你回应时慢下来缓缓漂移。 |
 | 🔥 **想得越久，烧得越旺** | 一个回合进行 30 秒后内盘开始升温，五分钟后发出蓝白色光。 |
 | 🎨 **工具调用有颜色** | 每次工具调用都会从边缘送进一团物质，按类型着色：shell 蓝、写文件橙、联网绿、读取灰、对外消息红、委派紫。物质落入时光子环会闪一下。 |
-| ✋ **需要你时会叫你** | 权限提示或问题在等你时，光子环会缓慢地忽亮忽暗。回到座位上，一眼就能看出来。 |
+| ✋ **需要你时会叫你** | 权限提示或问题在等你时，吸积盘会变暗，光子环周围泛起温暖的琥珀色脉动光晕，外侧还会亮起一道更淡的第二光环。回到座位上，一眼就能看出来。 |
 | 🧠 **没有数字的 context 仪表** | context 越满，光晕越大。到 85% 变红，到 90% 缓慢脉动，提醒你该压缩了。 |
 | ⛽ **5 小时额度就是它的燃料** | 额度用得越多，吸积盘越薄越暗。快见底时只剩最亮的几道光痕。 |
 | 🌈 **每个模型有自己的光色** | Opus 是金白色，Sonnet 是翠绿色，Haiku 是冷蓝色，Fable 是紫粉色。切换模型时，吸积盘会慢慢变色。 |
 | 🕳️ **子代理化为小黑洞公转** | 每个运行中的子代理（最多三个）都带着自己的光子环与透镜效果绕着大黑洞转。完成时它会在两秒内螺旋坠入，光子环爆亮、光晕炽燃，并扩散出一道引力波。 |
 | ⚠️ **报错会喷出喷流** | 回合以错误收场时，两极会各射出一道蓝白色喷流。 |
-| 🗜️ **压缩会吞掉吸积盘** | 整个吸积盘在一秒内被吞没，再慢慢长回来。 |
+| 🗜️ **压缩会坍缩再反弹** | 黑洞在一秒内收缩并吞掉自己的吸积盘，随后在闪光中反弹：一道冲击波将星光向外推开，吸积盘从内侧重新长出，比之前更明亮。 |
 | 📈 **随会话成长** | 工具调用达 400 次时最多放大 25%。新会话会重新从小开始。 |
 | ✴️ **缓存变冷就成为中子星** | Claude 上次回答一小时后，提示缓存已过期：黑洞坍缩成中子星，并扫出脉冲星光束。发出消息后又变回黑洞。 |
+| 🌀 **越忙碌，转得越快** | 真实的黑洞会自转，这颗也不例外。Claude 工作时它转得更快：阴影一侧会压扁成 D 字形，就像旋转的克尔黑洞那样；星光会被拖曳着绕行，吸积盘的内缘也会向内收缩，只剩下几缕细流跨过空隙坠入其中。 |
+| 💫 **每条消息都会留下热点** | 你发出的每条消息都会在吸积盘内缘外侧添上一处绕行的亮点，宛如人马座 A* 周围观测到的耀斑。它会在几分钟内渐暗，最多同时存在三个。 |
+| 🔆 **全速运转时化作类星体** | 短时间内连续触发约八次工具调用，吸积盘就会骤然爆亮，射出两道修长的金色喷流，把周围照亮好几秒。 |
+| 🌟 **里程碑会留下超新星** | 在第 5、10、30 和 100 个回合，远处会有一颗恒星爆发，留下一小片星云，陪伴你直到本次会话结束。 |
 
 ### 可以玩的东西
 
 | | |
 |---|---|
-| 🪐 **扔行星** | 在空白背景上按住不放，光标下会出现一颗行星。轻轻松开，真实的引力会把它拉进越缩越紧的螺旋，并被潮汐拉长、染红。**用力甩出去，它会被弹弓效应甩走。** 最多同时三颗，各自拖着淡淡的轨迹，子代理黑洞也会拉扯它们。 |
+| 🪐 **扔行星** | 在空白背景上按住不放，光标下会出现一颗行星。轻轻松开，真实的引力会带着它绕行几圈，滑入越缩越紧的螺旋，被潮汐拉长、染红。**用力甩出去，它会被弹弓效应甩走。** 最多同时三颗，各自拖着淡淡的轨迹；它们彼此吸引，子代理黑洞也会拉扯它们。你永远不会看到任何东西跨过视界：坠落的行星会在边缘变慢、变红并逐渐淡去，正如远方观测者看到的那样。 |
 | ⭐ **扔恒星** | 双击：一颗恒星坠入，在三倍半径内被撕成发光的物质流，绕行后被吞没，爆出一次潮汐瓦解耀斑。 |
 | ⏳ **时间膨胀** | 光标停在吸积盘上时，那里的时间会变慢：指针周围转得更慢、颜色偏红。点一下会发出引力波。 |
-| 💥 **彩蛋** | 在六秒内喂它三颗行星。 |
+| 💥 **彩蛋** | 在十五秒内喂它三颗行星。 |
 
 ### 氛围
 
@@ -56,7 +60,7 @@
 |---|---|
 | ☄️ **彗星** | 大约每半分钟有一颗彗星横越画面，路径被黑洞弯折，彗尾背向黑洞。 |
 | 🌗 **伴星食** | 一颗伴星每两分钟绕行一圈。在黑洞后方时被弯成弧线，正好对齐时成为完整的光环。 |
-| 🎵 **太空音效** | 低沉的嗡鸣，偶尔夹杂星光铃声；Claude 完成时（A E A E）或问你问题时（B E）还有缓慢的管风琴乐句。全部由**应用标题栏的喇叭菜单**控制，分低、中、高三档，嗡鸣也可以单独开关。 |
+| 🎵 **太空音效** | 低沉的嗡鸣（叠加高八度的一层，笔记本扬声器也能听清），偶尔夹杂星光铃声。Claude 完成时响起缓慢的管风琴乐句（E B A，落回主音），问你问题时则是上扬的（B E），压缩 context 时伴随下沉音与一声深沉的钟响。全部由**应用标题栏的喇叭菜单**控制（低 / 中 / 高三档，嗡鸣可单独开关）。 |
 | 📊 **状态栏** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`：你的电脑、5 小时额度剩余、context 大小，以及回合计时器（之后会变成缓存倒计时，剩 5 分钟时弹出提示）。 |
 
 ### 状态栏
@@ -78,18 +82,22 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 图取自[网页试玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)。光标效果（星光绕着光标弯折、盘上时间变慢、点击的引力波）要动起来才看得到。
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="在 App 里" width="100%"><br><b>在 App 里</b><br><sub>一直都在：黑洞是对话后面的背景</sub></td><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具调用" width="100%"><br><b>工具调用</b><br><sub>每次调用工具；物质团按种类上色（绿＝网页）</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你批准" width="100%"><br><b>等你批准</b><br><sub>权限询问或问题开着：光环呼吸发亮</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每个运行中的子代理（最多 3）是一颗绕行的小黑洞</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理完成：螺旋并入、光晕大亮</sub></td><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出错" width="100%"><br><b>出错</b><br><sub>回合以错误结束：两极喷流</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="压缩" width="100%"><br><b>压缩</b><br><sub>上下文被压缩：盘被吞掉再长回来</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>你：按住，再松手或甩出去</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>你：双击，被潮汐扯成一条亮带</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="在 App 里" width="100%"><br><b>在 App 里</b><br><sub>一直都在：黑洞是对话后面的背景</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具调用" width="100%"><br><b>工具调用</b><br><sub>每次调用工具；物质团按种类上色（绿＝网页）</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你批准" width="100%"><br><b>等你批准</b><br><sub>权限询问或问题开着：光环呼吸发亮</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每个运行中的子代理（最多 3）是一颗绕行的小黑洞</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理完成：螺旋并入、光晕大亮</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出错" width="100%"><br><b>出错</b><br><sub>回合以错误结束：两极喷流</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="压缩" width="100%"><br><b>压缩</b><br><sub>上下文被压缩：盘被吞掉再长回来</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>你：按住，再松手或甩出去</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>你：双击，被潮汐扯成一条亮带</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="自转" width="100%"><br><b>自转</b><br><sub>Claude 工作中：阴影压成 D 字形，盘内缘向内移</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="类星体" width="100%"><br><b>类星体</b><br><sub>短时间内约 8 次工具调用：金色长喷流</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、10、30、100 轮：留下一团星云</sub></td></tr>
 </table>
 
 <details>
 <summary>更多状态：空闲、盘变热、模型配色、上下文、燃料、长大、中子星、彗星</summary>
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="空闲" width="100%"><br><b>空闲</b><br><sub>Claude 在等你：盘慢慢转</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盘变热" width="100%"><br><b>回合太久，盘变热</b><br><sub>一个回合超过 30 秒；5 分钟后偏蓝白</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="每个模型有自己的光" width="100%"><br><b>每个模型有自己的光</b><br><sub>Opus 金白、Sonnet 翠绿、Haiku 冷蓝、Fable 紫粉</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="上下文快满" width="100%"><br><b>上下文快满</b><br><sub>超过上限 85% 转红，90% 起脉动</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料见底" width="100%"><br><b>燃料见底</b><br><sub>5 小时额度剩不多：盘变稀薄暗淡</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="长大" width="100%"><br><b>长大</b><br><sub>工具次数累积质量：400 次时大 25%</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最后一次回复后一小时（缓存过期）</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>约每半分钟一颗，被黑洞弯折</sub></td><td width="33%" valign="top"></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="空闲" width="100%"><br><b>空闲</b><br><sub>Claude 在等你：盘慢慢转</sub></td><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盘变热" width="100%"><br><b>回合太久，盘变热</b><br><sub>一个回合超过 30 秒；5 分钟后偏蓝白</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="每个模型有自己的光" width="100%"><br><b>每个模型有自己的光</b><br><sub>Opus 金白、Sonnet 翠绿、Haiku 冷蓝、Fable 紫粉</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="上下文快满" width="100%"><br><b>上下文快满</b><br><sub>超过上限 85% 转红，90% 起脉动</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料见底" width="100%"><br><b>燃料见底</b><br><sub>5 小时额度剩不多：盘变稀薄暗淡</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="长大" width="100%"><br><b>长大</b><br><sub>工具次数累积质量：400 次时大 25%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最后一次回复后一小时（缓存过期）</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>约每半分钟一颗，被黑洞弯折</sub></td></tr>
 </table>
 
 </details>
@@ -107,7 +115,7 @@ hooks/register.tsx          theme, sound, status line; events → eight numbers 
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
 hooks/scenes/black-hole.ts  the GPU shader, three passes
-  pass 1  buffer (17×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
+  pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
   pass 2  buffer (240×150)    trails: each body splats its color, everything fades over ~0.7 s
@@ -156,15 +164,27 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 ```bash
 claude plugin marketplace add MrBruceKing/claude-black-hole-theme
-```
-
-```bash
 claude plugin install black-hole-theme@black-hole-theme
 ```
 
 主题会在每个会话开始时自动应用；输入 `/blackhole` 可重新应用。要听音效，请点标题栏的喇叭。
 
 这是普通的 Claude Code 插件，不会改动 App 本体。换别的主题即可关闭；要移除就运行 `claude plugin uninstall black-hole-theme@black-hole-theme`。
+
+<details>
+<summary>装好了却看不到黑洞？</summary>
+
+- 检查版本：`claude --version` 应为 2.1.287 或更高版本。
+- 背景只显示在桌面应用的 **Code** 标签页中，不会出现在聊天标签页或终端里。
+- 如果系统设置开启了**减弱动态效果**，或显卡性能跟不上，应用会改用静态图像显示。
+- 安装后完全退出并重新打开应用，然后输入 `/blackhole` 重新应用主题。
+- 没有声音？点击标题栏的喇叭图标；在那里打开之前，主题默认静音。
+
+</details>
+
+**隐私**：一切都在你的电脑本地运行，插件不发起任何网络请求。它只接收事件信号（工具名称与次数、模型、context 大小与上限），绝不会接触你的提示词、文件或 Claude 的回复。
+
+**免责声明**：个人开发的非官方插件，并非由 Anthropic 制作、背书或提供支持。
 
 ## 设置
 
@@ -177,6 +197,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | Companion eclipse | on | 伴星及其透镜弧线 |
 | Planet trails | on | 飞行中行星后方的淡淡轨迹 |
 | Status line | on | 提示框下方的那一行 |
+| Merge chirp | off | 子代理黑洞合并时发出一声短促上扬的啁啾声。通过系统扬声器播放，不受应用喇叭菜单控制 |
 
 ## 路线图
 

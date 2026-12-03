@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.2.3-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -31,24 +31,28 @@ If Gargantua in *Interstellar* stayed with you long after the credits, this one 
 | ⚙️ **Working or idle** | The disk turns fast while Claude is busy and slows to a drift while it waits for you. |
 | 🔥 **The longer it thinks, the hotter it burns** | From 30 seconds into a turn the inner disk heats up; after five minutes it glows blue-white. |
 | 🎨 **Tool calls in color** | Every tool call sends a clump of matter spiraling in from the rim, colored by kind: shell blue, file writes orange, web green, reads gray, outgoing messages red, delegation purple. The photon ring flashes as the clump falls in. |
-| ✋ **It calls you when it needs you** | While a permission prompt or a question waits for you, the disk dims and a warm amber glow pulses around the photon ring. Back at your desk, you see it at a glance. |
+| ✋ **It calls you when it needs you** | While a permission prompt or a question waits for you, the disk dims, a warm amber glow pulses around the photon ring and a fainter second ring lights up just outside it. Back at your desk, you see it at a glance. |
 | 🧠 **Context gauge without a number** | The halo grows as the context fills. Past 85% it turns red; at 90% it starts to pulse slowly, a nudge to compact. |
 | ⛽ **Your 5-hour limit is its fuel** | The more of the limit you use, the thinner and dimmer the disk. Near empty, only the brightest streaks remain. |
 | 🌈 **Each model has its own light** | Opus burns gold-white, Sonnet jade green, Haiku cold blue, Fable violet-pink. Switch models and the disk slowly changes color. |
 | 🕳️ **Subagents orbit as small black holes** | Each running subagent (up to three) circles the big hole with its own photon ring and lensing. When it finishes it spirals in over two seconds, the ring flares, the halo blazes and a gravitational wave rolls out. |
 | ⚠️ **Errors fire jets** | A turn that ends in an error shoots two blue-white jets out of the poles. |
-| 🗜️ **Compaction eats the disk** | The whole disk is swallowed in under a second, then slowly grows back. |
+| 🗜️ **Compaction collapses and rebounds** | The hole shrinks and swallows its own disk in under a second, then rebounds in a flash: a shock wave ripples the starlight outward and the disk grows back from the inside, brighter than before. |
 | 📈 **It grows with the session** | Up to 25% larger at 400 tool calls. A new session starts small again. |
 | ✴️ **Cold cache becomes a neutron star** | An hour after Claude's last answer, the prompt cache has expired: the hole collapses into a neutron star with sweeping pulsar beams. Send a message and it becomes a black hole again. |
+| 🌀 **The busier it is, the faster it spins** | Real black holes spin, and so does this one. While Claude works it turns faster: the shadow flattens into a D on one side, as a spinning (Kerr) black hole's does, starlight is dragged around it, and the disk's inner edge moves in, leaving only thin streams falling across the gap. |
+| 💫 **Every message leaves a hot spot** | Each message you send adds a bright spot circling just outside the disk's inner edge, like the flares seen around Sagittarius A*. It fades over a few minutes; up to three at once. |
+| 🔆 **Full power turns it into a quasar** | About eight tool calls in quick succession and the disk flares, two long golden jets shoot out and the neighbourhood lights up for a few seconds. |
+| 🌟 **Milestones leave a supernova** | On the 5th, 10th, 30th and 100th turn, a distant star explodes and leaves a small nebula that stays for the rest of the session. |
 
 ### Things to play with
 
 | | |
 |---|---|
-| 🪐 **Throw planets** | Press and hold on the empty backdrop: a planet appears under your cursor. Let go gently and real gravity takes it into a tightening spiral, stretched and reddened by the tides. **Fling it fast and it slingshots away.** Up to three at once, each leaving a faint trail, and subagent holes pull on them too. |
+| 🪐 **Throw planets** | Press and hold on the empty backdrop: a planet appears under your cursor. Let go gently and real gravity takes it round a few times in a tightening spiral, stretched and reddened by the tides. **Fling it fast and it slingshots away.** Up to three at once, each leaving a faint trail; they pull on each other, and subagent holes pull on them too. Nothing is ever seen crossing the horizon: a falling planet slows, reddens and fades at the edge, as a distant observer would see it. |
 | ⭐ **Throw a star** | Double-click: a star falls in, is torn into a glowing stream within three radii, wraps around and is swallowed in a tidal disruption flare. |
 | ⏳ **Time dilation** | Hover over the disk and time slows down: the disk spins more slowly and reddens around your pointer. A click sends a gravitational wave. |
-| 💥 **Easter egg** | Feed it three planets within six seconds. |
+| 💥 **Easter egg** | Feed it three planets within fifteen seconds. |
 
 ### Atmosphere
 
@@ -56,7 +60,7 @@ If Gargantua in *Interstellar* stayed with you long after the credits, this one 
 |---|---|
 | ☄️ **Comets** | Every half minute or so a comet crosses the screen, its path bent by the hole, its tail pointing away from it. |
 | 🌗 **Companion eclipse** | A companion star circles every two minutes. Behind the hole it is bent into arcs, and into a full ring when aligned. |
-| 🎵 **Space sound** | A deep hum with occasional starlight chimes, plus a slow organ motif when Claude finishes (A E A E) or asks you something (B E). Controlled from the **speaker menu in the app's title bar** (Low / Mid / High, plus a separate switch for the hum). |
+| 🎵 **Space sound** | A deep hum (with a layer an octave up, so laptop speakers carry it too) and the odd starlight chime. A slow organ motif when Claude finishes (E B A, falling home) or asks you something (B E, rising), and a sinking tone with a deep bell when the context is compacted. Controlled from the **speaker menu in the app's title bar** (Low / Mid / High, plus a separate switch for the hum). |
 | 📊 **Status line** | `💻 machine · ⚡ 5h 42% · 🧠 149k · ⏳ 47:12`: your computer, the 5-hour limit left, context size, and a turn timer that becomes the cache countdown once Claude answers (with a toast at 5 minutes left). [Close-up below](#the-status-line). |
 
 ### The status line
@@ -78,18 +82,22 @@ The [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) has t
 Captured from the [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/). Pointer effects (stars bending around your cursor, time slowing on the disk, the gravitational wave on click) only show in motion.
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="In the app" width="100%"><br><b>In the app</b><br><sub>Always: the backdrop sits behind your conversation</sub></td><td width="33%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool call" width="100%"><br><b>Tool call</b><br><sub>Every tool call; the clump is colored by kind (green = web)</sub></td><td width="33%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Waiting for you" width="100%"><br><b>Waiting for you</b><br><sub>A permission prompt or question is open: the ring breathes</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagents" width="100%"><br><b>Subagents</b><br><sub>Each running subagent (up to 3) orbits as a small hole</sub></td><td width="33%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent done" width="100%"><br><b>Subagent done</b><br><sub>A subagent finishes: it spirals in, halo flares</sub></td><td width="33%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Error" width="100%"><br><b>Error</b><br><sub>A turn ends in an error: jets from the poles</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/compact.webp" alt="Compaction" width="100%"><br><b>Compaction</b><br><sub>Context is compacted: the disk is swallowed, then regrows</sub></td><td width="33%" valign="top"><img src="docs/gallery/planets.webp" alt="Planets" width="100%"><br><b>Planets</b><br><sub>Press and hold, then let go or fling</sub></td><td width="33%" valign="top"><img src="docs/gallery/star.webp" alt="Star" width="100%"><br><b>Star</b><br><sub>Double-click: it is torn into a stream</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/in-the-app.jpg" alt="In the app" width="100%"><br><b>In the app</b><br><sub>Always: the backdrop sits behind your conversation</sub></td><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool call" width="100%"><br><b>Tool call</b><br><sub>Every tool call; the clump is colored by kind (green = web)</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Waiting for you" width="100%"><br><b>Waiting for you</b><br><sub>A permission prompt or question is open: the ring breathes</sub></td><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagents" width="100%"><br><b>Subagents</b><br><sub>Each running subagent (up to 3) orbits as a small hole</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent done" width="100%"><br><b>Subagent done</b><br><sub>A subagent finishes: it spirals in, halo flares</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Error" width="100%"><br><b>Error</b><br><sub>A turn ends in an error: jets from the poles</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Compaction" width="100%"><br><b>Compaction</b><br><sub>Context is compacted: the disk is swallowed, then regrows</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planets" width="100%"><br><b>Planets</b><br><sub>Press and hold, then let go or fling</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Star" width="100%"><br><b>Star</b><br><sub>Double-click: it is torn into a stream</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Spin" width="100%"><br><b>Spin</b><br><sub>Claude at work: the shadow flattens into a D, the inner edge moves in</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>About 8 tool calls in quick succession: golden jets</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5th, 10th, 30th, 100th turn: a nebula that stays</sub></td></tr>
 </table>
 
 <details>
 <summary>More states: idle, hot disk, model colors, context, fuel, growth, neutron star, comet</summary>
 
 <table>
-<tr><td width="33%" valign="top"><img src="docs/gallery/idle.jpg" alt="Idle" width="100%"><br><b>Idle</b><br><sub>Claude is waiting for you: the disk drifts slowly</sub></td><td width="33%" valign="top"><img src="docs/gallery/hot.jpg" alt="Long turn, hot disk" width="100%"><br><b>Long turn, hot disk</b><br><sub>A turn running past 30 s; blue-white after 5 min</sub></td><td width="33%" valign="top"><img src="docs/models.jpg" alt="Each model has its own light" width="100%"><br><b>Each model has its own light</b><br><sub>Opus gold-white, Sonnet jade green, Haiku cold blue, Fable violet-pink</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Context nearly full" width="100%"><br><b>Context nearly full</b><br><sub>Context past 85% of the limit: red, pulsing from 90%</sub></td><td width="33%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Low fuel" width="100%"><br><b>Low fuel</b><br><sub>Little of the 5-hour limit left: thin, dim disk</sub></td><td width="33%" valign="top"><img src="docs/gallery/growth.jpg" alt="Growth" width="100%"><br><b>Growth</b><br><sub>Tool calls add mass: up to +25% at 400 calls</sub></td></tr>
-<tr><td width="33%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutron star" width="100%"><br><b>Neutron star</b><br><sub>An hour after the last answer (cache expired)</sub></td><td width="33%" valign="top"><img src="docs/gallery/comet.webp" alt="Comet" width="100%"><br><b>Comet</b><br><sub>Every half minute or so, bent by the hole</sub></td><td width="33%" valign="top"></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="Idle" width="100%"><br><b>Idle</b><br><sub>Claude is waiting for you: the disk drifts slowly</sub></td><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="Long turn, hot disk" width="100%"><br><b>Long turn, hot disk</b><br><sub>A turn running past 30 s; blue-white after 5 min</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="Each model has its own light" width="100%"><br><b>Each model has its own light</b><br><sub>Opus gold-white, Sonnet jade green, Haiku cold blue, Fable violet-pink</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Context nearly full" width="100%"><br><b>Context nearly full</b><br><sub>Context past 85% of the limit: red, pulsing from 90%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Low fuel" width="100%"><br><b>Low fuel</b><br><sub>Little of the 5-hour limit left: thin, dim disk</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Growth" width="100%"><br><b>Growth</b><br><sub>Tool calls add mass: up to +25% at 400 calls</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutron star" width="100%"><br><b>Neutron star</b><br><sub>An hour after the last answer (cache expired)</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="Comet" width="100%"><br><b>Comet</b><br><sub>Every half minute or so, bent by the hole</sub></td></tr>
 </table>
 
 </details>
@@ -107,7 +115,7 @@ hooks/register.tsx          theme, sound, status line; events → eight numbers 
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
 hooks/scenes/black-hole.ts  the GPU shader, three passes
-  pass 1  buffer (17×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
+  pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
   pass 2  buffer (240×150)    trails: each body splats its color, everything fades over ~0.7 s
@@ -156,15 +164,27 @@ Requirements: Claude Code 2.1.287 or later, and a GPU that can run theme shaders
 
 ```bash
 claude plugin marketplace add MrBruceKing/claude-black-hole-theme
-```
-
-```bash
 claude plugin install black-hole-theme@black-hole-theme
 ```
 
 The theme applies itself at the start of every session; `/blackhole` re-applies it. For sound, click the speaker in the title bar.
 
 It is a regular Claude Code plugin and does not modify the app itself. Pick another theme to switch it off, or remove it with `claude plugin uninstall black-hole-theme@black-hole-theme`.
+
+<details>
+<summary>Installed it but see no black hole?</summary>
+
+- Check the version: `claude --version` should be 2.1.287 or later.
+- The backdrop shows in the desktop app's **Code** tab, not in the chat tab or the terminal.
+- With **Reduce Motion** turned on in your system settings, or on a GPU that can't keep up, the app shows a still image instead.
+- Quit and reopen the app after installing, then type `/blackhole` to apply the theme again.
+- No sound? Click the speaker in the title bar; the theme is silent until you turn it on there.
+
+</details>
+
+**Privacy**: everything runs on your computer and the plugin makes no network requests. It only sees event signals (tool names and counts, the model, context size and limits), never your prompts, your files or Claude's replies.
+
+**Disclaimer**: a personal, unofficial plugin. It is not made, endorsed or supported by Anthropic.
 
 ## Settings
 
@@ -177,6 +197,7 @@ Asked at install, changeable any time in `/config`:
 | Companion eclipse | on | The companion star and its lensed arcs |
 | Planet trails | on | Faint trails behind flying planets |
 | Status line | on | The line under the prompt box |
+| Merge chirp | off | A short rising chirp when a subagent's hole merges. It plays through your system speaker, outside the app's speaker menu |
 
 ## Roadmap
 

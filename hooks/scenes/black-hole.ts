@@ -15,6 +15,14 @@
 //   按住生出行星，放手交給真的重力：慢放螺旋被吃、甩快被彈出去，最多 3 顆，飛行時拖淡淡軌跡；也會被小黑洞拉
 //   按兩下丟一顆恆星：靠近 3R 時被潮汐扯成一條亮帶繞進去，被吃掉時觸發潮汐瓦解（盤大亮、光環連閃三下）
 //   6 秒內吃掉 3 顆行星也會觸發潮汐瓦解
+// 1.3.0 起，不加新數字、全在 GPU 上從既有數字推算：
+//   自轉（近似克爾黑洞）：越忙轉越快，陰影接近我們那側壓成 D 字、光子環那側更亮更細、星光被拖著扭、盤內緣往內移，內緣裡只剩墜落光絲
+//   光子環外再兩道細子環，等你批准時第一道跟著呼吸發亮
+//   落入凍結：行星與工具物質團不再直接消失，貼在邊緣越走越慢、轉紅、淡出（外面的人看不到東西穿過視界）
+//   熱點：每送出一則訊息，盤內緣多一顆繞行的亮點，幾分鐘內淡掉（最多 3 顆）
+//   類星體：30 秒內約 8 次以上工具呼叫，或 15 秒內吃掉 3 顆行星：盤爆亮、兩道金色長噴流、周圍被照亮幾秒
+//   超新星：這個畫面累積到第 5、10、30、100 個回合，背景爆一顆超新星，留下一團星雲一直在
+//   壓縮：黑洞先縮、盤被吸進去變暗，接著反彈爆閃、一圈衝擊波掃過星光，盤從內往外長回來、比原本亮
 // 氛圍：每隔半分鐘左右一顆彗星從畫面邊緣劃過，被黑洞彎折，尾巴背向黑洞；
 //   一顆伴星約兩分鐘繞一圈，繞到黑洞後面時被彎成光弧、對齊時變成一整圈（日食）。
 // y 軸朝上（點座標）。
@@ -138,9 +146,15 @@ const miniBoost = (k: number) => {
 //  14 上次看到的子代理數、併入時刻、潮汐瓦解時刻
 //  15 三顆小黑洞的存在程度
 //  16 模型配色（rgb）與配色強度
+//  17 上一格在不在忙、累積回合數、工具呼叫速率（20 秒衰減）、類星體時刻
+//  18 四個超新星時刻（第 5、10、30、100 回合）
+//  19 三顆熱點各自出現的時刻、下一顆用哪格
+//  20–21 整個畫面共用、每格只算一次的數字（省得每個像素重算）：
+//      20 光子環閃光、潮汐瓦解增亮、自轉量、類星體亮度  21 壓縮的收縮、反彈、變暗、重新長出
+//      22 併入閃光、併入重力波強度、壓縮衝擊波強度、出錯噴流強度  23 噴流偏類星體多少、噴流長度、盤被吸入量、盤吞到哪
 const POS = 3
 const VEL = 8
-const clock: Buffer = buffer({ size: [17, 1], float: 32, filter: 'nearest' }, (p): vec4 => {
+const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p): vec4 => {
   const ci = floor(p.cell.x + 0.1)
   const c0 = clock.at(vec2(0, 0))
   const c1 = clock.at(vec2(1, 0))
@@ -186,6 +200,103 @@ const clock: Buffer = buffer({ size: [17, 1], float: 32, filter: 'nearest' }, (p
     if (pressing < 0.5) return vec4(ctl.x, 0, ctl.z, ctl.w)
     return vec4(ctl)
   }
+  if (ci > 19.5) {
+    const ev = clock.at(vec2(13, 0))
+    const cA = time - ev.w
+    const cOn = step(0.5, ev.w) * (1 - step(5.5, cA))
+    if (ci > 21.5) {
+      const ev2 = clock.at(vec2(14, 0))
+      const c17 = clock.at(vec2(17, 0))
+      const jA = time - ev.y
+      const jEnv = step(0.5, ev.y) * (1 - step(3, jA)) * smoothstep(0, 0.25, jA) * (1 - smoothstep(1.2, 2.8, jA))
+      if (ci > 22.5) {
+        const qA = time - c17.w
+        const qNow = step(0.5, c17.w) * smoothstep(0, 0.4, qA) * (1 - smoothstep(4, 7, qA))
+        const qk = qNow / max(qNow + jEnv, 0.001)
+        const jLf = mix(1.5 + 6.5 * smoothstep(0, 0.6, jA), 2 + 9 * smoothstep(0, 1, time - c17.w), qk)
+        const cPull = cOn * smoothstep(0, 0.78, cA) * (1 - smoothstep(0.8, 1.3, cA))
+        const redge = mix(5.6, mix(mix(5.6, 1.9, sat(cA / 0.8)), 5.6, smoothstep(0.8, 5, cA)), cOn)
+        return vec4(qk, jLf, cPull, redge)
+      }
+      const mA = time - ev2.y
+      const mHit = mA - 2.2
+      const mOn = step(0.5, ev2.y) * (1 - step(4.2, mA))
+      const mBoom = mOn * step(0, mHit) * (1 - smoothstep(0, 1.2, mHit))
+      const mWave = 18 * mOn * step(0, mHit) * (1 - smoothstep(0.2, 2, mHit))
+      const sA = cA - 0.85
+      const cWave = 24 * cOn * step(0, sA) * (1 - smoothstep(0.2, 2.2, sA))
+      return vec4(mBoom, mWave, cWave, jEnv)
+    }
+    if (ci > 20.5) {
+      const sA = cA - 0.85
+      const collapse = cOn * smoothstep(0, 0.8, cA) * (1 - smoothstep(0.85, 1, cA))
+      const rebound = cOn * step(0, sA) * exp(-sA * 2.5)
+      const cDim = 1 - 0.75 * cOn * sat(cA / 0.8) * sat(cA / 0.8) * (1 - smoothstep(0.76, 0.88, cA))
+      const regrow = cOn * smoothstep(0.9, 1.5, cA) * (1 - smoothstep(2.5, 5.5, cA))
+      return vec4(collapse, rebound, cDim, regrow)
+    }
+    const ev2 = clock.at(vec2(14, 0))
+    const c17 = clock.at(vec2(17, 0))
+    const age = time - c1.y
+    let flash = smoothstep(1.6, 1.8, age) * (1 - smoothstep(1.8, 2.6, age)) * step(0.5, c1.y)
+    for (let i = 0; i < 3; i++) {
+      const P = clock.at(vec2(POS + i, 0))
+      flash = max(flash, (1 - step(0.5, abs(P.w - 3))) * (1 - smoothstep(0, 0.8, time - P.z)))
+    }
+    const mHit = time - ev2.y - 2.2
+    const mOn = step(0.5, ev2.y) * (1 - step(4.2, time - ev2.y))
+    const mBoom = mOn * step(0, mHit) * (1 - smoothstep(0, 1.2, mHit))
+    const tA = time - ev2.z
+    const tOn = step(0.5, ev2.z) * (1 - step(3.5, tA))
+    const tdePulse = exp(-((tA - 0.15) * (tA - 0.15)) / 0.006) + exp(-((tA - 0.6) * (tA - 0.6)) / 0.006) + exp(-((tA - 1.05) * (tA - 1.05)) / 0.006)
+    flash = max(flash, max(tdePulse * tOn, cOn * exp(-((cA - 0.85) * (cA - 0.85)) / 0.02)))
+    flash = max(flash, mBoom * 1.6)
+    const tdeGlow = 1 + 1.3 * tOn * (1 - smoothstep(0, 3.5, tA))
+    // 自轉：越忙越快（0.3～0.9），跑越久再加一點；中子星時不轉
+    const sp = (0.3 + 0.6 * sat((c0.y - 0.3) / 1.2) + 0.1 * smoothstep(30, 300, c0.w)) * (1 - c0.z)
+    const qA = time - c17.w
+    const quasar = step(0.5, c17.w) * smoothstep(0, 0.4, qA) * (1 - smoothstep(4, 7, qA))
+    return vec4(flash, tdeGlow, sp, quasar)
+  }
+  if (ci > 18.5) {
+    // 熱點：開始忙（送出訊息）的那一格，在下一格位置記下時刻
+    const c17 = clock.at(vec2(17, 0))
+    const c19 = clock.at(vec2(19, 0))
+    const started = bit(mode, 1) * (1 - step(0.5, c17.x))
+    const k = c19.w
+    return vec4(
+      mix(c19.x, time + 1, started * (1 - step(0.5, k))),
+      mix(c19.y, time + 1, started * (1 - step(0.5, abs(k - 1)))),
+      mix(c19.z, time + 1, started * step(1.5, k)),
+      mod(k + started, 3),
+    )
+  }
+  if (ci > 17.5) {
+    const turns = clock.at(vec2(17, 0)).y
+    const c18 = clock.at(vec2(18, 0))
+    return vec4(
+      mix(c18.x, time, step(4.5, turns) * (1 - step(0.5, c18.x))),
+      mix(c18.y, time + 0.6, step(9.5, turns) * (1 - step(0.5, c18.y))),
+      mix(c18.z, time + 1.2, step(29.5, turns) * (1 - step(0.5, c18.z))),
+      mix(c18.w, time + 1.8, step(99.5, turns) * (1 - step(0.5, c18.w))),
+    )
+  }
+  if (ci > 16.5) {
+    const c17 = clock.at(vec2(17, 0))
+    const busyNow = bit(mode, 1)
+    const ended = step(0.5, c17.x) * (1 - busyNow)
+    const fired = step(0.5, abs(floor(v.calls + 0.5) - c1.x))
+    const rateQ = c17.z * exp(-dt / 20) + fired
+    // 彩蛋：15 秒內吃掉 3 顆行星
+    let eaten = 0
+    for (let i = 0; i < 3; i++) {
+      const P = clock.at(vec2(POS + i, 0))
+      const done = 1 - step(0.5, P.w) * (1 - step(2.5, P.w))
+      eaten = eaten + done * step(0.5, P.z) * step(time - 15, P.z)
+    }
+    const go = max(step(5.5, rateQ), step(2.5, eaten)) * max(step(20, time - c17.w), 1 - step(0.5, c17.w))
+    return vec4(busyNow, c17.y + ended, rateQ * (1 - go), mix(c17.w, time, go))
+  }
   if (ci > 15.5) {
     const model = mod(look, 4)
     const tc = model < 0.5 ? vec3(1, 1, 1) : model < 1.5 ? vec3(0.45, 1.25, 0.95) : model < 2.5 ? vec3(0.32, 0.68, 1.55) : vec3(1.15, 0.5, 1.2)
@@ -205,15 +316,9 @@ const clock: Buffer = buffer({ size: [17, 1], float: 32, filter: 'nearest' }, (p
     const c14 = clock.at(vec2(14, 0))
     const na = floor(v.agents + 0.5)
     const merged = step(na + 0.5, c14.x)
-    let eaten = 0
-    for (let i = 0; i < 3; i++) {
-      const P = clock.at(vec2(POS + i, 0))
-      const done = 1 - step(0.5, P.w) * (1 - step(2.5, P.w))
-      eaten = eaten + done * step(0.5, P.z) * step(time - 6, P.z)
-    }
     const S = clock.at(vec2(POS + 3, 0))
     const starEat = (1 - step(0.5, abs(S.w - 3))) * (1 - step(0.05, time - S.z))
-    const tde = max(step(2.5, eaten) * step(10, time - c14.z), starEat * step(1, time - c14.z))
+    const tde = starEat * step(1, time - c14.z)
     return vec4(na, mix(c14.y, time, merged), mix(c14.z, time, tde), 1)
   }
   if (ci > 12.5) {
@@ -275,16 +380,24 @@ const clock: Buffer = buffer({ size: [17, 1], float: 32, filter: 'nearest' }, (p
     const d0 = vec2(pos - C)
     const r0 = max(length(d0), 1)
     const tang = vec2(vec2(d0.y, -d0.x) / r0)
-    vel = vec2(mix(vel, tang * sqrt(GM / r0) * 0.8, 1 - step(120, length(vel))))
+    vel = vec2(mix(vel, tang * sqrt(GM / r0) * 0.9, 1 - step(120, length(vel))))
     st = 2
     t0 = time
   } else if ((st > 1.5 && st < 2.5) || st > 3.5) {
     const h = min(dt, 0.05) * 0.5
-    const drag = mix(mix(0.1, 0, isComet), 0.6, step(3.5, st))
+    const drag = mix(mix(0.05, 0, isComet), 0.6, step(3.5, st))
     for (let k = 0; k < 2; k++) {
       const dd = vec2(pos - C)
       const r2 = dot(dd, dd) + R * R * 0.05
       let acc = vec2(dd * (-GM / (r2 * sqrt(r2))))
+      // 行星彼此也拉一點（三體亂流）
+      for (let j = 0; j < 3; j++) {
+        const Q = clock.at(vec2(POS + j, 0))
+        const od = vec2(pos - vec2(Q.x, Q.y))
+        const o2 = dot(od, od) + R * R * 0.2
+        const pull = isPlanet * step(0.5, abs(j - b)) * (1 - step(0.5, abs(Q.w - 2)))
+        acc = vec2(acc + od * ((-GM * 0.04 * pull) / (o2 * sqrt(o2))))
+      }
       // 小黑洞也有引力（每顆約大黑洞的 12%）
       for (let j = 0; j < 3; j++) {
         const hp = holeAt(j, C, R * 6.2, 0)
@@ -297,9 +410,16 @@ const clock: Buffer = buffer({ size: [17, 1], float: 32, filter: 'nearest' }, (p
     }
     const rr = length(vec2(pos - C))
     const outside = step(pos.x, -300) + step(size.x + 300, pos.x) + step(pos.y, -300) + step(size.y + 300, pos.y)
-    if (rr < Rs * 1.02 || time - t0 > 90) {
+    if (time - t0 > 90) {
+      st = 0
+      t0 = -100
+    } else if (rr < Rs * 1.02) {
       st = 3
       t0 = time
+      // 從外面看永遠穿不過去：只留一點沿著邊緣的橫向漂移，之後越來越慢
+      const dd0 = vec2(pos - C)
+      const tn = vec2(vec2(-dd0.y, dd0.x) / max(length(dd0), 1))
+      vel = vec2(tn * dot(vel, tn) * 0.25)
     } else if (outside > 0.5) {
       st = 0
       t0 = -100
@@ -307,8 +427,11 @@ const clock: Buffer = buffer({ size: [17, 1], float: 32, filter: 'nearest' }, (p
       st = 4
       t0 = time
     }
-  } else if (st > 2.5 && st < 3.5 && time - t0 > 0.9) {
-    st = 0
+  } else if (st > 2.5 && st < 3.5) {
+    pos = vec2(pos + vel * (exp(-(time - t0) * 2.2) * dt))
+    const dF = vec2(pos - C)
+    pos = vec2(C + dF * ((Rs * 1.02) / max(length(dF), 1)))
+    if (time - t0 > mix(2.4, 0.9, isStar + isComet)) st = 0
   }
   return vec4(mix(vec4(pos.x, pos.y, t0, st), vec4(vel.x, vel.y, aux, 1), isVel))
 })
@@ -362,7 +485,17 @@ const kindColor = (k: number) =>
   k < 1.5 ? vec3(0.35, 0.6, 1) : k < 2.5 ? vec3(1, 0.55, 0.15) : k < 3.5 ? vec3(0.35, 1, 0.5) : k < 4.5 ? vec3(0.82, 0.82, 0.88) : k < 5.5 ? vec3(1, 0.3, 0.25) : vec3(0.72, 0.45, 1)
 
 const world = picture(p => {
-  const R = radius()
+  // 壓縮：先縮、盤被吸進去變暗，0.85 秒反彈爆閃加衝擊波
+  const ev = clock.at(vec2(13, 0))
+  const cA0 = time - ev.w
+  const cOn0 = step(0.5, ev.w) * (1 - step(5.5, cA0))
+  const sA = cA0 - 0.85
+  const sh = clock.at(vec2(20, 0))
+  const sh2 = clock.at(vec2(21, 0))
+  const collapse = sh2.x
+  const rebound = sh2.y
+  const R = radius() * (1 - 0.14 * collapse + 0.1 * rebound)
+  const quasar = sh.w
   const C = center()
   const mode = floor(v.mode + 0.5)
   const waiting = bit(mode, 2)
@@ -377,13 +510,8 @@ const world = picture(p => {
   const tint = clock.at(vec2(16, 0))
   const fall = clock.at(vec2(1, 0))
   const age = time - fall.y
-  const inFlight = step(0, age) * (1 - step(1.8, age)) * step(0.5, fall.y)
-  let flash = smoothstep(1.6, 1.8, age) * (1 - smoothstep(1.8, 2.6, age)) * step(0.5, fall.y)
-  for (let i = 0; i < 3; i++) {
-    const P = clock.at(vec2(POS + i, 0))
-    flash = max(flash, (1 - step(0.5, abs(P.w - 3))) * (1 - smoothstep(0, 0.8, time - P.z)))
-  }
-  const ev = clock.at(vec2(13, 0))
+  const inFlight = step(0, age) * (1 - step(3.2, age)) * step(0.5, fall.y)
+  const flash = sh.x
   const ev2 = clock.at(vec2(14, 0))
   const pres = clock.at(vec2(15, 0))
   const jA = time - ev.y
@@ -392,15 +520,11 @@ const world = picture(p => {
   const cOn = step(0.5, ev.w) * (1 - step(5.5, cA))
   const MERGE = 2.2
   const mA = time - ev2.y
-  const mOn = step(0.5, ev2.y) * (1 - step(MERGE + 2, mA))
+  const sh3 = clock.at(vec2(22, 0))
+  const sh4 = clock.at(vec2(23, 0))
   const mHit = mA - MERGE
-  const mBoom = mOn * step(0, mHit) * (1 - smoothstep(0, 1.2, mHit))
-  const tA = time - ev2.z
-  const tOn = step(0.5, ev2.z) * (1 - step(3.5, tA))
-  const tdePulse = exp(-((tA - 0.15) * (tA - 0.15)) / 0.006) + exp(-((tA - 0.6) * (tA - 0.6)) / 0.006) + exp(-((tA - 1.05) * (tA - 1.05)) / 0.006)
-  const tdeGlow = 1 + 1.3 * tOn * (1 - smoothstep(0, 3.5, tA))
-  flash = max(flash, max(tdePulse * tOn, cOn * exp(-((cA - 0.85) * (cA - 0.85)) / 0.02)))
-  flash = max(flash, mBoom * 1.6)
+  const mBoom = sh3.x
+  const tdeGlow = sh.y
 
   // 重力波：按一下、子代理併入
   let pt = vec2(p.point)
@@ -408,8 +532,17 @@ const world = picture(p => {
   let dil = 0
   const dm = vec2(p.point - C)
   const dmL = length(dm)
-  const km = (dmL - max(mHit, 0) * 650) / 70
-  pt = vec2(pt + vec2(dm / max(dmL, 1)) * (18 * mOn * step(0, mHit) * (1 - smoothstep(0.2, 2, mHit)) * -2 * km * exp(-km * km)))
+  // 很少發生的效果：整個畫面同一個條件，關著時整段跳過（GPU 不會分歧）
+  if (sh3.y > 0.001) {
+    const km = (dmL - max(mHit, 0) * 650) / 70
+    pt = vec2(pt + vec2(dm / max(dmL, 1)) * (sh3.y * -2 * km * exp(-km * km)))
+  }
+  let ksG = 0
+  if (cOn0 > 0.5) {
+    const ks = (dmL - max(sA, 0) * 700) / (40 + max(sA, 0) * 30)
+    ksG = exp(-ks * ks)
+    pt = vec2(pt + vec2(dm / max(dmL, 1)) * (sh3.z * -2 * ks * ksG))
+  }
   // 每按一下是新的一格，只看前兩格連點時重力波會少（1.2.0 試過，Bruce 反映），所以全看
   for (const f of pointers) {
     const dp = vec2(p.point - f.at)
@@ -427,12 +560,23 @@ const world = picture(p => {
   const r = length(d)
   const rn = r / R
   const rE = R * 1.45 * (1 - 0.65 * cm)
-  const q0 = vec2(C + d * (1 - (rE * rE) / max(r * r, 1)) + bend)
+  const sp = sh.z
+  // 參考系拖曳：越貼近陰影，星光被往旁邊帶得越多（1/r³，不用三角函數；Gemini 草稿的寫法）
+  const fd = (sp * 0.38 * (R * R * R)) / max(r * r * r, R * R * R * 0.5)
+  const q0 = vec2(C + d * (1 - (rE * rE) / max(r * r, 1)) + vec2(-d.y, d.x) * fd + bend)
 
-  const haloR = R * (2.4 + 3.2 * v.fill)
-  const out = max(r - R, 0) / haloR
-  const pulse = 1 + 0.25 * hot * sin(time * 2.1)
-  const halo = exp(-out * out) * (0.06 + 0.22 * v.fill) * pulse
+  // 自轉把陰影接近我們那側壓成 D 字：r(φ) = 1 − 0.22(−cos φ)³，不轉時就是正圓（Gemini 草稿的寫法）
+  const e = vec2(d.x * cos(TILT) + d.y * sin(TILT), -d.x * sin(TILT) + d.y * cos(TILT))
+  const eK = vec2(e - vec2(0.11 * sp * R, 0))
+  const rK = length(eK) / R
+  const exK = eK.x / max(rK * R, 1)
+  const kL = max(-exK, 0)
+  const rn2 = rK / (1 - 0.22 * sp * kL * kL * kL)
+  const s21 = sin(time * 2.1)
+  const haloR = R * (2.4 + 4.4 * v.fill) * (1 - 0.6 * collapse)
+  const out = max(rn2 - 1, 0) * R / haloR
+  const pulse = 1 + 0.3 * hot * s21
+  const halo = exp(-out * out) * (0.05 + 0.36 * v.fill) * pulse * (1 + 3 * rebound)
 
   const ct = cos(TILT)
   const st = sin(TILT)
@@ -461,10 +605,9 @@ const world = picture(p => {
   const compI = (exp(-cqq) * 2.4 + exp(-cqq * 0.06) * 0.2) * (1 - bit(flags, 2))
   col = vec3(col + vec3(1, 0.93, 0.82) * compI)
 
-  col = vec3(col + mix(vec3(1, 0.5, 0.16), vec3(1, 0.18, 0.08), hot) * halo * tdeGlow * (1 + 2.5 * mBoom))
+  col = vec3(col + mix(vec3(1, 0.5, 0.16), vec3(1, 0.18, 0.08), hot) * halo * tdeGlow * (1 + 2.5 * mBoom + 2.5 * quasar))
 
   // 吸積盤
-  const e = vec2(d.x * ct + d.y * st, -d.x * st + d.y * ct)
   const dc = vec2(e.x, e.y / 0.21)
   const rd = length(dc) / R
   const ang = atan(dc.y, dc.x)
@@ -473,56 +616,80 @@ const world = picture(p => {
   const c1 = fract(phL / (2 * PI))
   const c2 = fract(phL / (2 * PI) + 0.5)
   const w1 = 1 - abs(2 * c1 - 1)
+  // 壓縮時紋路真的被往內吸（不只是被裁掉）
+  const cPull = sh4.z
+  const rdS = rd + cPull * 1.15
   const swirl =
-    w1 * streaks(ang + phL * 0.5 + c1 * 2 * PI * rate, rd) + (1 - w1) * streaks(ang + phL * 0.5 + c2 * 2 * PI * rate, rd)
-  const redge = mix(mix(5.6, 1.9, sat(cA / 0.8)), 5.6, smoothstep(0.8, 5, cA))
+    w1 * streaks(ang + phL * 0.5 + c1 * 2 * PI * rate, rdS) + (1 - w1) * streaks(ang + phL * 0.5 + c2 * 2 * PI * rate, rdS)
+  const redge = sh4.w
   const eatM = mix(1, 1 - smoothstep(redge - 0.4, redge, rd), cOn)
+  const cFront =
+    cOn * smoothstep(redge - 0.9, redge - 0.25, rd) * (1 - smoothstep(redge - 0.25, redge + 0.1, rd)) * smoothstep(0.8, 1.1, cA) * (1 - smoothstep(3.8, 5, cA))
+  const cDim = sh2.z
+  const regrow = sh2.w
   // 燃料（5 小時額度）：用越多外緣越縮、越暗，快見底時只剩紋路最亮處
   const fuel = v.fuel
   const outer = 1 - smoothstep(mix(2.4, 3.8, fuel), mix(3.4, 5.6, fuel), rd)
   const sparse = mix(smoothstep(0.62, 0.9, swirl), 1, smoothstep(0.1, 0.45, fuel))
-  const inner = smoothstep(1.75, 2.05, rd)
+  // 盤內緣（ISCO）：轉越快越往內；內緣與陰影之間只剩稀疏的墜落光絲
+  const isco = mix(1.95, 1.35, sp)
+  const inner = smoothstep(isco - 0.15, isco + 0.15, rd)
+  const gap = (1 - inner) * smoothstep(1.0, 1.12, rn2)
+  const fil = smoothstep(0.78, 0.95, swirl) * gap * (0.35 + 0.3 * sp)
   const t = sat((5.4 - rd) / 3.6)
   const beam = 1 + 0.65 * -cos(ang)
-  const lively = (0.85 + 0.3 * bit(mode, 1)) * (1 + 0.5 * heatX * t)
+  const lively = (0.85 + 0.3 * bit(mode, 1)) * (1 + 1.0 * heatX * t)
   const diskI =
-    inner * outer * sparse * swirl * beam * (0.55 + 1.1 * t * t) * lively * eatM * mix(0.35, 1, smoothstep(0, 0.5, fuel)) *
-    (1 - 0.7 * cm) * (1 - 0.25 * dil) * tdeGlow
-  let diskC = heat(sat(t * (1 - 0.6 * cm) * (1 - 0.35 * dil) * (1 + 0.3 * heatX)), max(hot, cm))
+    (inner * swirl + fil) * outer * sparse * beam * (0.55 + 1.1 * t * t) * lively * eatM * mix(0.35, 1, smoothstep(0, 0.5, fuel)) *
+      (1 - 0.7 * cm) * (1 - 0.25 * dil) * tdeGlow * (1 + 0.5 * regrow + 1.2 * quasar) * cDim +
+    cFront * 0.6 * outer * beam * inner
+  let diskC = heat(sat(t * (1 - 0.6 * cm) * (1 - 0.35 * dil) * (1 + 0.3 * heatX + 0.5 * quasar)), max(hot, cm))
   // 模型配色：保留亮度、換色相；忙太久偏藍白
   const lum = dot(diskC, vec3(0.3, 0.55, 0.15))
   diskC = vec3(mix(diskC, vec3(tint.x, tint.y, tint.z) * lum, tint.w * (1 - cm)))
-  diskC = vec3(mix(diskC, vec3(0.72, 0.88, 1.4) * lum * 1.35, 0.8 * heatX * t))
+  diskC = vec3(mix(diskC, vec3(0.72, 0.88, 1.4) * lum * 1.35, min(0.92, heatX * (0.35 + 0.65 * t))))
   // 等你時盤暗下來，讓呼吸的光環跳出來
   diskC = vec3(diskC * (1 - 0.3 * waiting))
   const arcC = vec3(mix(heat(0.78, hot), vec3(tint.x, tint.y, tint.z) * 0.8, tint.w * (1 - cm)))
 
-  // 工具呼叫捲進去的那團物質：顏色照工具種類
+  // 工具呼叫捲進去的那團物質：顏色照工具種類；到內緣後凍結、轉紅、淡出
   const kb = sat(age / 1.8)
   const kk = kb * kb
-  const bA = fall.z - kk * 3 * PI
-  const bd = vec2(dc / R - vec2(cos(bA), sin(bA)) * mix(4.8, 1.9, kk))
-  const blob = exp(-dot(bd, bd) / (0.09 + 0.12 * (1 - kb))) * inFlight * (0.9 + 1.6 * kk)
-  const blobC = mix(diskC, kindColor(fall.w), step(0.5, fall.w))
+  const fz = sat((age - 1.8) / 1.4)
+  const bA = fall.z - kk * 3 * PI - 0.7 * (1 - 1 / (1 + max(age - 1.8, 0) * 2.5))
+  const bd = vec2(dc / R - vec2(cos(bA), sin(bA)) * mix(4.8, isco - 0.05, kk))
+  const blob = exp(-dot(bd, bd) / (0.16 + 0.2 * (1 - kb) - 0.08 * fz)) * inFlight * (1.2 + 2.2 * kk) * (1 - fz) * (1 - fz)
+  const blobC = mix(mix(diskC, kindColor(fall.w), step(0.5, fall.w)), vec3(0.7, 0.084, 0.028), fz)
+  // 熱點改在 spots（shapes）畫
 
-  const shadow = (1 - smoothstep(R - 1.2, R + 1.2, r)) * (1 - cm) + (1 - smoothstep(Rs - 1.2, Rs + 1.2, r)) * cm
+  const shadow = (1 - smoothstep(R - 1.2, R + 1.2, rn2 * R)) * (1 - cm) + (1 - smoothstep(Rs - 1.2, Rs + 1.2, r)) * cm
   const back = smoothstep(-2, 2, e.y)
   col = vec3(col + (diskC * diskI + blobC * blob) * back * (1 - shadow))
 
   const phi = atan(e.y, e.x)
   const up = smoothstep(-0.35, 0.55, e.y / max(r, 1))
   const down = smoothstep(-0.35, 0.55, -e.y / max(r, 1))
-  const arcTop = smoothstep(1.03, 1.07, rn) * (1 - smoothstep(1.16, 1.42, rn)) * up
-  const arcLow = smoothstep(1.02, 1.06, rn) * (1 - smoothstep(1.12, 1.3, rn)) * down * 0.45
+  const arcTop = smoothstep(1.03, 1.07, rn2) * (1 - smoothstep(1.16, 1.42, rn2)) * up
+  const arcLow = smoothstep(1.02, 1.06, rn2) * (1 - smoothstep(1.12, 1.3, rn2)) * down * 0.45
   const arcS = 0.8 + 0.2 * sin(phi * 3 - ph * 1.1)
   const arcBeam = 1 + 0.5 * -cos(phi)
   col = vec3(col + arcC * (arcTop + arcLow) * arcS * arcBeam * 0.9 * (1 - cm) * mix(0.4, 1, smoothstep(0, 0.4, fuel)))
 
   // 光子環；等你批准時約 3 秒一次呼吸式發亮
-  const breathe = 1 + 3.2 * waiting * (0.5 + 0.5 * sin(time * 2.1))
-  const ring = exp(-((rn - 1.035) * (rn - 1.035)) / 0.00025)
-  col = vec3(col + vec3(1, 0.9, 0.75) * ring * (1.4 + 2.4 * flash) * breathe * (1 - cm))
-  col = vec3(col + vec3(1, 0.66, 0.28) * exp(-max(r - R, 0) / (R * 0.9)) * 0.75 * waiting * (0.5 + 0.5 * sin(time * 2.1)) * (1 - cm))
+  const breathe = 1 + 3.2 * waiting * (0.5 + 0.5 * s21)
+  // 光子環：轉的時候接近側更亮更細；外面再兩道細子環（光多繞一圈、兩圈），第一道在等你時跟著呼吸
+  const appr = kL * sp
+  const ring = exp(-((rn2 - 1.035) * (rn2 - 1.035)) / (0.00025 * (1 - 0.45 * appr))) * (1 + 0.7 * appr)
+  const u1 = sat(1 - abs(rn2 - 1.07) / max(0.012, 1.3 / R))
+  const u2 = sat(1 - abs(rn2 - 1.105) / max(0.009, 1.0 / R))
+  const sub1 = u1 * u1 * u1
+  const sub2 = u2 * u2 * u2
+  const wb = waiting * (0.5 + 0.5 * s21)
+  col = vec3(col + vec3(1, 0.9, 0.75) * ring * (1.4 + 2.4 * flash) * breathe * (1 + 0.7 * heatX) * (1 - cm))
+  col = vec3(col + vec3(1, 0.86, 0.66) * ((sub1 * (0.35 + 2.6 * wb) + sub2 * (0.15 + 0.5 * wb)) * (1 + 0.5 * appr) * (1 - cm)))
+  // 壓縮反彈後往外跑的一圈衝擊波
+  col = vec3(col + vec3(0.875, 0.8, 0.725) * (ksG * ksG * ksG * 0.3 * cOn0 * step(0, sA) * (1 - smoothstep(0.2, 1.4, sA))))
+  col = vec3(col + vec3(1, 0.66, 0.28) * exp(-max(rn2 - 1, 0) / 0.9) * 0.75 * wb * (1 - cm))
 
   // 軌跡、恆星碎片、彗星尾
   const tr = trail.at(vec2(p.point / size * vec2(TW, TH) - vec2(0.5, 0.5)))
@@ -549,11 +716,14 @@ const world = picture(p => {
   const maj = vec2(ct, st)
   const jAl = dot(d, nrm)
   const jAc = dot(d, maj)
-  const jw = R * 0.12 + abs(jAl) * 0.06
-  const jL = R * (1.5 + 6.5 * smoothstep(0, 0.6, jA))
-  const jEnv = jOn * smoothstep(0, 0.25, jA) * (1 - smoothstep(1.2, 2.8, jA))
-  const jet = exp(-(jAc * jAc) / (jw * jw)) * exp(-abs(jAl) / jL) * smoothstep(R * 0.9, R * 1.4, abs(jAl)) * jEnv * 1.6
-  col = vec3(col + vec3(0.55, 0.75, 1) * jet)
+  // 出錯是藍白短噴流，類星體是金色長噴流：共用同一條噴流算式
+  const jEnv = sh3.w
+  const qk = sh4.x
+  const jw = R * mix(0.12, 0.1, qk) + abs(jAl) * mix(0.06, 0.045, qk)
+  const jL = R * sh4.y
+  const jet = exp(-(jAc * jAc) / (jw * jw)) * exp(-abs(jAl) / jL) * smoothstep(R * 0.9, R * 1.4, abs(jAl)) * (jEnv * 1.6 + quasar * 1.4)
+  col = vec3(col + mix(vec3(0.55, 0.75, 1), vec3(1, 0.85, 0.6), qk) * jet)
+
 
   // 盤的前半
   const front = 1 - back
@@ -588,7 +758,9 @@ const bodies = shapes(
     const at = vec2(mix(vec2(P.x, P.y), park, isPark))
     const near = sat((2.4 * R - length(vec2(at - C))) / (1.3 * R)) * step(1.5, P.w) * isPl
     const stretch = 1 + 3 * near * near
-    const plOn = step(0.5, P.w) * (1 - step(2.5, P.w))
+    // 被吃掉的行星（狀態 3）留在邊緣 2.4 秒，越來越淡
+    const fzP = sat((time - P.z) / 2.4)
+    const plOn = step(0.5, P.w) * (1 - step(2.5, P.w)) + (1 - step(0.5, abs(P.w - 3))) * (1 - fzP) * (1 - fzP)
     const stOn = (1 - step(0.5, abs(P.w - 2))) + (1 - step(0.5, abs(P.w - 4))) * (1 - smoothstep(0, 1.4, time - P.z))
     const koOn = 1 - step(0.5, abs(P.w - 2))
     const on = isPark + isPl * plOn + isSt * stOn + isKo * koOn
@@ -659,4 +831,102 @@ const minis = shapes(
   },
 )
 
-export default shader({ fps: 30, passes: [clock, trail, world, bodies, minis] })
+// 超新星殘骸（shapes）：第 5、10、30、100 回合各一團，在畫面右半的四個角落；先爆閃，再慢慢長成一團絲狀星雲
+const NX = [0.88, 0.56, 0.96, 0.62]
+const NY = [0.9, 0.88, 0.3, 0.14]
+const novae = shapes(
+  { count: 6, instances: 4, cover: 0.06 },
+  (vi, k) => {
+    const R = radius()
+    const c18 = clock.at(vec2(18, 0))
+    const t0 = k < 0.5 ? c18.x : k < 1.5 ? c18.y : k < 2.5 ? c18.z : c18.w
+    const a = time - t0
+    const on = step(0.5, t0) * step(0, a)
+    const half = R * 1.55
+    const at = vec2(size.x * (k < 0.5 ? NX[0]! : k < 1.5 ? NX[1]! : k < 2.5 ? NX[2]! : NX[3]!), size.y * (k < 0.5 ? NY[0]! : k < 1.5 ? NY[1]! : k < 2.5 ? NY[2]! : NY[3]!))
+    const off = vec2(QX[vi]! * half, QY[vi]! * half)
+    return {
+      at: vec2((vec2(at + off) / size) * 2 - 1),
+      a: vec4(off.x, off.y, a, half),
+      b: vec4(on, k + 1, R, 0),
+      hide: on < 0.5,
+    }
+  },
+  s => {
+    const v2 = vec2(s.a.x, s.a.y)
+    const a = s.a.z
+    const kk = s.b.y
+    const R = s.b.z
+    const dd = dot(v2, v2)
+    const flash = exp(-((a - 0.25) * (a - 0.25)) / 0.08) * exp(-dd / (R * R * 0.02)) * 3 + exp(-a * 0.9) * exp(-dd / (R * R * 0.6)) * 0.5
+    const sz = R * (0.1 + 0.7 * (1 - exp(-a / 9)))
+    const dist = sqrt(dd)
+    const r = dist / sz
+    const th = atan(v2.y, v2.x + 0.00001)
+    const fl = 0.7 + 0.18 * sin(th * 3 + kk * 3.1 + 1.6 * sin(th * 2 - kk)) + 0.12 * sin(th * 7 + kk) * (0.6 + 0.4 * sin(r * 9 + kk))
+    const shell = exp(-((r - 0.7) * (r - 0.7)) / 0.16) * fl * fl
+    const core = exp(-(r * r) / 0.12)
+    const hue = mix(vec3(1, 0.35, 0.45), vec3(0.45, 0.8, 1), fract(kk * 0.37))
+    const edge = 1 - smoothstep(0.7, 1, dist / s.a.w)
+    const c = vec3((hue * shell * 0.42 + vec3(0.7, 0.85, 1) * core * 0.2) * smoothstep(0.2, 1.5, a) + vec3(1, 0.95, 0.85) * flash)
+    return vec4(tone(vec3(c * edge)), 0)
+  },
+)
+
+// 熱點（shapes）：每送出一則訊息一顆，繞著盤內緣外側轉，幾分鐘淡掉；轉到黑洞正後方時被陰影擋住
+const spots = shapes(
+  { count: 6, instances: 3, cover: 0.03 },
+  (vi, k) => {
+    const R = radius()
+    const C = center()
+    const c0 = clock.at(vec2(0, 0))
+    const c19 = clock.at(vec2(19, 0))
+    const sh = clock.at(vec2(20, 0))
+    const sh2 = clock.at(vec2(21, 0))
+    const st0 = k < 0.5 ? c19.x : k < 1.5 ? c19.y : c19.z
+    const sa = time - (st0 - 1)
+    const cm = c0.z
+    const sp = sh.z
+    const Rq = R * (1 - 0.14 * sh2.x + 0.1 * sh2.y)
+    const rr = mix(1.95, 1.35, sp) + 0.25
+    const a = k * 2.1 + 1 - sa * 1.25
+    const ex = cos(a) * rr * Rq
+    const ey = sin(a) * rr * Rq * 0.21
+    const ct = cos(TILT)
+    const st = sin(TILT)
+    const dd = vec2(ex * ct - ey * st, ex * st + ey * ct)
+    const waiting = bit(floor(v.mode + 0.5), 2)
+    const amp =
+      step(0.5, st0) * (1 - step(300, sa)) * (0.9 + 1.5 * exp(-sa * 1.5)) * exp(-sa / 120) * smoothstep(0, 0.3, sa) * (1 + 0.65 * -cos(a)) *
+      (1 - cm) * (1 - 0.3 * waiting) * sh2.z
+    const half = R * 0.5
+    const off = vec2(QX[vi]! * half, QY[vi]! * half)
+    return {
+      at: vec2((vec2(vec2(C + dd) + off) / size) * 2 - 1),
+      a: vec4(off.x, off.y, Rq, half),
+      b: vec4(amp, dd.x, dd.y, sp),
+      hide: amp < 0.01,
+    }
+  },
+  s => {
+    const ct = cos(TILT)
+    const st = sin(TILT)
+    const o = vec2(s.a.x, s.a.y)
+    const e = vec2(o.x * ct + o.y * st, -o.x * st + o.y * ct)
+    const q = vec2(vec2(e.x, e.y / 0.21) / s.a.z)
+    const edge = 1 - smoothstep(0.7, 1, max(abs(o.x), abs(o.y)) / s.a.w)
+    // 在黑洞後方、落在 D 字陰影裡的部分被擋住（跟 world 同一條陰影算式）
+    const R = s.a.z
+    const sp = s.b.w
+    const dp = vec2(vec2(s.b.y, s.b.z) + o)
+    const ep = vec2(dp.x * ct + dp.y * st, -dp.x * st + dp.y * ct)
+    const eK = vec2(ep - vec2(0.11 * sp * R, 0))
+    const rK = length(eK) / R
+    const kL = max(-eK.x / max(rK * R, 1), 0)
+    const rn2 = rK / (1 - 0.22 * sp * kL * kL * kL)
+    const vis = 1 - (1 - smoothstep(R - 1.2, R + 1.2, rn2 * R)) * smoothstep(-2, 2, ep.y)
+    return vec4(tone(vec3(vec3(1, 0.92, 0.78) * (exp(-dot(q, q) / 0.035) * s.b.x * edge * vis))), 0)
+  },
+)
+
+export default shader({ fps: 30, passes: [clock, trail, world, novae, spots, bodies, minis] })
