@@ -14,7 +14,6 @@
 //   the pointer is a small mass that bends nearby starlight; resting on the disk slows time there (slower, redder); a click sends a gravitational wave
 //   press and hold to make a planet, let go and real gravity takes over: slow release spirals in, a fast fling slingshots away; up to 3, faint trails; subagent holes pull too
 //   double-click throws a star: within 3R it is torn into a bright stream that wraps in; when swallowed it triggers a tidal disruption flare (disk flares, ring flashes three times)
-//   eating 3 planets within 6 s also triggers a tidal disruption flare
 // Since 1.3.0, no new numbers: everything below is derived on the GPU from the existing ones:
 //   spin (approximate Kerr): busier spins faster; the near side of the shadow flattens into a D, the ring is brighter and thinner on that side, starlight is dragged, the inner edge moves in, leaving only falling streams inside it
 //   two thin subrings outside the photon ring; the first one breathes along with it while waiting for approval
@@ -464,22 +463,6 @@ const trail: Buffer = buffer({ size: [480, 300], float: 16, filter: 'linear' }, 
   return vec4(vec3(prev.x, prev.y, prev.z) * exp(-dt / 0.7) + add * min(1, dt * 20), 1)
 })
 
-// A dark planet: the side facing the hole is lit by the disk as a bright rim; stretch elongates it toward the hole. Returns (rim color, coverage)
-const planet = (pt: vec2, at: vec2, C: vec2, prad: number, stretch: number, redden: number) => {
-  const pd = vec2(pt - at)
-  const toC = vec2(C - at)
-  const ux = vec2(toC / max(length(toC), 1))
-  const uy = vec2(-ux.y, ux.x)
-  const lx = dot(pd, ux) / (prad * stretch)
-  const ly = (dot(pd, uy) * sqrt(stretch)) / prad
-  const pr = length(vec2(lx, ly))
-  const body = 1 - smoothstep(0.92, 1.05, pr)
-  const lit = sat(lx / max(pr, 0.001)) * smoothstep(0.55, 1, pr) * body
-  const rimC = mix(vec3(1, 0.86, 0.66), vec3(1, 0.32, 0.12), redden)
-  const glowP = exp(-pr * pr * 0.9) * 0.08
-  return vec4(rimC * (lit * 1.3 + glowP), body)
-}
-
 // Tool kind colors: 1 shell blue, 2 write orange, 3 web green, 4 read gray, 5 outgoing red, 6 delegation purple (0 = disk color)
 const kindColor = (k: number) =>
   k < 1.5 ? vec3(0.35, 0.6, 1) : k < 2.5 ? vec3(1, 0.55, 0.15) : k < 3.5 ? vec3(0.35, 1, 0.5) : k < 4.5 ? vec3(0.82, 0.82, 0.88) : k < 5.5 ? vec3(1, 0.3, 0.25) : vec3(0.72, 0.45, 1)
@@ -487,9 +470,9 @@ const kindColor = (k: number) =>
 const world = picture(p => {
   // Compaction: shrink first, disk sucked in and dimmed; rebound flash and shock wave at 0.85 s
   const ev = clock.at(vec2(13, 0))
-  const cA0 = time - ev.w
-  const cOn0 = step(0.5, ev.w) * (1 - step(5.5, cA0))
-  const sA = cA0 - 0.85
+  const cA = time - ev.w
+  const cOn = step(0.5, ev.w) * (1 - step(5.5, cA))
+  const sA = cA - 0.85
   const sh = clock.at(vec2(20, 0))
   const sh2 = clock.at(vec2(21, 0))
   const collapse = sh2.x
@@ -513,11 +496,6 @@ const world = picture(p => {
   const inFlight = step(0, age) * (1 - step(3.2, age)) * step(0.5, fall.y)
   const flash = sh.x
   const ev2 = clock.at(vec2(14, 0))
-  const pres = clock.at(vec2(15, 0))
-  const jA = time - ev.y
-  const jOn = step(0.5, ev.y) * (1 - step(3, jA))
-  const cA = time - ev.w
-  const cOn = step(0.5, ev.w) * (1 - step(5.5, cA))
   const MERGE = 2.2
   const mA = time - ev2.y
   const sh3 = clock.at(vec2(22, 0))
@@ -538,7 +516,7 @@ const world = picture(p => {
     pt = vec2(pt + vec2(dm / max(dmL, 1)) * (sh3.y * -2 * km * exp(-km * km)))
   }
   let ksG = 0
-  if (cOn0 > 0.5) {
+  if (cOn > 0.5) {
     const ks = (dmL - max(sA, 0) * 700) / (40 + max(sA, 0) * 30)
     ksG = exp(-ks * ks)
     pt = vec2(pt + vec2(dm / max(dmL, 1)) * (sh3.z * -2 * ks * ksG))
@@ -558,7 +536,6 @@ const world = picture(p => {
 
   const d = vec2(pt - C)
   const r = length(d)
-  const rn = r / R
   const rE = R * 1.45 * (1 - 0.65 * cm)
   const sp = sh.z
   // Frame dragging: the closer to the shadow, the further starlight is pulled sideways (1/r³, no trig; from Gemini's draft)
@@ -688,7 +665,7 @@ const world = picture(p => {
   col = vec3(col + vec3(1, 0.9, 0.75) * ring * (1.4 + 2.4 * flash) * breathe * (1 + 0.7 * heatX) * (1 - cm))
   col = vec3(col + vec3(1, 0.86, 0.66) * ((sub1 * (0.35 + 2.6 * wb) + sub2 * (0.15 + 0.5 * wb)) * (1 + 0.5 * appr) * (1 - cm)))
   // Shock wave running outward after the compaction rebound
-  col = vec3(col + vec3(0.875, 0.8, 0.725) * (ksG * ksG * ksG * 0.3 * cOn0 * step(0, sA) * (1 - smoothstep(0.2, 1.4, sA))))
+  col = vec3(col + vec3(0.875, 0.8, 0.725) * (ksG * ksG * ksG * 0.3 * cOn * step(0, sA) * (1 - smoothstep(0.2, 1.4, sA))))
   col = vec3(col + vec3(1, 0.66, 0.28) * exp(-max(rn2 - 1, 0) / 0.9) * 0.75 * wb * (1 - cm))
 
   // Trails, star debris, comet tail

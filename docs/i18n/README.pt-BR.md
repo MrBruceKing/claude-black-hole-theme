@@ -110,7 +110,7 @@ Capturas da [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web
 
 ## Como funciona
 
-Nada no app é modificado. É tudo a API de plugins padrão do Claude Code: um tema com um shader de GPU em três passadas, uma linha de status e hooks.
+Nada no app é modificado. É tudo a API de plugins padrão do Claude Code: um tema com um shader de GPU em sete passadas, uma linha de status e hooks.
 
 ```
 hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
@@ -122,14 +122,19 @@ hooks/register.tsx          theme, sound, status line; events → eight numbers 
   mass     tool calls / 400
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
-hooks/scenes/black-hole.ts  the GPU shader, three passes
+hooks/scenes/black-hole.ts  the GPU shader, seven passes; only pass 3 touches every pixel
   pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
   pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
   pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
-                              → disk back → arcs → photon ring → trails → planets, star, comet
-                              → horizon / neutron star → jets → disk front → subagent holes → tone map
+                              → disk back → arcs → photon ring → trails → horizon / neutron star
+                              → jets → disk front → subagent hole shadows → tone map
+  pass 4  shapes (novae)      supernova remnants at turns 5, 15, 50 and 100
+  pass 5  shapes (spots)      hot spots, one per message
+  pass 6  shapes (bodies)     planets, the star and the comet head
+  pass 7  shapes (minis)      rings and halos of the subagent holes
+  passes 4–7 draw only small squares around what they show, which is why it runs on any GPU
 web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
 ```
 
@@ -164,7 +169,7 @@ O original traça cada raio de luz com exatidão no espaço-tempo de Schwarzschi
 
 ## Instalação
 
-Requisitos: Claude Code 2.1.287 ou superior (aba Code do app desktop, ou CLI) e uma GPU que rode shaders de tema.
+Requisitos: Claude Code 2.1.287 ou superior e uma GPU que rode shaders de tema. O fundo aparece na aba Code do app desktop; dá para instalar pelo app ou pelo terminal.
 
 **App desktop**: clique em **+** ao lado da caixa de prompt → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Feche e reabra o app.
 

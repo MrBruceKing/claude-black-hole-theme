@@ -110,7 +110,7 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 
 ## 工作原理
 
-不改动应用本身，全部走 Claude Code 的标准插件 API：一个带三遍 GPU 着色器的主题、一行状态栏和几个 hook。
+不改动应用本身，全部走 Claude Code 的标准插件 API：一个带七遍 GPU 着色器的主题、一行状态栏和几个 hook。
 
 ```
 hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
@@ -122,14 +122,19 @@ hooks/register.tsx          theme, sound, status line; events → eight numbers 
   mass     tool calls / 400
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
-hooks/scenes/black-hole.ts  the GPU shader, three passes
+hooks/scenes/black-hole.ts  the GPU shader, seven passes; only pass 3 touches every pixel
   pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
   pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
   pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
-                              → disk back → arcs → photon ring → trails → planets, star, comet
-                              → horizon / neutron star → jets → disk front → subagent holes → tone map
+                              → disk back → arcs → photon ring → trails → horizon / neutron star
+                              → jets → disk front → subagent hole shadows → tone map
+  pass 4  shapes (novae)      supernova remnants at turns 5, 15, 50 and 100
+  pass 5  shapes (spots)      hot spots, one per message
+  pass 6  shapes (bodies)     planets, the star and the comet head
+  pass 7  shapes (minis)      rings and halos of the subagent holes
+  passes 4–7 draw only small squares around what they show, which is why it runs on any GPU
 web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
 ```
 
@@ -164,7 +169,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 ## 安装
 
-要求：Claude Code 2.1.287 或更高版本（桌面版 Code 标签页或 CLI），以及能播放主题着色器的 GPU。
+要求：Claude Code 2.1.287 或更高版本，以及能播放主题着色器的 GPU。黑洞显示在桌面版的 Code 标签页；可以在应用里安装，也可以用终端安装。
 
 **桌面版**：点提示框旁的 **+** → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`。退出并重新打开应用。
 

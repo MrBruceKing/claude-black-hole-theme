@@ -97,7 +97,7 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 </table>
 
 <details>
-<summary>更多狀態：工具呼叫、燃料見底、回合太久，盤變熱、長大、出錯、行星、恆星、彗星</summary>
+<summary>更多狀態：工具呼叫、燃料見底、長回合升溫、長大、出錯、行星、恆星、彗星</summary>
 
 <table>
 <tr><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具呼叫" width="100%"><br><b>工具呼叫</b><br><sub>每次呼叫工具；物質團依種類上色（綠＝網頁）</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料見底" width="100%"><br><b>燃料見底</b><br><sub>5 小時額度剩不多：盤變稀薄暗淡</sub></td></tr>
@@ -110,7 +110,7 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 
 ## 運作原理
 
-完全不改 App 本體，全部走 Claude Code 的標準外掛 API：一個帶三道 GPU 著色器的主題、一行狀態列和幾個 hook。
+完全不改 App 本體，全部走 Claude Code 的標準外掛 API：一個帶七道 GPU 著色器的主題、一行狀態列和幾個 hook。
 
 ```
 hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
@@ -122,14 +122,19 @@ hooks/register.tsx          theme, sound, status line; events → eight numbers 
   mass     tool calls / 400
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
-hooks/scenes/black-hole.ts  the GPU shader, three passes
+hooks/scenes/black-hole.ts  the GPU shader, seven passes; only pass 3 touches every pixel
   pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
   pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
   pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
-                              → disk back → arcs → photon ring → trails → planets, star, comet
-                              → horizon / neutron star → jets → disk front → subagent holes → tone map
+                              → disk back → arcs → photon ring → trails → horizon / neutron star
+                              → jets → disk front → subagent hole shadows → tone map
+  pass 4  shapes (novae)      supernova remnants at turns 5, 15, 50 and 100
+  pass 5  shapes (spots)      hot spots, one per message
+  pass 6  shapes (bodies)     planets, the star and the comet head
+  pass 7  shapes (minis)      rings and halos of the subagent holes
+  passes 4–7 draw only small squares around what they show, which is why it runs on any GPU
 web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
 ```
 

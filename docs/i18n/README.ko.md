@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
 [![Version](https://img.shields.io/badge/version-1.3.2-blue.svg)](../../.claude-plugin/plugin.json)
-[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
+[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#성능)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
 [English](../../README.md) | [繁體中文](../../README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | **한국어** | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
@@ -110,7 +110,7 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 
 ## 작동 원리
 
-앱은 전혀 건드리지 않습니다. 모두 Claude Code의 일반 플러그인 API로 동작합니다: 3패스 GPU 셰이더를 가진 테마, 상태 표시줄, 훅.
+앱은 전혀 건드리지 않습니다. 모두 Claude Code의 일반 플러그인 API로 동작합니다: 7패스 GPU 셰이더를 가진 테마, 상태 표시줄, 훅.
 
 ```
 hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
@@ -122,14 +122,19 @@ hooks/register.tsx          theme, sound, status line; events → eight numbers 
   mass     tool calls / 400
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
-hooks/scenes/black-hole.ts  the GPU shader, three passes
+hooks/scenes/black-hole.ts  the GPU shader, seven passes; only pass 3 touches every pixel
   pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
   pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
   pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
-                              → disk back → arcs → photon ring → trails → planets, star, comet
-                              → horizon / neutron star → jets → disk front → subagent holes → tone map
+                              → disk back → arcs → photon ring → trails → horizon / neutron star
+                              → jets → disk front → subagent hole shadows → tone map
+  pass 4  shapes (novae)      supernova remnants at turns 5, 15, 50 and 100
+  pass 5  shapes (spots)      hot spots, one per message
+  pass 6  shapes (bodies)     planets, the star and the comet head
+  pass 7  shapes (minis)      rings and halos of the subagent holes
+  passes 4–7 draw only small squares around what they show, which is why it runs on any GPU
 web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
 ```
 
@@ -164,7 +169,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 ## 설치
 
-요구 사항: Claude Code 2.1.287 이상(데스크톱 앱 Code 탭 또는 CLI), 테마 셰이더를 재생할 수 있는 GPU.
+요구 사항: Claude Code 2.1.287 이상, 테마 셰이더를 재생할 수 있는 GPU. 배경은 데스크톱 앱의 Code 탭에 표시되며, 설치는 앱에서도 터미널에서도 할 수 있습니다.
 
 **데스크톱 앱**: 프롬프트 입력창 옆의 **+** 클릭 → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. 앱을 완전히 종료한 뒤 다시 엽니다.
 

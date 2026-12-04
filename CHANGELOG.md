@@ -6,13 +6,20 @@ All notable changes to Black Hole Theme. The format follows [Keep a Changelog](h
 
 ### Added
 - **Frosted glass** setting: the pane between the black hole and the chat is lighter by default, and can be turned off in `/config` for a crisp, unblurred sky.
-
 - A [guestbook](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1), linked from the README and the web demo.
 
 ### Changed
 - README: a clearer opening line, a "Play the live demo" button, and the hero animation now opens the demo too.
 - README: the "More states" gallery trimmed to eight cells.
 - Author name in full: Bruce Po Shu King.
+
+### Fixed
+- Tool-call and prompt hooks can no longer hold up a tool call or a prompt if the theme's bookkeeping fails.
+- Turning frosted glass off and back on in `/config` restores it.
+- The status line shows the machine name on Linux and Windows too (falls back to the hostname).
+- Web demo: a planet dragged, held still and then released drops gently instead of being flung; the merge chirp lines up with the merger flash; a clear message when the browser has no WebGL2; the sound button label follows its state.
+- README, all ten languages: "How it works" describes the shader's seven passes; install requirements and the GPU badge link fixed in the translations.
+- Removed unused shader code.
 
 ## [1.3.1] - 2026-12-04
 

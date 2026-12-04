@@ -134,6 +134,13 @@
 'use strict'
 const canvas = document.getElementById('c')
 const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false })
+if (!gl) {
+  const msg = document.createElement('p')
+  msg.textContent = 'This demo needs WebGL2, which this browser does not offer. Try a current Chrome, Edge, Firefox or Safari.'
+  msg.style.cssText = 'position:fixed;inset:auto 0 50% 0;margin:0;padding:0 24px;text-align:center;color:#ddd;font:16px system-ui,sans-serif'
+  document.body.appendChild(msg)
+  throw new Error('WebGL2 not supported')
+}
 const NT = 20 // trail samples per body
 
 const FS = `#version 300 es
@@ -405,12 +412,14 @@ canvas.addEventListener('pointerdown', e => {
   held = next; next = (next + 1) % 3
   Object.assign(bodies[held], { x, y, vx: 0, vy: 0, st: 1, t0: t, trail: [] })
 })
-const release = () => {
+const release = e => {
   if (!ptr.down) return
   ptr.down = false
   if (held >= 0 && bodies[held].st === 1) {
     const p = bodies[held], { C, GM } = geo()
-    p.vx = ptr.vx; p.vy = ptr.vy
+    // Held still for a moment before letting go: a gentle release, not a fling
+    const still = e.timeStamp / 1000 - ptr.ts > 0.08
+    p.vx = still ? 0 : ptr.vx; p.vy = still ? 0 : ptr.vy
     if (Math.hypot(p.vx, p.vy) < 120) { const dx = p.x - C[0], dy = p.y - C[1], r0 = Math.max(Math.hypot(dx, dy), 1), v = Math.sqrt(GM / r0) * 0.9; p.vx = dy / r0 * v; p.vy = -dx / r0 * v }
     p.st = 2; p.t0 = t
   }
@@ -541,7 +550,7 @@ function toolCall(kind) {
 $('burst').addEventListener('click', () => { for (let i = 0; i < 10; i++) setTimeout(() => toolCall(1 + i % 6), i * 220) })
 // ---- sound: the same notes the mod hands to the app's speaker menu ----
 // Ambience: A1 sine + E2 triangle drones under low-pass filters with slow tremolo, the odd bell (A5 E6 B5 E5).
-// Cues: an organ-like motif, fundamental plus the octave below; "done" A E A E, "ask" B E.
+// Cues: an organ-like motif, fundamental plus the octave below; "done" E B A (settling down), "ask" B E (rising).
 const BHS = (() => {
   const hz = n => { const m = /^([A-G])(\d)$/.exec(n); return 440 * 2 ** (({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + 12 * (+m[2] + 1) - 69) / 12) }
   const buses = new WeakMap()
@@ -602,7 +611,7 @@ const BHS = (() => {
   let live = null, timer = 0
   function chimeLoop() { if (!live) return; bell(live, live.currentTime + 0.05, BELLS[Math.floor(Math.random() * 4)]); timer = setTimeout(chimeLoop, 10000 + Math.random() * 15000) }
   return {
-    bell, ambience, cue, chirp, BELLS,
+    bell, ambience, cue, BELLS,
     toggle(on) {
       if (on && !live) { live = new AudioContext(); ambience(live, live.currentTime); timer = setTimeout(chimeLoop, 3000) }
       else if (!on && live) { clearTimeout(timer); live.close(); live = null }
@@ -611,7 +620,10 @@ const BHS = (() => {
     chirp() { if (live) chirp(live, live.currentTime + 0.02) },
   }
 })()
-$('sound').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); BHS.toggle(on) })
+$('sound').addEventListener('click', e => {
+  const btn = e.currentTarget, on = btn.getAttribute('aria-pressed') !== 'true'
+  btn.setAttribute('aria-pressed', String(on)); btn.firstChild.textContent = on ? '🔇 Turn off sound' : '🔊 Turn on sound'; BHS.toggle(on)
+})
 $('busy').addEventListener('click', () => { if (!S.busy) BHS.play('done') })
 $('wait').addEventListener('click', () => { if (S.wait) BHS.play('ask') })
 const fillPct = el => el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%')
@@ -623,7 +635,7 @@ slider('turn', v => { S.turn = v; $('turnO').textContent = v + ' s' })
 document.querySelectorAll('[data-model]').forEach(b => b.addEventListener('click', () => { S.model = +b.dataset.model; document.querySelectorAll('[data-model]').forEach(o => o.setAttribute('aria-pressed', String(o === b))) }))
 document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => toolCall(+b.dataset.kind)))
 $('agentAdd').addEventListener('click', () => { S.agents = Math.min(3, S.agents + 1) })
-$('agentDone').addEventListener('click', () => { if (S.agents > 0) { S.agents--; S.merge = t; setTimeout(() => BHS.chirp(), 1500) } })
+$('agentDone').addEventListener('click', () => { if (S.agents > 0) { S.agents--; S.merge = t; setTimeout(() => BHS.chirp(), 1750) } })
 $('err').addEventListener('click', () => { S.jet = t })
 $('compact').addEventListener('click', () => { S.compact = t; BHS.play('compact'); $('fill').value = 40; $('fill').dispatchEvent(new Event('input')) })
 $('three').addEventListener('click', () => {

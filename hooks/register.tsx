@@ -244,15 +244,21 @@ export const register: Register = (on, options) => {
   const chirp = options.mergeChirp === true
   const flags = (options.comets === false ? 1 : 0) + (options.eclipse === false ? 2 : 0) + (options.trails === false ? 4 : 0)
   const showStatus = options.statusLine !== false
-  if (options.glass === false) glass = { blur: 0, opacity: 0 }
+  glass = options.glass === false ? { blur: 0, opacity: 0 } : { blur: 2, opacity: 0.2 }
 
   on('session.start', async ($, e, next) => {
     await applyTheme($)
-    await $.command.register({ name: 'blackhole', description: 'Apply the Black Hole Theme black hole theme' })
-    try {
-      const name = (await $.process.run(['scutil', '--get', 'ComputerName'])).stdout.trim()
-      await update($, machine, () => name)
-    } catch {}
+    await $.command.register({ name: 'blackhole', description: 'Apply the Black Hole Theme' })
+    // macOS has a friendly ComputerName; elsewhere fall back to the short hostname
+    for (const cmd of [['scutil', '--get', 'ComputerName'], ['hostname', '-s'], ['hostname']]) {
+      try {
+        const name = (await $.process.run(cmd)).stdout.trim()
+        if (name) {
+          await update($, machine, () => name)
+          break
+        }
+      } catch {}
+    }
     await readUsage($)
     await readModel($)
     $.clock.every(1000, async () => {
@@ -280,14 +286,16 @@ export const register: Register = (on, options) => {
   on('tool.call', async ($, e, next) => {
     if (e.agentId === undefined) {
       const k = toolKind(String(e.tool))
-      await update($, kind, () => k)
-      await update($, tools, n => n + 1)
+      await update($, kind, () => k).catch(() => {})
+      await update($, tools, n => n + 1).catch(() => {})
     }
+    // Gating hook: whatever happens above, the tool call always goes through
     return next(e)
   })
 
   on('prompt.submit', async ($, e, next) => {
-    await startWorking($)
+    await startWorking($).catch(() => {})
+    // Gating hook: whatever happens above, the prompt always goes through
     return next(e)
   })
 
