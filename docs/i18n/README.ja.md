@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#パフォーマンス)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -95,15 +95,13 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 </table>
 
 <details>
-<summary>その他の状態：ツール呼び出し、燃料切れ間近、サブエージェント、待機中、長いターン、熱いディスク、自転、成長、エラー、惑星、恒星、彗星</summary>
+<summary>その他の状態：ツール呼び出し、燃料切れ間近、長いターン、熱いディスク、成長、エラー、惑星、恒星、彗星</summary>
 
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="ツール呼び出し" width="100%"><br><b>ツール呼び出し</b><br><sub>呼び出しごと；塊は種類で色分け（緑＝Web）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="燃料切れ間近" width="100%"><br><b>燃料切れ間近</b><br><sub>5 時間枠の残りが少ない：ディスクが薄暗く</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="サブエージェント" width="100%"><br><b>サブエージェント</b><br><sub>実行中のサブエージェント（最大 3）が小さな穴として周回</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="待機中" width="100%"><br><b>待機中</b><br><sub>Claude があなたを待っている：ディスクはゆっくり</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="長いターン、熱いディスク" width="100%"><br><b>長いターン、熱いディスク</b><br><sub>30 秒を超えるターン；5 分で青白く</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="自転" width="100%"><br><b>自転</b><br><sub>Claude の作業中：影が D 字型につぶれ、円盤の内縁が内側へ</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="成長" width="100%"><br><b>成長</b><br><sub>ツール呼び出しで質量増加：400 回で +25%</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="エラー" width="100%"><br><b>エラー</b><br><sub>ターンがエラーで終わる：両極からジェット</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="惑星" width="100%"><br><b>惑星</b><br><sub>あなた：長押しして放す、または投げる</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>あなた：ダブルクリック；潮汐で引き裂かれる</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>30 秒ほどごとに、穴に曲げられて通過</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="長いターン、熱いディスク" width="100%"><br><b>長いターン、熱いディスク</b><br><sub>30 秒を超えるターン；5 分で青白く</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="成長" width="100%"><br><b>成長</b><br><sub>ツール呼び出しで質量増加：400 回で +25%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="エラー" width="100%"><br><b>エラー</b><br><sub>ターンがエラーで終わる：両極からジェット</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="惑星" width="100%"><br><b>惑星</b><br><sub>あなた：長押しして放す、または投げる</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>あなた：ダブルクリック；潮汐で引き裂かれる</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>30 秒ほどごとに、穴に曲げられて通過</sub></td></tr>
 </table>
 
 </details>
@@ -204,6 +202,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | Comets | オン | 30 秒に一度ほど彗星が通過 |
 | Companion eclipse | オン | 伴星とそのレンズ効果の弧 |
 | Planet trails | オン | 飛ぶ惑星の後ろに残る淡い軌跡 |
+| Frosted glass | オン | ブラックホールと会話のあいだの薄いすりガラス。オフにするとくっきりした星空 |
 | Status line | オン | プロンプト欄の下の 1 行 |
 | Merge chirp | オフ | サブエージェントのブラックホールが合体するときに鳴る、短く駆け上がるチャープ音。アプリのスピーカーメニューではなくシステムのスピーカーから再生されます |
 
@@ -240,8 +239,8 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## クレジットとライセンス
 
-- **作者**：Bruce King（[MrBruceKing](https://github.com/MrBruceKing)）。
-- **コード**：MIT、© 2026 Bruce King。[LICENSE](../../LICENSE) を参照。
+- **作者**：Bruce Po Shu King（[MrBruceKing](https://github.com/MrBruceKing)）。
+- **コード**：MIT、© 2026 Bruce Po Shu King。[LICENSE](../../LICENSE) を参照。
 - **元のアイデア**：Olivier BERTHIER Msc（[MoebiuS451](https://github.com/MoebiuS451)）の [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）。Claude デスクトップアプリの背後にブラックホールを置き、その影の周りにコンテキストゲージを描くというものです。このリポジトリのそれ以外はすべてオリジナルです。
 - **物理**：[シュヴァルツシルト](https://en.wikipedia.org/wiki/Schwarzschild_metric)ブラックホール周りの光の曲がり（Karl Schwarzschild、1916）、[カー](https://en.wikipedia.org/wiki/Kerr_metric)ブラックホールの自転（Roy Kerr、1963）、[いて座 A*](https://en.wikipedia.org/wiki/Sagittarius_A*) の周りで観測されるホットスポット、そして[潮汐破壊現象](https://en.wikipedia.org/wiki/Tidal_disruption_event)。レンズ効果は解析的な近似であり、完全な測地線のレイトレーシングではありません。ビジュアルの参考：薄い降着円盤の公開されている科学的レンダリング。たとえば [NASA のブラックホール可視化](https://svs.gsfc.nasa.gov/13326)。
 - **インスピレーション**：映画[『インターステラー』](https://en.wikipedia.org/wiki/Interstellar_(film))（*Interstellar*、2014）。監督は[クリストファー・ノーラン](https://en.wikipedia.org/wiki/Christopher_Nolan)、[音楽](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))は[ハンス・ジマー](https://en.wikipedia.org/wiki/Hans_Zimmer)、科学顧問は物理学者の[キップ・ソーン](https://en.wikipedia.org/wiki/Kip_Thorne)。作中のブラックホール「ガルガンチュア」は、一世代の人々にブラックホールの姿を思い描かせました。この映画の画像、映像、音楽、その他の素材は一切使っておらず、このプロジェクトは映画や制作者とは無関係です。

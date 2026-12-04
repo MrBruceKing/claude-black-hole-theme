@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.2-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -95,15 +95,13 @@ Captured from the [web demo](https://mrbruceking.github.io/claude-black-hole-the
 </table>
 
 <details>
-<summary>More states: Tool call, Low fuel, Subagents, Idle, Long turn, hot disk, Spin, Growth, Error, Planets, Star, Comet</summary>
+<summary>More states: Tool call, Low fuel, Long turn, hot disk, Growth, Error, Planets, Star, Comet</summary>
 
 <table>
 <tr><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool call" width="100%"><br><b>Tool call</b><br><sub>Every tool call; the clump is colored by kind (green = web)</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Low fuel" width="100%"><br><b>Low fuel</b><br><sub>Little of the 5-hour limit left: thin, dim disk</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagents" width="100%"><br><b>Subagents</b><br><sub>Each running subagent (up to 3) orbits as a small hole</sub></td><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="Idle" width="100%"><br><b>Idle</b><br><sub>Claude is waiting for you: the disk drifts slowly</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="Long turn, hot disk" width="100%"><br><b>Long turn, hot disk</b><br><sub>A turn running past 30 s; blue-white after 5 min</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Spin" width="100%"><br><b>Spin</b><br><sub>Claude at work: the shadow flattens into a D, the inner edge moves in</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Growth" width="100%"><br><b>Growth</b><br><sub>Tool calls add mass: up to +25% at 400 calls</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Error" width="100%"><br><b>Error</b><br><sub>A turn ends in an error: jets from the poles</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planets" width="100%"><br><b>Planets</b><br><sub>Press and hold, then let go or fling</sub></td><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Star" width="100%"><br><b>Star</b><br><sub>Double-click: it is torn into a stream</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="Comet" width="100%"><br><b>Comet</b><br><sub>Every half minute or so, bent by the hole</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="Long turn, hot disk" width="100%"><br><b>Long turn, hot disk</b><br><sub>A turn running past 30 s; blue-white after 5 min</sub></td><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Growth" width="100%"><br><b>Growth</b><br><sub>Tool calls add mass: up to +25% at 400 calls</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Error" width="100%"><br><b>Error</b><br><sub>A turn ends in an error: jets from the poles</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="Planets" width="100%"><br><b>Planets</b><br><sub>Press and hold, then let go or fling</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="Star" width="100%"><br><b>Star</b><br><sub>Double-click: it is torn into a stream</sub></td><td width="50%" valign="top"><img src="docs/gallery/comet.webp" alt="Comet" width="100%"><br><b>Comet</b><br><sub>Every half minute or so, bent by the hole</sub></td></tr>
 </table>
 
 </details>
@@ -204,6 +202,7 @@ Asked at install, changeable any time in `/config`:
 | Comets | on | A comet every half minute or so |
 | Companion eclipse | on | The companion star and its lensed arcs |
 | Planet trails | on | Faint trails behind flying planets |
+| Frosted glass | on | A light frosted pane between the hole and the chat; off for a crisp sky |
 | Status line | on | The line under the prompt box |
 | Merge chirp | off | A short rising chirp when a subagent's hole merges. It plays through your system speaker, outside the app's speaker menu |
 
@@ -240,8 +239,8 @@ Ideas and pull requests are welcome in [Issues](https://github.com/MrBruceKing/c
 
 ## Credits and license
 
-- **Author**: Bruce King ([MrBruceKing](https://github.com/MrBruceKing)).
-- **Code**: MIT, © 2026 Bruce King. See [LICENSE](LICENSE).
+- **Author**: Bruce Po Shu King ([MrBruceKing](https://github.com/MrBruceKing)).
+- **Code**: MIT, © 2026 Bruce Po Shu King. See [LICENSE](LICENSE).
 - **Original idea**: [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) by Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT: a black hole behind the Claude desktop app, and a context gauge around its shadow. Everything else in this repository is original.
 - **Physics**: light bending around a [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric) black hole (Karl Schwarzschild, 1916), the spin of a [Kerr](https://en.wikipedia.org/wiki/Kerr_metric) black hole (Roy Kerr, 1963), the hot spots seen around [Sagittarius A*](https://en.wikipedia.org/wiki/Sagittarius_A*) and [tidal disruption events](https://en.wikipedia.org/wiki/Tidal_disruption_event). The lensing is an analytic approximation, not a full geodesic ray trace. Visual references: public scientific renderings of thin accretion disks, such as [NASA's black hole visualization](https://svs.gsfc.nasa.gov/13326).
 - **Inspiration**: the film [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014), directed by [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), with its [score](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) by [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) and physicist [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) as scientific advisor. Its black hole, Gargantua, is what made a whole generation picture one. No image, footage, music or other material from the film is used here, and this project has no connection with the film or its makers.

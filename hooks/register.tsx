@@ -80,9 +80,11 @@ const bhColors = {
   },
 } as typeof bh.theme
 
+// Frosted glass between the scene and the chat: light by default, off in /config
+let glass = { blur: 2, opacity: 0.2 }
 const BH_BASE: ThemeSetArgs = {
   colors: bhColors,
-  backdrop: { scene: SCENE, glass: { blur: 6, opacity: 0.4 } },
+  backdrop: { scene: SCENE, glass: { blur: 2, opacity: 0.2 } },
   overrideColorScheme: 'dark',
 }
 
@@ -178,7 +180,8 @@ ${DISK_G}
 </svg>`
 
 async function applyTheme($: EngineInterface): Promise<void> {
-  const attempts: ThemeSetArgs[] = [{ ...BH_BASE, style: BH_STYLE, sound: BH_SOUND }, { ...BH_BASE, style: BH_STYLE }, BH_BASE]
+  const base: ThemeSetArgs = { ...BH_BASE, backdrop: { scene: SCENE, glass } }
+  const attempts: ThemeSetArgs[] = [{ ...base, style: BH_STYLE, sound: BH_SOUND }, { ...base, style: BH_STYLE }, base]
   for (const [i, look] of attempts.entries()) {
     try {
       const set = await $.theme.set(look)
@@ -241,6 +244,7 @@ export const register: Register = (on, options) => {
   const chirp = options.mergeChirp === true
   const flags = (options.comets === false ? 1 : 0) + (options.eclipse === false ? 2 : 0) + (options.trails === false ? 4 : 0)
   const showStatus = options.statusLine !== false
+  if (options.glass === false) glass = { blur: 0, opacity: 0 }
 
   on('session.start', async ($, e, next) => {
     await applyTheme($)

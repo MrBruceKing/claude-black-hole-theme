@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#性能)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -95,15 +95,13 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 </table>
 
 <details>
-<summary>更多状态：工具调用、燃料见底、子代理、空闲、回合太久，盘变热、自转、长大、出错、行星、恒星、彗星</summary>
+<summary>更多状态：工具调用、燃料见底、回合太久，盘变热、长大、出错、行星、恒星、彗星</summary>
 
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="工具调用" width="100%"><br><b>工具调用</b><br><sub>每次调用工具；物质团按种类上色（绿＝网页）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="燃料见底" width="100%"><br><b>燃料见底</b><br><sub>5 小时额度剩不多：盘变稀薄暗淡</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每个运行中的子代理（最多 3）是一颗绕行的小黑洞</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="空闲" width="100%"><br><b>空闲</b><br><sub>Claude 在等你：盘慢慢转</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="回合太久，盘变热" width="100%"><br><b>回合太久，盘变热</b><br><sub>一个回合超过 30 秒；5 分钟后偏蓝白</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="自转" width="100%"><br><b>自转</b><br><sub>Claude 工作中：阴影压成 D 字形，盘内缘向内移</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="长大" width="100%"><br><b>长大</b><br><sub>工具次数累积质量：400 次时大 25%</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="出错" width="100%"><br><b>出错</b><br><sub>回合以错误结束：两极喷流</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>你：按住，再松手或甩出去</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>你：双击，被潮汐扯成一条亮带</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>约每半分钟一颗，被黑洞弯折</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="回合太久，盘变热" width="100%"><br><b>回合太久，盘变热</b><br><sub>一个回合超过 30 秒；5 分钟后偏蓝白</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="长大" width="100%"><br><b>长大</b><br><sub>工具次数累积质量：400 次时大 25%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="出错" width="100%"><br><b>出错</b><br><sub>回合以错误结束：两极喷流</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>你：按住，再松手或甩出去</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>你：双击，被潮汐扯成一条亮带</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>约每半分钟一颗，被黑洞弯折</sub></td></tr>
 </table>
 
 </details>
@@ -204,6 +202,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | Comets | 开 | 大约每半分钟一颗彗星 |
 | Companion eclipse | 开 | 伴星及其透镜弧线 |
 | Planet trails | 开 | 飞行中行星后方的淡淡轨迹 |
+| Frosted glass | 开 | 黑洞与对话之间一层淡淡的毛玻璃；关掉就是清晰无模糊的星空 |
 | Status line | 开 | 提示框下方的那一行 |
 | Merge chirp | 关 | 子代理黑洞合并时发出一声短促上扬的啁啾声。通过系统扬声器播放，不受应用喇叭菜单控制 |
 
@@ -240,8 +239,8 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## 致谢与许可
 
-- **作者**：Bruce King（[MrBruceKing](https://github.com/MrBruceKing)）。
-- **代码**：MIT，© 2026 Bruce King。见 [LICENSE](../../LICENSE)。
+- **作者**：Bruce Po Shu King（[MrBruceKing](https://github.com/MrBruceKing)）。
+- **代码**：MIT，© 2026 Bruce Po Shu King。见 [LICENSE](../../LICENSE)。
 - **原始创意**：Olivier BERTHIER Msc（[MoebiuS451](https://github.com/MoebiuS451)）的 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）：在 Claude 桌面版背后放一个黑洞，并在黑洞阴影周围显示 context 仪表。本仓库其余内容均为原创。
 - **物理**：[史瓦西](https://en.wikipedia.org/wiki/Schwarzschild_metric)黑洞周围的光线弯曲（Karl Schwarzschild，1916）、[克尔](https://en.wikipedia.org/wiki/Kerr_metric)黑洞的自转（Roy Kerr，1963）、[人马座 A*](https://en.wikipedia.org/wiki/Sagittarius_A*) 周围观测到的热点，以及[潮汐瓦解事件](https://en.wikipedia.org/wiki/Tidal_disruption_event)。透镜效果是解析式近似，不是完整的测地线光线追踪。视觉参考：公开的科学图像，例如 [NASA 的黑洞可视化](https://svs.gsfc.nasa.gov/13326)。
 - **灵感**：电影[《星际穿越》](https://en.wikipedia.org/wiki/Interstellar_(film))（*Interstellar*，2014），导演[克里斯托弗·诺兰](https://en.wikipedia.org/wiki/Christopher_Nolan)，[配乐](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))由[汉斯·季默](https://en.wikipedia.org/wiki/Hans_Zimmer)创作，物理学家[基普·索恩](https://en.wikipedia.org/wiki/Kip_Thorne)担任科学顾问。片中的黑洞卡冈图雅，让整整一代人有了黑洞的样子。本项目未使用电影的任何画面、影像、音乐或其他素材，与电影及其制作方没有任何关系。

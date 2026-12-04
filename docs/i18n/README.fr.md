@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -95,15 +95,13 @@ Captures de la [démo web](https://mrbruceking.github.io/claude-black-hole-theme
 </table>
 
 <details>
-<summary>Autres états : Appel d’outil, Carburant bas, Sous-agents, Au repos, Tour long, disque chaud, Rotation, Croissance, Erreur, Planètes, Étoile, Comète</summary>
+<summary>Autres états : Appel d’outil, Carburant bas, Tour long, disque chaud, Croissance, Erreur, Planètes, Étoile, Comète</summary>
 
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="Appel d’outil" width="100%"><br><b>Appel d’outil</b><br><sub>Chaque appel ; l’amas prend la couleur du type (vert = web)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="Carburant bas" width="100%"><br><b>Carburant bas</b><br><sub>Peu de la limite de 5 h restante : disque fin et terne</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="Sous-agents" width="100%"><br><b>Sous-agents</b><br><sub>Chaque sous-agent actif (jusqu’à 3) orbite comme un petit trou</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="Au repos" width="100%"><br><b>Au repos</b><br><sub>Claude vous attend : le disque tourne lentement</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="Tour long, disque chaud" width="100%"><br><b>Tour long, disque chaud</b><br><sub>Un tour de plus de 30 s ; blanc bleuté après 5 min</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="Rotation" width="100%"><br><b>Rotation</b><br><sub>Claude au travail : l'ombre s'aplatit en D, le bord interne se rapproche</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="Croissance" width="100%"><br><b>Croissance</b><br><sub>Les appels ajoutent de la masse : +25 % à 400</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="Erreur" width="100%"><br><b>Erreur</b><br><sub>Un tour se termine en erreur : jets aux pôles</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="Planètes" width="100%"><br><b>Planètes</b><br><sub>Vous : maintenez puis relâchez ou lancez</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="Étoile" width="100%"><br><b>Étoile</b><br><sub>Vous : double-clic ; les marées la déchirent</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="Comète" width="100%"><br><b>Comète</b><br><sub>Toutes les trente secondes environ, déviée par le trou</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="Tour long, disque chaud" width="100%"><br><b>Tour long, disque chaud</b><br><sub>Un tour de plus de 30 s ; blanc bleuté après 5 min</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="Croissance" width="100%"><br><b>Croissance</b><br><sub>Les appels ajoutent de la masse : +25 % à 400</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="Erreur" width="100%"><br><b>Erreur</b><br><sub>Un tour se termine en erreur : jets aux pôles</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="Planètes" width="100%"><br><b>Planètes</b><br><sub>Vous : maintenez puis relâchez ou lancez</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="Étoile" width="100%"><br><b>Étoile</b><br><sub>Vous : double-clic ; les marées la déchirent</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="Comète" width="100%"><br><b>Comète</b><br><sub>Toutes les trente secondes environ, déviée par le trou</sub></td></tr>
 </table>
 
 </details>
@@ -204,6 +202,7 @@ Demandés à l'installation, modifiables à tout moment dans `/config` :
 | Comètes | activé | Une comète environ toutes les demi-minutes |
 | Éclipse de la compagne | activé | L'étoile compagne et ses arcs lentillés |
 | Traînées de planètes | activé | Traînées discrètes derrière les planètes en vol |
+| Verre dépoli | activé | Un léger voile dépoli entre le trou et la conversation ; désactivez-le pour un ciel net |
 | Ligne d'état | activé | La ligne sous la zone de saisie |
 | Merge chirp | désactivé | Un bref son ascendant lorsqu'un trou de sous-agent fusionne. Joué par le haut-parleur du système, en dehors du menu haut-parleur de l'application |
 
@@ -240,8 +239,8 @@ Les idées et les pull requests sont les bienvenues dans les [Issues](https://gi
 
 ## Crédits et licence
 
-- **Auteur** : Bruce King ([MrBruceKing](https://github.com/MrBruceKing)).
-- **Code** : MIT, © 2026 Bruce King. Voir [LICENSE](../../LICENSE).
+- **Auteur** : Bruce Po Shu King ([MrBruceKing](https://github.com/MrBruceKing)).
+- **Code** : MIT, © 2026 Bruce Po Shu King. Voir [LICENSE](../../LICENSE).
 - **Idée originale** : [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) d'Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT : un trou noir derrière l'application de bureau Claude, et une jauge de contexte autour de son ombre. Tout le reste de ce dépôt est original.
 - **Physique** : la courbure de la lumière autour d'un trou noir de [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric) (Karl Schwarzschild, 1916), la rotation d'un trou noir de [Kerr](https://en.wikipedia.org/wiki/Kerr_metric) (Roy Kerr, 1963), les points chauds observés autour de [Sagittarius A*](https://en.wikipedia.org/wiki/Sagittarius_A*) et les [événements de disruption par effet de marée](https://en.wikipedia.org/wiki/Tidal_disruption_event). La lentille est une approximation analytique, pas un lancer de rayons complet sur les géodésiques. Références visuelles : rendus scientifiques publics de disques d'accrétion minces, comme la [visualisation de trous noirs de la NASA](https://svs.gsfc.nasa.gov/13326).
 - **Inspiration** : le film [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014), réalisé par [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), avec une [bande originale](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) de [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) et le physicien [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) comme conseiller scientifique. Son trou noir, Gargantua, a fait imaginer cet objet à toute une génération. Aucune image, séquence, musique ni autre matériau du film n'est utilisé ici, et ce projet n'a aucun lien avec le film ni avec ses auteurs.

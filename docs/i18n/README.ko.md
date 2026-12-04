@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -95,15 +95,13 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 </table>
 
 <details>
-<summary>더 많은 상태: 도구 호출, 연료 부족, 서브에이전트, 대기, 긴 턴, 뜨거운 원반, 자전, 성장, 오류, 행성, 항성, 혜성</summary>
+<summary>더 많은 상태: 도구 호출, 연료 부족, 긴 턴, 뜨거운 원반, 성장, 오류, 행성, 항성, 혜성</summary>
 
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="도구 호출" width="100%"><br><b>도구 호출</b><br><sub>호출할 때마다; 덩어리는 종류별 색(초록 = 웹)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="서브에이전트" width="100%"><br><b>서브에이전트</b><br><sub>실행 중인 서브에이전트(최대 3)가 작은 블랙홀로 공전</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="대기" width="100%"><br><b>대기</b><br><sub>Claude가 기다리는 중: 원반이 천천히 돔</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>30초를 넘긴 턴; 5분 뒤 청백색</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="자전" width="100%"><br><b>자전</b><br><sub>Claude 작업 중: 그림자가 D자로 눌리고 원반 안쪽 가장자리가 안으로</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>도구 호출이 질량을 더함: 400회에 +25%</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="오류" width="100%"><br><b>오류</b><br><sub>턴이 오류로 끝남: 양극 제트</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="행성" width="100%"><br><b>행성</b><br><sub>직접: 길게 눌렀다 놓거나 던지기</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="항성" width="100%"><br><b>항성</b><br><sub>직접: 더블클릭; 조석력에 찢어짐</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="혜성" width="100%"><br><b>혜성</b><br><sub>30초쯤마다 블랙홀에 휘어지며 지나감</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>30초를 넘긴 턴; 5분 뒤 청백색</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>도구 호출이 질량을 더함: 400회에 +25%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="오류" width="100%"><br><b>오류</b><br><sub>턴이 오류로 끝남: 양극 제트</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="행성" width="100%"><br><b>행성</b><br><sub>직접: 길게 눌렀다 놓거나 던지기</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="항성" width="100%"><br><b>항성</b><br><sub>직접: 더블클릭; 조석력에 찢어짐</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="혜성" width="100%"><br><b>혜성</b><br><sub>30초쯤마다 블랙홀에 휘어지며 지나감</sub></td></tr>
 </table>
 
 </details>
@@ -204,6 +202,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | 혜성 | 켬 | 30초에 한 번쯤 혜성 등장 |
 | 동반성 식 | 켬 | 동반성과 렌즈로 휜 호 |
 | 행성 궤적 | 켬 | 날아가는 행성 뒤의 희미한 궤적 |
+| 젖빛 유리 | 켬 | 블랙홀과 대화 사이의 옅은 젖빛 유리. 끄면 흐림 없는 선명한 하늘 |
 | 상태 표시줄 | 켬 | 프롬프트 입력창 아래의 줄 |
 | Merge chirp | 끔 | 서브에이전트 블랙홀이 합쳐질 때 울리는 짧고 올라가는 처프음. 앱의 스피커 메뉴가 아니라 시스템 스피커로 재생됩니다 |
 
@@ -240,8 +239,8 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## 크레딧과 라이선스
 
-- **저자**: Bruce King ([MrBruceKing](https://github.com/MrBruceKing)).
-- **코드**: MIT, © 2026 Bruce King. [LICENSE](../../LICENSE) 참고.
+- **저자**: Bruce Po Shu King ([MrBruceKing](https://github.com/MrBruceKing)).
+- **코드**: MIT, © 2026 Bruce Po Shu King. [LICENSE](../../LICENSE) 참고.
 - **원래 아이디어**: Olivier BERTHIER Msc([MoebiuS451](https://github.com/MoebiuS451))의 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)(MIT). Claude 데스크톱 앱 뒤에 블랙홀을 두고 그림자 둘레에 컨텍스트 게이지를 두른 프로젝트입니다. 이 저장소의 나머지는 모두 오리지널입니다.
 - **물리**: [슈바르츠실트](https://en.wikipedia.org/wiki/Schwarzschild_metric) 블랙홀 주변의 빛 휨(Karl Schwarzschild, 1916), [커](https://en.wikipedia.org/wiki/Kerr_metric) 블랙홀의 자전(Roy Kerr, 1963), [궁수자리 A*](https://en.wikipedia.org/wiki/Sagittarius_A*) 주변에서 관측된 핫스팟, 그리고 [조석 파괴 사건](https://en.wikipedia.org/wiki/Tidal_disruption_event). 렌즈 효과는 해석적 근사이며 완전한 측지선 레이 트레이싱이 아닙니다. 시각 자료: 얇은 강착 원반을 다룬 공개 과학 렌더링, 예를 들어 [NASA의 블랙홀 시각화](https://svs.gsfc.nasa.gov/13326).
 - **영감**: 영화 [《인터스텔라》](https://en.wikipedia.org/wiki/Interstellar_(film))(*Interstellar*, 2014). 감독 [크리스토퍼 놀란](https://en.wikipedia.org/wiki/Christopher_Nolan), [음악](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))은 [한스 짐머](https://en.wikipedia.org/wiki/Hans_Zimmer), 과학 자문은 물리학자 [킵 손](https://en.wikipedia.org/wiki/Kip_Thorne). 작중 블랙홀 가르강튀아는 한 세대가 블랙홀을 떠올리게 만든 존재입니다. 영화의 이미지, 영상, 음악, 그 밖의 자료는 전혀 쓰지 않았으며, 이 프로젝트는 영화나 제작진과 아무 관련이 없습니다.

@@ -2,6 +2,15 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.2] - 2026-12-04
+
+### Added
+- **Frosted glass** setting: the pane between the black hole and the chat is lighter by default, and can be turned off in `/config` for a crisp, unblurred sky.
+
+### Changed
+- README: the "More states" gallery trimmed to eight cells.
+- Author name in full: Bruce Po Shu King.
+
 ## [1.3.1] - 2026-12-04
 
 ### Changed
@@ -44,6 +53,7 @@ All notable changes to Black Hole Theme. The format follows [Keep a Changelog](h
 ### Added
 - First public release: a living black hole behind the Claude desktop app that reacts to Claude's work, model and limits; subagents in orbit, jets on errors, planets and stars to throw, a neutron star when the cache goes cold, a status line and space sound.
 
+[1.3.2]: https://github.com/MrBruceKing/claude-black-hole-theme/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/MrBruceKing/claude-black-hole-theme/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/MrBruceKing/claude-black-hole-theme/releases/tag/v1.3.0
 [1.2.3]: https://github.com/MrBruceKing/claude-black-hole-theme/commit/7e60687

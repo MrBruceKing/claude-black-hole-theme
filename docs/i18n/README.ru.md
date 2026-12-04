@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#производительность)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -95,15 +95,13 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 </table>
 
 <details>
-<summary>Другие состояния: Вызов инструмента, Мало топлива, Субагенты, Ожидание, Долгий ход, горячий диск, Вращение, Рост, Ошибка, Планеты, Звезда, Комета</summary>
+<summary>Другие состояния: Вызов инструмента, Мало топлива, Долгий ход, горячий диск, Рост, Ошибка, Планеты, Звезда, Комета</summary>
 
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="Вызов инструмента" width="100%"><br><b>Вызов инструмента</b><br><sub>Каждый вызов; сгусток окрашен по типу (зелёный = веб)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="Мало топлива" width="100%"><br><b>Мало топлива</b><br><sub>От 5-часового лимита осталось мало: диск тонкий и тусклый</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="Субагенты" width="100%"><br><b>Субагенты</b><br><sub>Каждый работающий субагент (до 3) — малая дыра на орбите</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="Ожидание" width="100%"><br><b>Ожидание</b><br><sub>Claude ждёт вас: диск медленно дрейфует</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="Долгий ход, горячий диск" width="100%"><br><b>Долгий ход, горячий диск</b><br><sub>Ход дольше 30 с; через 5 мин бело-голубой</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="Вращение" width="100%"><br><b>Вращение</b><br><sub>Claude работает: тень сплющивается в букву D, внутренний край диска сдвигается внутрь</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="Рост" width="100%"><br><b>Рост</b><br><sub>Вызовы добавляют массу: +25% к 400</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="Ошибка" width="100%"><br><b>Ошибка</b><br><sub>Ход завершился ошибкой: джеты из полюсов</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="Планеты" width="100%"><br><b>Планеты</b><br><sub>Вы: зажмите и отпустите или бросьте</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="Звезда" width="100%"><br><b>Звезда</b><br><sub>Вы: двойной клик; приливы рвут её</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="Комета" width="100%"><br><b>Комета</b><br><sub>Примерно раз в полминуты, искривлённая дырой</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="Долгий ход, горячий диск" width="100%"><br><b>Долгий ход, горячий диск</b><br><sub>Ход дольше 30 с; через 5 мин бело-голубой</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="Рост" width="100%"><br><b>Рост</b><br><sub>Вызовы добавляют массу: +25% к 400</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="Ошибка" width="100%"><br><b>Ошибка</b><br><sub>Ход завершился ошибкой: джеты из полюсов</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="Планеты" width="100%"><br><b>Планеты</b><br><sub>Вы: зажмите и отпустите или бросьте</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="Звезда" width="100%"><br><b>Звезда</b><br><sub>Вы: двойной клик; приливы рвут её</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="Комета" width="100%"><br><b>Комета</b><br><sub>Примерно раз в полминуты, искривлённая дырой</sub></td></tr>
 </table>
 
 </details>
@@ -204,6 +202,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | Comets | вкл. | Комета примерно раз в полминуты |
 | Companion eclipse | вкл. | Звезда-спутник и её линзированные дуги |
 | Planet trails | вкл. | Слабые следы за летящими планетами |
+| Frosted glass | вкл. | Лёгкое матовое стекло между дырой и чатом; выключите для чёткого неба |
 | Status line | вкл. | Строка под полем ввода |
 | Merge chirp | выкл. | Короткий нарастающий чирп при слиянии дыры субагента. Воспроизводится через системный динамик, в обход меню динамика приложения |
 
@@ -240,8 +239,8 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## Благодарности и лицензия
 
-- **Автор**: Bruce King ([MrBruceKing](https://github.com/MrBruceKing)).
-- **Код**: MIT, © 2026 Bruce King. См. [LICENSE](../../LICENSE).
+- **Автор**: Bruce Po Shu King ([MrBruceKing](https://github.com/MrBruceKing)).
+- **Код**: MIT, © 2026 Bruce Po Shu King. См. [LICENSE](../../LICENSE).
 - **Исходная идея**: [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT: чёрная дыра за десктопным приложением Claude и индикатор контекста вокруг её тени. Всё остальное в этом репозитории оригинально.
 - **Физика**: искривление света вокруг чёрной дыры [Шварцшильда](https://en.wikipedia.org/wiki/Schwarzschild_metric) (Карл Шварцшильд, 1916), вращение чёрной дыры [Керра](https://en.wikipedia.org/wiki/Kerr_metric) (Рой Керр, 1963), горячие пятна, наблюдаемые вокруг [Стрельца A*](https://en.wikipedia.org/wiki/Sagittarius_A*), и [приливные разрушения звёзд](https://en.wikipedia.org/wiki/Tidal_disruption_event). Линза является аналитическим приближением, а не полной трассировкой геодезических. Визуальные ориентиры: публичные научные визуализации тонких аккреционных дисков, например [визуализация чёрных дыр NASA](https://svs.gsfc.nasa.gov/13326).
 - **Вдохновение**: фильм [«Интерстеллар»](https://en.wikipedia.org/wiki/Interstellar_(film)) (*Interstellar*, 2014), режиссёр [Кристофер Нолан](https://en.wikipedia.org/wiki/Christopher_Nolan), [музыка](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) [Ханса Циммера](https://en.wikipedia.org/wiki/Hans_Zimmer), научный консультант физик [Кип Торн](https://en.wikipedia.org/wiki/Kip_Thorne). Его чёрная дыра Гаргантюа помогла целому поколению представить себе чёрную дыру. Здесь не используются ни кадры, ни видео, ни музыка, ни другие материалы фильма, и проект никак не связан с фильмом и его создателями.

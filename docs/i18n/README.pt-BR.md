@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#desempenho)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -95,15 +95,13 @@ Capturas da [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web
 </table>
 
 <details>
-<summary>Mais estados: Chamada de ferramenta, Pouco combustível, Subagentes, Ocioso, Turno longo, disco quente, Rotação, Crescimento, Erro, Planetas, Estrela, Cometa</summary>
+<summary>Mais estados: Chamada de ferramenta, Pouco combustível, Turno longo, disco quente, Crescimento, Erro, Planetas, Estrela, Cometa</summary>
 
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="Chamada de ferramenta" width="100%"><br><b>Chamada de ferramenta</b><br><sub>Cada chamada; o aglomerado tem a cor do tipo (verde = web)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="Pouco combustível" width="100%"><br><b>Pouco combustível</b><br><sub>Resta pouco do limite de 5 h: disco fino e fraco</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="Subagentes" width="100%"><br><b>Subagentes</b><br><sub>Cada subagente ativo (até 3) orbita como um buraco pequeno</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="Ocioso" width="100%"><br><b>Ocioso</b><br><sub>O Claude está esperando você: o disco gira devagar</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="Turno longo, disco quente" width="100%"><br><b>Turno longo, disco quente</b><br><sub>Um turno com mais de 30 s; branco-azulado após 5 min</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="Rotação" width="100%"><br><b>Rotação</b><br><sub>Claude trabalhando: a sombra achata em D e a borda interna se aproxima</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="Crescimento" width="100%"><br><b>Crescimento</b><br><sub>Chamadas somam massa: +25% em 400</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="Erro" width="100%"><br><b>Erro</b><br><sub>Um turno termina com erro: jatos dos polos</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="Planetas" width="100%"><br><b>Planetas</b><br><sub>Você: segure e solte ou arremesse</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="Estrela" width="100%"><br><b>Estrela</b><br><sub>Você: clique duplo; as marés a despedaçam</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="Cometa" width="100%"><br><b>Cometa</b><br><sub>A cada meio minuto mais ou menos, curvado pelo buraco</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="Turno longo, disco quente" width="100%"><br><b>Turno longo, disco quente</b><br><sub>Um turno com mais de 30 s; branco-azulado após 5 min</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="Crescimento" width="100%"><br><b>Crescimento</b><br><sub>Chamadas somam massa: +25% em 400</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="Erro" width="100%"><br><b>Erro</b><br><sub>Um turno termina com erro: jatos dos polos</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="Planetas" width="100%"><br><b>Planetas</b><br><sub>Você: segure e solte ou arremesse</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="Estrela" width="100%"><br><b>Estrela</b><br><sub>Você: clique duplo; as marés a despedaçam</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="Cometa" width="100%"><br><b>Cometa</b><br><sub>A cada meio minuto mais ou menos, curvado pelo buraco</sub></td></tr>
 </table>
 
 </details>
@@ -204,6 +202,7 @@ Perguntadas na instalação e alteráveis a qualquer momento em `/config`:
 | Comets | ligado | Um cometa a cada meio minuto, mais ou menos |
 | Companion eclipse | ligado | A estrela companheira e seus arcos com lente gravitacional |
 | Planet trails | ligado | Rastros fracos atrás dos planetas em voo |
+| Frosted glass | ligado | Um leve vidro fosco entre o buraco e a conversa; desligue para um céu nítido |
 | Status line | ligado | A linha abaixo da caixa de prompt |
 | Merge chirp | desligado | Um som curto e ascendente quando o buraco de um subagente se funde. Toca pelo alto-falante do sistema, fora do menu de alto-falante do app |
 
@@ -240,8 +239,8 @@ Ideias e pull requests são bem-vindos em [Issues](https://github.com/MrBruceKin
 
 ## Créditos e licença
 
-- **Autor**: Bruce King ([MrBruceKing](https://github.com/MrBruceKing)).
-- **Código**: MIT, © 2026 Bruce King. Veja [LICENSE](../../LICENSE).
+- **Autor**: Bruce Po Shu King ([MrBruceKing](https://github.com/MrBruceKing)).
+- **Código**: MIT, © 2026 Bruce Po Shu King. Veja [LICENSE](../../LICENSE).
 - **Ideia original**: [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon), de Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT: um buraco negro atrás do app desktop do Claude e um medidor de contexto ao redor da sua sombra. Todo o resto deste repositório é original.
 - **Física**: a curvatura da luz ao redor de um buraco negro de [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric) (Karl Schwarzschild, 1916), o giro de um buraco negro de [Kerr](https://en.wikipedia.org/wiki/Kerr_metric) (Roy Kerr, 1963), os pontos quentes observados ao redor de [Sagitário A*](https://en.wikipedia.org/wiki/Sagittarius_A*) e os [eventos de ruptura por maré](https://en.wikipedia.org/wiki/Tidal_disruption_event). A lente é uma aproximação analítica, não um ray tracing completo de geodésicas. Referências visuais: representações científicas públicas de discos de acreção finos, como a [visualização de buracos negros da NASA](https://svs.gsfc.nasa.gov/13326).
 - **Inspiração**: o filme [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014), dirigido por [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), com [trilha sonora](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) de [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) e o físico [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) como consultor científico. O buraco negro do filme, Gargantua, fez uma geração inteira imaginar um. Nenhuma imagem, filmagem, música ou outro material do filme é usado aqui, e este projeto não tem relação alguma com o filme nem com seus criadores.
