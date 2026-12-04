@@ -114,7 +114,7 @@
   <div class="sec">What Claude is doing</div>
   <div class="grid">
     <button class="ev" id="busy" style="--c:#59FF80" aria-pressed="false">Claude working<small>disk spins up</small></button>
-    <button class="ev" id="wait" style="--c:#F2C879" aria-pressed="false">Waiting for you<small>amber glow</small></button>
+    <button class="ev" id="wait" style="--c:#F2C879" aria-pressed="true">Waiting for you<small>amber glow</small></button>
     <button class="ev" id="agentAdd" style="--c:#B873FF">Start subagent<small>a new orbiter</small></button>
     <button class="ev" id="agentDone" style="--c:#B873FF">Subagent done<small>merger, chirp</small></button>
     <button class="ev" id="err" style="--c:#FF4D40">Error<small>polar jets</small></button>
@@ -371,7 +371,7 @@ const UL = {}; const U = n => UL[n] ?? (UL[n] = gl.getUniformLocation(prog, n))
 
 // ---- state (mirrors the mod's GPU buffer) ----
 const TINTS = [[1, 1, 1, 0], [0.45, 1.25, 0.95, 0.85], [0.32, 0.68, 1.55, 0.82], [1.15, 0.5, 1.2, 0.82]]
-const S = { ph: 0, omega: 0.3, cm: 0, cold: 0, busy: 0, wait: 0, fill: 0.3, fuel: 0.8, mass: 0, turn: 0, agents: 0, pres: [0, 0, 0], tint: [1, 1, 1, 0], model: 0,
+const S = { ph: 0, omega: 0.3, cm: 0, cold: 0, busy: 0, wait: 1, fill: 0.3, fuel: 0.8, mass: 0, turn: 0, agents: 3, pres: [1, 1, 1], tint: [1, 1, 1, 0], model: 0,
   blobAt: -99, blobFrom: 0, blobKind: 0, jet: -99, compact: -99, merge: -99, tde: -99, nextComet: 4,
   quasar: -99, qRate: 0, turns: 0, spots: [-999, -999, -999], nextSpot: 0, novae: [] }
 const MILESTONES = [5, 15, 50, 100]

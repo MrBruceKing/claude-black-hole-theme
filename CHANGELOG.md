@@ -2,6 +2,11 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Web demo opens with three subagents in orbit and "Waiting for you" on, so the first look already shows the hole reacting.
+
 ## [1.3.3] - 2026-12-04
 
 ### Fixed
