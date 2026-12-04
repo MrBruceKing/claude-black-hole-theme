@@ -2,6 +2,16 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.3] - 2026-12-04
+
+### Fixed
+- Tool-call and prompt hooks can no longer hold up a tool call or a prompt if the theme's bookkeeping fails.
+- Turning frosted glass off and back on in `/config` restores it.
+- The status line shows the machine name on Linux and Windows too (falls back to the hostname).
+- Web demo: a planet dragged, held still and then released drops gently instead of being flung; the merge chirp lines up with the merger flash; a clear message when the browser has no WebGL2; the sound button label follows its state.
+- README, all ten languages: "How it works" describes the shader's seven passes; install requirements and the GPU badge link fixed in the translations.
+- Removed unused shader code.
+
 ## [1.3.2] - 2026-12-04
 
 ### Added
@@ -12,14 +22,6 @@ All notable changes to Black Hole Theme. The format follows [Keep a Changelog](h
 - README: a clearer opening line, a "Play the live demo" button, and the hero animation now opens the demo too.
 - README: the "More states" gallery trimmed to eight cells.
 - Author name in full: Bruce Po Shu King.
-
-### Fixed
-- Tool-call and prompt hooks can no longer hold up a tool call or a prompt if the theme's bookkeeping fails.
-- Turning frosted glass off and back on in `/config` restores it.
-- The status line shows the machine name on Linux and Windows too (falls back to the hostname).
-- Web demo: a planet dragged, held still and then released drops gently instead of being flung; the merge chirp lines up with the merger flash; a clear message when the browser has no WebGL2; the sound button label follows its state.
-- README, all ten languages: "How it works" describes the shader's seven passes; install requirements and the GPU badge link fixed in the translations.
-- Removed unused shader code.
 
 ## [1.3.1] - 2026-12-04
 
@@ -63,6 +65,7 @@ All notable changes to Black Hole Theme. The format follows [Keep a Changelog](h
 ### Added
 - First public release: a living black hole behind the Claude desktop app that reacts to Claude's work, model and limits; subagents in orbit, jets on errors, planets and stars to throw, a neutron star when the cache goes cold, a status line and space sound.
 
+[1.3.3]: https://github.com/MrBruceKing/claude-black-hole-theme/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/MrBruceKing/claude-black-hole-theme/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/MrBruceKing/claude-black-hole-theme/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/MrBruceKing/claude-black-hole-theme/releases/tag/v1.3.0
