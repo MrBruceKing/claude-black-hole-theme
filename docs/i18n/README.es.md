@@ -251,7 +251,7 @@ Las ideas y los pull requests son bienvenidos en [Issues](https://github.com/MrB
 
 ## Enlaces
 
-- **Este proyecto**: [repositorio](https://github.com/MrBruceKing/claude-black-hole-theme) · [demo web en vivo](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [versiones](https://github.com/MrBruceKing/claude-black-hole-theme/releases)
+- **Este proyecto**: [repositorio](https://github.com/MrBruceKing/claude-black-hole-theme) · [demo web en vivo](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [versiones](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [CHANGELOG](../../CHANGELOG.md)
 - **El original**: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 - **Claude Code**: [plugins](https://code.claude.com/docs/en/plugins) · [marketplaces de plugins](https://code.claude.com/docs/en/plugin-marketplaces) · [descubrir e instalar plugins](https://code.claude.com/docs/en/discover-plugins)
 - **La ciencia**: [Event Horizon Telescope](https://eventhorizontelescope.org/) · [NASA: agujeros negros](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808) (James, von Tunzelmann, Franklin, Thorne, 2015)

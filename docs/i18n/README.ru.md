@@ -251,7 +251,7 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## Ссылки
 
-- **Этот проект**: [репозиторий](https://github.com/MrBruceKing/claude-black-hole-theme) · [живое веб-демо](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [релизы](https://github.com/MrBruceKing/claude-black-hole-theme/releases)
+- **Этот проект**: [репозиторий](https://github.com/MrBruceKing/claude-black-hole-theme) · [живое веб-демо](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [релизы](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [CHANGELOG](../../CHANGELOG.md)
 - **Оригинал**: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 - **Claude Code**: [плагины](https://code.claude.com/docs/en/plugins) · [маркетплейсы плагинов](https://code.claude.com/docs/en/plugin-marketplaces) · [поиск и установка плагинов](https://code.claude.com/docs/en/discover-plugins)
 - **Наука**: [Event Horizon Telescope](https://eventhorizontelescope.org/) · [NASA: чёрные дыры](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808) (James, von Tunzelmann, Franklin, Thorne, 2015)

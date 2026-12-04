@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [1.3.1] - 2026-12-04
+
+### Changed
+- Model light comes in four tiers, low to high: Haiku cold blue, Sonnet jade green, Opus gold-white, Fable and above (Mythos too) violet-pink. A model the theme does not recognize gets Opus's light.
+- Each milestone supernova (turns 5, 15, 50, 100) leaves a bigger nebula than the last. Still rated "runs on any GPU".
+- Web demo: model buttons ordered low to high.
+- README, all ten languages: the eight featured gallery cells are now animations, in a new order; a full roadmap (heavier rendering behind an opt-in setting, more cosmic phenomena); new "Credits and license" and "Links" sections.
+
+### Added
+- This changelog.
+
+## [1.3.0] - 2026-12-03
+
+### Added
+- Approximate spin: the shadow flattens into a D, starlight is dragged around, the inner disk edge moves in, with thin infalling filaments.
+- A secondary photon ring; infalling bodies freeze and redden at the horizon.
+- A hot spot on the disk for every message sent, fading over minutes.
+- Quasar: a burst of tool calls (or three planets eaten in 15 seconds) fires long golden jets.
+- Supernova milestones on turns 5, 15, 50 and 100, leaving a round nebula that stays.
+- Compaction rebound: the hole swallows its disk, then a shock wave pushes the starlight out.
+- Optional merge chirp when a subagent's hole merges (off by default).
+
+### Changed
+- Stronger halo, clumps and turn heat; planets orbit longer and pull on each other.
+- Sound: a hum an octave up (audible on laptop speakers), the finish motif returns to the tonic, a compaction sound.
+
+## [1.2.3] - 2026-12-03
+
+### Changed
+- Waiting for you: the disk dims and an amber glow breathes around the photon ring.
+- Long turns now burn blue-white.
+
+## [1.2.2] - 2026-12-03
+
+### Changed
+- Sonnet glows jade green, clearly apart from Opus gold.
+
+## [1.2.1] - 2026-12-03
+
+### Added
+- First public release: a living black hole behind the Claude desktop app that reacts to Claude's work, model and limits; subagents in orbit, jets on errors, planets and stars to throw, a neutron star when the cache goes cold, a status line and space sound.
+
+[1.3.1]: https://github.com/MrBruceKing/claude-black-hole-theme/compare/v1.3.0...v1.3.1
+[1.3.0]: https://github.com/MrBruceKing/claude-black-hole-theme/releases/tag/v1.3.0
+[1.2.3]: https://github.com/MrBruceKing/claude-black-hole-theme/commit/7e60687
+[1.2.2]: https://github.com/MrBruceKing/claude-black-hole-theme/commit/05ab217
+[1.2.1]: https://github.com/MrBruceKing/claude-black-hole-theme/commit/efdf355

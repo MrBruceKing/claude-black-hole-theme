@@ -251,7 +251,7 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## 링크
 
-- **이 프로젝트**: [저장소](https://github.com/MrBruceKing/claude-black-hole-theme) · [라이브 웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [릴리스](https://github.com/MrBruceKing/claude-black-hole-theme/releases)
+- **이 프로젝트**: [저장소](https://github.com/MrBruceKing/claude-black-hole-theme) · [라이브 웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [릴리스](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [CHANGELOG](../../CHANGELOG.md)
 - **원작**: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 - **Claude Code**: [플러그인](https://code.claude.com/docs/en/plugins) · [플러그인 마켓플레이스](https://code.claude.com/docs/en/plugin-marketplaces) · [플러그인 찾기와 설치](https://code.claude.com/docs/en/discover-plugins)
 - **과학**: [이벤트 호라이즌 망원경](https://eventhorizontelescope.org/) · [NASA: 블랙홀](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808) (James, von Tunzelmann, Franklin, Thorne, 2015)
