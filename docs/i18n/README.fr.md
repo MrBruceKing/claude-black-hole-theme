@@ -2,7 +2,7 @@
 
 # Black Hole Theme
 
-**Un trou noir vivant derrière l'application de bureau Claude. Il lit ce que fait Claude (au travail, en attente de vous, quel modèle, combien il reste de votre limite) et le transforme en gravité et en lumière. Les sous-agents l'orbitent, les erreurs projettent des jets, et vous pouvez lui lancer des planètes et des étoiles.**
+**Un plugin Claude Code qui place un trou noir vivant, inspiré d'Interstellar, derrière l'application de bureau Claude. Il lit ce que fait Claude (au travail, en attente de vous, quel modèle, combien il reste de votre limite) et le transforme en gravité et en lumière. Les sous-agents l'orbitent, les erreurs projettent des jets, et vous pouvez lui lancer des planètes et des étoiles.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
@@ -12,9 +12,11 @@
 
 [English](../../README.md) | [繁體中文](../../README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | **Français** | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
-**[▶ Essayez-le dans votre navigateur](https://mrbruceking.github.io/claude-black-hole-theme/web/)** : la même scène dans une page web, avec des boutons pour simuler le travail de Claude.
+<a href="https://mrbruceking.github.io/claude-black-hole-theme/web/"><img src="../../docs/demo-button.png" alt="▶ Essayez-le dans votre navigateur" width="520"></a>
 
-![Claude au travail devant le trou noir : les appels d’outils tombent dans le disque, les sous-agents en orbite](../../docs/preview.webp)
+La même scène dans une page web, avec des boutons pour simuler le travail de Claude.
+
+[![Claude au travail devant le trou noir : les appels d’outils tombent dans le disque, les sous-agents en orbite](../../docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
 
@@ -250,7 +252,7 @@ Les idées et les pull requests sont les bienvenues dans les [Issues](https://gi
 
 ## Liens
 
-- **Ce projet** : [dépôt](https://github.com/MrBruceKing/claude-black-hole-theme) · [démo web en ligne](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [versions](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [CHANGELOG](../../CHANGELOG.md)
+- **Ce projet** : [dépôt](https://github.com/MrBruceKing/claude-black-hole-theme) · [démo web en ligne](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [versions](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [livre d'or](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1) · [CHANGELOG](../../CHANGELOG.md)
 - **L'original** : [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 - **Claude Code** : [plugins](https://code.claude.com/docs/en/plugins) · [places de marché de plugins](https://code.claude.com/docs/en/plugin-marketplaces) · [découvrir et installer des plugins](https://code.claude.com/docs/en/discover-plugins)
 - **La science** : [Event Horizon Telescope](https://eventhorizontelescope.org/) · [NASA : trous noirs](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808) (James, von Tunzelmann, Franklin, Thorne, 2015)

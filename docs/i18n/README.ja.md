@@ -2,7 +2,7 @@
 
 # Black Hole Theme
 
-**Claude デスクトップアプリの背後に、生きたブラックホール。Claude が何をしているか（作業中、あなたの返事待ち、使用モデル、利用枠の残り）を読み取り、重力と光に変えます。サブエージェントはその周りを公転し、エラーはジェットを噴き出し、惑星や恒星を投げ込むこともできます。**
+**Claude デスクトップアプリの背後で、『インターステラー』に着想を得たブラックホールがリアルタイムに回る Claude Code プラグイン。Claude が何をしているか（作業中、あなたの返事待ち、使用モデル、利用枠の残り）を読み取り、重力と光に変えます。サブエージェントはその周りを公転し、エラーはジェットを噴き出し、惑星や恒星を投げ込むこともできます。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
@@ -12,9 +12,11 @@
 
 [English](../../README.md) | [繁體中文](../../README.zh-TW.md) | [简体中文](README.zh-CN.md) | **日本語** | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
-**[▶ ブラウザで試す](https://mrbruceking.github.io/claude-black-hole-theme/web/)**：同じシーンを Web ページにしたもの。Claude の作業を再現するボタン付き。
+<a href="https://mrbruceking.github.io/claude-black-hole-theme/web/"><img src="../../docs/demo-button.png" alt="▶ ブラウザで試す" width="520"></a>
 
-![ブラックホールの前で作業する Claude：ツール呼び出しが円盤に落ち、サブエージェントが周回する](../../docs/preview.webp)
+同じシーンを Web ページにしたもの。Claude の作業を再現するボタン付き。
+
+[![ブラックホールの前で作業する Claude：ツール呼び出しが円盤に落ち、サブエージェントが周回する](../../docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
 
@@ -250,7 +252,7 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## リンク
 
-- **このプロジェクト**：[リポジトリ](https://github.com/MrBruceKing/claude-black-hole-theme) · [ライブ Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [リリース](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [CHANGELOG](../../CHANGELOG.md)
+- **このプロジェクト**：[リポジトリ](https://github.com/MrBruceKing/claude-black-hole-theme) · [ライブ Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [リリース](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [ゲストブック](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1) · [CHANGELOG](../../CHANGELOG.md)
 - **オリジナル**：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 - **Claude Code**：[プラグイン](https://code.claude.com/docs/en/plugins) · [プラグインマーケットプレイス](https://code.claude.com/docs/en/plugin-marketplaces) · [プラグインの検索とインストール](https://code.claude.com/docs/en/discover-plugins)
 - **科学**：[イベント・ホライズン・テレスコープ](https://eventhorizontelescope.org/) · [NASA：ブラックホール](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808)（James、von Tunzelmann、Franklin、Thorne、2015）

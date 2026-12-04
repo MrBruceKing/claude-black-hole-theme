@@ -2,7 +2,7 @@
 
 # Black Hole Theme
 
-**Claude 桌面版背后有一个活着的黑洞。它读取 Claude 正在做什么（工作中、等你回应、用哪个模型、额度还剩多少），再转成引力与光。子代理绕着它公转，报错会喷出喷流，你还可以朝它扔行星和恒星。**
+**一个 Claude Code 插件，在 Claude 桌面版背后放一颗受《星际穿越》启发、实时运转的黑洞。它读取 Claude 正在做什么（工作中、等你回应、用哪个模型、额度还剩多少），再转成引力与光。子代理绕着它公转，报错会喷出喷流，你还可以朝它扔行星和恒星。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
@@ -12,9 +12,11 @@
 
 [English](../../README.md) | [繁體中文](../../README.zh-TW.md) | **简体中文** | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
-**[▶ 在浏览器中试玩](https://mrbruceking.github.io/claude-black-hole-theme/web/)**：同一个场景做成网页，带按钮可模拟 Claude 工作。
+<a href="https://mrbruceking.github.io/claude-black-hole-theme/web/"><img src="../../docs/demo-button.png" alt="▶ 在浏览器中试玩" width="520"></a>
 
-![Claude 在黑洞前工作：工具调用落入吸积盘，子代理绕着黑洞运行](../../docs/preview.webp)
+同一个场景做成网页，带按钮可模拟 Claude 工作。
+
+[![Claude 在黑洞前工作：工具调用落入吸积盘，子代理绕着黑洞运行](../../docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
 
@@ -250,7 +252,7 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## 链接
 
-- **本项目**：[仓库](https://github.com/MrBruceKing/claude-black-hole-theme) · [在线试玩](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [版本发布](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [CHANGELOG](../../CHANGELOG.md)
+- **本项目**：[仓库](https://github.com/MrBruceKing/claude-black-hole-theme) · [在线试玩](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [版本发布](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [留言板](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1) · [CHANGELOG](../../CHANGELOG.md)
 - **原版**：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 - **Claude Code**：[插件](https://code.claude.com/docs/en/plugins) · [插件市场](https://code.claude.com/docs/en/plugin-marketplaces) · [发现与安装插件](https://code.claude.com/docs/en/discover-plugins)
 - **科学**：[事件视界望远镜（EHT）](https://eventhorizontelescope.org/) · [NASA：黑洞](https://science.nasa.gov/universe/black-holes/) · [自转黑洞的引力透镜：天体物理与电影《星际穿越》](https://arxiv.org/abs/1502.03808)（James、von Tunzelmann、Franklin、Thorne，2015）

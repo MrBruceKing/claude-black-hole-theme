@@ -2,7 +2,7 @@
 
 # Black Hole Theme
 
-**Живая чёрная дыра за настольным приложением Claude. Она считывает, что делает Claude (работает, ждёт вас, какая модель, сколько осталось от лимита), и превращает это в гравитацию и свет. Субагенты вращаются вокруг неё, ошибки выпускают джеты, а вы можете бросать в неё планеты и звёзды.**
+**Плагин Claude Code, который помещает живую чёрную дыру в духе «Интерстеллара» за настольное приложение Claude. Она считывает, что делает Claude (работает, ждёт вас, какая модель, сколько осталось от лимита), и превращает это в гравитацию и свет. Субагенты вращаются вокруг неё, ошибки выпускают джеты, а вы можете бросать в неё планеты и звёзды.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
@@ -12,9 +12,11 @@
 
 [English](../../README.md) | [繁體中文](../../README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | **Русский**
 
-**[▶ Попробовать в браузере](https://mrbruceking.github.io/claude-black-hole-theme/web/)**: та же сцена на веб-странице, с кнопками, которые имитируют работу Claude.
+<a href="https://mrbruceking.github.io/claude-black-hole-theme/web/"><img src="../../docs/demo-button.png" alt="▶ Попробовать в браузере" width="520"></a>
 
-![Claude работает на фоне чёрной дыры: вызовы инструментов падают в диск, субагенты кружат вокруг](../../docs/preview.webp)
+Та же сцена на веб-странице, с кнопками, которые имитируют работу Claude.
+
+[![Claude работает на фоне чёрной дыры: вызовы инструментов падают в диск, субагенты кружат вокруг](../../docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
 
@@ -250,7 +252,7 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## Ссылки
 
-- **Этот проект**: [репозиторий](https://github.com/MrBruceKing/claude-black-hole-theme) · [живое веб-демо](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [релизы](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [CHANGELOG](../../CHANGELOG.md)
+- **Этот проект**: [репозиторий](https://github.com/MrBruceKing/claude-black-hole-theme) · [живое веб-демо](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [релизы](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [гостевая книга](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1) · [CHANGELOG](../../CHANGELOG.md)
 - **Оригинал**: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 - **Claude Code**: [плагины](https://code.claude.com/docs/en/plugins) · [маркетплейсы плагинов](https://code.claude.com/docs/en/plugin-marketplaces) · [поиск и установка плагинов](https://code.claude.com/docs/en/discover-plugins)
 - **Наука**: [Event Horizon Telescope](https://eventhorizontelescope.org/) · [NASA: чёрные дыры](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808) (James, von Tunzelmann, Franklin, Thorne, 2015)

@@ -7,7 +7,10 @@ All notable changes to Black Hole Theme. The format follows [Keep a Changelog](h
 ### Added
 - **Frosted glass** setting: the pane between the black hole and the chat is lighter by default, and can be turned off in `/config` for a crisp, unblurred sky.
 
+- A [guestbook](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1), linked from the README and the web demo.
+
 ### Changed
+- README: a clearer opening line, a "Play the live demo" button, and the hero animation now opens the demo too.
 - README: the "More states" gallery trimmed to eight cells.
 - Author name in full: Bruce Po Shu King.
 
