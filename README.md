@@ -58,7 +58,7 @@ The [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) has t
 |---|---|
 | ⚙️ **Working or idle** | The disk turns fast while Claude is busy and slows to a drift while it waits for you. |
 | 🔥 **The longer it thinks, the hotter it burns** | From 30 seconds into a turn the inner disk heats up; after five minutes it glows blue-white. |
-| 🎨 **Tool calls in color** | Every tool call sends a clump of matter spiraling in from the rim, colored by kind: shell blue, file writes orange, web green, reads gray, outgoing messages red, delegation purple. The photon ring flashes as the clump falls in. |
+| 🎨 **Tool calls in color** | Every tool call sends a clump of matter spiraling in from the rim, colored by kind: shell blue, file writes orange, web green, reads gray, shipping out red (git push, a release, a deploy, a message sent), delegation purple. The photon ring flashes as the clump falls in. |
 | 🌈 **Each model has its own light** | Four tiers, low to high: Haiku cold blue, Sonnet jade green, Opus gold-white, Fable and above (Mythos too) violet-pink. A model it does not recognize gets Opus's light. Switch models and the disk slowly changes color. |
 | ⚠️ **Errors fire jets** | A turn that ends in an error shoots two blue-white jets out of the poles. |
 | 🗜️ **Compaction collapses and rebounds** | The hole shrinks and swallows its own disk in under a second, then rebounds in a flash: a shock wave ripples the starlight outward and the disk grows back from the inside, brighter than before. |

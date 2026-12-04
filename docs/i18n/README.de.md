@@ -58,7 +58,7 @@ Die [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) hat d
 |---|---|
 | ⚙️ **Arbeit oder Leerlauf** | Die Scheibe dreht sich schnell, solange Claude beschäftigt ist, und driftet langsam, wenn es auf dich wartet. |
 | 🔥 **Je länger es denkt, desto heißer glüht es** | Ab 30 Sekunden in einem Durchgang heizt sich die innere Scheibe auf; nach fünf Minuten glüht sie blauweiß. |
-| 🎨 **Tool-Aufrufe in Farbe** | Jeder Tool-Aufruf schickt einen Materieklumpen vom Rand spiralförmig nach innen, gefärbt nach Art: Shell blau, Dateischreiben orange, Web grün, Lesen grau, ausgehende Nachrichten rot, Delegation violett. Beim Einfallen blitzt der Photonenring auf. |
+| 🎨 **Tool-Aufrufe in Farbe** | Jeder Tool-Aufruf schickt einen Materieklumpen vom Rand spiralförmig nach innen, gefärbt nach Art: Shell blau, Dateischreiben orange, Web grün, Lesen grau, alles, was rausgeht, rot (git push, Release, Deploy, gesendete Nachricht), Delegation violett. Beim Einfallen blitzt der Photonenring auf. |
 | 🌈 **Jedes Modell hat sein eigenes Licht** | Vier Stufen, von niedrig nach hoch: Haiku kaltblau, Sonnet jadegrün, Opus goldweiß, Fable und darüber (auch Mythos) violettrosa. Ein unbekanntes Modell bekommt das Licht von Opus. Wechselst du das Modell, ändert die Scheibe langsam ihre Farbe. |
 | ⚠️ **Fehler feuern Jets** | Ein Durchgang, der mit einem Fehler endet, schießt zwei blauweiße Jets aus den Polen. |
 | 🗜️ **Verdichtung kollabiert und schnellt zurück** | Das Loch schrumpft und verschluckt seine eigene Scheibe in unter einer Sekunde, schnellt dann in einem Blitz zurück: Eine Stoßwelle lässt das Sternenlicht nach außen kräuseln, und die Scheibe wächst von innen wieder nach, heller als zuvor. |

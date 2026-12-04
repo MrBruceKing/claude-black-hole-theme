@@ -23,10 +23,13 @@ const waiting = atom({ plugin: 'black-hole-theme', key: 'waiting' } as const, 0)
 const model = atom({ plugin: 'black-hole-theme', key: 'model' } as const, 0) // four tiers, low to high: Haiku 2, Sonnet 1, Opus 0 (also any unknown model), Fable and above 3
 const kind = atom({ plugin: 'black-hole-theme', key: 'kind' } as const, 0) // kind of the latest tool call
 
-// 0 other, 1 shell, 2 write, 3 web, 4 read, 5 sends something out, 6 delegates
+// 0 other, 1 shell, 2 write, 3 web, 4 read, 5 ships something out (a message, a push, a release, a deploy), 6 delegates
+// Shell commands that leave the machine count as shipping out, not as plain shell
+const SHIP_RE = /\bgit(\s+-[cC]\s+\S+)*\s+push\b|\bgh\s+(pr\s+(create|merge)|release\s+create)\b|\b(npm|pnpm|yarn|cargo|gem|poetry)\s+publish\b|\btwine\s+upload\b|\bdocker\s+push\b|\b(netlify|vercel|firebase|fly|flyctl)\s+deploy\b|\bwrangler\s+(pages\s+)?deploy\b|\bterraform\s+apply\b|\bkubectl\s+apply\b/
 const SEND_RE = /send|reply|forward|create_draft|create_event|post|publish|teams_|line-desktop/i
 const WEB_RE = /browser|Claude_Browser|playwright|claude-in-chrome|firecrawl|WebFetch|WebSearch|navigate/i
-const toolKind = (tool: string): number => {
+const toolKind = (tool: string, command = ''): number => {
+  if (tool === 'Bash' && SHIP_RE.test(command)) return 5
   if (SEND_RE.test(tool) && !/search|list|get_|read/i.test(tool)) return 5
   if (tool === 'Edit' || tool === 'Write' || tool === 'NotebookEdit') return 2
   if (tool === 'Bash') return 1
@@ -285,7 +288,7 @@ export const register: Register = (on, options) => {
 
   on('tool.call', async ($, e, next) => {
     if (e.agentId === undefined) {
-      const k = toolKind(String(e.tool))
+      const k = toolKind(String(e.tool), e.tool === 'Bash' ? String(e.command ?? '') : '')
       await update($, kind, () => k).catch(() => {})
       await update($, tools, n => n + 1).catch(() => {})
     }

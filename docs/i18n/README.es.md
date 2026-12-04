@@ -58,7 +58,7 @@ La [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) tiene 
 |---|---|
 | ⚙️ **Trabajando o en espera** | El disco gira rápido mientras Claude está ocupado y se vuelve una lenta deriva cuando te espera. |
 | 🔥 **Cuanto más piensa, más arde** | A partir de los 30 segundos de un turno, el disco interior se calienta; tras cinco minutos brilla en blanco azulado. |
-| 🎨 **Llamadas a herramientas en color** | Cada llamada a una herramienta envía un grumo de materia en espiral desde el borde, coloreado según su tipo: shell azul, escritura de archivos naranja, web verde, lectura gris, mensajes salientes rojo, delegación morado. El anillo de fotones destella cuando cae. |
+| 🎨 **Llamadas a herramientas en color** | Cada llamada a una herramienta envía un grumo de materia en espiral desde el borde, coloreado según su tipo: shell azul, escritura de archivos naranja, web verde, lectura gris, lo que sale hacia fuera rojo (git push, una release, un despliegue, un mensaje enviado), delegación morado. El anillo de fotones destella cuando cae. |
 | 🌈 **Cada modelo tiene su luz** | Cuatro niveles, de menor a mayor: Haiku azul frío, Sonnet verde jade, Opus blanco dorado, Fable y superiores (también Mythos) rosa violáceo. Un modelo que no reconoce recibe la luz de Opus. Cambia de modelo y el disco cambia de color lentamente. |
 | ⚠️ **Los errores disparan chorros** | Un turno que termina en error lanza dos chorros blanco azulados desde los polos. |
 | 🗜️ **La compactación colapsa y rebota** | El agujero se encoge y devora su propio disco en menos de un segundo, luego rebota en un destello: una onda de choque ondula la luz de las estrellas hacia fuera y el disco vuelve a crecer desde dentro, más brillante que antes. |

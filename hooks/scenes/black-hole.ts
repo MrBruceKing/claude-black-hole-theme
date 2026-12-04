@@ -463,7 +463,7 @@ const trail: Buffer = buffer({ size: [480, 300], float: 16, filter: 'linear' }, 
   return vec4(vec3(prev.x, prev.y, prev.z) * exp(-dt / 0.7) + add * min(1, dt * 20), 1)
 })
 
-// Tool kind colors: 1 shell blue, 2 write orange, 3 web green, 4 read gray, 5 outgoing red, 6 delegation purple (0 = disk color)
+// Tool kind colors: 1 shell blue, 2 write orange, 3 web green, 4 read gray, 5 shipping out red (messages, git push, releases, deploys), 6 delegation purple (0 = disk color)
 const kindColor = (k: number) =>
   k < 1.5 ? vec3(0.35, 0.6, 1) : k < 2.5 ? vec3(1, 0.55, 0.15) : k < 3.5 ? vec3(0.35, 1, 0.5) : k < 4.5 ? vec3(0.82, 0.82, 0.88) : k < 5.5 ? vec3(1, 0.3, 0.25) : vec3(0.72, 0.45, 1)
 

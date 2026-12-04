@@ -58,7 +58,7 @@ A [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) tem o m
 |---|---|
 | ⚙️ **Trabalhando ou parado** | O disco gira rápido enquanto o Claude está ocupado e vai à deriva, devagar, quando ele espera por você. |
 | 🔥 **Quanto mais ele pensa, mais quente fica** | A partir de 30 segundos em um turno, o disco interno esquenta; depois de cinco minutos, brilha em branco azulado. |
-| 🎨 **Chamadas de ferramenta em cores** | Cada chamada de ferramenta manda um grumo de matéria em espiral desde a borda, colorido por tipo: shell azul, escrita de arquivos laranja, web verde, leitura cinza, mensagens enviadas vermelho, delegação roxo. O anel de fótons pisca quando ele cai. |
+| 🎨 **Chamadas de ferramenta em cores** | Cada chamada de ferramenta manda um grumo de matéria em espiral desde a borda, colorido por tipo: shell azul, escrita de arquivos laranja, web verde, leitura cinza, o que sai para fora vermelho (git push, uma release, um deploy, uma mensagem enviada), delegação roxo. O anel de fótons pisca quando ele cai. |
 | 🌈 **Cada modelo tem sua própria luz** | Quatro níveis, do mais baixo ao mais alto: Haiku azul frio, Sonnet verde jade, Opus branco dourado, Fable e acima (Mythos também) rosa violeta. Um modelo que ele não reconhece recebe a luz do Opus. Troque de modelo e o disco muda de cor lentamente. |
 | ⚠️ **Erros disparam jatos** | Um turno que termina em erro lança dois jatos branco-azulados pelos polos. |
 | 🗜️ **A compactação colapsa e ricocheteia** | O buraco encolhe e engole o próprio disco em menos de um segundo, depois ricocheteia num clarão: uma onda de choque ondula a luz das estrelas para fora e o disco volta a crescer de dentro para fora, mais brilhante do que antes. |

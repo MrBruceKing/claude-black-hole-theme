@@ -5,6 +5,8 @@ All notable changes to Black Hole Theme. The format follows [Keep a Changelog](h
 ## [Unreleased]
 
 ### Changed
+- Red tool clumps now mean "shipping something out": besides messages, shell commands that leave the machine (`git push`, `gh pr create`, `npm publish`, `docker push`, deploys) glow red instead of shell blue.
+- Web demo: tool buttons ordered by how often they come up (Read, Shell, Write, Agent, Web, Push / Send).
 - Web demo opens with three subagents in orbit and "Waiting for you" on, so the first look already shows the hole reacting.
 
 ## [1.3.3] - 2026-12-04
