@@ -2,7 +2,7 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.4] - 2026-12-04
 
 ### Changed
 - Red tool clumps now mean "shipping something out": besides messages, shell commands that leave the machine (`git push`, `gh pr create`, `npm publish`, `docker push`, deploys) glow red instead of shell blue.
