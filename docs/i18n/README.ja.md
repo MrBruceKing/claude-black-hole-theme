@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#パフォーマンス)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -57,14 +57,14 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 | ⚙️ **作業中か待機中か** | Claude が忙しいあいだは円盤が速く回り、あなたの返事を待つあいだはゆっくり漂います。 |
 | 🔥 **考えるほど熱くなる** | ターン開始から 30 秒で内側の円盤が熱を帯び、5 分後には青白く輝きます。 |
 | 🎨 **ツール呼び出しを色で表示** | ツールを呼ぶたびに、縁から物質の塊が渦を巻いて流れ込みます。色は種類別で、shell は青、ファイル書き込みはオレンジ、Web は緑、読み取りはグレー、外部への送信は赤、委任は紫。落ち込む瞬間にフォトンリングが光ります。 |
-| 🌈 **モデルごとに違う光** | Opus は金白色、Sonnet は翡翠色色、Haiku は冷たい青、Fable は紫がかったピンク。モデルを切り替えると、円盤の色がゆっくり変わります。 |
+| 🌈 **モデルごとに違う光** | 低い方から高い方へ四段階：Haiku は冷たい青、Sonnet は翡翠色、Opus は金白色、Fable 以上（Mythos も）は紫がかったピンク。知らないモデルには Opus の光が付きます。モデルを切り替えると、円盤の色がゆっくり変わります。 |
 | ⚠️ **エラーはジェットになる** | エラーで終わったターンでは、両極から青白いジェットが 2 本噴き出します。 |
 | 🗜️ **圧縮は収縮して跳ね返る** | ブラックホールが 1 秒足らずで縮んで自らの円盤を飲み込み、次の瞬間に閃光とともに跳ね返ります。衝撃波が星明かりを外側へ波打たせ、円盤は内側から以前より明るく再生します。 |
 | 📈 **セッションとともに成長** | ツール呼び出し 400 回で最大 25% 大きくなります。新しいセッションでは再び小さく始まります。 |
 | 🌀 **忙しいほど速く自転する** | 本物のブラックホールと同じように、これも自転しています。Claude が作業しているあいだは回転が速まり、回転する（カー）ブラックホールのように影の片側が D 字型に潰れ、星明かりが周囲へ引きずられ、円盤の内縁が内側へ寄り、隙間を越えて落ち込む細い流れだけが残ります。 |
 | 💫 **メッセージごとにホットスポットが生まれる** | メッセージを送るたび、いて座 A* の周囲で観測されるフレアのように、円盤の内縁すぐ外側を周回する明るい点が加わります。数分かけて薄れ、同時に最大 3 つまで現れます。 |
 | 🔆 **フルパワーでクエーサーに変わる** | 短時間にツール呼び出しが 8 回ほど続くと円盤が激しく輝き、2 本の長い黄金色のジェットが噴き出して、数秒間あたり一面を照らします。 |
-| 🌟 **節目に超新星が残る** | 5、15、50、100 ターン目に遠くの星が爆発し、そのセッションが終わるまで残る小さな星雲が生まれます。 |
+| 🌟 **節目に超新星が残る** | 5、15、50、100 ターン目に、遠くの星が爆発し、そのセッションが終わるまで残る星雲を残します。回を追うごとに大きくなります。 |
 
 ### 遊べること
 
@@ -88,17 +88,17 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 画像は[Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/)から。ポインター効果（カーソル周りで曲がる星の光、ディスク上で遅くなる時間、クリックの重力波）は動きの中でだけ見えます。
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/models.jpg" alt="モデルごとの光" width="100%"><br><b>モデルごとの光</b><br><sub>Opus は金白、Sonnet は翡翠色、Haiku は冷たい青、Fable は紫ピンク</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="サブエージェント完了" width="100%"><br><b>サブエージェント完了</b><br><sub>完了すると螺旋を描いて合体、ハローが輝く</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="コンパクト" width="100%"><br><b>コンパクト</b><br><sub>コンテキスト圧縮：ディスクが飲み込まれ、また育つ</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.jpg" alt="コンテキスト残りわずか" width="100%"><br><b>コンテキスト残りわずか</b><br><sub>上限の 85% で赤、90% から脈動</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="クエーサー" width="100%"><br><b>クエーサー</b><br><sub>短時間に約 8 回のツール呼び出し：金色のジェット</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="燃料切れ間近" width="100%"><br><b>燃料切れ間近</b><br><sub>5 時間枠の残りが少ない：ディスクが薄暗く</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.jpg" alt="中性子星" width="100%"><br><b>中性子星</b><br><sub>最後の回答から 1 時間（キャッシュ期限切れ）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>5・15・50・100 ターン目：星雲が残り続ける</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="モデルごとの光" width="100%"><br><b>モデルごとの光</b><br><sub>低い方から：Haiku は冷たい青、Sonnet は翡翠色、Opus は金白、Fable 以上は紫ピンク</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="あなた待ち" width="100%"><br><b>あなた待ち</b><br><sub>許可確認や質問が開いている：リングが呼吸</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="コンパクト" width="100%"><br><b>コンパクト</b><br><sub>コンテキスト圧縮：ディスクが飲み込まれ、また育つ</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="コンテキスト残りわずか" width="100%"><br><b>コンテキスト残りわずか</b><br><sub>上限の 85% で赤、90% から脈動</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="中性子星" width="100%"><br><b>中性子星</b><br><sub>最後の回答から 1 時間（キャッシュ期限切れ）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="サブエージェント完了" width="100%"><br><b>サブエージェント完了</b><br><sub>完了すると螺旋を描いて合体、ハローが輝く</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="クエーサー" width="100%"><br><b>クエーサー</b><br><sub>短時間に約 8 回のツール呼び出し：金色のジェット</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>5・15・50・100 ターン目：星雲が回ごとに大きくなる</sub></td></tr>
 </table>
 
 <details>
-<summary>その他の状態：ツール呼び出し、あなた待ち、サブエージェント、待機中、長いターン、熱いディスク、自転、成長、エラー、惑星、恒星、彗星</summary>
+<summary>その他の状態：ツール呼び出し、燃料切れ間近、サブエージェント、待機中、長いターン、熱いディスク、自転、成長、エラー、惑星、恒星、彗星</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="ツール呼び出し" width="100%"><br><b>ツール呼び出し</b><br><sub>呼び出しごと；塊は種類で色分け（緑＝Web）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.jpg" alt="あなた待ち" width="100%"><br><b>あなた待ち</b><br><sub>許可確認や質問が開いている：リングが呼吸</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="ツール呼び出し" width="100%"><br><b>ツール呼び出し</b><br><sub>呼び出しごと；塊は種類で色分け（緑＝Web）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="燃料切れ間近" width="100%"><br><b>燃料切れ間近</b><br><sub>5 時間枠の残りが少ない：ディスクが薄暗く</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="サブエージェント" width="100%"><br><b>サブエージェント</b><br><sub>実行中のサブエージェント（最大 3）が小さな穴として周回</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="待機中" width="100%"><br><b>待機中</b><br><sub>Claude があなたを待っている：ディスクはゆっくり</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="長いターン、熱いディスク" width="100%"><br><b>長いターン、熱いディスク</b><br><sub>30 秒を超えるターン；5 分で青白く</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="自転" width="100%"><br><b>自転</b><br><sub>Claude の作業中：影が D 字型につぶれ、円盤の内縁が内側へ</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="成長" width="100%"><br><b>成長</b><br><sub>ツール呼び出しで質量増加：400 回で +25%</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="エラー" width="100%"><br><b>エラー</b><br><sub>ターンがエラーで終わる：両極からジェット</sub></td></tr>
@@ -209,18 +209,50 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## ロードマップ
 
-- [ ] 惑星同士の衝突
+ここまでのすべての表現は、最高評価の「どの GPU でも動く」を保っています。重い表現は、速い GPU 向けの**高画質**設定の後ろに置き、デフォルトはオフ。ノート PC に負担をかけません。
+
+**より重い描画（任意、速い GPU 向け）**
+
+- [ ] 本物のレイトレーシング：解析的なレンズ効果の代わりに、回転するブラックホールの[カー計量](https://en.wikipedia.org/wiki/Kerr_metric)に沿って光路を積分します。[インターステラーの DNGR レンダラー](https://arxiv.org/abs/1502.03808)と同じやり方です
+- [ ] 高次のフォトンリング（円盤の 2 番目、3 番目の像。回を追うごとに細くなる）
+- [ ] 完全な相対論的な色：重力赤方偏移と[ドップラービーミング](https://en.wikipedia.org/wiki/Relativistic_beaming)を、色味ではなくスペクトルのシフトとして表現
+- [ ] 乱流を持つ高解像度の円盤とブルーム
+- [ ] 正面から真横まで、ゆっくり漂うカメラアングル
+
+**さらなる宇宙現象**
+
+- [ ] 惑星同士の衝突：合体するか、破片のリングに砕け散る
+- [ ] [三体問題](https://en.wikipedia.org/wiki/Three-body_problem)のカオス：惑星とサブエージェントのブラックホールが引っ張り合い、どれかが弾き出される
+- [ ] [連星ブラックホール](https://en.wikipedia.org/wiki/Binary_black_hole)の合体（インスパイラル）：2 つのサブエージェントが同時に終わると、互いに速く回り込み、より大きなチャープ音とともに合体
+- [ ] [キロノバ](https://en.wikipedia.org/wiki/Kilonova)：キャッシュが冷えた中性子星がサブエージェントのブラックホールを飲み込む
+- [ ] [エルゴ領域](https://en.wikipedia.org/wiki/Ergosphere)と[ペンローズ過程](https://en.wikipedia.org/wiki/Penrose_process)：惑星が回転するブラックホールをかすめ、来たときより速く去っていく
+- [ ] 中性子星の[マグネター](https://en.wikipedia.org/wiki/Magnetar)フレア
+- [ ] [マイクロレンズ](https://en.wikipedia.org/wiki/Gravitational_microlensing)：背景の星がブラックホールの後ろを通るとき明るくなる
+- [ ] 自転とともに歳差運動するジェット
+- [ ] 地平線にかすかに揺らぐ[ホーキング放射](https://en.wikipedia.org/wiki/Hawking_radiation)（現実にはあまりに弱く、それがネタです）
+- [ ] [ワームホール](https://en.wikipedia.org/wiki/Wormhole)のイースターエッグ
+
+**設定**
+
 - [ ] モデルごとのコンテキスト上限の設定
 
-## クレジット
+アイデアやプルリクエストは [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) で歓迎します。
 
-- コンセプトと、影の周りにコンテキストゲージを置くアイデア：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）。
-- ビジュアルの参考：シュヴァルツシルトブラックホールを囲む薄い降着円盤の、公開されている科学的レンダリング。
-- `hooks/make-colors.js` は Claude Code のプラグイン作成キット由来です。
-- このリポジトリのそれ以外はすべてオリジナルです。
-- Claude（Anthropic）と Gemini（Google）とともに制作。Gemini は自転、時空の引きずり、圧縮の効果の一部を下書きし、シェーダーをレビューしました。
-- 透かしとソーシャルプレビューの書体は [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)。[台湾国家宇宙センター（TASA）](https://www.tasa.org.tw/en-US)の依頼で [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) がデザインしたオープンソース書体（SIL OFL 1.1）で、Google Fonts から無料で使えます。宇宙ものにぴったりです。
+## クレジットとライセンス
 
-## ライセンス
+- **作者**：Bruce King（[MrBruceKing](https://github.com/MrBruceKing)）。
+- **コード**：MIT、© 2026 Bruce King。[LICENSE](../../LICENSE) を参照。
+- **元のアイデア**：Olivier BERTHIER Msc（[MoebiuS451](https://github.com/MoebiuS451)）の [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）。Claude デスクトップアプリの背後にブラックホールを置き、その影の周りにコンテキストゲージを描くというものです。このリポジトリのそれ以外はすべてオリジナルです。
+- **物理**：[シュヴァルツシルト](https://en.wikipedia.org/wiki/Schwarzschild_metric)ブラックホール周りの光の曲がり（Karl Schwarzschild、1916）、[カー](https://en.wikipedia.org/wiki/Kerr_metric)ブラックホールの自転（Roy Kerr、1963）、[いて座 A*](https://en.wikipedia.org/wiki/Sagittarius_A*) の周りで観測されるホットスポット、そして[潮汐破壊現象](https://en.wikipedia.org/wiki/Tidal_disruption_event)。レンズ効果は解析的な近似であり、完全な測地線のレイトレーシングではありません。ビジュアルの参考：薄い降着円盤の公開されている科学的レンダリング。たとえば [NASA のブラックホール可視化](https://svs.gsfc.nasa.gov/13326)。
+- **インスピレーション**：映画[『インターステラー』](https://en.wikipedia.org/wiki/Interstellar_(film))（*Interstellar*、2014）。監督は[クリストファー・ノーラン](https://en.wikipedia.org/wiki/Christopher_Nolan)、[音楽](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))は[ハンス・ジマー](https://en.wikipedia.org/wiki/Hans_Zimmer)、科学顧問は物理学者の[キップ・ソーン](https://en.wikipedia.org/wiki/Kip_Thorne)。作中のブラックホール「ガルガンチュア」は、一世代の人々にブラックホールの姿を思い描かせました。この映画の画像、映像、音楽、その他の素材は一切使っておらず、このプロジェクトは映画や制作者とは無関係です。
+- **フォント**：透かし、ソーシャルプレビュー、デモのパネルタイトルは [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter) で組んでいます。[台湾国家宇宙センター（TASA）](https://www.tasa.org.tw/en-US)の依頼で [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) がデザインしたオープンソース書体で、SIL Open Font License 1.1 です（[`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)）。
+- **`hooks/make-colors.js`**：Claude Code のプラグイン作成キット由来のカラーヘルパー。
+- **制作**：Claude（Anthropic）と Gemini（Google）。Gemini は自転、時空の引きずり、圧縮の効果の一部を下書きし、シェーダーをレビューしました。
 
-[MIT](../../LICENSE)
+## リンク
+
+- **このプロジェクト**：[リポジトリ](https://github.com/MrBruceKing/claude-black-hole-theme) · [ライブ Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [リリース](https://github.com/MrBruceKing/claude-black-hole-theme/releases)
+- **オリジナル**：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+- **Claude Code**：[プラグイン](https://code.claude.com/docs/en/plugins) · [プラグインマーケットプレイス](https://code.claude.com/docs/en/plugin-marketplaces) · [プラグインの検索とインストール](https://code.claude.com/docs/en/discover-plugins)
+- **科学**：[イベント・ホライズン・テレスコープ](https://eventhorizontelescope.org/) · [NASA：ブラックホール](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808)（James、von Tunzelmann、Franklin、Thorne、2015）
+- **映画**：[『インターステラー』](https://en.wikipedia.org/wiki/Interstellar_(film)) · [クリストファー・ノーラン](https://en.wikipedia.org/wiki/Christopher_Nolan) · [ハンス・ジマー](https://en.wikipedia.org/wiki/Hans_Zimmer) · [キップ・ソーン](https://en.wikipedia.org/wiki/Kip_Thorne)

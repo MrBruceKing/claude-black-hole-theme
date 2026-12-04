@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -57,14 +57,14 @@ The [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) has t
 | ⚙️ **Working or idle** | The disk turns fast while Claude is busy and slows to a drift while it waits for you. |
 | 🔥 **The longer it thinks, the hotter it burns** | From 30 seconds into a turn the inner disk heats up; after five minutes it glows blue-white. |
 | 🎨 **Tool calls in color** | Every tool call sends a clump of matter spiraling in from the rim, colored by kind: shell blue, file writes orange, web green, reads gray, outgoing messages red, delegation purple. The photon ring flashes as the clump falls in. |
-| 🌈 **Each model has its own light** | Opus burns gold-white, Sonnet jade green, Haiku cold blue, Fable violet-pink. Switch models and the disk slowly changes color. |
+| 🌈 **Each model has its own light** | Four tiers, low to high: Haiku cold blue, Sonnet jade green, Opus gold-white, Fable and above (Mythos too) violet-pink. A model it does not recognize gets Opus's light. Switch models and the disk slowly changes color. |
 | ⚠️ **Errors fire jets** | A turn that ends in an error shoots two blue-white jets out of the poles. |
 | 🗜️ **Compaction collapses and rebounds** | The hole shrinks and swallows its own disk in under a second, then rebounds in a flash: a shock wave ripples the starlight outward and the disk grows back from the inside, brighter than before. |
 | 📈 **It grows with the session** | Up to 25% larger at 400 tool calls. A new session starts small again. |
 | 🌀 **The busier it is, the faster it spins** | Real black holes spin, and so does this one. While Claude works it turns faster: the shadow flattens into a D on one side, as a spinning (Kerr) black hole's does, starlight is dragged around it, and the disk's inner edge moves in, leaving only thin streams falling across the gap. |
 | 💫 **Every message leaves a hot spot** | Each message you send adds a bright spot circling just outside the disk's inner edge, like the flares seen around Sagittarius A*. It fades over a few minutes; up to three at once. |
 | 🔆 **Full power turns it into a quasar** | About eight tool calls in quick succession and the disk flares, two long golden jets shoot out and the neighbourhood lights up for a few seconds. |
-| 🌟 **Milestones leave a supernova** | On the 5th, 15th, 50th and 100th turn, a distant star explodes and leaves a small nebula that stays for the rest of the session. |
+| 🌟 **Milestones leave a supernova** | On the 5th, 15th, 50th and 100th turn, a distant star explodes and leaves a nebula that stays for the rest of the session. Each one is bigger than the last. |
 
 ### Things to play with
 
@@ -88,17 +88,17 @@ The [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) has t
 Captured from the [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/). Pointer effects (stars bending around your cursor, time slowing on the disk, the gravitational wave on click) only show in motion.
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="Each model has its own light" width="100%"><br><b>Each model has its own light</b><br><sub>Opus gold-white, Sonnet jade green, Haiku cold blue, Fable violet-pink</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent done" width="100%"><br><b>Subagent done</b><br><sub>A subagent finishes: it spirals in, halo flares</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Compaction" width="100%"><br><b>Compaction</b><br><sub>Context is compacted: the disk is swallowed, then regrows</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="Context nearly full" width="100%"><br><b>Context nearly full</b><br><sub>Context past 85% of the limit: red, pulsing from 90%</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>About 8 tool calls in quick succession: golden jets</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Low fuel" width="100%"><br><b>Low fuel</b><br><sub>Little of the 5-hour limit left: thin, dim disk</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="Neutron star" width="100%"><br><b>Neutron star</b><br><sub>An hour after the last answer (cache expired)</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5th, 15th, 50th, 100th turn: a nebula that stays</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/models.webp" alt="Each model has its own light" width="100%"><br><b>Each model has its own light</b><br><sub>Low to high: Haiku cold blue, Sonnet jade, Opus gold-white, Fable+ violet-pink</sub></td><td width="50%" valign="top"><img src="docs/gallery/waiting.webp" alt="Waiting for you" width="100%"><br><b>Waiting for you</b><br><sub>A permission prompt or question is open: the ring breathes</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Compaction" width="100%"><br><b>Compaction</b><br><sub>Context is compacted: the disk is swallowed, then regrows</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.webp" alt="Context nearly full" width="100%"><br><b>Context nearly full</b><br><sub>Context past 85% of the limit: red, pulsing from 90%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.webp" alt="Neutron star" width="100%"><br><b>Neutron star</b><br><sub>An hour after the last answer (cache expired)</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent done" width="100%"><br><b>Subagent done</b><br><sub>A subagent finishes: it spirals in, halo flares</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>About 8 tool calls in quick succession: golden jets</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>Turns 5, 15, 50, 100: each nebula bigger than the last</sub></td></tr>
 </table>
 
 <details>
-<summary>More states: Tool call, Waiting for you, Subagents, Idle, Long turn, hot disk, Spin, Growth, Error, Planets, Star, Comet</summary>
+<summary>More states: Tool call, Low fuel, Subagents, Idle, Long turn, hot disk, Spin, Growth, Error, Planets, Star, Comet</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool call" width="100%"><br><b>Tool call</b><br><sub>Every tool call; the clump is colored by kind (green = web)</sub></td><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="Waiting for you" width="100%"><br><b>Waiting for you</b><br><sub>A permission prompt or question is open: the ring breathes</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="Tool call" width="100%"><br><b>Tool call</b><br><sub>Every tool call; the clump is colored by kind (green = web)</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="Low fuel" width="100%"><br><b>Low fuel</b><br><sub>Little of the 5-hour limit left: thin, dim disk</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="Subagents" width="100%"><br><b>Subagents</b><br><sub>Each running subagent (up to 3) orbits as a small hole</sub></td><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="Idle" width="100%"><br><b>Idle</b><br><sub>Claude is waiting for you: the disk drifts slowly</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="Long turn, hot disk" width="100%"><br><b>Long turn, hot disk</b><br><sub>A turn running past 30 s; blue-white after 5 min</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="Spin" width="100%"><br><b>Spin</b><br><sub>Claude at work: the shadow flattens into a D, the inner edge moves in</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="Growth" width="100%"><br><b>Growth</b><br><sub>Tool calls add mass: up to +25% at 400 calls</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="Error" width="100%"><br><b>Error</b><br><sub>A turn ends in an error: jets from the poles</sub></td></tr>
@@ -209,18 +209,50 @@ Asked at install, changeable any time in `/config`:
 
 ## Roadmap
 
-- [ ] Planets colliding with each other
+Everything shipped so far keeps the top rating, "runs on any GPU". Heavier ideas will go behind a **High quality** setting for fast GPUs, off by default, so nobody's laptop pays for them.
+
+**Heavier rendering (opt-in, fast GPUs)**
+
+- [ ] Real ray tracing: integrate light paths through the [Kerr metric](https://en.wikipedia.org/wiki/Kerr_metric) of a spinning hole instead of the analytic lensing, the way the [DNGR renderer behind Interstellar](https://arxiv.org/abs/1502.03808) did
+- [ ] Higher-order photon rings (the second and third images of the disk, thinner each time)
+- [ ] Full relativistic color: gravitational redshift and [Doppler beaming](https://en.wikipedia.org/wiki/Relativistic_beaming) as a shift of the spectrum, not a tint
+- [ ] A turbulent, higher-resolution disk with bloom
+- [ ] Slowly drifting camera angles, from face-on to edge-on
+
+**More cosmic phenomena**
+
+- [ ] Planets colliding with each other: they merge, or shatter into a debris ring
+- [ ] [Three-body](https://en.wikipedia.org/wiki/Three-body_problem) chaos: planets and subagent holes tugging each other until one is flung out
+- [ ] [Binary black hole](https://en.wikipedia.org/wiki/Binary_black_hole) inspiral: two subagents that finish together circle each other faster and faster, then merge with a louder chirp
+- [ ] [Kilonova](https://en.wikipedia.org/wiki/Kilonova): the cache-cold neutron star swallows a subagent hole
+- [ ] [Ergosphere](https://en.wikipedia.org/wiki/Ergosphere) and the [Penrose process](https://en.wikipedia.org/wiki/Penrose_process): a planet skims the spinning hole and leaves faster than it came
+- [ ] [Magnetar](https://en.wikipedia.org/wiki/Magnetar) flares on the neutron star
+- [ ] [Microlensing](https://en.wikipedia.org/wiki/Gravitational_microlensing): background stars brighten as they slip behind the hole
+- [ ] Jets that precess with the spin
+- [ ] [Hawking radiation](https://en.wikipedia.org/wiki/Hawking_radiation) as a faint shimmer at the horizon (far too weak in reality, which is the joke)
+- [ ] A [wormhole](https://en.wikipedia.org/wiki/Wormhole) easter egg
+
+**Settings**
+
 - [ ] Pick the context limit per model
 
-## Credits
+Ideas and pull requests are welcome in [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues).
 
-- Concept, and the idea of a context gauge around the shadow: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) (MIT).
-- Visual references: public scientific renderings of thin accretion disks around a Schwarzschild black hole.
-- `hooks/make-colors.js` comes from Claude Code's plugin-authoring kit.
-- Everything else in this repository is original.
-- Built with Claude (Anthropic) and Gemini (Google). Gemini drafted parts of the spin, frame dragging and compaction effects and reviewed the shader.
-- The watermark and social preview are set in [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), an open-source typeface (SIL OFL 1.1) commissioned by the [Taiwan Space Agency](https://www.tasa.org.tw/en-US) and designed by [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection). Free on Google Fonts, and a natural fit for anything space-themed.
+## Credits and license
 
-## License
+- **Author**: Bruce King ([MrBruceKing](https://github.com/MrBruceKing)).
+- **Code**: MIT, © 2026 Bruce King. See [LICENSE](LICENSE).
+- **Original idea**: [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) by Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT: a black hole behind the Claude desktop app, and a context gauge around its shadow. Everything else in this repository is original.
+- **Physics**: light bending around a [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric) black hole (Karl Schwarzschild, 1916), the spin of a [Kerr](https://en.wikipedia.org/wiki/Kerr_metric) black hole (Roy Kerr, 1963), the hot spots seen around [Sagittarius A*](https://en.wikipedia.org/wiki/Sagittarius_A*) and [tidal disruption events](https://en.wikipedia.org/wiki/Tidal_disruption_event). The lensing is an analytic approximation, not a full geodesic ray trace. Visual references: public scientific renderings of thin accretion disks, such as [NASA's black hole visualization](https://svs.gsfc.nasa.gov/13326).
+- **Inspiration**: the film [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014), directed by [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), with its [score](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) by [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) and physicist [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) as scientific advisor. Its black hole, Gargantua, is what made a whole generation picture one. No image, footage, music or other material from the film is used here, and this project has no connection with the film or its makers.
+- **Font**: the watermark, the social preview and the demo's panel title are set in [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), an open-source typeface commissioned by the [Taiwan Space Agency](https://www.tasa.org.tw/en-US) and designed by [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection), under the SIL Open Font License 1.1 ([`web/fonts/OFL.txt`](web/fonts/OFL.txt)).
+- **`hooks/make-colors.js`**: color helper from Claude Code's plugin-authoring kit.
+- **Built with** Claude (Anthropic) and Gemini (Google). Gemini drafted parts of the spin, frame dragging and compaction effects and reviewed the shader.
 
-[MIT](LICENSE)
+## Links
+
+- **This project**: [repository](https://github.com/MrBruceKing/claude-black-hole-theme) · [live web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [releases](https://github.com/MrBruceKing/claude-black-hole-theme/releases)
+- **The original**: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+- **Claude Code**: [plugins](https://code.claude.com/docs/en/plugins) · [plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces) · [discover and install plugins](https://code.claude.com/docs/en/discover-plugins)
+- **The science**: [Event Horizon Telescope](https://eventhorizontelescope.org/) · [NASA: black holes](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808) (James, von Tunzelmann, Franklin, Thorne, 2015)
+- **The film**: [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) · [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan) · [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) · [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne)

@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#производительность)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -57,14 +57,14 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 | ⚙️ **Работа или простой** | Диск быстро вращается, пока Claude занят, и медленно дрейфует, пока он ждёт вас. |
 | 🔥 **Чем дольше думает, тем жарче горит** | С 30-й секунды хода внутренний диск нагревается, через пять минут светится сине-белым. |
 | 🎨 **Вызовы инструментов в цвете** | Каждый вызов инструмента отправляет сгусток вещества по спирали от края, цвет зависит от типа: shell синий, запись файлов оранжевый, веб зелёный, чтение серый, исходящие сообщения красный, делегирование фиолетовый. Когда сгусток падает, фотонное кольцо вспыхивает. |
-| 🌈 **У каждой модели свой свет** | Opus горит золотисто-белым, Sonnet нефритово-зелёным, Haiku холодно-синим, Fable фиолетово-розовым. Смените модель, и диск плавно изменит цвет. |
+| 🌈 **У каждой модели свой свет** | Четыре уровня, от низшего к высшему: Haiku холодно-синий, Sonnet нефритово-зелёный, Opus золотисто-белый, Fable и выше (Mythos тоже) фиолетово-розовый. Незнакомая модель получает свет Opus. Смените модель, и диск плавно изменит цвет. |
 | ⚠️ **Ошибки выпускают джеты** | Ход, закончившийся ошибкой, выстреливает из полюсов два сине-белых джета. |
 | 🗜️ **При сжатии дыра схлопывается и отскакивает** | Дыра сжимается и меньше чем за секунду поглощает собственный диск, а затем со вспышкой отскакивает назад: ударная волна пускает рябь по звёздному свету наружу, и диск отрастает заново изнутри, ярче прежнего. |
 | 📈 **Она растёт вместе с сессией** | До 25% больше при 400 вызовах инструментов. Новая сессия снова начинается с малого. |
 | 🌀 **Чем больше работы, тем быстрее вращение** | Настоящие чёрные дыры вращаются — и эта тоже. Пока Claude работает, она раскручивается сильнее: тень с одной стороны сплющивается в форму буквы D, как у вращающейся чёрной дыры (Керра), звёздный свет увлекается вокруг неё, а внутренний край диска подтягивается ближе, оставляя лишь тонкие потоки, падающие через зазор. |
 | 💫 **Каждое сообщение оставляет горячее пятно** | Каждое отправленное вами сообщение добавляет яркую точку, кружащую у самого внутреннего края диска, подобно вспышкам вокруг Стрельца A*. Она гаснет за несколько минут; одновременно бывает до трёх. |
 | 🔆 **На полной мощности она становится квазаром** | Примерно восемь вызовов инструментов подряд — и диск вспыхивает, выстреливают два длинных золотых джета, а всё вокруг озаряется на несколько секунд. |
-| 🌟 **Важные вехи оставляют сверхновую** | На 5-м, 15-м, 50-м и 100-м ходу вдали взрывается звезда и оставляет небольшую туманность, которая сохраняется до конца сессии. |
+| 🌟 **Важные вехи оставляют сверхновую** | На 5-м, 15-м, 50-м и 100-м ходу вдали взрывается звезда и оставляет туманность, которая сохраняется до конца сессии. Каждая больше предыдущей. |
 
 ### Во что можно поиграть
 
@@ -88,17 +88,17 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 Снимки из [веб-демо](https://mrbruceking.github.io/claude-black-hole-theme/web/). Эффекты указателя (звёздный свет, огибающий курсор, замедление времени на диске, гравитационная волна по клику) видны только в движении.
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/models.jpg" alt="У каждой модели свой свет" width="100%"><br><b>У каждой модели свой свет</b><br><sub>Opus золотисто-белый, Sonnet нефритово-зелёный, Haiku холодный синий, Fable фиолетово-розовый</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="Субагент готов" width="100%"><br><b>Субагент готов</b><br><sub>Он падает по спирали, гало вспыхивает</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="Сжатие" width="100%"><br><b>Сжатие</b><br><sub>Контекст сжат: диск проглочен и отрастает</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.jpg" alt="Контекст почти полон" width="100%"><br><b>Контекст почти полон</b><br><sub>Красный с 85% лимита, пульсирует с 90%</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="Квазар" width="100%"><br><b>Квазар</b><br><sub>Около 8 вызовов инструментов подряд: золотые джеты</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="Мало топлива" width="100%"><br><b>Мало топлива</b><br><sub>От 5-часового лимита осталось мало: диск тонкий и тусклый</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.jpg" alt="Нейтронная звезда" width="100%"><br><b>Нейтронная звезда</b><br><sub>Через час после последнего ответа (кэш истёк)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="Сверхновая" width="100%"><br><b>Сверхновая</b><br><sub>5-й, 15-й, 50-й и 100-й ход: остаётся туманность</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="У каждой модели свой свет" width="100%"><br><b>У каждой модели свой свет</b><br><sub>От низшего к высшему: Haiku холодно-синий, Sonnet нефритово-зелёный, Opus золотисто-белый, Fable+ фиолетово-розовый</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="Ждёт вас" width="100%"><br><b>Ждёт вас</b><br><sub>Открыт запрос разрешения или вопрос: кольцо «дышит»</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="Сжатие" width="100%"><br><b>Сжатие</b><br><sub>Контекст сжат: диск проглочен и отрастает</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="Контекст почти полон" width="100%"><br><b>Контекст почти полон</b><br><sub>Красный с 85% лимита, пульсирует с 90%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="Нейтронная звезда" width="100%"><br><b>Нейтронная звезда</b><br><sub>Через час после последнего ответа (кэш истёк)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="Субагент готов" width="100%"><br><b>Субагент готов</b><br><sub>Он падает по спирали, гало вспыхивает</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="Квазар" width="100%"><br><b>Квазар</b><br><sub>Около 8 вызовов инструментов подряд: золотые джеты</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="Сверхновая" width="100%"><br><b>Сверхновая</b><br><sub>5-й, 15-й, 50-й и 100-й ход: каждая туманность больше предыдущей</sub></td></tr>
 </table>
 
 <details>
-<summary>Другие состояния: Вызов инструмента, Ждёт вас, Субагенты, Ожидание, Долгий ход, горячий диск, Вращение, Рост, Ошибка, Планеты, Звезда, Комета</summary>
+<summary>Другие состояния: Вызов инструмента, Мало топлива, Субагенты, Ожидание, Долгий ход, горячий диск, Вращение, Рост, Ошибка, Планеты, Звезда, Комета</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="Вызов инструмента" width="100%"><br><b>Вызов инструмента</b><br><sub>Каждый вызов; сгусток окрашен по типу (зелёный = веб)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.jpg" alt="Ждёт вас" width="100%"><br><b>Ждёт вас</b><br><sub>Открыт запрос разрешения или вопрос: кольцо «дышит»</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="Вызов инструмента" width="100%"><br><b>Вызов инструмента</b><br><sub>Каждый вызов; сгусток окрашен по типу (зелёный = веб)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="Мало топлива" width="100%"><br><b>Мало топлива</b><br><sub>От 5-часового лимита осталось мало: диск тонкий и тусклый</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="Субагенты" width="100%"><br><b>Субагенты</b><br><sub>Каждый работающий субагент (до 3) — малая дыра на орбите</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="Ожидание" width="100%"><br><b>Ожидание</b><br><sub>Claude ждёт вас: диск медленно дрейфует</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="Долгий ход, горячий диск" width="100%"><br><b>Долгий ход, горячий диск</b><br><sub>Ход дольше 30 с; через 5 мин бело-голубой</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="Вращение" width="100%"><br><b>Вращение</b><br><sub>Claude работает: тень сплющивается в букву D, внутренний край диска сдвигается внутрь</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="Рост" width="100%"><br><b>Рост</b><br><sub>Вызовы добавляют массу: +25% к 400</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="Ошибка" width="100%"><br><b>Ошибка</b><br><sub>Ход завершился ошибкой: джеты из полюсов</sub></td></tr>
@@ -209,18 +209,50 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## Планы
 
-- [ ] Столкновения планет друг с другом
+Всё, что уже есть, сохраняет высшую оценку «работает на любой видеокарте». Более тяжёлые идеи будут спрятаны за настройкой **высокого качества** для быстрых GPU, по умолчанию выключенной, чтобы ничей ноутбук за них не расплачивался.
+
+**Более тяжёлый рендеринг (по желанию, быстрые GPU)**
+
+- [ ] Настоящая трассировка лучей: интегрировать пути света в [метрике Керра](https://en.wikipedia.org/wiki/Kerr_metric) вращающейся дыры вместо аналитической линзы, как это сделал [рендерер DNGR для «Интерстеллара»](https://arxiv.org/abs/1502.03808)
+- [ ] Фотонные кольца высших порядков (второе и третье изображение диска, каждое тоньше предыдущего)
+- [ ] Полноценный релятивистский цвет: гравитационное красное смещение и [доплеровское усиление](https://en.wikipedia.org/wiki/Relativistic_beaming) как сдвиг спектра, а не оттенок
+- [ ] Турбулентный диск с более высоким разрешением и свечением (bloom)
+- [ ] Медленно дрейфующие ракурсы камеры, от «анфас» до «с ребра»
+
+**Больше космических явлений**
+
+- [ ] Планеты, сталкивающиеся друг с другом: сливаются или разлетаются кольцом обломков
+- [ ] Хаос [трёх тел](https://en.wikipedia.org/wiki/Three-body_problem): планеты и дыры субагентов тянут друг друга, пока одна из них не вылетит
+- [ ] Сближение [двойной чёрной дыры](https://en.wikipedia.org/wiki/Binary_black_hole): два субагента, завершившиеся одновременно, кружат друг вокруг друга всё быстрее и сливаются с более громким чирпом
+- [ ] [Килонова](https://en.wikipedia.org/wiki/Kilonova): нейтронная звезда с остывшим кэшем поглощает дыру субагента
+- [ ] [Эргосфера](https://en.wikipedia.org/wiki/Ergosphere) и [процесс Пенроуза](https://en.wikipedia.org/wiki/Penrose_process): планета чиркает по вращающейся дыре и улетает быстрее, чем прилетела
+- [ ] Вспышки [магнетара](https://en.wikipedia.org/wiki/Magnetar) на нейтронной звезде
+- [ ] [Микролинзирование](https://en.wikipedia.org/wiki/Gravitational_microlensing): фоновые звёзды ярчают, заходя за дыру
+- [ ] Джеты, прецессирующие вместе с вращением
+- [ ] [Излучение Хокинга](https://en.wikipedia.org/wiki/Hawking_radiation) как слабое мерцание на горизонте (в реальности оно слишком слабо, в этом и шутка)
+- [ ] Пасхалка с [кротовой норой](https://en.wikipedia.org/wiki/Wormhole)
+
+**Настройки**
+
 - [ ] Выбор лимита контекста для каждой модели
 
-## Благодарности
+Идеи и pull request'ы приветствуются в [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues).
 
-- Концепция и идея индикатора контекста вокруг тени: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) (MIT).
-- Визуальные ориентиры: публичные научные визуализации тонких аккреционных дисков вокруг чёрной дыры Шварцшильда.
-- `hooks/make-colors.js` взят из набора для создания плагинов Claude Code.
-- Всё остальное в этом репозитории оригинальное.
-- Сделано вместе с Claude (Anthropic) и Gemini (Google). Gemini набросал часть эффектов вращения, увлечения и сжатия и проверил шейдер.
-- Водяной знак и превью для соцсетей набраны шрифтом [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter): открытый шрифт (SIL OFL 1.1), заказанный [Космическим агентством Тайваня](https://www.tasa.org.tw/en-US) у студии [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection). Бесплатно в Google Fonts, отлично подходит для космической темы.
+## Благодарности и лицензия
 
-## Лицензия
+- **Автор**: Bruce King ([MrBruceKing](https://github.com/MrBruceKing)).
+- **Код**: MIT, © 2026 Bruce King. См. [LICENSE](../../LICENSE).
+- **Исходная идея**: [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT: чёрная дыра за десктопным приложением Claude и индикатор контекста вокруг её тени. Всё остальное в этом репозитории оригинально.
+- **Физика**: искривление света вокруг чёрной дыры [Шварцшильда](https://en.wikipedia.org/wiki/Schwarzschild_metric) (Карл Шварцшильд, 1916), вращение чёрной дыры [Керра](https://en.wikipedia.org/wiki/Kerr_metric) (Рой Керр, 1963), горячие пятна, наблюдаемые вокруг [Стрельца A*](https://en.wikipedia.org/wiki/Sagittarius_A*), и [приливные разрушения звёзд](https://en.wikipedia.org/wiki/Tidal_disruption_event). Линза является аналитическим приближением, а не полной трассировкой геодезических. Визуальные ориентиры: публичные научные визуализации тонких аккреционных дисков, например [визуализация чёрных дыр NASA](https://svs.gsfc.nasa.gov/13326).
+- **Вдохновение**: фильм [«Интерстеллар»](https://en.wikipedia.org/wiki/Interstellar_(film)) (*Interstellar*, 2014), режиссёр [Кристофер Нолан](https://en.wikipedia.org/wiki/Christopher_Nolan), [музыка](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) [Ханса Циммера](https://en.wikipedia.org/wiki/Hans_Zimmer), научный консультант физик [Кип Торн](https://en.wikipedia.org/wiki/Kip_Thorne). Его чёрная дыра Гаргантюа помогла целому поколению представить себе чёрную дыру. Здесь не используются ни кадры, ни видео, ни музыка, ни другие материалы фильма, и проект никак не связан с фильмом и его создателями.
+- **Шрифт**: водяной знак, превью для соцсетей и заголовок панели демо набраны шрифтом [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter): открытый шрифт, заказанный [Космическим агентством Тайваня](https://www.tasa.org.tw/en-US) и нарисованный студией [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection), по лицензии SIL Open Font License 1.1 ([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
+- **`hooks/make-colors.js`**: помощник по цветам из набора для создания плагинов Claude Code.
+- **Создано с помощью** Claude (Anthropic) и Gemini (Google). Gemini набросал части эффектов вращения, увлечения систем отсчёта и сжатия и проверил шейдер.
 
-[MIT](../../LICENSE)
+## Ссылки
+
+- **Этот проект**: [репозиторий](https://github.com/MrBruceKing/claude-black-hole-theme) · [живое веб-демо](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [релизы](https://github.com/MrBruceKing/claude-black-hole-theme/releases)
+- **Оригинал**: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+- **Claude Code**: [плагины](https://code.claude.com/docs/en/plugins) · [маркетплейсы плагинов](https://code.claude.com/docs/en/plugin-marketplaces) · [поиск и установка плагинов](https://code.claude.com/docs/en/discover-plugins)
+- **Наука**: [Event Horizon Telescope](https://eventhorizontelescope.org/) · [NASA: чёрные дыры](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808) (James, von Tunzelmann, Franklin, Thorne, 2015)
+- **Фильм**: [«Интерстеллар»](https://en.wikipedia.org/wiki/Interstellar_(film)) · [Кристофер Нолан](https://en.wikipedia.org/wiki/Christopher_Nolan) · [Ханс Циммер](https://en.wikipedia.org/wiki/Hans_Zimmer) · [Кип Торн](https://en.wikipedia.org/wiki/Kip_Thorne)

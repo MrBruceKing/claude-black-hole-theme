@@ -9,7 +9,7 @@
 //   evts   = errors % 32 + 32 × (compactions % 32): an error fires blue-white jets from the poles; compaction swallows the disk and regrows it
 //   mass   tool calls so far this session: the hole slowly grows, up to 25% larger
 //   fuel   5-hour limit left: the more is used, the thinner and dimmer the disk
-//   look   = model (0 Opus gold-white, 1 Sonnet jade, 2 Haiku cold blue, 3 Fable violet-pink) + 4 × kind of the last tool + 28 × switched-off effects
+//   look   = model (0 Opus gold-white, 1 Sonnet jade, 2 Haiku cold blue, 3 Fable and above violet-pink) + 4 × kind of the last tool + 28 × switched-off effects
 // Interaction (all on the GPU, no plugin redraw):
 //   the pointer is a small mass that bends nearby starlight; resting on the disk slows time there (slower, redder); a click sends a gravitational wave
 //   press and hold to make a planet, let go and real gravity takes over: slow release spirals in, a fast fling slingshots away; up to 3, faint trails; subagent holes pull too
@@ -832,12 +832,14 @@ const minis = shapes(
 )
 
 // Supernova remnants (shapes): one each at turns 5, 15, 50, 100, in four corners of the right half; a flash first, then slowly growing into a filamentary nebula
+// Each milestone's remnant is bigger than the last (a per-instance constant, so it costs nothing per pixel; total area stays close to four equal ones)
+const NS = [0.7, 0.9, 1.1, 1.35]
 const NX = [0.88, 0.56, 0.96, 0.62]
 const NY = [0.9, 0.88, 0.3, 0.14]
 const novae = shapes(
-  { count: 6, instances: 4, cover: 0.06 },
+  { count: 6, instances: 4, cover: 0.065 },
   (vi, k) => {
-    const R = radius()
+    const R = radius() * (k < 0.5 ? NS[0]! : k < 1.5 ? NS[1]! : k < 2.5 ? NS[2]! : NS[3]!)
     const c18 = clock.at(vec2(18, 0))
     const t0 = k < 0.5 ? c18.x : k < 1.5 ? c18.y : k < 2.5 ? c18.z : c18.w
     const a = time - t0

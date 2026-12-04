@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -57,14 +57,14 @@ La [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) tiene 
 | ⚙️ **Trabajando o en espera** | El disco gira rápido mientras Claude está ocupado y se vuelve una lenta deriva cuando te espera. |
 | 🔥 **Cuanto más piensa, más arde** | A partir de los 30 segundos de un turno, el disco interior se calienta; tras cinco minutos brilla en blanco azulado. |
 | 🎨 **Llamadas a herramientas en color** | Cada llamada a una herramienta envía un grumo de materia en espiral desde el borde, coloreado según su tipo: shell azul, escritura de archivos naranja, web verde, lectura gris, mensajes salientes rojo, delegación morado. El anillo de fotones destella cuando cae. |
-| 🌈 **Cada modelo tiene su luz** | Opus arde en blanco dorado, Sonnet en verde jade, Haiku en azul frío, Fable en rosa violáceo. Cambia de modelo y el disco cambia de color lentamente. |
+| 🌈 **Cada modelo tiene su luz** | Cuatro niveles, de menor a mayor: Haiku azul frío, Sonnet verde jade, Opus blanco dorado, Fable y superiores (también Mythos) rosa violáceo. Un modelo que no reconoce recibe la luz de Opus. Cambia de modelo y el disco cambia de color lentamente. |
 | ⚠️ **Los errores disparan chorros** | Un turno que termina en error lanza dos chorros blanco azulados desde los polos. |
 | 🗜️ **La compactación colapsa y rebota** | El agujero se encoge y devora su propio disco en menos de un segundo, luego rebota en un destello: una onda de choque ondula la luz de las estrellas hacia fuera y el disco vuelve a crecer desde dentro, más brillante que antes. |
 | 📈 **Crece con la sesión** | Hasta un 25% más grande con 400 llamadas a herramientas. Una sesión nueva vuelve a empezar pequeña. |
 | 🌀 **Cuanto más ocupado está, más rápido gira** | Los agujeros negros reales giran, y este también. Mientras Claude trabaja gira más rápido: la sombra se aplana en forma de D por un lado, como en un agujero negro en rotación (de Kerr), la luz de las estrellas se ve arrastrada a su alrededor y el borde interior del disco se acerca, dejando solo finos hilos cayendo por el hueco. |
 | 💫 **Cada mensaje deja un punto caliente** | Cada mensaje que envías añade un punto brillante que orbita justo por fuera del borde interior del disco, como las llamaradas observadas alrededor de Sagitario A*. Se apaga al cabo de unos minutos; hasta tres a la vez. |
 | 🔆 **A plena potencia se vuelve un cuásar** | Unas ocho llamadas a herramientas seguidas y el disco se inflama, dos largos chorros dorados salen disparados y todo alrededor se ilumina durante unos segundos. |
-| 🌟 **Los hitos dejan una supernova** | En los turnos 5, 15, 50 y 100, una estrella lejana explota y deja una pequeña nebulosa que permanece el resto de la sesión. |
+| 🌟 **Los hitos dejan una supernova** | En los turnos 5, 15, 50 y 100, una estrella lejana explota y deja una nebulosa que permanece el resto de la sesión. Cada una es mayor que la anterior. |
 
 ### Para jugar
 
@@ -88,17 +88,17 @@ La [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) tiene 
 Capturas de la [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/). Los efectos del puntero (la luz de las estrellas curvándose alrededor del cursor, el tiempo que se ralentiza en el disco, la onda gravitacional al hacer clic) solo se ven en movimiento.
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/models.jpg" alt="Cada modelo tiene su propia luz" width="100%"><br><b>Cada modelo tiene su propia luz</b><br><sub>Opus blanco dorado, Sonnet verde jade, Haiku azul frío, Fable rosa violeta</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="Subagente terminado" width="100%"><br><b>Subagente terminado</b><br><sub>Al terminar cae en espiral y el halo destella</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="Compactación" width="100%"><br><b>Compactación</b><br><sub>Se compacta el contexto: el disco es tragado y vuelve a crecer</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.jpg" alt="Contexto casi lleno" width="100%"><br><b>Contexto casi lleno</b><br><sub>Rojo desde el 85% del límite, late desde el 90%</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="Cuásar" width="100%"><br><b>Cuásar</b><br><sub>Unas 8 llamadas a herramientas seguidas: chorros dorados</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="Poco combustible" width="100%"><br><b>Poco combustible</b><br><sub>Queda poco del límite de 5 h: disco fino y tenue</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.jpg" alt="Estrella de neutrones" width="100%"><br><b>Estrella de neutrones</b><br><sub>Una hora después de la última respuesta (caché caducada)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>Turnos 5, 15, 50 y 100: queda una nebulosa</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="Cada modelo tiene su propia luz" width="100%"><br><b>Cada modelo tiene su propia luz</b><br><sub>De menor a mayor: Haiku azul frío, Sonnet verde jade, Opus blanco dorado, Fable+ rosa violeta</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="Esperándote" width="100%"><br><b>Esperándote</b><br><sub>Un permiso o una pregunta abiertos: el anillo respira</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="Compactación" width="100%"><br><b>Compactación</b><br><sub>Se compacta el contexto: el disco es tragado y vuelve a crecer</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="Contexto casi lleno" width="100%"><br><b>Contexto casi lleno</b><br><sub>Rojo desde el 85% del límite, late desde el 90%</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="Estrella de neutrones" width="100%"><br><b>Estrella de neutrones</b><br><sub>Una hora después de la última respuesta (caché caducada)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="Subagente terminado" width="100%"><br><b>Subagente terminado</b><br><sub>Al terminar cae en espiral y el halo destella</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="Cuásar" width="100%"><br><b>Cuásar</b><br><sub>Unas 8 llamadas a herramientas seguidas: chorros dorados</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>Turnos 5, 15, 50 y 100: cada nebulosa, mayor que la anterior</sub></td></tr>
 </table>
 
 <details>
-<summary>Más estados: Llamada a herramienta, Esperándote, Subagentes, En reposo, Turno largo, disco caliente, Giro, Crecimiento, Error, Planetas, Estrella, Cometa</summary>
+<summary>Más estados: Llamada a herramienta, Poco combustible, Subagentes, En reposo, Turno largo, disco caliente, Giro, Crecimiento, Error, Planetas, Estrella, Cometa</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="Llamada a herramienta" width="100%"><br><b>Llamada a herramienta</b><br><sub>Cada llamada; el grumo toma el color del tipo (verde = web)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.jpg" alt="Esperándote" width="100%"><br><b>Esperándote</b><br><sub>Un permiso o una pregunta abiertos: el anillo respira</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="Llamada a herramienta" width="100%"><br><b>Llamada a herramienta</b><br><sub>Cada llamada; el grumo toma el color del tipo (verde = web)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="Poco combustible" width="100%"><br><b>Poco combustible</b><br><sub>Queda poco del límite de 5 h: disco fino y tenue</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="Subagentes" width="100%"><br><b>Subagentes</b><br><sub>Cada subagente activo (hasta 3) orbita como un agujero pequeño</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="En reposo" width="100%"><br><b>En reposo</b><br><sub>Claude te espera: el disco gira despacio</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="Turno largo, disco caliente" width="100%"><br><b>Turno largo, disco caliente</b><br><sub>Un turno de más de 30 s; blanco azulado a los 5 min</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="Giro" width="100%"><br><b>Giro</b><br><sub>Claude trabajando: la sombra se aplana en una D y el borde interior se acerca</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="Crecimiento" width="100%"><br><b>Crecimiento</b><br><sub>Las llamadas suman masa: +25% a las 400</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="Error" width="100%"><br><b>Error</b><br><sub>Un turno termina en error: chorros desde los polos</sub></td></tr>
@@ -209,18 +209,50 @@ Se preguntan al instalar y se pueden cambiar en cualquier momento con `/config`:
 
 ## Hoja de ruta
 
-- [ ] Planetas que chocan entre sí
+Todo lo que ya existe mantiene la máxima valoración, «funciona en cualquier GPU». Las ideas más pesadas irán detrás de un ajuste de **alta calidad** para GPU rápidas, desactivado por defecto, para que nadie pague su coste con su portátil.
+
+**Renderizado más pesado (opcional, GPU rápidas)**
+
+- [ ] Trazado de rayos real: integrar los caminos de la luz por la [métrica de Kerr](https://en.wikipedia.org/wiki/Kerr_metric) de un agujero que gira en lugar de la lente analítica, como hizo el [renderizador DNGR de Interstellar](https://arxiv.org/abs/1502.03808)
+- [ ] Anillos de fotones de orden superior (la segunda y la tercera imagen del disco, cada vez más finas)
+- [ ] Color relativista completo: el corrimiento al rojo gravitacional y el [beaming Doppler](https://en.wikipedia.org/wiki/Relativistic_beaming) como un desplazamiento del espectro, no como un tinte
+- [ ] Un disco turbulento, de mayor resolución y con bloom
+- [ ] Ángulos de cámara que derivan despacio, de frente a de canto
+
+**Más fenómenos cósmicos**
+
+- [ ] Planetas que chocan entre sí: se fusionan o se rompen en un anillo de escombros
+- [ ] Caos de [tres cuerpos](https://en.wikipedia.org/wiki/Three-body_problem): planetas y agujeros de subagentes que tiran unos de otros hasta que uno sale despedido
+- [ ] Espiral de acercamiento de un [agujero negro binario](https://en.wikipedia.org/wiki/Binary_black_hole): dos subagentes que terminan a la vez giran cada vez más rápido uno alrededor del otro y se fusionan con un chirrido más fuerte
+- [ ] [Kilonova](https://en.wikipedia.org/wiki/Kilonova): la estrella de neutrones con la caché fría se traga un agujero de subagente
+- [ ] [Ergosfera](https://en.wikipedia.org/wiki/Ergosphere) y [proceso de Penrose](https://en.wikipedia.org/wiki/Penrose_process): un planeta roza el agujero que gira y se va más rápido de lo que llegó
+- [ ] Erupciones de [magnetar](https://en.wikipedia.org/wiki/Magnetar) en la estrella de neutrones
+- [ ] [Microlentes](https://en.wikipedia.org/wiki/Gravitational_microlensing): las estrellas del fondo se iluminan al pasar por detrás del agujero
+- [ ] Chorros que precesan con el giro
+- [ ] [Radiación de Hawking](https://en.wikipedia.org/wiki/Hawking_radiation) como un tenue destello en el horizonte (en la realidad es demasiado débil, y ese es el chiste)
+- [ ] Un huevo de Pascua de [agujero de gusano](https://en.wikipedia.org/wiki/Wormhole)
+
+**Ajustes**
+
 - [ ] Elegir el límite de contexto por modelo
 
-## Créditos
+Las ideas y los pull requests son bienvenidos en [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues).
 
-- Concepto, y la idea de un medidor de contexto alrededor de la sombra: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) (MIT).
-- Referencias visuales: representaciones científicas públicas de discos de acreción finos alrededor de un agujero negro de Schwarzschild.
-- `hooks/make-colors.js` procede del kit de plugin-authoring de Claude Code.
-- Todo lo demás en este repositorio es original.
-- Hecho con Claude (Anthropic) y Gemini (Google). Gemini escribió borradores de parte de los efectos de rotación, arrastre y compactación, y revisó el shader.
-- La marca de agua y la vista previa social usan [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), una tipografía de código abierto (SIL OFL 1.1) encargada por la [Agencia Espacial de Taiwán](https://www.tasa.org.tw/en-US) y diseñada por [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection). Gratis en Google Fonts y perfecta para cualquier cosa espacial.
+## Créditos y licencia
 
-## Licencia
+- **Autor**: Bruce King ([MrBruceKing](https://github.com/MrBruceKing)).
+- **Código**: MIT, © 2026 Bruce King. Consulta [LICENSE](../../LICENSE).
+- **Idea original**: [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) de Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT: un agujero negro detrás de la app de escritorio de Claude y un indicador de contexto alrededor de su sombra. Todo lo demás de este repositorio es original.
+- **Física**: la curvatura de la luz alrededor de un agujero negro de [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric) (Karl Schwarzschild, 1916), el giro de un agujero negro de [Kerr](https://en.wikipedia.org/wiki/Kerr_metric) (Roy Kerr, 1963), los puntos calientes observados alrededor de [Sagitario A*](https://en.wikipedia.org/wiki/Sagittarius_A*) y los [eventos de disrupción de marea](https://en.wikipedia.org/wiki/Tidal_disruption_event). La lente es una aproximación analítica, no un trazado completo de geodésicas. Referencias visuales: representaciones científicas públicas de discos de acreción finos, como la [visualización de agujeros negros de la NASA](https://svs.gsfc.nasa.gov/13326).
+- **Inspiración**: la película [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014), dirigida por [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), con [banda sonora](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) de [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) y el físico [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) como asesor científico. Su agujero negro, Gargantúa, hizo que toda una generación se imaginara uno. Aquí no se usa ninguna imagen, metraje, música ni otro material de la película, y este proyecto no tiene relación alguna con la película ni con sus creadores.
+- **Tipografía**: la marca de agua, la vista previa social y el título del panel de la demo están compuestos en [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), una tipografía de código abierto encargada por la [Agencia Espacial de Taiwán](https://www.tasa.org.tw/en-US) y diseñada por [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection), bajo la SIL Open Font License 1.1 ([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
+- **`hooks/make-colors.js`**: ayudante de color del kit de creación de plugins de Claude Code.
+- **Hecho con** Claude (Anthropic) y Gemini (Google). Gemini redactó partes de los efectos de giro, arrastre de marcos y compactación, y revisó el shader.
 
-[MIT](../../LICENSE)
+## Enlaces
+
+- **Este proyecto**: [repositorio](https://github.com/MrBruceKing/claude-black-hole-theme) · [demo web en vivo](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [versiones](https://github.com/MrBruceKing/claude-black-hole-theme/releases)
+- **El original**: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+- **Claude Code**: [plugins](https://code.claude.com/docs/en/plugins) · [marketplaces de plugins](https://code.claude.com/docs/en/plugin-marketplaces) · [descubrir e instalar plugins](https://code.claude.com/docs/en/discover-plugins)
+- **La ciencia**: [Event Horizon Telescope](https://eventhorizontelescope.org/) · [NASA: agujeros negros](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808) (James, von Tunzelmann, Franklin, Thorne, 2015)
+- **La película**: [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) · [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan) · [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) · [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne)

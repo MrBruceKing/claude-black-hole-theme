@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#性能)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -57,14 +57,14 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 | ⚙️ **工作中或空闲** | Claude 忙碌时吸积盘高速旋转，等你回应时慢下来缓缓漂移。 |
 | 🔥 **想得越久，烧得越旺** | 一个回合进行 30 秒后内盘开始升温，五分钟后发出蓝白色光。 |
 | 🎨 **工具调用有颜色** | 每次工具调用都会从边缘送进一团物质，按类型着色：shell 蓝、写文件橙、联网绿、读取灰、对外消息红、委派紫。物质落入时光子环会闪一下。 |
-| 🌈 **每个模型有自己的光色** | Opus 是金白色，Sonnet 是翠绿色，Haiku 是冷蓝色，Fable 是紫粉色。切换模型时，吸积盘会慢慢变色。 |
+| 🌈 **每个模型有自己的光色** | Haiku 是冷蓝色，Sonnet 是翠绿色，Opus 是金白色，Fable 及以上（含 Mythos）是紫粉色，由低到高共四档。遇到不认识的模型，就用 Opus 的光色。切换模型时，吸积盘会慢慢变色。 |
 | ⚠️ **报错会喷出喷流** | 回合以错误收场时，两极会各射出一道蓝白色喷流。 |
 | 🗜️ **压缩会坍缩再反弹** | 黑洞在一秒内收缩并吞掉自己的吸积盘，随后在闪光中反弹：一道冲击波将星光向外推开，吸积盘从内侧重新长出，比之前更明亮。 |
 | 📈 **随会话成长** | 工具调用达 400 次时最多放大 25%。新会话会重新从小开始。 |
 | 🌀 **越忙碌，转得越快** | 真实的黑洞会自转，这颗也不例外。Claude 工作时它转得更快：阴影一侧会压扁成 D 字形，就像旋转的克尔黑洞那样；星光会被拖曳着绕行，吸积盘的内缘也会向内收缩，只剩下几缕细流跨过空隙坠入其中。 |
 | 💫 **每条消息都会留下热点** | 你发出的每条消息都会在吸积盘内缘外侧添上一处绕行的亮点，宛如人马座 A* 周围观测到的耀斑。它会在几分钟内渐暗，最多同时存在三个。 |
 | 🔆 **全速运转时化作类星体** | 短时间内连续触发约八次工具调用，吸积盘就会骤然爆亮，射出两道修长的金色喷流，把周围照亮好几秒。 |
-| 🌟 **里程碑会留下超新星** | 在第 5、15、50 和 100 个回合，远处会有一颗恒星爆发，留下一小片星云，陪伴你直到本次会话结束。 |
+| 🌟 **里程碑会留下超新星** | 在第 5、15、50 和 100 个回合，远处会有一颗恒星爆发，留下一片会保留到本次会话结束的星云。每一次都比上一次更大。 |
 
 ### 可以玩的东西
 
@@ -88,17 +88,17 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 图取自[网页试玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)。光标效果（星光绕着光标弯折、盘上时间变慢、点击的引力波）要动起来才看得到。
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/models.jpg" alt="每个模型有自己的光" width="100%"><br><b>每个模型有自己的光</b><br><sub>Opus 金白、Sonnet 翠绿、Haiku 冷蓝、Fable 紫粉</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理完成：螺旋并入、光晕大亮</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="压缩" width="100%"><br><b>压缩</b><br><sub>上下文被压缩：盘被吞掉再长回来</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.jpg" alt="上下文快满" width="100%"><br><b>上下文快满</b><br><sub>超过上限 85% 转红，90% 起脉动</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="类星体" width="100%"><br><b>类星体</b><br><sub>短时间内约 8 次工具调用：金色长喷流</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="燃料见底" width="100%"><br><b>燃料见底</b><br><sub>5 小时额度剩不多：盘变稀薄暗淡</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最后一次回复后一小时（缓存过期）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、15、50、100 轮：留下一团星云</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="每个模型有自己的光" width="100%"><br><b>每个模型有自己的光</b><br><sub>由低到高：Haiku 冷蓝、Sonnet 翠绿、Opus 金白、Fable 及以上紫粉</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="等你批准" width="100%"><br><b>等你批准</b><br><sub>权限询问或问题开着：光环呼吸发亮</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="压缩" width="100%"><br><b>压缩</b><br><sub>上下文被压缩：盘被吞掉再长回来</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="上下文快满" width="100%"><br><b>上下文快满</b><br><sub>超过上限 85% 转红，90% 起脉动</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最后一次回复后一小时（缓存过期）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理完成：螺旋并入、光晕大亮</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="类星体" width="100%"><br><b>类星体</b><br><sub>短时间内约 8 次工具调用：金色长喷流</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、15、50、100 轮：星云一次比一次大</sub></td></tr>
 </table>
 
 <details>
-<summary>更多状态：工具调用、等你批准、子代理、空闲、回合太久，盘变热、自转、长大、出错、行星、恒星、彗星</summary>
+<summary>更多状态：工具调用、燃料见底、子代理、空闲、回合太久，盘变热、自转、长大、出错、行星、恒星、彗星</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="工具调用" width="100%"><br><b>工具调用</b><br><sub>每次调用工具；物质团按种类上色（绿＝网页）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.jpg" alt="等你批准" width="100%"><br><b>等你批准</b><br><sub>权限询问或问题开着：光环呼吸发亮</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="工具调用" width="100%"><br><b>工具调用</b><br><sub>每次调用工具；物质团按种类上色（绿＝网页）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="燃料见底" width="100%"><br><b>燃料见底</b><br><sub>5 小时额度剩不多：盘变稀薄暗淡</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每个运行中的子代理（最多 3）是一颗绕行的小黑洞</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="空闲" width="100%"><br><b>空闲</b><br><sub>Claude 在等你：盘慢慢转</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="回合太久，盘变热" width="100%"><br><b>回合太久，盘变热</b><br><sub>一个回合超过 30 秒；5 分钟后偏蓝白</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="自转" width="100%"><br><b>自转</b><br><sub>Claude 工作中：阴影压成 D 字形，盘内缘向内移</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="长大" width="100%"><br><b>长大</b><br><sub>工具次数累积质量：400 次时大 25%</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="出错" width="100%"><br><b>出错</b><br><sub>回合以错误结束：两极喷流</sub></td></tr>
@@ -209,18 +209,50 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## 路线图
 
-- [ ] 行星之间互相碰撞
+目前所有效果都维持最高评级“任何 GPU 都能跑”。更吃性能的呈现会放在**高画质**设置后面，只给快的显卡开，默认关闭，不让笔记本替它们买单。
+
+**更吃性能的呈现（可选，需要快的 GPU）**
+
+- [ ] 真正的光线追踪：沿自转黑洞的[克尔度规](https://en.wikipedia.org/wiki/Kerr_metric)积分光线，取代现在的解析式透镜，做法同[《星际穿越》背后的 DNGR 渲染器](https://arxiv.org/abs/1502.03808)
+- [ ] 更高阶的光子环（吸积盘的第二、第三个像，一圈比一圈细）
+- [ ] 完整的相对论色彩：引力红移与[多普勒增亮](https://en.wikipedia.org/wiki/Relativistic_beaming)改为整段光谱位移，不只是上色
+- [ ] 带湍流的高分辨率吸积盘，加泛光
+- [ ] 缓慢漂移的镜头视角，从正面到侧面
+
+**更多天体现象**
+
+- [ ] 行星互撞：合并成一颗，或碎成一圈碎屑环
+- [ ] [三体运动](https://en.wikipedia.org/wiki/Three-body_problem)：行星和子代理黑洞互相拉扯，直到其中一个被甩出去
+- [ ] [双黑洞](https://en.wikipedia.org/wiki/Binary_black_hole)旋近：两个子代理同时完成时互相绕得越来越快，再带着更响的啁啾声合并
+- [ ] [千新星](https://en.wikipedia.org/wiki/Kilonova)：缓存变冷后的中子星吞下一个子代理黑洞
+- [ ] [能层](https://en.wikipedia.org/wiki/Ergosphere)与[彭罗斯过程](https://en.wikipedia.org/wiki/Penrose_process)：行星擦过自转黑洞，离开时比来时更快
+- [ ] 中子星上的[磁星](https://en.wikipedia.org/wiki/Magnetar)耀斑
+- [ ] [微引力透镜](https://en.wikipedia.org/wiki/Gravitational_microlensing)：背景恒星滑到黑洞后方时短暂变亮
+- [ ] 随自转进动的喷流
+- [ ] [霍金辐射](https://en.wikipedia.org/wiki/Hawking_radiation)：视界边缘一层淡淡的微光（现实中弱到看不见，这正是笑点）
+- [ ] [虫洞](https://en.wikipedia.org/wiki/Wormhole)彩蛋
+
+**设置**
+
 - [ ] 按模型分别设置 context 上限
 
-## 致谢
+欢迎到 [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) 提想法或提交 PR。
 
-- 概念，以及在黑洞阴影周围显示 context 仪表的点子：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）。
-- 视觉参考：公开的科学图像，描绘史瓦西黑洞周围的薄吸积盘。
-- `hooks/make-colors.js` 来自 Claude Code 的插件开发工具包。
-- 本仓库其余内容均为原创。
-- 由 Claude（Anthropic）与 Gemini（Google）协作开发。Gemini 起草了自转、时空拖曳与压缩效果的部分代码，并审查着色器。
-- 水印与社交预览图使用 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)：由[台湾国家太空中心（TASA）](https://www.tasa.org.tw/en-US)委托 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) 设计的开源字体（SIL OFL 1.1），可在 Google Fonts 免费下载，很适合太空主题。
+## 致谢与许可
 
-## 许可证
+- **作者**：Bruce King（[MrBruceKing](https://github.com/MrBruceKing)）。
+- **代码**：MIT，© 2026 Bruce King。见 [LICENSE](../../LICENSE)。
+- **原始创意**：Olivier BERTHIER Msc（[MoebiuS451](https://github.com/MoebiuS451)）的 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）：在 Claude 桌面版背后放一个黑洞，并在黑洞阴影周围显示 context 仪表。本仓库其余内容均为原创。
+- **物理**：[史瓦西](https://en.wikipedia.org/wiki/Schwarzschild_metric)黑洞周围的光线弯曲（Karl Schwarzschild，1916）、[克尔](https://en.wikipedia.org/wiki/Kerr_metric)黑洞的自转（Roy Kerr，1963）、[人马座 A*](https://en.wikipedia.org/wiki/Sagittarius_A*) 周围观测到的热点，以及[潮汐瓦解事件](https://en.wikipedia.org/wiki/Tidal_disruption_event)。透镜效果是解析式近似，不是完整的测地线光线追踪。视觉参考：公开的科学图像，例如 [NASA 的黑洞可视化](https://svs.gsfc.nasa.gov/13326)。
+- **灵感**：电影[《星际穿越》](https://en.wikipedia.org/wiki/Interstellar_(film))（*Interstellar*，2014），导演[克里斯托弗·诺兰](https://en.wikipedia.org/wiki/Christopher_Nolan)，[配乐](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))由[汉斯·季默](https://en.wikipedia.org/wiki/Hans_Zimmer)创作，物理学家[基普·索恩](https://en.wikipedia.org/wiki/Kip_Thorne)担任科学顾问。片中的黑洞卡冈图雅，让整整一代人有了黑洞的样子。本项目未使用电影的任何画面、影像、音乐或其他素材，与电影及其制作方没有任何关系。
+- **字体**：水印、社交预览图与试玩页面板标题使用 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)：由[台湾国家太空中心（TASA）](https://www.tasa.org.tw/en-US)委托 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) 设计的开源字体，采用 SIL Open Font License 1.1（[`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)）。
+- **`hooks/make-colors.js`**：来自 Claude Code 插件开发工具包的颜色辅助程序。
+- **协作开发**：Claude（Anthropic）与 Gemini（Google）。Gemini 起草了自转、时空拖曳与压缩效果的部分代码，并审查着色器。
 
-[MIT](../../LICENSE)
+## 链接
+
+- **本项目**：[仓库](https://github.com/MrBruceKing/claude-black-hole-theme) · [在线试玩](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [版本发布](https://github.com/MrBruceKing/claude-black-hole-theme/releases)
+- **原版**：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+- **Claude Code**：[插件](https://code.claude.com/docs/en/plugins) · [插件市场](https://code.claude.com/docs/en/plugin-marketplaces) · [发现与安装插件](https://code.claude.com/docs/en/discover-plugins)
+- **科学**：[事件视界望远镜（EHT）](https://eventhorizontelescope.org/) · [NASA：黑洞](https://science.nasa.gov/universe/black-holes/) · [自转黑洞的引力透镜：天体物理与电影《星际穿越》](https://arxiv.org/abs/1502.03808)（James、von Tunzelmann、Franklin、Thorne，2015）
+- **电影**：[《星际穿越》](https://en.wikipedia.org/wiki/Interstellar_(film)) · [克里斯托弗·诺兰](https://en.wikipedia.org/wiki/Christopher_Nolan) · [汉斯·季默](https://en.wikipedia.org/wiki/Hans_Zimmer) · [基普·索恩](https://en.wikipedia.org/wiki/Kip_Thorne)

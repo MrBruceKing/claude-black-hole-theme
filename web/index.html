@@ -97,7 +97,7 @@
   <button class="hide" id="hide" aria-label="Collapse panel">−</button>
   <div class="sec">Model</div>
   <div class="models" role="radiogroup" aria-label="Model">
-    <button data-model="0" style="--c:#FFE9C2" aria-pressed="true"><i class="dot"></i>Opus</button><button data-model="1" style="--c:#5FE3B0" aria-pressed="false"><i class="dot"></i>Sonnet</button><button data-model="2" style="--c:#8FC4FF" aria-pressed="false"><i class="dot"></i>Haiku</button><button data-model="3" style="--c:#E58CFF" aria-pressed="false"><i class="dot"></i>Fable</button>
+    <button data-model="2" style="--c:#8FC4FF" aria-pressed="false"><i class="dot"></i>Haiku</button><button data-model="1" style="--c:#5FE3B0" aria-pressed="false"><i class="dot"></i>Sonnet</button><button data-model="0" style="--c:#FFE9C2" aria-pressed="true"><i class="dot"></i>Opus</button><button data-model="3" style="--c:#E58CFF" aria-pressed="false" title="Fable and above (Mythos)"><i class="dot"></i>Fable+</button>
   </div>
   <div class="sec">Telemetry</div>
   <div class="row"><label for="fill">Context</label><input id="fill" type="range" min="0" max="400" value="120"><output id="fillO">120k</output></div>
@@ -246,7 +246,7 @@ void main() {
   }
   vec2 ql = q0 + sLens;
   vec3 col = spaceAt(P) + starsAt(ql);
-  for (int i = 0; i < 4; i++) { vec4 nv = uNova[i]; vec2 nd = P - nv.xy; if (nv.w > 0.5 && nv.z > 0.0 && dot(nd, nd) < R * R * 2.4) col += nova(P, nv, R, float(i) + 1.0); }
+  for (int i = 0; i < 4; i++) { vec4 nv = uNova[i]; vec2 nd = P - nv.xy; float nR = R * (i == 0 ? 0.7 : i == 1 ? 0.9 : i == 2 ? 1.1 : 1.35); if (nv.w > 0.5 && nv.z > 0.0 && dot(nd, nd) < nR * nR * 2.4) col += nova(P, nv, nR, float(i) + 1.0); } // each milestone's remnant is bigger than the last
   // companion star: lensed into arcs and a ring when it passes behind
   float th = uTime * 0.052 + 1.3; float behind = step(0.0, sin(th));
   vec2 comp = C + vec2(cos(th) * R * 8.5, sin(th) * R * 0.4 + R * 0.12);

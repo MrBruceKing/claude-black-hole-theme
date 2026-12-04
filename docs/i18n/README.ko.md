@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -57,14 +57,14 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 | ⚙️ **작업 중 또는 대기 중** | Claude가 바쁠 때 원반이 빠르게 돌고, 당신을 기다릴 때는 천천히 흘러갑니다. |
 | 🔥 **오래 생각할수록 뜨겁게 타오릅니다** | 한 턴이 시작되고 30초가 지나면 안쪽 원반이 달아오르고, 5분이 지나면 청백색으로 빛납니다. |
 | 🎨 **도구 호출을 색으로** | 도구를 호출할 때마다 물질 덩어리가 가장자리에서 나선을 그리며 빨려 들어오고, 종류별로 색이 다릅니다. 셸은 파랑, 파일 쓰기는 주황, 웹은 초록, 읽기는 회색, 외부 발신 메시지는 빨강, 위임은 보라입니다. 덩어리가 떨어질 때 광자 고리가 번쩍입니다. |
-| 🌈 **모델마다 고유한 빛** | Opus는 금백색, Sonnet은 비취색, Haiku는 차가운 파랑, Fable은 보라빛 분홍으로 탑니다. 모델을 바꾸면 원반 색이 천천히 바뀝니다. |
+| 🌈 **모델마다 고유한 빛** | 낮은 쪽부터 높은 쪽까지 네 단계입니다. Haiku는 차가운 파랑, Sonnet은 비취색, Opus는 금백색, Fable 이상(Mythos 포함)은 보라빛 분홍입니다. 알 수 없는 모델은 Opus의 빛을 받습니다. 모델을 바꾸면 원반 색이 천천히 바뀝니다. |
 | ⚠️ **오류는 제트를 뿜습니다** | 오류로 끝난 턴은 양극에서 청백색 제트 두 줄기를 쏘아 냅니다. |
 | 🗜️ **압축은 수축했다가 되튑니다** | 블랙홀이 1초도 안 되어 움츠러들며 자신의 원반을 삼킨 뒤 섬광과 함께 되튑니다. 충격파가 별빛을 바깥으로 일렁이게 하고, 원반이 안쪽에서 이전보다 더 밝게 다시 자라납니다. |
 | 📈 **세션과 함께 자랍니다** | 도구 호출 400회에서 최대 25%까지 커집니다. 새 세션은 다시 작게 시작합니다. |
 | 🌀 **바쁠수록 더 빠르게 회전합니다** | 실제 블랙홀이 자전하듯 이 블랙홀도 회전합니다. Claude가 작업하는 동안 더 빠르게 돌면서 회전하는(커) 블랙홀처럼 그림자 한쪽이 D 모양으로 납작해지고, 별빛이 주위로 끌려가며, 원반의 안쪽 가장자리가 안으로 당겨져 틈을 가로질러 떨어지는 가느다란 줄기만 남습니다. |
 | 💫 **메시지마다 뜨거운 점이 남습니다** | 메시지를 보낼 때마다 궁수자리 A* 주변에서 관측되는 플레어처럼 원반의 안쪽 가장자리 바로 바깥을 도는 밝은 점이 생깁니다. 몇 분에 걸쳐 서서히 사라지며, 동시에 세 개까지 유지됩니다. |
 | 🔆 **최대 출력에서는 퀘이사가 됩니다** | 도구 호출이 여덟 번가량 빠르게 이어지면 원반이 타오르고, 긴 황금빛 제트 두 줄기가 뻗어 나가며 몇 초 동안 주변이 환하게 밝아집니다. |
-| 🌟 **이정표마다 초신성이 남습니다** | 5번째, 15번째, 50번째, 100번째 턴에 먼 별이 폭발해 세션이 끝날 때까지 남아 있는 작은 성운을 만듭니다. |
+| 🌟 **이정표마다 초신성이 남습니다** | 5번째, 15번째, 50번째, 100번째 턴에 먼 별이 폭발해 세션이 끝날 때까지 남는 성운을 남깁니다. 매번 이전보다 더 큽니다. |
 
 ### 가지고 놀기
 
@@ -88,17 +88,17 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 [웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서 캡처했습니다. 포인터 효과(커서 주변에서 휘는 별빛, 원반 위에서 느려지는 시간, 클릭 시 중력파)는 움직일 때만 보입니다.
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/models.jpg" alt="모델마다 다른 빛" width="100%"><br><b>모델마다 다른 빛</b><br><sub>Opus 금백색, Sonnet 비취색, Haiku 차가운 파랑, Fable 보라분홍</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>끝나면 나선으로 합쳐지고 헤일로가 번쩍</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="압축" width="100%"><br><b>압축</b><br><sub>컨텍스트 압축: 원반이 삼켜졌다 다시 자람</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.jpg" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>한도의 85%부터 빨강, 90%부터 맥동</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="퀘이사" width="100%"><br><b>퀘이사</b><br><sub>짧은 시간에 도구 호출 약 8번: 황금빛 제트</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.jpg" alt="중성자별" width="100%"><br><b>중성자별</b><br><sub>마지막 답변 후 1시간(캐시 만료)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="초신성" width="100%"><br><b>초신성</b><br><sub>5·15·50·100번째 턴: 성운이 남음</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="모델마다 다른 빛" width="100%"><br><b>모델마다 다른 빛</b><br><sub>낮은 쪽부터: Haiku 차가운 파랑, Sonnet 비취색, Opus 금백색, Fable 이상 보라분홍</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>권한 요청이나 질문이 열림: 고리가 숨 쉬듯 빛남</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="압축" width="100%"><br><b>압축</b><br><sub>컨텍스트 압축: 원반이 삼켜졌다 다시 자람</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>한도의 85%부터 빨강, 90%부터 맥동</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="중성자별" width="100%"><br><b>중성자별</b><br><sub>마지막 답변 후 1시간(캐시 만료)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>끝나면 나선으로 합쳐지고 헤일로가 번쩍</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="퀘이사" width="100%"><br><b>퀘이사</b><br><sub>짧은 시간에 도구 호출 약 8번: 황금빛 제트</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="초신성" width="100%"><br><b>초신성</b><br><sub>5·15·50·100번째 턴: 성운이 매번 더 커짐</sub></td></tr>
 </table>
 
 <details>
-<summary>더 많은 상태: 도구 호출, 승인 대기, 서브에이전트, 대기, 긴 턴, 뜨거운 원반, 자전, 성장, 오류, 행성, 항성, 혜성</summary>
+<summary>더 많은 상태: 도구 호출, 연료 부족, 서브에이전트, 대기, 긴 턴, 뜨거운 원반, 자전, 성장, 오류, 행성, 항성, 혜성</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="도구 호출" width="100%"><br><b>도구 호출</b><br><sub>호출할 때마다; 덩어리는 종류별 색(초록 = 웹)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.jpg" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>권한 요청이나 질문이 열림: 고리가 숨 쉬듯 빛남</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="도구 호출" width="100%"><br><b>도구 호출</b><br><sub>호출할 때마다; 덩어리는 종류별 색(초록 = 웹)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="연료 부족" width="100%"><br><b>연료 부족</b><br><sub>5시간 한도가 얼마 안 남음: 원반이 옅고 어두움</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/subagents.jpg" alt="서브에이전트" width="100%"><br><b>서브에이전트</b><br><sub>실행 중인 서브에이전트(최대 3)가 작은 블랙홀로 공전</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/idle.jpg" alt="대기" width="100%"><br><b>대기</b><br><sub>Claude가 기다리는 중: 원반이 천천히 돔</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="긴 턴, 뜨거운 원반" width="100%"><br><b>긴 턴, 뜨거운 원반</b><br><sub>30초를 넘긴 턴; 5분 뒤 청백색</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/spin.jpg" alt="자전" width="100%"><br><b>자전</b><br><sub>Claude 작업 중: 그림자가 D자로 눌리고 원반 안쪽 가장자리가 안으로</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="성장" width="100%"><br><b>성장</b><br><sub>도구 호출이 질량을 더함: 400회에 +25%</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="오류" width="100%"><br><b>오류</b><br><sub>턴이 오류로 끝남: 양극 제트</sub></td></tr>
@@ -209,18 +209,50 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## 로드맵
 
-- [ ] 행성끼리 충돌
+지금까지 나온 모든 효과는 최고 등급인 "어떤 GPU에서도 돌아간다"를 유지합니다. 더 무거운 아이디어는 빠른 GPU용 **고화질** 설정 뒤에 두고 기본값은 꺼 둡니다. 노트북이 그 값을 치르게 하지 않기 위해서입니다.
+
+**더 무거운 렌더링 (선택, 빠른 GPU용)**
+
+- [ ] 진짜 레이 트레이싱: 해석적 렌즈 효과 대신 회전하는 블랙홀의 [커 계량](https://en.wikipedia.org/wiki/Kerr_metric)을 따라 빛의 경로를 적분합니다. [인터스텔라의 DNGR 렌더러](https://arxiv.org/abs/1502.03808)가 한 방식과 같습니다
+- [ ] 고차 광자 고리 (원반의 두 번째, 세 번째 상, 갈수록 더 가늘어짐)
+- [ ] 완전한 상대론적 색: 중력 적색편이와 [도플러 빔잉](https://en.wikipedia.org/wiki/Relativistic_beaming)을 색조가 아니라 스펙트럼 이동으로 표현
+- [ ] 난류가 있는 고해상도 원반과 블룸
+- [ ] 정면에서 측면까지 천천히 떠도는 카메라 각도
+
+**더 많은 우주 현상**
+
+- [ ] 행성끼리 충돌: 합쳐지거나 파편 고리로 부서짐
+- [ ] [삼체](https://en.wikipedia.org/wiki/Three-body_problem) 혼돈: 행성과 서브에이전트 블랙홀이 서로 끌어당기다 하나가 튕겨 나감
+- [ ] [쌍성 블랙홀](https://en.wikipedia.org/wiki/Binary_black_hole) 나선 접근: 서브에이전트 둘이 동시에 끝나면 서로 점점 빠르게 돌다가 더 큰 처프음과 함께 합쳐짐
+- [ ] [킬로노바](https://en.wikipedia.org/wiki/Kilonova): 캐시가 식은 중성자별이 서브에이전트 블랙홀을 삼킴
+- [ ] [에르고 영역](https://en.wikipedia.org/wiki/Ergosphere)과 [펜로즈 과정](https://en.wikipedia.org/wiki/Penrose_process): 행성이 회전하는 블랙홀을 스치고 올 때보다 빠르게 떠남
+- [ ] 중성자별의 [마그네타](https://en.wikipedia.org/wiki/Magnetar) 플레어
+- [ ] [미세 중력렌즈](https://en.wikipedia.org/wiki/Gravitational_microlensing): 배경 별이 블랙홀 뒤로 지나갈 때 밝아짐
+- [ ] 자전에 따라 세차하는 제트
+- [ ] 사건의 지평선에 희미하게 일렁이는 [호킹 복사](https://en.wikipedia.org/wiki/Hawking_radiation) (현실에서는 너무 약해서 보이지 않습니다, 그게 포인트입니다)
+- [ ] [웜홀](https://en.wikipedia.org/wiki/Wormhole) 이스터 에그
+
+**설정**
+
 - [ ] 모델별 컨텍스트 한도 설정
 
-## 크레딧
+아이디어와 풀 리퀘스트는 [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues)에서 환영합니다.
 
-- 발상, 그리고 그림자 둘레에 컨텍스트 게이지를 두는 아이디어: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) (MIT).
-- 시각 자료: 슈바르츠실트 블랙홀 주위의 얇은 강착 원반을 다룬 공개 과학 렌더링.
-- `hooks/make-colors.js`는 Claude Code의 plugin-authoring 키트에서 가져왔습니다.
-- 이 저장소의 나머지는 모두 오리지널입니다.
-- Claude(Anthropic)와 Gemini(Google)와 함께 만들었습니다. Gemini는 회전, 시공간 끌림, 압축 효과의 일부 초안을 쓰고 셰이더를 검토했습니다.
-- 워터마크와 소셜 미리보기 서체는 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)입니다. [대만 우주국(TASA)](https://www.tasa.org.tw/en-US)의 의뢰로 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection)가 디자인한 오픈소스 서체(SIL OFL 1.1)로, Google Fonts에서 무료로 쓸 수 있고 우주 테마에 잘 어울립니다.
+## 크레딧과 라이선스
 
-## 라이선스
+- **저자**: Bruce King ([MrBruceKing](https://github.com/MrBruceKing)).
+- **코드**: MIT, © 2026 Bruce King. [LICENSE](../../LICENSE) 참고.
+- **원래 아이디어**: Olivier BERTHIER Msc([MoebiuS451](https://github.com/MoebiuS451))의 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)(MIT). Claude 데스크톱 앱 뒤에 블랙홀을 두고 그림자 둘레에 컨텍스트 게이지를 두른 프로젝트입니다. 이 저장소의 나머지는 모두 오리지널입니다.
+- **물리**: [슈바르츠실트](https://en.wikipedia.org/wiki/Schwarzschild_metric) 블랙홀 주변의 빛 휨(Karl Schwarzschild, 1916), [커](https://en.wikipedia.org/wiki/Kerr_metric) 블랙홀의 자전(Roy Kerr, 1963), [궁수자리 A*](https://en.wikipedia.org/wiki/Sagittarius_A*) 주변에서 관측된 핫스팟, 그리고 [조석 파괴 사건](https://en.wikipedia.org/wiki/Tidal_disruption_event). 렌즈 효과는 해석적 근사이며 완전한 측지선 레이 트레이싱이 아닙니다. 시각 자료: 얇은 강착 원반을 다룬 공개 과학 렌더링, 예를 들어 [NASA의 블랙홀 시각화](https://svs.gsfc.nasa.gov/13326).
+- **영감**: 영화 [《인터스텔라》](https://en.wikipedia.org/wiki/Interstellar_(film))(*Interstellar*, 2014). 감독 [크리스토퍼 놀란](https://en.wikipedia.org/wiki/Christopher_Nolan), [음악](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))은 [한스 짐머](https://en.wikipedia.org/wiki/Hans_Zimmer), 과학 자문은 물리학자 [킵 손](https://en.wikipedia.org/wiki/Kip_Thorne). 작중 블랙홀 가르강튀아는 한 세대가 블랙홀을 떠올리게 만든 존재입니다. 영화의 이미지, 영상, 음악, 그 밖의 자료는 전혀 쓰지 않았으며, 이 프로젝트는 영화나 제작진과 아무 관련이 없습니다.
+- **서체**: 워터마크, 소셜 미리보기, 데모의 패널 제목은 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)로 짰습니다. [대만 우주국(TASA)](https://www.tasa.org.tw/en-US)의 의뢰로 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection)가 디자인한 오픈소스 서체이며, SIL Open Font License 1.1을 따릅니다([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
+- **`hooks/make-colors.js`**: Claude Code의 plugin-authoring 키트에서 가져온 색상 헬퍼.
+- **함께 만든 도구**: Claude(Anthropic)와 Gemini(Google). Gemini는 회전, 시공간 끌림, 압축 효과의 일부 초안을 쓰고 셰이더를 검토했습니다.
 
-[MIT](../../LICENSE)
+## 링크
+
+- **이 프로젝트**: [저장소](https://github.com/MrBruceKing/claude-black-hole-theme) · [라이브 웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [릴리스](https://github.com/MrBruceKing/claude-black-hole-theme/releases)
+- **원작**: [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+- **Claude Code**: [플러그인](https://code.claude.com/docs/en/plugins) · [플러그인 마켓플레이스](https://code.claude.com/docs/en/plugin-marketplaces) · [플러그인 찾기와 설치](https://code.claude.com/docs/en/discover-plugins)
+- **과학**: [이벤트 호라이즌 망원경](https://eventhorizontelescope.org/) · [NASA: 블랙홀](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808) (James, von Tunzelmann, Franklin, Thorne, 2015)
+- **영화**: [《인터스텔라》](https://en.wikipedia.org/wiki/Interstellar_(film)) · [크리스토퍼 놀란](https://en.wikipedia.org/wiki/Christopher_Nolan) · [한스 짐머](https://en.wikipedia.org/wiki/Hans_Zimmer) · [킵 손](https://en.wikipedia.org/wiki/Kip_Thorne)

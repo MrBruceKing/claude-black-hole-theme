@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#效能)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -57,14 +57,14 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 | ⚙️ **工作中或閒置** | Claude 忙碌時吸積盤高速旋轉，等你回應時慢下來緩緩漂移。 |
 | 🔥 **想得越久，燒得越旺** | 一個回合進行 30 秒後內盤開始升溫，五分鐘後發出藍白色光。 |
 | 🎨 **工具呼叫有顏色** | 每次工具呼叫都會從邊緣送進一團物質，依類型上色：shell 藍、寫檔橘、網頁綠、讀取灰、對外訊息紅、委派紫。物質落入時光子環會閃一下。 |
-| 🌈 **每個模型有自己的光色** | Opus 是金白色，Sonnet 是翠綠色，Haiku 是冷藍色，Fable 是紫粉色。切換模型時，吸積盤會慢慢變色。 |
+| 🌈 **每個模型有自己的光色** | 分四檔，由低到高：Haiku 冷藍、Sonnet 翠綠、Opus 金白、Fable 及以上（含 Mythos）紫粉。認不得的模型先用 Opus 的光。切換模型時，吸積盤會慢慢變色。 |
 | ⚠️ **錯誤會噴出噴流** | 回合以錯誤收場時，兩極會各射出一道藍白色噴流。 |
 | 🗜️ **壓縮時先塌縮再反彈** | 黑洞在一秒內縮小、把自己的吸積盤吞進去，接著一閃反彈：一圈衝擊波把星光往外推開，吸積盤從內往外重新長出來，比原本更亮。 |
 | 📈 **隨工作階段成長** | 工具呼叫達 400 次時最多放大 25%。新的工作階段會重新從小開始。 |
 | 🌀 **越忙轉越快** | 真實的黑洞都在自轉，這顆也是。Claude 工作時它轉得更快：陰影一側被壓成 D 字形（自轉的克爾黑洞就是這樣），周圍星光被拖著一起轉，吸積盤內緣往內移，縫隙裡只剩幾道細細的墜落光絲。 |
 | 💫 **每則訊息留下一顆熱點** | 你每送出一則訊息，吸積盤內緣外側就多一顆繞著轉的亮點，就像天文學家在銀河系中心黑洞（人馬座 A*）周圍看到的閃焰。幾分鐘內慢慢淡掉，最多同時三顆。 |
 | 🔆 **火力全開變成類星體** | 短時間內連續呼叫八次左右的工具，吸積盤會爆亮，兩道金色長噴流射出，周圍被照亮幾秒。 |
-| 🌟 **里程碑留下超新星** | 第 5、15、50、100 個回合時，遠方一顆恆星爆炸，留下一團小星雲，整場都在。 |
+| 🌟 **里程碑留下超新星** | 第 5、15、50、100 個回合時，遠方一顆恆星爆炸，留下一團星雲，整場都在，一次比一次大。 |
 
 ### 可以玩的東西
 
@@ -88,17 +88,17 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 圖取自[網頁試玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)。游標效果（星光繞著游標彎、盤上時間變慢、點一下的重力波）要動起來才看得到。
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/models.jpg" alt="每個模型有自己的光" width="100%"><br><b>每個模型有自己的光</b><br><sub>Opus 金白、Sonnet 翠綠、Haiku 冷藍、Fable 紫粉</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理做完：螺旋併入、光暈大亮</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="壓縮" width="100%"><br><b>壓縮</b><br><sub>context 被壓縮：盤被吞掉再長回來</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.jpg" alt="context 快滿" width="100%"><br><b>context 快滿</b><br><sub>超過上限 85% 轉紅，90% 起脈動</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="類星體" width="100%"><br><b>類星體</b><br><sub>短時間約 8 次工具呼叫：金色長噴流</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料見底" width="100%"><br><b>燃料見底</b><br><sub>5 小時額度剩不多：盤變稀薄暗淡</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.jpg" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最後一次回覆後一小時（快取過期）</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、15、50、100 回合：留下一團星雲</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/models.webp" alt="每個模型有自己的光" width="100%"><br><b>每個模型有自己的光</b><br><sub>由低到高：Haiku 冷藍、Sonnet 翠綠、Opus 金白、Fable+ 紫粉</sub></td><td width="50%" valign="top"><img src="docs/gallery/waiting.webp" alt="等你回應" width="100%"><br><b>等你回應</b><br><sub>權限詢問或問題開著：光環呼吸發亮</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="壓縮" width="100%"><br><b>壓縮</b><br><sub>context 被壓縮：盤被吞掉再長回來</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.webp" alt="context 快滿" width="100%"><br><b>context 快滿</b><br><sub>超過上限 85% 轉紅，90% 起脈動</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/neutron.webp" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最後一次回覆後一小時（快取過期）</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理做完：螺旋併入、光暈大亮</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="類星體" width="100%"><br><b>類星體</b><br><sub>短時間約 8 次工具呼叫：金色長噴流</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、15、50、100 回合：星雲一次比一次大</sub></td></tr>
 </table>
 
 <details>
-<summary>更多狀態：工具呼叫、等你回應、子代理、閒置、回合太久，盤變熱、自轉、長大、出錯、行星、恆星、彗星</summary>
+<summary>更多狀態：工具呼叫、燃料見底、子代理、閒置、回合太久，盤變熱、自轉、長大、出錯、行星、恆星、彗星</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具呼叫" width="100%"><br><b>工具呼叫</b><br><sub>每次呼叫工具；物質團依種類上色（綠＝網頁）</sub></td><td width="50%" valign="top"><img src="docs/gallery/waiting.jpg" alt="等你回應" width="100%"><br><b>等你回應</b><br><sub>權限詢問或問題開著：光環呼吸發亮</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/tool-clump.jpg" alt="工具呼叫" width="100%"><br><b>工具呼叫</b><br><sub>每次呼叫工具；物質團依種類上色（綠＝網頁）</sub></td><td width="50%" valign="top"><img src="docs/gallery/fuel-low.jpg" alt="燃料見底" width="100%"><br><b>燃料見底</b><br><sub>5 小時額度剩不多：盤變稀薄暗淡</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/subagents.jpg" alt="子代理" width="100%"><br><b>子代理</b><br><sub>每個執行中的子代理（最多 3）是一顆繞行的小黑洞</sub></td><td width="50%" valign="top"><img src="docs/gallery/idle.jpg" alt="閒置" width="100%"><br><b>閒置</b><br><sub>Claude 在等你：盤緩緩漂移</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/hot.jpg" alt="回合太久，盤變熱" width="100%"><br><b>回合太久，盤變熱</b><br><sub>一個回合超過 30 秒；5 分鐘後偏藍白</sub></td><td width="50%" valign="top"><img src="docs/gallery/spin.jpg" alt="自轉" width="100%"><br><b>自轉</b><br><sub>Claude 工作中：陰影壓成 D 字，盤內緣往內移</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/growth.jpg" alt="長大" width="100%"><br><b>長大</b><br><sub>工具次數累積質量：400 次時大 25%</sub></td><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出錯" width="100%"><br><b>出錯</b><br><sub>回合以錯誤結束：兩極噴流</sub></td></tr>
@@ -209,18 +209,50 @@ claude plugin install black-hole-theme@black-hole-theme
 
 ## 路線圖
 
-- [ ] 行星之間互相碰撞
+目前所有效果都維持最高評等「任何 GPU 都能跑」。更吃效能的呈現會放在**高畫質**設定後面，只給快的顯示卡開，預設關閉，不讓筆電陪著付代價。
+
+**更吃效能的呈現（選用，需快的 GPU）**
+
+- [ ] 真正的光線追蹤：沿自轉黑洞的[克爾度規](https://en.wikipedia.org/wiki/Kerr_metric)積分光線，取代現在的解析式透鏡，做法同[《星際效應》背後的 DNGR 渲染器](https://arxiv.org/abs/1502.03808)
+- [ ] 更高階的光子環（吸積盤的第二、第三個像，一圈比一圈細）
+- [ ] 完整的相對論色彩：重力紅移與[都卜勒增亮](https://en.wikipedia.org/wiki/Relativistic_beaming)改成整段光譜位移，不只是上色
+- [ ] 帶湍流的高解析吸積盤，加泛光
+- [ ] 緩慢漂移的鏡頭視角，從正面到側面
+
+**更多天體現象**
+
+- [ ] 行星互撞：合併成一顆，或碎成一圈碎屑環
+- [ ] [三體運動](https://en.wikipedia.org/wiki/Three-body_problem)：行星和子代理黑洞互相拉扯，直到其中一個被甩出去
+- [ ] [雙黑洞](https://en.wikipedia.org/wiki/Binary_black_hole)旋近：兩個子代理同時完成時互相繞得越來越快，再帶著更響的啾聲合併
+- [ ] [千新星](https://en.wikipedia.org/wiki/Kilonova)：快取變冷後的中子星吞下一個子代理黑洞
+- [ ] [動圈](https://en.wikipedia.org/wiki/Ergosphere)與[潘洛斯過程](https://en.wikipedia.org/wiki/Penrose_process)：行星擦過自轉黑洞，離開時比來時更快
+- [ ] 中子星上的[磁星](https://en.wikipedia.org/wiki/Magnetar)閃焰
+- [ ] [微重力透鏡](https://en.wikipedia.org/wiki/Gravitational_microlensing)：背景恆星滑到黑洞後方時短暫變亮
+- [ ] 隨自轉進動的噴流
+- [ ] [霍金輻射](https://en.wikipedia.org/wiki/Hawking_radiation)：視界邊緣一層淡淡的微光（真實世界弱到看不見，這就是笑點）
+- [ ] [蟲洞](https://en.wikipedia.org/wiki/Wormhole)彩蛋
+
+**設定**
+
 - [ ] 依模型分別設定 context 上限
 
-## 致謝
+歡迎到 [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) 提點子或送 PR。
 
-- 概念，以及在黑洞陰影周圍顯示 context 儀表的點子：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）。
-- 視覺參考：公開的科學圖像，描繪史瓦西黑洞周圍的薄吸積盤。
-- `hooks/make-colors.js` 來自 Claude Code 的外掛開發工具包。
-- 本儲存庫其餘內容皆為原創。
-- 由 Claude（Anthropic）與 Gemini（Google）協作開發。Gemini 起草了自轉、時空拖曳與壓縮效果的部分程式，並審查著色器。
-- 浮水印與社群預覽圖使用 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)：[國家太空中心（TASA）](https://www.tasa.org.tw/en-US)委託 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) 設計的台灣開源字體（SIL OFL 1.1），Google Fonts 免費下載，做太空主題特別合適。
+## 致謝與授權
 
-## 授權
+- **作者**：Bruce King（[MrBruceKing](https://github.com/MrBruceKing)）。
+- **程式碼**：MIT，© 2026 Bruce King。見 [LICENSE](LICENSE)。
+- **原始點子**：Olivier BERTHIER Msc（[MoebiuS451](https://github.com/MoebiuS451)）的 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）：在 Claude 桌面版背後放一個黑洞，並在黑洞陰影周圍顯示 context 儀表。本儲存庫其餘內容皆為原創。
+- **物理**：[史瓦西](https://en.wikipedia.org/wiki/Schwarzschild_metric)黑洞周圍的光線彎曲（Karl Schwarzschild，1916）、[克爾](https://en.wikipedia.org/wiki/Kerr_metric)黑洞的自轉（Roy Kerr，1963）、[人馬座 A*](https://en.wikipedia.org/wiki/Sagittarius_A*) 周圍觀測到的熱點，以及[潮汐瓦解事件](https://en.wikipedia.org/wiki/Tidal_disruption_event)。透鏡效果是解析式近似，不是完整的測地線光線追蹤。視覺參考：公開的科學圖像，例如 [NASA 的黑洞視覺化](https://svs.gsfc.nasa.gov/13326)。
+- **靈感**：電影[《星際效應》](https://en.wikipedia.org/wiki/Interstellar_(film))（*Interstellar*，2014），導演[克里斯多福・諾蘭](https://en.wikipedia.org/wiki/Christopher_Nolan)，[配樂](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))由[漢斯・季默](https://en.wikipedia.org/wiki/Hans_Zimmer)創作，物理學家[基普・索恩](https://en.wikipedia.org/wiki/Kip_Thorne)擔任科學顧問。片中的黑洞卡岡圖雅，是一整代人心中黑洞的樣子。本專案未使用電影的任何畫面、影片、音樂或其他素材，與電影及其製作方無任何關係。
+- **字體**：浮水印、社群預覽圖與試玩頁面板標題使用 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)：[國家太空中心（TASA）](https://www.tasa.org.tw/en-US)委託 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) 設計的開源字體，採 SIL Open Font License 1.1（[`web/fonts/OFL.txt`](web/fonts/OFL.txt)）。
+- **`hooks/make-colors.js`**：來自 Claude Code 外掛開發工具包的色彩輔助程式。
+- **協作開發**：Claude（Anthropic）與 Gemini（Google）。Gemini 起草了自轉、時空拖曳與壓縮效果的部分程式，並審查著色器。
 
-[MIT](LICENSE)
+## 連結
+
+- **本專案**：[儲存庫](https://github.com/MrBruceKing/claude-black-hole-theme) · [線上試玩](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [版本發布](https://github.com/MrBruceKing/claude-black-hole-theme/releases)
+- **原版**：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+- **Claude Code**：[外掛](https://code.claude.com/docs/en/plugins) · [外掛市集](https://code.claude.com/docs/en/plugin-marketplaces) · [探索與安裝外掛](https://code.claude.com/docs/en/discover-plugins)
+- **科學**：[事件視界望遠鏡（EHT）](https://eventhorizontelescope.org/) · [NASA：黑洞](https://science.nasa.gov/universe/black-holes/) · [自轉黑洞的重力透鏡：天文物理與電影《星際效應》](https://arxiv.org/abs/1502.03808)（James、von Tunzelmann、Franklin、Thorne，2015）
+- **電影**：[《星際效應》](https://en.wikipedia.org/wiki/Interstellar_(film)) · [克里斯多福・諾蘭](https://en.wikipedia.org/wiki/Christopher_Nolan) · [漢斯・季默](https://en.wikipedia.org/wiki/Hans_Zimmer) · [基普・索恩](https://en.wikipedia.org/wiki/Kip_Thorne)

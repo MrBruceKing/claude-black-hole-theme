@@ -20,7 +20,7 @@ const errs = atom({ plugin: 'black-hole-theme', key: 'errs' } as const, 0) // tu
 const compacts = atom({ plugin: 'black-hole-theme', key: 'compacts' } as const, 0) // compactions seen
 const MASS_FULL = 400 // tool calls at which the hole reaches its largest (+25%)
 const waiting = atom({ plugin: 'black-hole-theme', key: 'waiting' } as const, 0) // a permission prompt or question is open
-const model = atom({ plugin: 'black-hole-theme', key: 'model' } as const, 0) // 0 Opus, 1 Sonnet, 2 Haiku, 3 Fable
+const model = atom({ plugin: 'black-hole-theme', key: 'model' } as const, 0) // four tiers, low to high: Haiku 2, Sonnet 1, Opus 0 (also any unknown model), Fable and above 3
 const kind = atom({ plugin: 'black-hole-theme', key: 'kind' } as const, 0) // kind of the latest tool call
 
 // 0 other, 1 shell, 2 write, 3 web, 4 read, 5 sends something out, 6 delegates
@@ -37,7 +37,8 @@ const toolKind = (tool: string): number => {
 }
 const modelIndex = (name: string): number => {
   const n = name.toLowerCase()
-  return n.includes('sonnet') ? 1 : n.includes('haiku') ? 2 : n.includes('fable') ? 3 : 0
+  // Fable and anything above it (Mythos) share the top tier; an unrecognized name falls back to Opus
+  return n.includes('haiku') ? 2 : n.includes('sonnet') ? 1 : n.includes('fable') || n.includes('mythos') ? 3 : 0
 }
 async function readModel($: EngineInterface): Promise<void> {
   try {
