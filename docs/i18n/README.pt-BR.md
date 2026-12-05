@@ -10,7 +10,7 @@ Ele lê o que o Claude está fazendo (trabalhando, esperando por você, qual mod
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#desempenho)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -43,8 +43,8 @@ Ligue o som pelo **menu de alto-falante na barra de título do app** (volume Low
 | **Quiet** (silêncio, padrão) | Para quem quer os avisos e quase nada além. Sem zumbido, só um leve ponto de luz estelar a cada minuto mais ou menos. É o padrão porque o melhor som de fundo muitas vezes é quase nenhum. |
 | **Deep Space** | O espaço é silencioso. Assim ele poderia soar se não fosse: um zumbido grave vindo de muito longe e, de vez em quando, um brilho de luz estelar à esquerda ou à direita. O som de sentar diante de uma vigia e ver o disco girar. |
 | **Focus** | Ruído marrom: mais grave e suave que o ruído branco, como uma cachoeira distante ou o zumbido da cabine de um avião. Cobre os pequenos sons ao redor sem pedir atenção, por isso tanta gente estuda e programa com ele. Sem melodia, nada para acompanhar. |
-| **432 Hz Resonance** | Afinado em A = 432, a afinação que alguns chamam de "Lá de Verdi" e que a lenda chama de frequência do universo; dizem que soa mais quente e redonda que o padrão de 440. Um zumbido que respira a cada 10 segundos, com taças tibetanas tocadas e friccionadas cada uma no seu tempo. |
-| **528 Hz Bright** | 528 Hz é a "frequência do amor" da lenda do Solfeggio, que traria calma e uma sensação de renovação. Aqui é mais leve e mais claro: uma respiração mais rasa e lenta (a cada 12 segundos) e taças mais brilhantes. |
+| **432 Hz Resonance** | Uma ressonância grave e cheia, como estar ao lado de um grande sino. O zumbido profundo cresce e assenta a cada 10 segundos, mais ou menos, mas nunca se cala; dois tons longos, um à esquerda e outro à direita, separados por um fio, batem um contra o outro num tremor fino. De vez em quando uma taça tibetana é tocada, ou tem a borda friccionada devagar até soar.<br>A história: afinado em A = 432, um pouco abaixo do padrão atual de 440. Alguns chamam de "Lá de Verdi"; outros acreditam que é a frequência do universo. |
+| **528 Hz Bright** | Mais leve e mais claro que o 432. O zumbido fica mais alto, a respiração é mais rasa e lenta (a cada 12 segundos) e as taças soam mais límpidas. Para quando você quer um pouco de luz sem ser incomodado.<br>A história: 528 Hz vem da lenda do Solfeggio, onde é chamada de "frequência do amor" e traria calma e renovação. |
 
 | Done sound | |
 |---|---|
@@ -116,7 +116,7 @@ Tudo começou com uma pergunta: o que você quer ouvir enquanto trabalha horas c
 
 | | |
 |---|---|
-| ☄️ **Cometas** | A cada meio minuto, mais ou menos, um cometa cruza a tela, com a trajetória curvada pelo buraco e a cauda apontando para longe dele. |
+| ☄️ **Cometas** | A cada três minutos, mais ou menos, um cometa cruza a tela, com a trajetória curvada pelo buraco e a cauda apontando para longe dele. |
 | 🌗 **Eclipse da companheira** | Uma estrela companheira dá uma volta a cada dois minutos. Atrás do buraco, ela se dobra em arcos, e em um anel completo quando alinhada. |
 
 </details>
@@ -227,7 +227,7 @@ Definidas na instalação e alteráveis a qualquer momento em `/config`:
 | Configuração | Padrão | O que faz |
 |---|---|---|
 | Context limit | 400.000 | Tamanho de contexto considerado cheio (tamanho do halo; vermelho e pulsando a partir de 85%) |
-| Comets | ligado | Um cometa a cada meio minuto, mais ou menos |
+| Comets | ligado | Um cometa a cada três minutos, mais ou menos |
 | Companion eclipse | ligado | A estrela companheira e seus arcos distorcidos pela lente gravitacional |
 | Planet trails | ligado | Rastros fracos atrás dos planetas em voo |
 | Frosted glass | ligado | Um leve vidro fosco entre o buraco e a conversa; desligue para um céu nítido |

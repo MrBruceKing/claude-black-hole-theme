@@ -10,7 +10,7 @@ It reads what Claude is doing (working, waiting for you, which model, how much o
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.1-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.2-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performance)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -43,8 +43,8 @@ Turn sound on from the **speaker menu in the app's title bar** (Low / Mid / High
 | **Quiet** (default) | For people who want the cues and almost nothing else. No drone, only a faint point of starlight every minute or so. It is the default because the best background sound is often almost none. |
 | **Deep Space** | Space itself is silent. This is what it might sound like if it weren't: a low hum arriving from very far away, and now and then a glint of starlight, left or right. The sound of sitting at a viewport, watching the disk turn. |
 | **Focus** | Brown noise: deeper and softer than white noise, like a distant waterfall or the hum of an airliner cabin. It covers the small sounds around you without asking for attention, which is why so many people study and code to it. No melody, nothing to follow. |
-| **432 Hz Resonance** | Tuned to A = 432, the pitch some call "Verdi's A" and legend calls the frequency of the universe, said to sound warmer and rounder than the standard 440. A drone that breathes about every 10 seconds, with singing bowls struck and rubbed at their own moments. |
-| **528 Hz Bright** | 528 Hz is the "love frequency" of the Solfeggio legend, said to bring calm and a sense of renewal. Here it is lighter and brighter: a shallower, slower breath (about every 12 seconds) and brighter bowls. |
+| **432 Hz Resonance** | A low, full resonance, like standing next to a great bell. The deep drone swells and settles about every 10 seconds but never goes silent; two long tones a hair apart, one left and one right, beat against each other in a fine shimmer. Now and then a singing bowl is struck, or its rim slowly rubbed into sound.<br>The story: tuned to A = 432, a little below today's standard 440. Some call it "Verdi's A"; some believe it is the frequency of the universe. |
+| **528 Hz Bright** | Lighter and brighter than 432. The drone sits higher, its breath shallower and slower (about every 12 seconds), and the bowls ring clearer. For when you want a little light without being disturbed.<br>The story: 528 Hz comes from the Solfeggio legend, where it is called the "love frequency", said to bring calm and renewal. |
 
 | Done sound | |
 |---|---|
@@ -115,7 +115,7 @@ It started with one question: what do you want to hear while you work with Claud
 
 | | |
 |---|---|
-| ☄️ **Comets** | Every half minute or so a comet crosses the screen, its path bent by the hole, its tail pointing away from it. |
+| ☄️ **Comets** | Every three minutes or so a comet crosses the screen, its path bent by the hole, its tail pointing away from it. |
 | 🌗 **Companion eclipse** | A companion star circles every two minutes. Behind the hole it is bent into arcs, and into a full ring when aligned. |
 
 </details>
@@ -225,7 +225,7 @@ Asked at install, changeable any time in `/config`:
 | Setting | Default | What it does |
 |---|---|---|
 | Context limit | 400,000 | Context size treated as full (halo size; red and pulsing from 85%) |
-| Comets | on | A comet every half minute or so |
+| Comets | on | A comet every three minutes or so |
 | Companion eclipse | on | The companion star and its lensed arcs |
 | Planet trails | on | Faint trails behind flying planets |
 | Frosted glass | on | A light frosted pane between the hole and the chat; off for a crisp sky |

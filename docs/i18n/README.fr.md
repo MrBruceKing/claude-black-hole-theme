@@ -10,7 +10,7 @@ Il lit ce que fait Claude (au travail, en attente de vous, quel modèle, combien
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performances)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -43,8 +43,8 @@ Activez le son depuis le **menu haut-parleur de la barre de titre de l'applicati
 | **Quiet** (silence, par défaut) | Pour qui veut les signaux et presque rien d'autre. Pas de bourdon, seulement un léger point de lumière d'étoile toutes les minutes environ. C'est le réglage par défaut, car le meilleur fond sonore est souvent le silence, ou presque. |
 | **Deep Space** (espace profond) | L'espace est silencieux. Voici ce qu'il pourrait faire entendre s'il ne l'était pas : un bourdonnement grave venu de très loin et, de temps en temps, un éclat de lumière d'étoile à gauche ou à droite. Le son d'un hublot devant lequel on regarde tourner le disque. |
 | **Focus** (concentration) | Du bruit brun : plus grave et plus doux que le bruit blanc, comme une cascade lointaine ou le ronronnement d'une cabine d'avion. Il couvre les petits bruits autour de vous sans réclamer d'attention, c'est pourquoi tant de gens étudient et codent avec. Pas de mélodie, rien à suivre. |
-| **432 Hz Resonance** (résonance à 432 Hz) | Accordé sur A = 432, le diapason que certains appellent « le La de Verdi » et que la légende nomme la fréquence de l'univers ; il sonnerait plus chaud et plus rond que le 440 standard. Un bourdon qui respire toutes les 10 secondes, avec des bols chantants frappés ou frottés chacun à son moment. |
-| **528 Hz Bright** (brillance à 528 Hz) | 528 Hz est la « fréquence de l'amour » de la légende du Solfeggio, réputée apporter le calme et un sentiment de renouveau. Ici, plus léger et plus lumineux : une respiration plus douce et plus lente (toutes les 12 secondes) et des bols plus brillants. |
+| **432 Hz Resonance** (résonance à 432 Hz) | Une résonance grave et pleine, comme se tenir à côté d'une grande cloche. Le bourdon profond s'enfle et retombe toutes les 10 secondes environ, sans jamais se taire ; deux sons tenus, l'un à gauche, l'autre à droite, à peine désaccordés, battent l'un contre l'autre en un fin frémissement. De temps à autre, un bol chantant est frappé, ou son bord lentement frotté.<br>L'histoire : accordé sur A = 432, un peu plus bas que le 440 standard d'aujourd'hui. Certains l'appellent « le La de Verdi » ; d'autres y voient la fréquence de l'univers. |
+| **528 Hz Bright** (brillance à 528 Hz) | Plus léger et plus lumineux que le 432. Le bourdon est plus haut, sa respiration plus douce et plus lente (toutes les 12 secondes environ), et les bols sonnent plus clair. Pour les moments où l'on veut un peu de lumière sans être dérangé.<br>L'histoire : 528 Hz vient de la légende du Solfeggio, où on l'appelle la « fréquence de l'amour », réputée apporter le calme et le renouveau. |
 
 | Done sound | |
 |---|---|
@@ -116,7 +116,7 @@ Tout est parti d'une question : que voulez-vous entendre pendant des heures de t
 
 | | |
 |---|---|
-| ☄️ **Comètes** | Environ toutes les demi-minutes, une comète traverse l'écran, sa trajectoire courbée par le trou, sa queue pointant à l'opposé. |
+| ☄️ **Comètes** | Environ toutes les trois minutes, une comète traverse l'écran, sa trajectoire courbée par le trou, sa queue pointant à l'opposé. |
 | 🌗 **Éclipse de la compagne** | Une étoile compagne fait le tour toutes les deux minutes. Derrière le trou, elle est étirée en arcs, et en anneau complet à l'alignement. |
 
 </details>
@@ -227,7 +227,7 @@ Demandés à l'installation, modifiables à tout moment dans `/config` :
 | Réglage | Par défaut | Effet |
 |---|---|---|
 | Limite de contexte | 400 000 | Taille de contexte considérée comme pleine (taille du halo ; rouge et pulsant dès 85 %) |
-| Comètes | activé | Une comète environ toutes les demi-minutes |
+| Comètes | activé | Une comète environ toutes les trois minutes |
 | Éclipse de la compagne | activé | L'étoile compagne et ses arcs déformés par la lentille |
 | Traînées de planètes | activé | Traînées discrètes derrière les planètes en vol |
 | Verre dépoli | activé | Un léger voile dépoli entre le trou et la conversation ; désactivez-le pour un ciel net |

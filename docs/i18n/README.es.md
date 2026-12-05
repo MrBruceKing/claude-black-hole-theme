@@ -10,7 +10,7 @@ Lee lo que hace Claude (si trabaja, si te espera, qué modelo usa, cuánto te qu
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#rendimiento)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -43,8 +43,8 @@ Activa el sonido desde el **menú de altavoz de la barra de título de la aplica
 | **Quiet** (silencio, por defecto) | Para quien quiere las señales y casi nada más. Sin zumbido, solo un leve punto de luz estelar cada minuto o así. Es el predeterminado porque el mejor sonido de fondo suele ser casi ninguno. |
 | **Deep Space** | El espacio es silencioso. Así podría sonar si no lo fuera: un zumbido grave que llega desde muy lejos y, de vez en cuando, un destello de luz estelar a izquierda o derecha. El sonido de sentarse ante un ventanal y ver girar el disco. |
 | **Focus** | Ruido marrón: más grave y suave que el ruido blanco, como una cascada lejana o el murmullo de la cabina de un avión. Tapa los pequeños ruidos a tu alrededor sin pedir atención, por eso tanta gente estudia y programa con él. Sin melodía, nada que seguir. |
-| **432 Hz Resonance** | Afinado en A = 432, el tono que algunos llaman «el La de Verdi» y que la leyenda llama la frecuencia del universo; dicen que suena más cálido y redondo que el estándar de 440. Un zumbido que respira cada 10 segundos, con cuencos tibetanos golpeados y frotados cada uno a su tiempo. |
-| **528 Hz Bright** | 528 Hz es la «frecuencia del amor» de la leyenda de Solfeggio, que según dicen trae calma y una sensación de renovación. Aquí es más ligero y luminoso: una respiración más suave y lenta (cada 12 segundos) y cuencos más brillantes. |
+| **432 Hz Resonance** | Una resonancia grave y llena, como estar junto a una gran campana. El zumbido profundo crece y se asienta cada 10 segundos más o menos, pero nunca se apaga; dos tonos largos, uno a la izquierda y otro a la derecha, separados por un pelo, laten entre sí con un fino temblor. De vez en cuando suena un cuenco tibetano, golpeado o frotado lentamente por el borde.<br>La historia: afinado en A = 432, un poco por debajo del estándar actual de 440. Algunos lo llaman «el La de Verdi»; otros creen que es la frecuencia del universo. |
+| **528 Hz Bright** | Más ligero y luminoso que el 432. El zumbido está más arriba, su respiración es más suave y lenta (cada 12 segundos) y los cuencos suenan más claros. Para cuando quieres un poco de luz sin que nada te distraiga.<br>La historia: 528 Hz viene de la leyenda de Solfeggio, donde se le llama la «frecuencia del amor» y se dice que trae calma y renovación. |
 
 | Done sound | |
 |---|---|
@@ -116,7 +116,7 @@ Todo empezó con una pregunta: ¿qué quieres oír mientras trabajas horas con C
 
 | | |
 |---|---|
-| ☄️ **Cometas** | Cada medio minuto aproximadamente cruza la pantalla un cometa, con la trayectoria curvada por el agujero y la cola apuntando en sentido contrario. |
+| ☄️ **Cometas** | Cada tres minutos aproximadamente cruza la pantalla un cometa, con la trayectoria curvada por el agujero y la cola apuntando en sentido contrario. |
 | 🌗 **Eclipse de la compañera** | Una estrella compañera da una vuelta cada dos minutos. Detrás del agujero se curva en arcos, y en un anillo completo cuando se alinea. |
 
 </details>
@@ -227,7 +227,7 @@ Se configuran al instalar y se pueden cambiar en cualquier momento con `/config`
 | Ajuste | Valor por defecto | Qué hace |
 |---|---|---|
 | Límite de contexto | 400.000 | Tamaño de contexto que se considera lleno (tamaño del halo; rojo y palpitante desde el 85%) |
-| Cometas | activado | Un cometa cada medio minuto aproximadamente |
+| Cometas | activado | Un cometa cada tres minutos aproximadamente |
 | Eclipse de la compañera | activado | La estrella compañera y sus arcos deformados por la lente |
 | Rastros de planetas | activado | Tenues rastros tras los planetas en vuelo |
 | Vidrio esmerilado | activado | Un velo esmerilado suave entre el agujero y el chat; desactívalo para un cielo nítido |

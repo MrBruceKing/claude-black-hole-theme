@@ -24,7 +24,7 @@
 //   quasar: about 8+ tool calls within 30 s, or 3 planets eaten within 15 s: the disk flares, two long golden jets, the surroundings light up for a few seconds
 //   supernova: at the 5th, 15th, 50th and 100th turn on this screen, a star explodes in the background and leaves a nebula that stays
 //   compaction: the hole shrinks first and the disk is sucked in and dims, then it rebounds in a flash, a shock wave sweeps the starlight, and the disk regrows from the inside, brighter
-// Atmosphere: every half minute or so a comet crosses from the edge of the screen, bent by the hole, tail pointing away from it;
+// Atmosphere: every three minutes or so a comet crosses from the edge of the screen, bent by the hole, tail pointing away from it;
 //   a companion star circles about every two minutes; behind the hole it is bent into arcs, and into a full ring when aligned (an eclipse).
 // The y axis points up (point coordinates).
 import {
@@ -385,7 +385,7 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
     vel = vec2(dd / max(length(dd), 1) * (sqrt((2 * GM) / max(length(vec2(pos - C)), 1)) + 280))
     st = 2
     t0 = time
-    aux = time + 25 + 20 * hi(h)
+    aux = time + 150 + 60 * hi(h)
   } else if (st > 0.5 && st < 1.5) {
     const d0 = vec2(pos - C)
     const r0 = max(length(d0), 1)

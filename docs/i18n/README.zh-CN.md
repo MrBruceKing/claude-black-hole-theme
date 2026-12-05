@@ -10,7 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#性能)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -43,8 +43,8 @@
 | **Quiet 静谧**（默认） | 给只想要提示音、其余越少越好的人。没有底音，大约一分钟才有一点极轻的星光。把它设为默认，是因为最好的背景音，常常是几乎没有。 |
 | **Deep Space 深空** | 太空本身没有声音。这是“如果太空会发声”的样子：一个从很远很远传来的低鸣，偶尔在左边或右边闪过一点星光。像坐在舷窗前，看着吸积盘慢慢转。 |
 | **Focus 专注** | 棕噪音：比白噪音更低、更柔，像远方的瀑布，或飞机客舱里的低鸣。它把身边零碎的声音盖住，自己却不抢注意力，所以很多人读书、写代码都开着它。没有旋律，没有要跟的东西。 |
-| **432 Hz Resonance 共鸣** | 以 A = 432 调音。有人称它“威尔第音高”，相传它是宇宙的频率，听起来比标准的 440 更温暖、更圆润。底音大约每 10 秒呼吸一次，颂钵在各自的时刻被敲响或磨响。 |
-| **528 Hz Bright 明亮** | 528 Hz 是索尔费吉奥传说里的“爱的频率”，相传能带来平静与修复感。这一版更轻、更亮：呼吸更浅更慢（大约每 12 秒一次），颂钵也更明亮。 |
+| **432 Hz Resonance 共鸣** | 低而厚的共鸣，像站在一口大钟旁边。底音很深，大约每 10 秒缓缓起伏一次，但不会完全停下；左右两道音高差一点点的长音互相拍打，带着细细的颤动。颂钵偶尔被敲响，或沿着钵缘慢慢磨出声音。<br>背景：以 A = 432 调音，比现在通用的 440 略低。有人称它“威尔第音高”，也有人相信它是宇宙的频率。 |
+| **528 Hz Bright 明亮** | 比 432 轻，也比 432 亮。底音高一些，起伏更浅、更慢（大约每 12 秒一次），颂钵的声音更清透。适合想要一点光亮感、又不想被打扰的时候。<br>背景：528 Hz 出自索尔费吉奥音阶的传说，被称为“爱的频率”，相传能带来平静与修复。 |
 
 | Done sound | |
 |---|---|
@@ -116,7 +116,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 | | |
 |---|---|
-| ☄️ **彗星** | 大约每半分钟有一颗彗星横越画面，路径被黑洞弯折，彗尾背向黑洞。 |
+| ☄️ **彗星** | 大约每三分钟有一颗彗星横越画面，路径被黑洞弯折，彗尾背向黑洞。 |
 | 🌗 **伴星食** | 一颗伴星每两分钟绕行一圈。在黑洞后方时被弯成弧线，正好对齐时成为完整的光环。 |
 
 </details>
@@ -227,7 +227,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | 设置 | 默认 | 作用 |
 |---|---|---|
 | Context limit | 400,000 | 视为已满的上下文大小（影响光晕大小，85% 起变红并脉动） |
-| Comets | 开 | 大约每半分钟一颗彗星 |
+| Comets | 开 | 大约每三分钟一颗彗星 |
 | Companion eclipse | 开 | 伴星及其透镜弧线 |
 | Planet trails | 开 | 飞行中行星后方的淡淡轨迹 |
 | Frosted glass | 开 | 黑洞与对话之间一层淡淡的毛玻璃；关掉就是清晰无模糊的星空 |

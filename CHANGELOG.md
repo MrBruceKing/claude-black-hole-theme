@@ -2,6 +2,15 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.5.2] - 2026-12-06
+
+### Added
+- Web demo: a **Watch one turn** button at the top of the panel plays about 20 seconds of Claude at work (reading, a command, writing, two subagents, the disk heating up, waiting for your OK, the merges, a git push, the done sound), with a caption for each step at the top. Press it again to stop. On phones it stays visible when the panel is folded.
+
+### Changed
+- **Comets** come about every three minutes instead of every half minute, so they stay a surprise in a long session.
+- README (all ten languages): the 432 Hz and 528 Hz ambiences now describe how they sound first, then tell their story.
+
 ## [1.5.1] - 2026-12-06
 
 ### Fixed

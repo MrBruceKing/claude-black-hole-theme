@@ -10,7 +10,7 @@ Es liest, was Claude gerade tut (arbeiten, auf dich warten, welches Modell, wie 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#leistung)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -43,8 +43,8 @@ Schalte den Ton über das **Lautsprechermenü in der Titelleiste der App** ein (
 | **Quiet** (Stille, Standard) | Für alle, die die Signale wollen und kaum etwas sonst. Kein Bordun, nur etwa einmal pro Minute ein leiser Punkt Sternenlicht. Es ist der Standard, weil der beste Hintergrundklang oft fast keiner ist. |
 | **Deep Space** | Der Weltraum selbst ist still. So könnte er klingen, wenn er es nicht wäre: ein tiefes Summen aus sehr weiter Ferne und hin und wieder ein Funke Sternenlicht, links oder rechts. Der Klang eines Bullauges, vor dem man der Scheibe beim Drehen zusieht. |
 | **Focus** | Braunes Rauschen: tiefer und weicher als weißes Rauschen, wie ein ferner Wasserfall oder das Brummen einer Flugzeugkabine. Es überdeckt die kleinen Geräusche um dich herum, ohne Aufmerksamkeit zu verlangen, darum lernen und programmieren so viele damit. Keine Melodie, nichts, dem man folgen müsste. |
-| **432 Hz Resonance** (432-Hz-Resonanz) | Gestimmt auf A = 432, die Tonhöhe, die manche „Verdi-Stimmung“ nennen und die Legende die Frequenz des Universums; sie soll wärmer und runder klingen als die üblichen 440. Ein Bordun, der etwa alle 10 Sekunden atmet, dazu Klangschalen, angeschlagen und gerieben, jede zu ihrer eigenen Zeit. |
-| **528 Hz Bright** (528 Hz Hell) | 528 Hz ist die „Frequenz der Liebe“ aus der Solfeggio-Legende, die Ruhe und ein Gefühl der Erneuerung bringen soll. Hier leichter und heller: ein flacherer, langsamerer Atem (etwa alle 12 Sekunden) und hellere Schalen. |
+| **432 Hz Resonance** (432-Hz-Resonanz) | Eine tiefe, volle Resonanz, als stünde man neben einer großen Glocke. Der tiefe Bordun schwillt etwa alle 10 Sekunden an und ab, verstummt aber nie; zwei lange Töne, links und rechts, um einen Hauch verstimmt, schweben gegeneinander und erzeugen ein feines Flirren. Ab und zu wird eine Klangschale angeschlagen oder ihr Rand langsam zum Klingen gerieben.<br>Der Hintergrund: gestimmt auf A = 432, etwas tiefer als der heutige Standard 440. Manche nennen es „Verdi-Stimmung“, manche halten es für die Frequenz des Universums. |
+| **528 Hz Bright** (528 Hz Hell) | Leichter und heller als 432. Der Bordun liegt höher, sein Atem ist flacher und langsamer (etwa alle 12 Sekunden), die Schalen klingen klarer. Für Momente, in denen man etwas Licht möchte, ohne gestört zu werden.<br>Der Hintergrund: 528 Hz stammt aus der Solfeggio-Legende, dort „Frequenz der Liebe“ genannt; sie soll Ruhe und Erneuerung bringen. |
 
 | Done sound | |
 |---|---|
@@ -116,7 +116,7 @@ Am Anfang stand eine Frage: Was willst du hören, während du stundenlang mit Cl
 
 | | |
 |---|---|
-| ☄️ **Kometen** | Etwa alle halbe Minute zieht ein Komet über den Bildschirm, seine Bahn vom Loch gekrümmt, sein Schweif vom Loch weg gerichtet. |
+| ☄️ **Kometen** | Etwa alle drei Minuten zieht ein Komet über den Bildschirm, seine Bahn vom Loch gekrümmt, sein Schweif vom Loch weg gerichtet. |
 | 🌗 **Begleiter-Finsternis** | Alle zwei Minuten umkreist ein Begleitstern das Loch. Dahinter wird er zu Bögen verbogen, bei exakter Ausrichtung zu einem vollen Ring. |
 
 </details>
@@ -227,7 +227,7 @@ Werden bei der Installation abgefragt und lassen sich jederzeit in `/config` än
 | Einstellung | Standard | Wirkung |
 |---|---|---|
 | Context limit | 400.000 | Kontextgröße, die als voll gilt (Halo-Größe; ab 85 % rot und pulsierend) |
-| Comets | an | Etwa alle halbe Minute ein Komet |
+| Comets | an | Etwa alle drei Minuten ein Komet |
 | Companion eclipse | an | Der Begleitstern und seine durch den Linseneffekt gekrümmten Bögen |
 | Planet trails | an | Schwache Spuren hinter fliegenden Planeten |
 | Frosted glass | an | Eine leichte Milchglasschicht zwischen Loch und Chat; aus für einen gestochen scharfen Himmel |
