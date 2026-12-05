@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.0-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.1-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#效能)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -38,7 +38,7 @@
 
 | 環境音 | 聽到的是 |
 |---|---|
-| **Quiet 靜謐**（預設） | 給只想要提示音、其餘越少越好的人。沒有底音，大約一兩分鐘才有一點極輕的星光。把它設成預設，是因為最好的背景音，常常是幾乎沒有。 |
+| **Quiet 靜謐**（預設） | 給只想要提示音、其餘越少越好的人。沒有底音，大約一分鐘才有一點極輕的星光。把它設成預設，是因為最好的背景音，常常是幾乎沒有。 |
 | **Deep Space 深空** | 太空本身沒有聲音。這是「如果太空會發聲」的樣子：一個從很遠很遠傳來的低鳴，偶爾在左邊或右邊閃過一點星光。像坐在觀景窗前，看著吸積盤慢慢轉。 |
 | **Focus 專注** | 棕噪音：比白噪音更低、更柔，像遠方的瀑布，或飛機客艙裡的低鳴。它把身邊零碎的聲音蓋住，自己卻不搶注意力，所以很多人讀書、寫程式都開著它。沒有旋律，沒有要跟的東西。 |
 | **432 Hz Resonance 共鳴** | 以 A = 432 調音。有人稱它「威爾第音高」，相傳它是宇宙的頻率，聽起來比標準的 440 更溫暖、更圓。底音大約每 10 秒呼吸一次，頌缽在各自的時刻被敲響或磨響。 |

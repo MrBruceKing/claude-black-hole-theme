@@ -2,6 +2,11 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.5.1] - 2026-12-06
+
+### Fixed
+- The Quiet ambience was refused by the app (a scatter rate below its 0.02 minimum), so the theme fell back to Deep Space with a warning. It is now one line of starlight at the slowest rate the app takes, about one every 50 seconds.
+
 ## [1.5.0] - 2026-12-06
 
 ### Added

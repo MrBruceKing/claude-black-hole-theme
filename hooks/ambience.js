@@ -6,12 +6,11 @@
 // Everything is synthesized by the app from these numbers; nothing here is a recording.
 export const AMBIENCES = ['quiet', 'deep space', 'focus', '432 resonance', '528 bright']
 
-// Quiet: no drone at all, only now and then a faint, high point of starlight, left or right (both lines together:
-// one about every minute and a half). For people who want the cues and almost nothing else
+// Quiet: no drone at all, only now and then a faint, high point of starlight (about one every 50 s: the app's
+// slowest scatter is 0.02 hits a second, so it is one line, not two). For people who want the cues and almost nothing else
 const QUIET = {
   layers: [
-    { wave: 'bell', notes: ['E6', 'A6'], scatter: 0.006, gain: 0.014, attack: 0.08, release: 3, pan: -0.6 },
-    { wave: 'bell', notes: ['B6', 'E7'], scatter: 0.006, gain: 0.012, attack: 0.08, release: 3, pan: 0.6 },
+    { wave: 'bell', notes: ['E6', 'A6', 'B6', 'E7'], scatter: 0.02, gain: 0.013, attack: 0.08, release: 3 },
   ],
   reverb: 0.8,
 }
