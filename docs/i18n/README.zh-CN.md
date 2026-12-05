@@ -50,7 +50,7 @@
 
 **其他提示音与休眠：** 提问或权限确认提示会响起上扬悬停的两个音（B E）；压缩上下文时伴随深沉的起伏声，音高下沉两个八度。离开一小时后，声音会随黑洞一同进入休眠（两个低音缓缓摇曳，偶尔一声铃响），发出消息后便会恢复。
 
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 在[网页试玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)里可以试听全部四种环境音与两种完成提示音：打开 🔊 就会出现选项。
 

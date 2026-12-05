@@ -50,7 +50,7 @@ Turn sound on from the **speaker menu in the app's title bar** (Low / Mid / High
 
 **Other cues and dormancy:** a question or permission prompt rises and hangs (B E); a compaction sinks two octaves over a deep swell. After an hour away, the sound goes dormant with the hole (two low tones slowly swaying, a chime now and then) and comes back when you send a message.
 
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 Try all four ambiences and both done sounds in the [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/): turn on 🔊 and the choices appear.
 

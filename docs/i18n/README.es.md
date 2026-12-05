@@ -50,7 +50,7 @@ Activa el sonido desde el **menú de altavoz de la barra de título de la aplica
 
 **Otras señales y reposo:** una pregunta o solicitud de permiso sube y queda suspendida (B E); una compactación desciende dos octavas sobre una oleada profunda. Tras una hora de ausencia, el sonido entra en reposo junto con el agujero (dos tonos graves que se mecen lentamente, alguna campanilla de vez en cuando) y vuelve cuando envías un mensaje.
 
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 Prueba los cuatro ambientes y ambos sonidos de finalización en la [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/): activa 🔊 y aparecerán las opciones.
 

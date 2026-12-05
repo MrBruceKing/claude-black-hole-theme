@@ -50,7 +50,7 @@
 
 **다른 신호와 휴면 상태:** 질문이나 권한 요청이 뜨면 올라가며 여운을 남기고(B E), 컨텍스트 압축 시에는 깊은 울림 위로 두 옥타브 아래로 가라앉습니다. 한 시간 동안 자리를 비우면 소리도 블랙홀과 함께 휴면 상태에 들어가고(느리게 흔들리는 두 낮은 음과 가끔 울리는 종소리), 메시지를 보내면 다시 돌아옵니다.
 
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 [웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서 네 가지 앰비언스와 두 가지 완료음을 모두 들어 볼 수 있습니다. 🔊 버튼을 켜면 선택지가 나타납니다.
 

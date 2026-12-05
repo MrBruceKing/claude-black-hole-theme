@@ -50,7 +50,7 @@
 
 **その他の合図と休眠：** 質問や許可プロンプトでは問いかけるように上昇して余韻を残し（B E）、コンテキストの圧縮では深いうねりの上で 2 オクターブ沈み込みます。1 時間離れると、サウンドもブラックホールと一緒に休眠状態に入り（低い 2 つの音がゆっくり揺れ、ときどきチャイムが鳴る）、メッセージを送ると戻ってきます。
 
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 [Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/)では 4 種類のアンビエンスと 2 種類の完了音をすべて試せます。🔊 をオンにすると選択肢が表示されます。
 

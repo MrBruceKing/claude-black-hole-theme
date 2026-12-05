@@ -50,7 +50,7 @@ Activez le son depuis le **menu haut-parleur de la barre de titre de l'applicati
 
 **Autres signaux et mise en veille :** une question ou une demande d'autorisation monte et reste suspendue (B E) ; une compaction descend de deux octaves sur une houle profonde. Après une heure d'absence, le son passe en veille avec le trou (deux tons graves qui oscillent lentement, un carillon de temps en temps) et revient dès que vous envoyez un message.
 
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 Essayez les quatre ambiances et les deux sons de fin dans la [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) : activez 🔊 et les choix apparaissent.
 

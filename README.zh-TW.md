@@ -50,7 +50,7 @@
 
 **其他提示與休眠：** Claude 提問或等你批准時，是往上揚、懸在半空的兩個音（B E）；對話壓縮時，一個音往下沉兩個八度，底下一陣低沉的漸強。離開一小時後，聲音會跟著黑洞一起休眠（兩個低音緩慢搖擺，偶爾一聲輕鈴），送出新訊息就回來。
 
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 [線上試玩](https://mrbruceking.github.io/claude-black-hole-theme/web/)打開 🔊 後會出現選項，四種環境音與兩種完成音都能試聽。
 

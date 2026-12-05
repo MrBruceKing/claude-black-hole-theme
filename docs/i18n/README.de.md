@@ -50,7 +50,7 @@ Schalte den Ton über das **Lautsprechermenü in der Titelleiste der App** ein (
 
 **Weitere Signale und Ruhezustand:** Eine Frage oder Berechtigungsanfrage steigt an und bleibt stehen (B E); beim Verdichten des Kontexts sinkt der Ton über einem tiefen Anschwellen um zwei Oktaven ab. Nach einer Stunde Abwesenheit geht der Ton zusammen mit dem Loch in den Ruhezustand (zwei tiefe Töne, die langsam wiegen, hin und wieder ein Glöckchen) und kehrt zurück, sobald du eine Nachricht schickst.
 
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 Probiere alle vier Ambiences und beide Done sounds in der [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) aus: Schalte 🔊 ein, und die Auswahl erscheint.
 

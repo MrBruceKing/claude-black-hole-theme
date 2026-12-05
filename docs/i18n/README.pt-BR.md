@@ -50,7 +50,7 @@ Ligue o som pelo **menu de alto-falante na barra de título do app** (volume Low
 
 **Outros sinais e dormência:** uma pergunta ou pedido de permissão sobe e fica suspenso (B E); uma compactação desce duas oitavas sobre uma ondulação profunda. Depois de uma hora longe, o som entra em dormência com o buraco (dois tons graves oscilando devagar, um sino de vez em quando) e volta quando você envia uma mensagem.
 
-https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
+https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 Teste todas as quatro ambiências e ambos os sons de conclusão na [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/): ligue o 🔊 e as opções aparecem.
 
