@@ -4,7 +4,9 @@
 
 # Black Hole Theme
 
-**A Claude Code plugin that puts a live, Interstellar-inspired black hole behind the Claude desktop app. It reads what Claude is doing (working, waiting for you, which model, how much of your limit is left) and turns it into gravity and light. Subagents orbit it, errors fire jets, and you can throw planets and stars at it.**
+**A Claude Code plugin that puts a live, Interstellar-inspired black hole behind the Claude desktop app.**
+
+It reads what Claude is doing (working, waiting for you, which model, how much of your limit is left) and turns it into gravity and light. Subagents orbit it, errors fire jets, and you can throw planets and stars at it.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
@@ -49,7 +51,7 @@ Turn sound on from the **speaker menu in the app's title bar** (Low / Mid / High
 | **Classic** (default) | A E A E. An organ asking and answering, like a station chime: the work is done, come and look. The organ, because it is the instrument closest to space itself making a sound. |
 | **Falling** | E B A. Three notes coming down to rest on A, like a landing after the mission. Quieter than Classic, more of a full stop. |
 
-https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
+https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Try every ambience and both done sounds in the [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/): turn on 🔊 and the choices appear.
 
@@ -82,7 +84,7 @@ It started with one question: what do you want to hear while you work with Claud
 | 🪐 **Throw planets** | Press and hold on the empty backdrop: a planet appears under your cursor. Let go gently and real gravity takes it round a few times in a tightening spiral, stretched and reddened by the tides. **Fling it fast and it slingshots away.** Up to three at once, each leaving a faint trail; they pull on each other, and subagent holes pull on them too. Nothing is ever seen crossing the horizon: a falling planet slows, reddens and fades at the edge, as a distant observer would see it. |
 
 <details>
-<summary>All 17 other effects</summary>
+<summary>All 17 other effects: model colors, the gold edge light, quasars, supernovae, compaction rebound, throwing stars and an easter egg</summary>
 
 ### It shows you what Claude is doing
 
@@ -98,7 +100,7 @@ It started with one question: what do you want to hear while you work with Claud
 | 📈 **It grows with the session** | Up to 25% larger at 400 tool calls. A new session starts small again. |
 | 🌀 **The busier it is, the faster it spins** | Real black holes spin, and so does this one. While Claude works it turns faster: the shadow flattens into a D on one side, as a spinning (Kerr) black hole's does, starlight is dragged around it, and the disk's inner edge moves in, leaving only thin streams falling across the gap. |
 | 💫 **Every message leaves a hot spot** | Each message you send adds a bright spot circling just outside the disk's inner edge, like the flares seen around Sagittarius A*. It fades over a few minutes; up to three at once. |
-| 🔆 **Full power turns it into a quasar** | About eight tool calls in quick succession and the disk flares, two long golden jets shoot out and the neighbourhood lights up for a few seconds. |
+| 🔆 **Full power turns it into a quasar** | About eight tool calls in quick succession and the disk flares, two long golden jets shoot out and the neighborhood lights up for a few seconds. |
 | 🌟 **Milestones leave a supernova** | On the 5th, 15th, 50th and 100th turn, a distant star explodes and leaves a nebula that stays for the rest of the session. Each one is twice the size of the last. |
 
 ### Things to play with
@@ -124,7 +126,7 @@ Captured from the [web demo](https://mrbruceking.github.io/claude-black-hole-the
 
 <table>
 <tr><td width="50%" valign="top"><img src="docs/gallery/models.webp" alt="Each model has its own light" width="100%"><br><b>Each model has its own light</b><br><sub>Low to high: Haiku cold blue, Sonnet jade, Opus gold-white, Fable+ violet-pink</sub></td><td width="50%" valign="top"><img src="docs/gallery/waiting.webp" alt="Waiting for you" width="100%"><br><b>Waiting for you</b><br><sub>A permission prompt or question is open: the ring breathes</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Compaction" width="100%"><br><b>Compaction</b><br><sub>Context is compacted: the disk is swallowed, then regrows</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.webp" alt="Context nearly full" width="100%"><br><b>Context nearly full</b><br><sub>Context at 85% of the limit: red and pulsing at once</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="Compaction" width="100%"><br><b>Compaction</b><br><sub>Context is compacted: the disk is swallowed, then regrows</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.webp" alt="Context nearly full" width="100%"><br><b>Context nearly full</b><br><sub>Context at 85% of the limit: turns red and pulses right away</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/dormant.webp" alt="Dormant hole" width="100%"><br><b>Dormant hole</b><br><sub>An hour after the last answer (cache expired): still embers</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="Subagent done" width="100%"><br><b>Subagent done</b><br><sub>A subagent finishes: it spirals in, halo flares</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>About 8 tool calls in quick succession: golden jets</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>Turns 5, 15, 50, 100: each nebula twice the size of the last</sub></td></tr>
 </table>
@@ -229,7 +231,7 @@ Asked at install, changeable any time in `/config`:
 | Frosted glass | on | A light frosted pane between the hole and the chat; off for a crisp sky |
 | Status line | on | The line under the prompt box |
 | Merge chirp | off | A short rising chirp when a subagent's hole merges. It plays through your system speaker, outside the app's speaker menu |
-| Ambience | quiet | What plays behind your work: quiet, deep space, focus, 432 resonance or 528 bright (see [Hear it](#hear-it)). A pick from the right-click menu wins over this |
+| Ambience | quiet | What plays behind your work: quiet, deep space, focus, 432 resonance or 528 bright (see [Hear it](#hear-it)). A pick from the right-click menu overrides this |
 | Done sound | classic | The organ motif when Claude finishes: classic (A E A E) or falling (E B A). Also in the right-click menu |
 | Wake chord | on | An organ chord when you relight the dormant hole. It plays through the app's speaker menu, so you hear it only when the sound is on there |
 
@@ -265,7 +267,7 @@ Everything shipped so far keeps the top rating, "runs on any GPU". Heavier ideas
 
 - [ ] Pick the context limit per model
 
-Ideas and pull requests are welcome in [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues).
+Ideas and pull requests are welcome in [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues). Or just say hi in the [guestbook](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1).
 
 ## Credits and license
 

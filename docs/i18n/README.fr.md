@@ -4,7 +4,9 @@
 
 # Black Hole Theme
 
-**Un plugin Claude Code qui place un trou noir vivant, inspiré d'Interstellar, derrière l'application de bureau Claude. Il lit ce que fait Claude (au travail, en attente de vous, quel modèle, combien il reste de votre limite) et le transforme en gravité et en lumière. Les sous-agents l'orbitent, les erreurs projettent des jets, et vous pouvez lui lancer des planètes et des étoiles.**
+**Un plugin Claude Code qui place un trou noir vivant, inspiré d'Interstellar, derrière l'application de bureau Claude.**
+
+Il lit ce que fait Claude (au travail, en attente de vous, quel modèle, combien il reste de votre limite) et le transforme en gravité et en lumière. Les sous-agents orbitent autour de lui, les erreurs projettent des jets, et vous pouvez lui lancer des planètes et des étoiles.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
@@ -24,7 +26,7 @@ La même scène dans une page web, avec des boutons pour simuler le travail de C
 
 Si Gargantua, dans *Interstellar*, ne vous a jamais vraiment quitté, ce thème est pour vous. Posez le pointeur sur le disque et le temps ralentit, un peu comme sur la planète de Miller.
 
-> Un trou noir devant lequel on travaille, avec davantage de vraie physique (l'ombre en D d'un trou en rotation, l'entraînement de l'espace-temps, l'anneau de photons, la rupture par effet de marée, les points chauds, les jets, le décalage gravitationnel vers le rouge à l'horizon), et chaque effet suit ce que Claude fait réellement. Aucun bouton à apprendre : tout se passe dans l'arrière-plan, la ligne d'état, le menu haut-parleur de l'application et un menu clic droit pour le son.
+> Un trou noir devant lequel on travaille, avec davantage de vraie physique (l'ombre en D d'un trou en rotation, l'entraînement de l'espace-temps, l'anneau de photons, la rupture par effet de marée, les points chauds, les jets, le décalage gravitationnel vers le rouge à l'horizon), et chaque effet suit ce que Claude fait réellement. Aucun bouton à apprendre : tout se passe dans l'arrière-plan, la ligne d'état, le menu haut-parleur de l'application et un menu du clic droit pour le son.
 
 ## La ligne d’état
 
@@ -38,18 +40,18 @@ Activez le son depuis le **menu haut-parleur de la barre de titre de l'applicati
 
 | Ambience | Ce que vous entendez |
 |---|---|
-| **Quiet** (silence, par défaut) | Pour qui veut les signaux et presque rien d'autre. Pas de bourdon, seulement un léger point de lumière d'étoile toutes les minutes environ. C'est le réglage par défaut, car le meilleur fond sonore est souvent presque aucun. |
+| **Quiet** (silence, par défaut) | Pour qui veut les signaux et presque rien d'autre. Pas de bourdon, seulement un léger point de lumière d'étoile toutes les minutes environ. C'est le réglage par défaut, car le meilleur fond sonore est souvent le silence, ou presque. |
 | **Deep Space** (espace profond) | L'espace est silencieux. Voici ce qu'il pourrait faire entendre s'il ne l'était pas : un bourdonnement grave venu de très loin et, de temps en temps, un éclat de lumière d'étoile à gauche ou à droite. Le son d'un hublot devant lequel on regarde tourner le disque. |
 | **Focus** (concentration) | Du bruit brun : plus grave et plus doux que le bruit blanc, comme une cascade lointaine ou le ronronnement d'une cabine d'avion. Il couvre les petits bruits autour de vous sans réclamer d'attention, c'est pourquoi tant de gens étudient et codent avec. Pas de mélodie, rien à suivre. |
 | **432 Hz Resonance** (résonance à 432 Hz) | Accordé sur A = 432, le diapason que certains appellent « le La de Verdi » et que la légende nomme la fréquence de l'univers ; il sonnerait plus chaud et plus rond que le 440 standard. Un bourdon qui respire toutes les 10 secondes, avec des bols chantants frappés ou frottés chacun à son moment. |
-| **528 Hz Bright** (brillance à 528 Hz) | 528 Hz est la « fréquence de l'amour » de la légende du Solfège, réputée apporter le calme et un sentiment de renouveau. Ici, plus léger et plus lumineux : une respiration plus douce et plus lente (toutes les 12 secondes) et des bols plus brillants. |
+| **528 Hz Bright** (brillance à 528 Hz) | 528 Hz est la « fréquence de l'amour » de la légende du Solfeggio, réputée apporter le calme et un sentiment de renouveau. Ici, plus léger et plus lumineux : une respiration plus douce et plus lente (toutes les 12 secondes) et des bols plus brillants. |
 
 | Done sound | |
 |---|---|
 | **Classic** (classique, par défaut) | A E A E. Un orgue qui pose une question et y répond, comme le carillon d'une station : c'est fini, venez voir. L'orgue, parce que c'est l'instrument le plus proche de l'espace lui-même qui résonne. |
 | **Falling** (descendant) | E B A. Trois notes qui descendent se poser sur le A, comme un atterrissage après la mission. Plus discret que Classic, davantage un point final. |
 
-https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
+https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Essayez toutes les ambiances et les deux sons de fin dans la [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) : activez 🔊 et les choix apparaissent.
 
@@ -59,9 +61,9 @@ Essayez toutes les ambiances et les deux sons de fin dans la [démo web](https:/
 Tout est parti d'une question : que voulez-vous entendre pendant des heures de travail avec Claude ? Pas de la musique ; la musique vous emporte. Une pièce. Une sensation d'espace autour du travail.
 
 - **Fait pour être oublié.** Pas de rythme, rien de soudain, la lumière d'étoile rare et douce. Le critère était simple : on doit le remarquer davantage quand il s'arrête que pendant qu'il joue.
-- **Une seule palette.** Chaque ambiance est faite des mêmes quelques notes que les signaux (A B C D E, le E revenant le plus souvent), si bien que lorsque Claude termine, le son de fin se pose dans l'ambiance au lieu de s'y superposer. La lumière d'étoile se tient une octave au-dessus du motif de fin, pour ne jamais être prise pour Claude qui termine.
+- **Une seule palette.** Chaque ambiance est faite des mêmes notes que les signaux (A B C D E, le E revenant le plus souvent), si bien que lorsque Claude termine, le son de fin se pose dans l'ambiance au lieu de s'y superposer. La lumière d'étoile se tient une octave au-dessus du motif de fin, pour ne jamais être prise pour Claude qui termine.
 - **Vivant, pas en boucle.** 432 et 528 ont chacun trois variantes proches qui se relaient toutes les 3 à 5 minutes, et les bols chantants gardent leur propre tempo, comme un second musicien dans la pièce. Au bout de plusieurs heures, rien ne se répète.
-- **Pas un seul enregistrement.** Chaque couche est écrite comme une ligne de partition (onde, hauteur, volume, filtre, trémolo, panoramique), et l'application la joue en direct. Le plugin ne contient aucun fichier audio d'ambiance ; le volume revient au menu haut-parleur de l'application.
+- **Pas un seul enregistrement.** Chaque couche est écrite comme une ligne de partition (onde, hauteur, volume, filtre, trémolo, panoramique), et l'application la joue en direct. Le plugin ne contient aucun fichier audio d'ambiance ; le volume se règle dans le menu haut-parleur de l'application.
 - **Sculpté à l'oreille.** Une cinquantaine de courtes ébauches et deux tours de critique avec Gemini comme seconde paire d'oreilles, chacune écoutée et coupée jusqu'à ce que plus rien n'y attire l'attention.
 - **Légende, pas médecine.** Les histoires autour de 432 et 528 font partie de leur charme ; aucune vertu thérapeutique n'est revendiquée ici. Choisissez celle que votre oreille préfère.
 
@@ -77,25 +79,25 @@ Tout est parti d'une question : que voulez-vous entendre pendant des heures de t
 |---|---|
 | ✋ **Il vous appelle quand il a besoin de vous** | Tant qu'une demande d'autorisation ou une question attend votre réponse, le disque s'assombrit, une douce lueur ambrée pulse autour de l'anneau de photons et un second anneau plus discret s'illumine juste à l'extérieur. De retour à votre bureau, vous le voyez d'un coup d'œil. |
 | 🧠 **Jauge de contexte sans chiffre** | Le halo grandit à mesure que le contexte se remplit. À 85 %, il vire au rouge et se met à pulser lentement, une invitation à compacter. |
-| ⛽ **Votre limite de 5 heures est son carburant** | Plus vous consommez de limite, plus le disque s'amincit et pâlit. Presque à sec, il ne reste que les traînées les plus brillantes. Quand la limite de 5 heures ou la limite hebdomadaire est épuisée, le trou s'effondre en étoile à neutrons balayée par des faisceaux de pulsar jusqu'à la réinitialisation. |
+| ⛽ **Votre limite de 5 heures est son carburant** | Plus vous entamez votre limite, plus le disque s'amincit et pâlit. Presque à sec, il ne reste que les traînées les plus brillantes. Quand la limite de 5 heures ou la limite hebdomadaire est épuisée, le trou s'effondre en étoile à neutrons balayée par des faisceaux de pulsar jusqu'à la réinitialisation. |
 | 🕳️ **Les sous-agents orbitent en petits trous noirs** | Chaque sous-agent en cours (jusqu'à trois) tourne autour du grand trou avec son propre anneau de photons et sa lentille. À la fin, il y tombe en spirale en deux secondes, l'anneau flambe, le halo s'embrase et une onde gravitationnelle se propage. |
 | 💤 **Un cache froid l'endort** | Une heure après la dernière réponse de Claude, le cache du prompt a expiré : le disque se consume en un anneau de braises immobile et terne, l'anneau de photons et le halo se réduisent à une lueur faible et stable, et le son devient une respiration grave et sombre. Envoyez un message et il se rallume d'un éclair (avec un accord d'orgue, si le son est activé). |
 | 🪐 **Lancer des planètes** | Maintenez le clic sur l'arrière-plan vide : une planète apparaît sous votre curseur. Relâchez doucement et la vraie gravité lui fait faire quelques tours dans une spirale de plus en plus serrée, étirée et rougie par les marées. **Lancez-la vite et elle repart en fronde gravitationnelle.** Jusqu'à trois à la fois, chacune laissant une traînée discrète ; elles s'attirent entre elles, et les trous des sous-agents les attirent aussi. On ne voit jamais rien franchir l'horizon : une planète qui tombe ralentit, rougit et s'efface au bord, comme le verrait un observateur lointain. |
 
 <details>
-<summary>Les 17 autres effets</summary>
+<summary>Les 17 autres effets : couleurs par modèle, la lumière dorée sur les bords, quasars, supernovae, rebond après compactage, lancer d’étoiles et un easter egg</summary>
 
 ### Il vous montre ce que fait Claude
 
 | | |
 |---|---|
 | ⚙️ **Au travail ou au repos** | Le disque tourne vite quand Claude est occupé et ralentit jusqu'à dériver quand il vous attend. |
-| 🔥 **Plus il réfléchit, plus il brûle** | Après 30 secondes dans un tour, le disque intérieur chauffe ; après cinq minutes, il rougeoie en blanc bleuté. |
+| 🔥 **Plus il réfléchit, plus il brûle** | Après 30 secondes dans un tour, le disque intérieur chauffe ; après cinq minutes, il brille d'un blanc bleuté. |
 | ✨ **Une lumière dorée fait le tour de la fenêtre** | Pendant que Claude travaille, une lumière dorée parcourt lentement le bord de toute la fenêtre, un tour toutes les 12 secondes environ, et ralentit en passant près du trou, comme retenue par sa gravité. Quand Claude vous attend, elle s'arrête et tout le cadre respire avec l'anneau de photons. |
-| 🎨 **Appels d'outils en couleur** | Chaque appel d'outil envoie un amas de matière qui spirale depuis le bord, coloré selon son type : shell en bleu, écriture de fichiers en orange, web en vert, lecture en gris, ce qui part vers l'extérieur en rouge (git push, une release, un déploiement, un message envoyé), délégation en violet. L'anneau de photons s'illumine à sa chute. |
+| 🎨 **Appels d'outils en couleur** | Chaque appel d'outil envoie un amas de matière qui plonge en spirale depuis le bord, coloré selon son type : shell en bleu, écriture de fichiers en orange, web en vert, lecture en gris, ce qui part vers l'extérieur en rouge (git push, une release, un déploiement, un message envoyé), délégation en violet. L'anneau de photons s'illumine à sa chute. |
 | 🌈 **Chaque modèle a sa lumière** | Quatre niveaux, du plus bas au plus haut : Haiku bleu froid, Sonnet vert jade, Opus blanc doré, Fable et au-delà (Mythos aussi) rose violacé. Un modèle qu’il ne reconnaît pas reçoit la lumière d’Opus. Changez de modèle et le disque change lentement de couleur. |
 | ⚠️ **Les erreurs projettent des jets** | Un tour qui se termine en erreur lance deux jets blanc bleuté depuis les pôles. |
-| 🗜️ **La compaction s'effondre puis rebondit** | Le trou rétrécit et avale son propre disque en moins d'une seconde, puis rebondit dans un éclair : une onde de choc fait onduler la lumière des étoiles vers l'extérieur et le disque repousse depuis l'intérieur, plus lumineux qu'avant. |
+| 🗜️ **Le compactage s'effondre puis rebondit** | Le trou rétrécit et avale son propre disque en moins d'une seconde, puis rebondit dans un éclair : une onde de choc fait onduler la lumière des étoiles vers l'extérieur et le disque repousse depuis l'intérieur, plus lumineux qu'avant. |
 | 📈 **Il grandit avec la session** | Jusqu'à 25 % plus grand à 400 appels d'outils. Une nouvelle session repart petite. |
 | 🌀 **Plus il est occupé, plus il tourne vite** | Les vrais trous noirs tournent sur eux-mêmes, et celui-ci aussi. Quand Claude travaille, il accélère : son ombre s'aplatit en forme de D d'un côté, comme celle d'un trou noir en rotation (de Kerr), la lumière des étoiles est entraînée autour de lui et le bord intérieur du disque se rapproche, ne laissant que de fins filets tomber dans l'interstice. |
 | 💫 **Chaque message laisse un point chaud** | Chaque message que vous envoyez ajoute un point lumineux en orbite juste au-delà du bord intérieur du disque, comme les éruptions observées autour de Sagittarius A*. Il s'estompe en quelques minutes ; jusqu'à trois à la fois. |
@@ -108,7 +110,7 @@ Tout est parti d'une question : que voulez-vous entendre pendant des heures de t
 |---|---|
 | ⭐ **Lancer une étoile** | Double-clic : une étoile tombe, est déchirée en un flot lumineux à moins de trois rayons, s'enroule et est avalée dans un éclat de rupture par effet de marée. |
 | ⏳ **Dilatation du temps** | Survolez le disque et le temps y ralentit : il tourne plus lentement et rougit autour de votre pointeur. Un clic envoie une onde gravitationnelle. |
-| 💥 **Œuf de Pâques** | Donnez-lui trois planètes en quinze secondes. |
+| 💥 **Easter egg** | Donnez-lui trois planètes en quinze secondes. |
 
 ### Ambiance
 
@@ -127,7 +129,7 @@ Captures de la [démo web](https://mrbruceking.github.io/claude-black-hole-theme
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="Chaque modèle a sa propre lumière" width="100%"><br><b>Chaque modèle a sa propre lumière</b><br><sub>Du plus bas au plus haut : Haiku bleu froid, Sonnet vert jade, Opus blanc doré, Fable+ rose violet</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="En attente de vous" width="100%"><br><b>En attente de vous</b><br><sub>Une autorisation ou une question ouverte : l’anneau respire</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="Compactage" width="100%"><br><b>Compactage</b><br><sub>Le contexte est compacté : le disque est avalé puis repousse</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="Contexte presque plein" width="100%"><br><b>Contexte presque plein</b><br><sub>Contexte à 85 % de la limite : rouge et pulsant aussitôt</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="Trou en veille" width="100%"><br><b>Trou en veille</b><br><sub>Une heure après la dernière réponse (cache expiré) : braises immobiles</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="Sous-agent terminé" width="100%"><br><b>Sous-agent terminé</b><br><sub>Il plonge en spirale, le halo s’embrase</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Environ 8 appels d'outils d'affilée : jets dorés</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>Tours 5, 15, 50, 100 : chaque nébuleuse double la précédente</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Environ 8 appels d'outils d'affilée : jets dorés</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>Tours 5, 15, 50, 100 : chaque nébuleuse fait le double de la précédente</sub></td></tr>
 </table>
 
 <details>
@@ -172,9 +174,9 @@ hooks/scenes/black-hole.ts  the GPU shader, eight passes; only pass 3 touches ev
 web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
 ```
 
-- **Les corps volent selon une vraie gravité.** Positions et vitesses vivent dans le tampon et sont intégrées à chaque image : deux sous-pas d'Euler semi-implicite, une attraction en 1/r² adoucie du trou principal et de chaque trou de sous-agent, et un léger frottement pour que les orbites lentes décroissent en spirale.
+- **Les corps volent selon une vraie gravité.** Positions et vitesses résident dans le tampon et sont intégrées à chaque image : deux sous-pas d'Euler semi-implicite, une attraction en 1/r² adoucie du trou principal et de chaque trou de sous-agent, et un léger frottement pour que les orbites lentes décroissent en spirale.
 - **Huit nombres, c'est la limite** qu'un shader peut recevoir de son mod : plusieurs signaux sont donc empaquetés en un seul puis dépaquetés sur le GPU.
-- **La lentille** est une déflexion analytique de masse ponctuelle, pas une intégration de géodésiques. L'étoile compagne est dessinée à la coordonnée lentillée, si bien que ses arcs et l'anneau d'Einstein sortent gratuitement de la même formule.
+- **La lentille** est une déflexion analytique de masse ponctuelle, pas une intégration de géodésiques. L'étoile compagne est dessinée à la coordonnée déviée par la lentille, si bien que ses arcs et l'anneau d'Einstein sortent gratuitement de la même formule.
 - **La rotation du disque** est képlérienne, avec deux couches de texture en fondu enchaîné : il ne s'enroule jamais en anneaux fins, même après des heures.
 - **Le son, ce sont des nombres, pas des fichiers.** Les ambiances, les motifs et l'accord de réveil sont déclarés dans le thème : l'application les synthétise et son propre menu haut-parleur les commande. Le seul fichier audio est un supplément optionnel (merge chirp).
 
@@ -224,9 +226,9 @@ Demandés à l'installation, modifiables à tout moment dans `/config` :
 
 | Réglage | Par défaut | Effet |
 |---|---|---|
-| Limite de contexte | 400,000 | Taille de contexte considérée comme pleine (taille du halo ; rouge et pulsant dès 85 %) |
+| Limite de contexte | 400 000 | Taille de contexte considérée comme pleine (taille du halo ; rouge et pulsant dès 85 %) |
 | Comètes | activé | Une comète environ toutes les demi-minutes |
-| Éclipse de la compagne | activé | L'étoile compagne et ses arcs lentillés |
+| Éclipse de la compagne | activé | L'étoile compagne et ses arcs déformés par la lentille |
 | Traînées de planètes | activé | Traînées discrètes derrière les planètes en vol |
 | Verre dépoli | activé | Un léger voile dépoli entre le trou et la conversation ; désactivez-le pour un ciel net |
 | Ligne d'état | activé | La ligne sous la zone de saisie |
@@ -241,7 +243,7 @@ Demandés à l'installation, modifiables à tout moment dans `/config` :
 > L’humanité est née sur Terre. Elle n’a jamais été destinée à y mourir<br>
 > <sub><i>Interstellar</i> (2014)</sub>
 
-Tout ce qui existe déjà garde la meilleure note, « tourne sur n'importe quel GPU ». Les idées plus lourdes iront derrière un réglage **haute qualité** pour les GPU rapides, désactivé par défaut, pour que personne ne paie leur coût avec son portable.
+Tout ce qui existe déjà garde la meilleure note, « tourne sur n'importe quel GPU ». Les idées plus lourdes iront derrière un réglage **haute qualité** pour les GPU rapides, désactivé par défaut, pour qu'aucun ordinateur portable n'en paie le prix.
 
 **Rendu plus lourd (optionnel, GPU rapides)**
 
@@ -259,7 +261,7 @@ Tout ce qui existe déjà garde la meilleure note, « tourne sur n'importe quel 
 - [ ] [Kilonova](https://en.wikipedia.org/wiki/Kilonova) : l'étoile à neutrons à court de carburant avale un trou de sous-agent
 - [ ] [Ergosphère](https://en.wikipedia.org/wiki/Ergosphere) et [processus de Penrose](https://en.wikipedia.org/wiki/Penrose_process) : une planète frôle le trou en rotation et repart plus vite qu'elle n'est venue
 - [ ] Éruptions de [magnétar](https://en.wikipedia.org/wiki/Magnetar) sur l'étoile à neutrons
-- [ ] [Microlentille](https://en.wikipedia.org/wiki/Gravitational_microlensing) : les étoiles d'arrière-plan s'éclaircissent en passant derrière le trou
+- [ ] [Microlentille](https://en.wikipedia.org/wiki/Gravitational_microlensing) : les étoiles d'arrière-plan deviennent plus brillantes en passant derrière le trou
 - [ ] Des jets qui précessent avec la rotation
 - [ ] [Rayonnement de Hawking](https://en.wikipedia.org/wiki/Hawking_radiation) comme un faible miroitement à l'horizon (bien trop faible dans la réalité, c'est la blague)
 - [ ] Un easter egg de [trou de ver](https://en.wikipedia.org/wiki/Wormhole)
@@ -268,14 +270,14 @@ Tout ce qui existe déjà garde la meilleure note, « tourne sur n'importe quel 
 
 - [ ] Choisir la limite de contexte par modèle
 
-Les idées et les pull requests sont les bienvenues dans les [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues).
+Les idées et les pull requests sont les bienvenues dans les [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues). Ou passez simplement dire bonjour dans le [livre d’or](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1).
 
 ## Crédits et licence
 
 - **Auteur** : Bruce Po Shu King ([MrBruceKing](https://github.com/MrBruceKing)).
 - **Code** : MIT, © 2026 Bruce Po Shu King. Voir [LICENSE](../../LICENSE).
 - **Idée originale** : [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) d'Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT : un trou noir derrière l'application de bureau Claude, et une jauge de contexte autour de son ombre. Tout le reste de ce dépôt est original.
-- **Physique** : la courbure de la lumière autour d'un trou noir de [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric) (Karl Schwarzschild, 1916), la rotation d'un trou noir de [Kerr](https://en.wikipedia.org/wiki/Kerr_metric) (Roy Kerr, 1963), les points chauds observés autour de [Sagittarius A*](https://en.wikipedia.org/wiki/Sagittarius_A*) et les [événements de disruption par effet de marée](https://en.wikipedia.org/wiki/Tidal_disruption_event). La lentille est une approximation analytique, pas un lancer de rayons complet sur les géodésiques. Références visuelles : rendus scientifiques publics de disques d'accrétion minces, comme la [visualisation de trous noirs de la NASA](https://svs.gsfc.nasa.gov/13326).
+- **Physique** : la courbure de la lumière autour d'un trou noir de [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric) (Karl Schwarzschild, 1916), la rotation d'un trou noir de [Kerr](https://en.wikipedia.org/wiki/Kerr_metric) (Roy Kerr, 1963), les points chauds observés autour de [Sagittarius A*](https://en.wikipedia.org/wiki/Sagittarius_A*) et les [événements de rupture par effet de marée](https://en.wikipedia.org/wiki/Tidal_disruption_event). La lentille est une approximation analytique, pas un lancer de rayons complet sur les géodésiques. Références visuelles : rendus scientifiques publics de disques d'accrétion minces, comme la [visualisation de trous noirs de la NASA](https://svs.gsfc.nasa.gov/13326).
 - **Inspiration** : le film [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014), réalisé par [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), avec une [bande originale](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) de [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) et le physicien [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) comme conseiller scientifique. Son trou noir, Gargantua, a fait imaginer cet objet à toute une génération. Aucune image, séquence, musique ni autre matériau du film n'est utilisé ici, et ce projet n'a aucun lien avec le film ni avec ses auteurs.
 - **Police** : le filigrane, l'aperçu social et le titre du panneau de la démo sont composés en [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), une police open source commandée par l'[Agence spatiale de Taïwan](https://www.tasa.org.tw/en-US) et dessinée par [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection), sous licence SIL Open Font License 1.1 ([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
 - **`hooks/make-colors.js`** : utilitaire de couleurs issu du kit de création de plugins de Claude Code.

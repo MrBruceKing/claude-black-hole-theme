@@ -4,7 +4,9 @@
 
 # Black Hole Theme
 
-**Um plugin do Claude Code que coloca um buraco negro vivo, inspirado em Interstellar, atrás do app desktop do Claude. Ele lê o que o Claude está fazendo (trabalhando, esperando por você, qual modelo, quanto sobra do seu limite) e transforma isso em gravidade e luz. Subagentes orbitam ao redor, erros disparam jatos, e você pode jogar planetas e estrelas nele.**
+**Um plugin do Claude Code que coloca um buraco negro vivo, inspirado em Interstellar, atrás do app desktop do Claude.**
+
+Ele lê o que o Claude está fazendo (trabalhando, esperando por você, qual modelo, quanto sobra do seu limite) e transforma isso em gravidade e luz. Subagentes orbitam ao redor, erros disparam jatos, e você pode jogar planetas e estrelas nele.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
@@ -22,7 +24,7 @@ A mesma cena em uma página web, com botões que simulam o Claude trabalhando.
 
 </div>
 
-Se a Gargântua de *Interestelar* nunca saiu da sua cabeça, isto é para você. Deixe o ponteiro sobre o disco e o tempo desacelera, um pouco como no planeta de Miller.
+Se o Gargântua de *Interestelar* nunca saiu da sua cabeça, isto é para você. Deixe o ponteiro sobre o disco e o tempo desacelera, um pouco como no planeta de Miller.
 
 > Um buraco negro diante do qual você trabalha, com mais física de verdade (a sombra em forma de D de um buraco em rotação, o arrasto do espaço-tempo, o anel de fótons, a ruptura por maré, pontos quentes, jatos, o desvio gravitacional para o vermelho no horizonte), e cada efeito acompanha o que o Claude está fazendo. Nenhum botão para aprender: tudo fica no fundo, na linha de status, no menu de alto-falante do próprio app e num menu de clique direito para o som.
 
@@ -38,10 +40,10 @@ Ligue o som pelo **menu de alto-falante na barra de título do app** (volume Low
 
 | Ambience | O que você ouve |
 |---|---|
-| **Quiet** (silêncio, padrão) | Para quem quer os avisos e quase nada além. Sem drone, só um leve ponto de luz estelar a cada minuto mais ou menos. É o padrão porque o melhor som de fundo muitas vezes é quase nenhum. |
-| **Deep Space** | O espaço é silencioso. Assim ele poderia soar se não fosse: um zumbido grave vindo de muito longe e, de vez em quando, um brilho de luz estelar à esquerda ou à direita. O som de sentar diante de uma escotilha e ver o disco girar. |
+| **Quiet** (silêncio, padrão) | Para quem quer os avisos e quase nada além. Sem zumbido, só um leve ponto de luz estelar a cada minuto mais ou menos. É o padrão porque o melhor som de fundo muitas vezes é quase nenhum. |
+| **Deep Space** | O espaço é silencioso. Assim ele poderia soar se não fosse: um zumbido grave vindo de muito longe e, de vez em quando, um brilho de luz estelar à esquerda ou à direita. O som de sentar diante de uma vigia e ver o disco girar. |
 | **Focus** | Ruído marrom: mais grave e suave que o ruído branco, como uma cachoeira distante ou o zumbido da cabine de um avião. Cobre os pequenos sons ao redor sem pedir atenção, por isso tanta gente estuda e programa com ele. Sem melodia, nada para acompanhar. |
-| **432 Hz Resonance** | Afinado em A = 432, a afinação que alguns chamam de "Lá de Verdi" e que a lenda chama de frequência do universo; dizem que soa mais quente e redonda que o padrão de 440. Um drone que respira a cada 10 segundos, com taças tibetanas tocadas e friccionadas cada uma no seu tempo. |
+| **432 Hz Resonance** | Afinado em A = 432, a afinação que alguns chamam de "Lá de Verdi" e que a lenda chama de frequência do universo; dizem que soa mais quente e redonda que o padrão de 440. Um zumbido que respira a cada 10 segundos, com taças tibetanas tocadas e friccionadas cada uma no seu tempo. |
 | **528 Hz Bright** | 528 Hz é a "frequência do amor" da lenda do Solfeggio, que traria calma e uma sensação de renovação. Aqui é mais leve e mais claro: uma respiração mais rasa e lenta (a cada 12 segundos) e taças mais brilhantes. |
 
 | Done sound | |
@@ -49,7 +51,7 @@ Ligue o som pelo **menu de alto-falante na barra de título do app** (volume Low
 | **Classic** (padrão) | A E A E. Um órgão que pergunta e responde, como o sinal de uma estação espacial: o trabalho acabou, venha ver. O órgão, porque é o instrumento mais próximo do próprio espaço soando. |
 | **Falling** | E B A. Três notas que descem para repousar no Lá, como um pouso depois da missão. Mais discreto que o Classic, mais um ponto final. |
 
-https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
+https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Experimente todas as ambiências e os dois sons de conclusão na [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/): ligue o 🔊 e as opções aparecem.
 
@@ -62,7 +64,7 @@ Tudo começou com uma pergunta: o que você quer ouvir enquanto trabalha horas c
 - **Uma só paleta.** Cada ambiência é feita das mesmas poucas notas dos avisos (A B C D E, com o E aparecendo mais), então quando o Claude termina, o som de conclusão cai dentro da ambiência em vez de por cima. A luz estelar fica uma oitava acima do motivo de conclusão, para nunca ser confundida com o Claude terminando.
 - **Vivo, não em loop.** 432 e 528 têm cada um três variantes próximas que se revezam a cada 3 a 5 minutos, e as taças seguem seu próprio tempo, como um segundo músico na sala. Horas depois, ainda não se repete.
 - **Nenhuma gravação.** Cada camada é escrita como uma linha de partitura (onda, altura, volume, filtro, trêmolo, pan), e o app a toca ao vivo. O plugin não traz arquivos de áudio de ambiência; o volume fica com o menu de alto-falante do próprio app.
-- **Esculpido no ouvido.** Uns cinquenta rascunhos curtos e duas rodadas de crítica com o Gemini como segundo par de ouvidos, cada um ouvido e cortado até não sobrar nada pedindo atenção.
+- **Esculpido de ouvido.** Uns cinquenta rascunhos curtos e duas rodadas de crítica com o Gemini como segundo par de ouvidos, cada um ouvido e cortado até não sobrar nada pedindo atenção.
 - **Lenda, não remédio.** As histórias em torno de 432 e 528 fazem parte do encanto; aqui não se promete nenhum efeito sobre a saúde. Escolha a que seu ouvido preferir.
 
 </details>
@@ -78,28 +80,28 @@ Tudo começou com uma pergunta: o que você quer ouvir enquanto trabalha horas c
 | ✋ **Ele chama você quando precisa** | Enquanto um pedido de permissão ou uma pergunta espera por você, o disco escurece, um brilho âmbar quente pulsa ao redor do anel de fótons e um segundo anel mais tênue se acende logo do lado de fora. De volta à mesa, você percebe num relance. |
 | 🧠 **Medidor de contexto sem número** | O halo cresce conforme o contexto enche. Aos 85% ele fica vermelho e começa a pulsar devagar, um lembrete para compactar. |
 | ⛽ **Seu limite de 5 horas é o combustível** | Quanto mais do limite você usa, mais fino e mais escuro o disco. Perto do fim, só restam as faixas mais brilhantes. Quando o limite de 5 horas ou semanal acaba, o buraco colapsa em uma estrela de nêutrons com feixes de pulsar varrendo o espaço até reiniciar. |
-| 🕳️ **Subagentes orbitam como pequenos buracos negros** | Cada subagente em execução (até três) circula o buraco grande com seu próprio anel de fótons e lente gravitacional. Ao terminar, ele entra em espiral em dois segundos, o anel dispara, o halo arde e uma onda gravitacional se espalha. |
+| 🕳️ **Subagentes orbitam como pequenos buracos negros** | Cada subagente em execução (até três) circula o buraco grande com seu próprio anel de fótons e lente gravitacional. Ao terminar, ele cai em espiral em dois segundos, o anel relampeja, o halo se ilumina e uma onda gravitacional se espalha. |
 | 💤 **Cache frio faz ele dormir** | Uma hora depois da última resposta do Claude, o cache do prompt expirou: o disco se consome até virar um anel imóvel e fraco de brasas, o anel de fótons e o halo baixam para um brilho tênue e constante, e o som vira uma respiração grave e escura. Mande uma mensagem e ele reacende com um clarão (e um acorde de órgão, se o som estiver ligado). |
 | 🪐 **Jogue planetas** | Pressione e segure no fundo vazio: um planeta aparece sob o cursor. Solte com delicadeza e a gravidade de verdade o faz dar algumas voltas em uma espiral cada vez mais fechada, esticado e avermelhado pelas marés. **Arremesse rápido e ele ganha impulso e escapa.** Até três ao mesmo tempo, cada um deixando um rastro fraco; eles se atraem entre si, e os buracos dos subagentes também puxam os planetas. Nunca se vê nada cruzando o horizonte: um planeta caindo desacelera, avermelha e some na borda, exatamente como um observador distante veria. |
 
 <details>
-<summary>Os outros 17 efeitos</summary>
+<summary>Os outros 17 efeitos: cores por modelo, a luz dourada na borda, quasares, supernovas, o rebote após compactar, arremessar estrelas e um easter egg</summary>
 
 ### Ele mostra o que o Claude está fazendo
 
 | | |
 |---|---|
 | ⚙️ **Trabalhando ou parado** | O disco gira rápido enquanto o Claude está ocupado e vai à deriva, devagar, quando ele espera por você. |
-| 🔥 **Quanto mais ele pensa, mais quente fica** | A partir de 30 segundos em um turno, o disco interno esquenta; depois de cinco minutos, brilha em branco azulado. |
+| 🔥 **Quanto mais ele pensa, mais quente fica** | A partir de 30 segundos em um turno, o disco interno esquenta; depois de cinco minutos, brilha em branco-azulado. |
 | ✨ **Uma luz dourada percorre a janela** | Enquanto o Claude trabalha, uma luz dourada percorre devagar a borda da janela inteira, uma volta a cada 12 segundos mais ou menos, e desacelera ao passar perto do buraco, como se fosse arrastada pela gravidade dele. Enquanto o Claude espera por você, ela para, e a moldura inteira respira junto com o anel de fótons. |
-| 🎨 **Chamadas de ferramenta em cores** | Cada chamada de ferramenta manda um grumo de matéria em espiral desde a borda, colorido por tipo: shell azul, escrita de arquivos laranja, web verde, leitura cinza, o que sai para fora vermelho (git push, uma release, um deploy, uma mensagem enviada), delegação roxo. O anel de fótons pisca quando ele cai. |
+| 🎨 **Chamadas de ferramenta em cores** | Cada chamada de ferramenta manda um grumo de matéria em espiral desde a borda, colorido por tipo: shell azul, escrita de arquivos laranja, web verde, leitura cinza, o que vai para fora vermelho (git push, uma release, um deploy, uma mensagem enviada), delegação roxo. O anel de fótons pisca quando ele cai. |
 | 🌈 **Cada modelo tem sua própria luz** | Quatro níveis, do mais baixo ao mais alto: Haiku azul frio, Sonnet verde jade, Opus branco dourado, Fable e acima (Mythos também) rosa violeta. Um modelo que ele não reconhece recebe a luz do Opus. Troque de modelo e o disco muda de cor lentamente. |
 | ⚠️ **Erros disparam jatos** | Um turno que termina em erro lança dois jatos branco-azulados pelos polos. |
-| 🗜️ **A compactação colapsa e ricocheteia** | O buraco encolhe e engole o próprio disco em menos de um segundo, depois ricocheteia num clarão: uma onda de choque ondula a luz das estrelas para fora e o disco volta a crescer de dentro para fora, mais brilhante do que antes. |
+| 🗜️ **A compactação colapsa e rebate** | O buraco encolhe e engole o próprio disco em menos de um segundo, depois rebate num clarão: uma onda de choque ondula a luz das estrelas para fora e o disco volta a crescer de dentro para fora, mais brilhante do que antes. |
 | 📈 **Ele cresce com a sessão** | Até 25% maior com 400 chamadas de ferramenta. Uma nova sessão começa pequena de novo. |
 | 🌀 **Quanto mais ocupado, mais rápido ele gira** | Buracos negros de verdade giram, e este também. Enquanto o Claude trabalha, ele gira mais rápido: a sombra se achata em formato de D de um lado, como num buraco negro em rotação (de Kerr), a luz das estrelas é arrastada ao redor dele e a borda interna do disco se aproxima, deixando apenas finos filetes caindo pelo vão. |
 | 💫 **Cada mensagem deixa um ponto quente** | Cada mensagem que você envia adiciona um ponto brilhante orbitando logo fora da borda interna do disco, como os clarões vistos ao redor de Sagitário A*. Ele se apaga em alguns minutos; até três ao mesmo tempo. |
-| 🔆 **Potência máxima o transforma num quasar** | Cerca de oito chamadas de ferramenta em rápida sequência e o disco incendeia, dois longos jatos dourados disparam e a vizinhança se ilumina por alguns segundos. |
+| 🔆 **Potência máxima o transforma num quasar** | Cerca de oito chamadas de ferramenta em rápida sequência e o disco se incendeia, dois longos jatos dourados disparam e a vizinhança se ilumina por alguns segundos. |
 | 🌟 **Marcos deixam uma supernova** | No 5º, 15º, 50º e 100º turno, uma estrela distante explode e deixa uma nebulosa que fica até o fim da sessão. Cada uma tem o dobro do tamanho da anterior. |
 
 ### Para brincar
@@ -126,7 +128,7 @@ Capturas da [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="Cada modelo tem sua própria luz" width="100%"><br><b>Cada modelo tem sua própria luz</b><br><sub>Do mais baixo ao mais alto: Haiku azul frio, Sonnet verde jade, Opus branco dourado, Fable+ rosa violeta</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="Esperando você" width="100%"><br><b>Esperando você</b><br><sub>Uma permissão ou pergunta aberta: o anel respira</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="Compactação" width="100%"><br><b>Compactação</b><br><sub>O contexto é compactado: o disco é engolido e volta a crescer</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="Contexto quase cheio" width="100%"><br><b>Contexto quase cheio</b><br><sub>Contexto em 85% do limite: vermelho e pulsando na hora</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="Buraco dormente" width="100%"><br><b>Buraco dormente</b><br><sub>Uma hora após a última resposta (cache expirado): brasas imóveis</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="Subagente concluído" width="100%"><br><b>Subagente concluído</b><br><sub>Ele cai em espiral e o halo brilha</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="Buraco adormecido" width="100%"><br><b>Buraco adormecido</b><br><sub>Uma hora após a última resposta (cache expirado): brasas imóveis</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="Subagente concluído" width="100%"><br><b>Subagente concluído</b><br><sub>Ele cai em espiral e o halo brilha</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Cerca de 8 chamadas de ferramenta seguidas: jatos dourados</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>Turnos 5, 15, 50, 100: cada nebulosa com o dobro da anterior</sub></td></tr>
 </table>
 
@@ -173,8 +175,8 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 ```
 
 - **Os corpos voam com gravidade real.** Posições e velocidades ficam no buffer e são integradas a cada quadro: dois subpassos de Euler semi-implícito, uma atração 1/r² suavizada do buraco principal e de cada buraco de subagente, e um pouco de arrasto para que órbitas lentas decaiam em espiral.
-- **Oito números é o limite** que um shader pode receber da sua mod, então vários sinais são empacotados em um só e desempacotados na GPU.
-- **A lente gravitacional** é uma deflexão analítica de massa pontual, não uma integração de geodésicas. A estrela companheira é desenhada na coordenada com lente, então seus arcos e o anel de Einstein saem da mesma fórmula de graça.
+- **Oito números é o limite** que um shader pode receber do seu mod, então vários sinais são empacotados em um só e desempacotados na GPU.
+- **A lente gravitacional** é uma deflexão analítica de massa pontual, não uma integração de geodésicas. A estrela companheira é desenhada na coordenada distorcida pela lente, então seus arcos e o anel de Einstein saem da mesma fórmula de graça.
 - **A rotação do disco** é kepleriana, com duas camadas de textura em transição suave, para que nunca se enrole em anéis finos, mesmo depois de horas.
 - **Som é número, não arquivo.** As ambiências, os motivos e o acorde de despertar são declarados no tema, então o app os sintetiza e o próprio menu de alto-falante os controla. O único arquivo de áudio é um extra opcional (merge chirp).
 
@@ -209,7 +211,7 @@ O tema se aplica sozinho no início de cada sessão; `/blackhole` o aplica de no
 - Verifique a versão: `claude --version` deve ser 2.1.287 ou mais recente.
 - O fundo aparece na aba **Code** do app desktop, não na aba de chat nem no terminal.
 - Com **Reduzir Movimento** ativado nos ajustes do sistema, ou numa GPU que não dê conta, o app mostra uma imagem estática no lugar.
-- Feche e reabra o app depois de instalar, então digite `/blackhole` para aplicar o tema novamente.
+- Feche e reabra o app depois de instalar e depois digite `/blackhole` para aplicar o tema novamente.
 - Sem som? Clique no alto-falante na barra de título; o tema fica mudo até você ligar por lá.
 
 </details>
@@ -220,13 +222,13 @@ O tema se aplica sozinho no início de cada sessão; `/blackhole` o aplica de no
 
 ## Configurações
 
-Perguntadas na instalação e alteráveis a qualquer momento em `/config`:
+Definidas na instalação e alteráveis a qualquer momento em `/config`:
 
 | Configuração | Padrão | O que faz |
 |---|---|---|
-| Context limit | 400,000 | Tamanho de contexto considerado cheio (tamanho do halo; vermelho e pulsando a partir de 85%) |
+| Context limit | 400.000 | Tamanho de contexto considerado cheio (tamanho do halo; vermelho e pulsando a partir de 85%) |
 | Comets | ligado | Um cometa a cada meio minuto, mais ou menos |
-| Companion eclipse | ligado | A estrela companheira e seus arcos com lente gravitacional |
+| Companion eclipse | ligado | A estrela companheira e seus arcos distorcidos pela lente gravitacional |
 | Planet trails | ligado | Rastros fracos atrás dos planetas em voo |
 | Frosted glass | ligado | Um leve vidro fosco entre o buraco e a conversa; desligue para um céu nítido |
 | Status line | ligado | A linha abaixo da caixa de prompt |
@@ -241,15 +243,15 @@ Perguntadas na instalação e alteráveis a qualquer momento em `/config`:
 > A humanidade nasceu na Terra. Nunca esteve destinada a morrer aqui<br>
 > <sub><i>Interstellar</i> (2014)</sub>
 
-Tudo o que já existe mantém a nota máxima, «roda em qualquer GPU». As ideias mais pesadas ficarão atrás de uma configuração de **alta qualidade** para GPUs rápidas, desligada por padrão, para que ninguém pague por elas com o notebook.
+Tudo o que já existe mantém a nota máxima, "roda em qualquer GPU". As ideias mais pesadas ficarão atrás de uma configuração de **alta qualidade** para GPUs rápidas, desligada por padrão, para que ninguém pague por elas com o notebook.
 
 **Renderização mais pesada (opcional, GPUs rápidas)**
 
 - [ ] Ray tracing de verdade: integrar os caminhos da luz pela [métrica de Kerr](https://en.wikipedia.org/wiki/Kerr_metric) de um buraco que gira, em vez da lente analítica, como fez o [renderizador DNGR de Interstellar](https://arxiv.org/abs/1502.03808)
 - [ ] Anéis de fótons de ordem superior (a segunda e a terceira imagem do disco, cada vez mais finas)
-- [ ] Cor relativística completa: o desvio para o vermelho gravitacional e o [beaming Doppler](https://en.wikipedia.org/wiki/Relativistic_beaming) como um deslocamento do espectro, não uma tintura
+- [ ] Cor relativística completa: o desvio para o vermelho gravitacional e o [beaming Doppler](https://en.wikipedia.org/wiki/Relativistic_beaming) como um deslocamento do espectro, não uma tonalidade
 - [ ] Um disco turbulento, de maior resolução e com bloom
-- [ ] Ângulos de câmera que derivam devagar, de frente a de lado
+- [ ] Ângulos de câmera que derivam devagar, de frente até de lado
 
 **Mais fenômenos cósmicos**
 
@@ -260,7 +262,7 @@ Tudo o que já existe mantém a nota máxima, «roda em qualquer GPU». As ideia
 - [ ] [Ergosfera](https://en.wikipedia.org/wiki/Ergosphere) e [processo de Penrose](https://en.wikipedia.org/wiki/Penrose_process): um planeta roça o buraco que gira e sai mais rápido do que chegou
 - [ ] Erupções de [magnetar](https://en.wikipedia.org/wiki/Magnetar) na estrela de nêutrons
 - [ ] [Microlente](https://en.wikipedia.org/wiki/Gravitational_microlensing): estrelas ao fundo ficam mais brilhantes ao passar por trás do buraco
-- [ ] Jatos que precessam com o giro
+- [ ] Jatos em precessão com o giro
 - [ ] [Radiação Hawking](https://en.wikipedia.org/wiki/Hawking_radiation) como um leve cintilar no horizonte (na realidade é fraca demais, e essa é a graça)
 - [ ] Um easter egg de [buraco de minhoca](https://en.wikipedia.org/wiki/Wormhole)
 
@@ -268,7 +270,7 @@ Tudo o que já existe mantém a nota máxima, «roda em qualquer GPU». As ideia
 
 - [ ] Escolher o limite de contexto por modelo
 
-Ideias e pull requests são bem-vindos em [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues).
+Ideias e pull requests são bem-vindos em [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues). Ou só passe para dar um oi no [livro de visitas](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1).
 
 ## Créditos e licença
 
@@ -279,7 +281,7 @@ Ideias e pull requests são bem-vindos em [Issues](https://github.com/MrBruceKin
 - **Inspiração**: o filme [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014), dirigido por [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), com [trilha sonora](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) de [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) e o físico [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) como consultor científico. O buraco negro do filme, Gargantua, fez uma geração inteira imaginar um. Nenhuma imagem, filmagem, música ou outro material do filme é usado aqui, e este projeto não tem relação alguma com o filme nem com seus criadores.
 - **Fonte**: a marca d’água, a prévia social e o título do painel da demo são compostos em [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), uma fonte de código aberto encomendada pela [Agência Espacial de Taiwan](https://www.tasa.org.tw/en-US) e desenhada pela [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection), sob a SIL Open Font License 1.1 ([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
 - **`hooks/make-colors.js`**: auxiliar de cores do kit de criação de plugins do Claude Code.
-- **Feito com** Claude (Anthropic) e Gemini (Google). O Gemini redigiu partes dos efeitos de giro, arrasto de referenciais e compactação e revisou o shader.
+- **Feito com** Claude (Anthropic) e Gemini (Google). O Gemini escreveu partes dos efeitos de giro, arrasto de referenciais e compactação e revisou o shader.
 
 ## Links
 

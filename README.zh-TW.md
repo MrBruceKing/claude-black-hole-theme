@@ -4,7 +4,9 @@
 
 # Black Hole Theme
 
-**一個 Claude Code 外掛，在 Claude 桌面版背後放一顆受《星際效應》啟發、即時運轉的黑洞。它讀取 Claude 正在做什麼（工作中、等你回應、用哪個模型、額度還剩多少），再轉成重力與光。子代理繞著它公轉，錯誤會噴出噴流，你還可以朝它丟行星和恆星。**
+**一個 Claude Code 外掛，在 Claude 桌面版背後放一顆受《星際效應》啟發、即時運轉的黑洞。**
+
+它讀取 Claude 正在做什麼（工作中、等你回應、用哪個模型、額度還剩多少），再轉成重力與光。子代理繞著它公轉，錯誤會噴出噴流，你還可以朝它丟行星和恆星。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
@@ -24,11 +26,11 @@
 
 如果看完《星際效應》，卡岡圖雅（Gargantua）那顆黑洞一直留在你腦海裡，這個主題就是為你做的。把游標停在吸積盤上，時間會變慢，有點像電影裡的米勒星球。
 
-> 一個陪你工作的黑洞，放進更多真實物理現象（自轉黑洞的 D 字陰影、時空拖曳、光子環、潮汐撕裂、熱點、噴流、視界邊緣的重力紅移），而且每個效果都跟著 Claude 當下的狀態變化。不必學任何按鈕：一切都在背景、狀態列、應用程式自己的喇叭選單，以及選聲音用的右鍵選單裡。
+> 一個陪你工作的黑洞，放進更多真實物理現象（自轉黑洞的 D 字陰影、時空拖曳、光子環、潮汐瓦解、熱點、噴流、視界邊緣的重力紅移），而且每個效果都跟著 Claude 當下的狀態變化。不必學任何按鈕：一切都在背景、狀態列、App自己的喇叭選單，以及選聲音用的右鍵選單裡。
 
 ## 狀態列
 
-輸入框下方一行，四個數字一眼看完：哪台電腦、5 小時額度剩多少、context 用量、回合計時（Claude 回完後變成快取倒數，剩 5 分鐘時跳出提示）。
+輸入框下方一行，四項資訊一眼看完：哪台電腦、5 小時額度剩多少、context 用量、回合計時（Claude 回完後變成快取倒數，剩 5 分鐘時跳出提示）。
 
 ![輸入框下方的狀態列與四個欄位說明](docs/status-line.jpg)
 
@@ -40,18 +42,18 @@
 |---|---|
 | **Quiet 靜謐**（預設） | 給只想要提示音、其餘越少越好的人。沒有底音，大約一分鐘才有一點極輕的星光。把它設成預設，是因為最好的背景音，常常是幾乎沒有。 |
 | **Deep Space 深空** | 太空本身沒有聲音。這是「如果太空會發聲」的樣子：一個從很遠很遠傳來的低鳴，偶爾在左邊或右邊閃過一點星光。像坐在觀景窗前，看著吸積盤慢慢轉。 |
-| **Focus 專注** | 棕噪音：比白噪音更低、更柔，像遠方的瀑布，或飛機客艙裡的低鳴。它把身邊零碎的聲音蓋住，自己卻不搶注意力，所以很多人讀書、寫程式都開著它。沒有旋律，沒有要跟的東西。 |
-| **432 Hz Resonance 共鳴** | 以 A = 432 調音。有人稱它「威爾第音高」，相傳它是宇宙的頻率，聽起來比標準的 440 更溫暖、更圓。底音大約每 10 秒呼吸一次，頌缽在各自的時刻被敲響或磨響。 |
+| **Focus 專注** | 棕噪音：比白噪音更低、更柔，像遠方的瀑布，或飛機客艙裡的低鳴。它把身邊零碎的聲音蓋住，自己卻不搶注意力，所以很多人讀書、寫程式都開著它。沒有旋律，也沒有需要跟著聽的東西。 |
+| **432 Hz Resonance 共鳴** | 以 A = 432 調音。有人稱它「威爾第音高」，相傳它是宇宙的頻率，聽起來比標準的 440 更溫暖、更圓潤。底音大約每 10 秒呼吸一次，頌缽在各自的時刻被敲響或磨響。 |
 | **528 Hz Bright 明亮** | 528 Hz 是索爾費吉奧傳說裡的「愛的頻率」，相傳能帶來平靜與修復感。這一版更輕、更亮：呼吸更淺更慢（大約每 12 秒一次），頌缽也更明亮。 |
 
 | 完成音 | |
 |---|---|
-| **Classic 經典**（預設） | A E A E。管風琴一問一答，像太空站的報時鐘：做完了，回來看看。選管風琴，是因為它最像空間本身在發聲。 |
+| **Classic 經典**（預設） | A E A E。管風琴一問一答，像太空站的報時鐘：做完了，回來看看。選管風琴，是因為它最像太空本身在發聲。 |
 | **Falling 下行** | E B A。三個音一路落回 A，像任務結束後緩緩降落。比經典版更安靜，更像一個句號。 |
 
-https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
+https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
-[線上試玩](https://mrbruceking.github.io/claude-black-hole-theme/web/)打開 🔊 後會出現選項，每種環境音與兩種完成音都能試聽。
+在[線上試玩](https://mrbruceking.github.io/claude-black-hole-theme/web/)打開 🔊 後會出現選項，每種環境音與兩種完成音都能試聽。
 
 <details>
 <summary>聲音背後的故事</summary>
@@ -63,7 +65,7 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 - **活的，不是循環播放。** 432 與 528 各有三個相近版本，每 3 到 5 分鐘輪換；頌缽各走各的節奏，像房間裡的第二位演奏者。聽上好幾個小時，也聽不到重複。
 - **沒有任何一段錄音。** 每一層都像樂譜上的一行（波形、音高、音量、濾波、顫音、左右聲道），由 App 現場演奏。外掛裡沒有任何環境音音檔，音量交給 App 自己的喇叭選單。
 - **一刀一刀用耳朵刻出來。** 大約五十段試聽稿，請 Gemini 當第二雙耳朵評了兩輪，一段段聽、一段段刪，直到剩下的聲音都不再搶注意力。
-- **是傳說，不是療法。** 432 與 528 的故事是它們迷人的一部分，但這裡不宣稱任何療效。哪個你的耳朵喜歡，就選哪個。
+- **是傳說，不是療法。** 432 與 528 的故事是它們迷人的一部分，但這裡不宣稱任何療效。你的耳朵喜歡哪個，就選哪個。
 
 </details>
 
@@ -75,7 +77,7 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 | | |
 |---|---|
-| ✋ **需要你時會叫你** | 權限提示或問題在等你時，吸積盤暗下來，光子環外圍泛起溫暖的琥珀色光暈緩緩呼吸，外側還會亮起一道較淡的第二道光環。回到座位上，一眼就看得出來。 |
+| ✋ **需要你時會叫你** | 權限提示或問題在等你時，吸積盤暗下來，光子環外圍泛起溫暖的琥珀色光暈緩緩呼吸，外側還會亮起第二道較淡的光環。回到座位上，一眼就看得出來。 |
 | 🧠 **沒有數字的 context 儀表** | context 越滿，光暈越大。到 85% 直接轉紅並緩慢脈動，提醒你該壓縮了。 |
 | ⛽ **5 小時額度就是它的燃料** | 額度用得越多，吸積盤越薄越暗。快見底時只剩最亮的幾道光痕。5 小時或每週額度用完時，黑洞塌縮成中子星並掃出脈衝星光束，直到額度重置。 |
 | 🕳️ **子代理化為小黑洞公轉** | 每個執行中的子代理（最多三個）都帶著自己的光子環與透鏡效果繞著大黑洞轉。完成時它會在兩秒內螺旋墜入，光子環爆亮、光暈熾燃，並擴散出一道重力波。 |
@@ -83,7 +85,7 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 | 🪐 **丟行星** | 在空白背景上按住不放，游標下會出現一顆行星。輕輕放開，真實的重力會帶著它繞幾圈、越轉越緊，並被潮汐拉長、染紅。**用力甩出去，它會被彈弓效應甩走。** 最多同時三顆，各自拖著淡淡的軌跡；行星之間會互相拉扯，子代理黑洞也會拉它們。你永遠看不到東西穿過視界：落入的行星會貼在邊緣越走越慢、越來越紅，然後淡出，跟遠方觀察者看到的一樣。 |
 
 <details>
-<summary>其餘 17 項效果</summary>
+<summary>其餘 17 項效果：模型光色、金光繞視窗、類星體、超新星、壓縮反彈、丟恆星，還有一個彩蛋</summary>
 
 ### 讓你看見 Claude 在做什麼
 
@@ -121,10 +123,10 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 ## 圖庫：什麼情況出現什麼
 
-圖取自[網頁試玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)。游標效果（星光繞著游標彎、盤上時間變慢、點一下的重力波）要動起來才看得到。
+圖取自[線上試玩](https://mrbruceking.github.io/claude-black-hole-theme/web/)。游標效果（星光繞著游標彎、盤上時間變慢、點一下的重力波）要動起來才看得到。
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/gallery/models.webp" alt="每個模型有自己的光" width="100%"><br><b>每個模型有自己的光</b><br><sub>由低到高：Haiku 冷藍、Sonnet 翠綠、Opus 金白、Fable+ 紫粉</sub></td><td width="50%" valign="top"><img src="docs/gallery/waiting.webp" alt="等你回應" width="100%"><br><b>等你回應</b><br><sub>權限詢問或問題開著：光環呼吸發亮</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/models.webp" alt="每個模型有自己的光" width="100%"><br><b>每個模型有自己的光</b><br><sub>由低到高：Haiku 冷藍、Sonnet 翠綠、Opus 金白、Fable+ 紫粉</sub></td><td width="50%" valign="top"><img src="docs/gallery/waiting.webp" alt="等你回應" width="100%"><br><b>等你回應</b><br><sub>權限提示或問題等你回應時：光環呼吸發亮</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/compact.webp" alt="壓縮" width="100%"><br><b>壓縮</b><br><sub>context 被壓縮：盤被吞掉再長回來</sub></td><td width="50%" valign="top"><img src="docs/gallery/context-red.webp" alt="context 快滿" width="100%"><br><b>context 快滿</b><br><sub>到上限 85%：直接轉紅並脈動</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/dormant.webp" alt="休眠黑洞" width="100%"><br><b>休眠黑洞</b><br><sub>最後一次回覆後一小時（快取過期）：靜止的餘燼</sub></td><td width="50%" valign="top"><img src="docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理做完：螺旋併入、光暈大亮</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/gallery/quasar.webp" alt="類星體" width="100%"><br><b>類星體</b><br><sub>短時間約 8 次工具呼叫：金色長噴流</sub></td><td width="50%" valign="top"><img src="docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、15、50、100 回合：每團星雲是上一團的兩倍大</sub></td></tr>
@@ -135,14 +137,14 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 <table>
 <tr><td width="50%" valign="top"><img src="docs/gallery/error-jet.webp" alt="出錯" width="100%"><br><b>出錯</b><br><sub>回合以錯誤結束：兩極噴流</sub></td><td width="50%" valign="top"><img src="docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>按住空白處，再放手或甩出去</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="恆星" width="100%"><br><b>恆星</b><br><sub>按兩下：恆星被潮汐扯成一條亮帶</sub></td><td width="50%" valign="top"><img src="docs/gallery/neutron.webp" alt="中子星" width="100%"><br><b>中子星</b><br><sub>5 小時或每週額度用完</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gallery/star.webp" alt="恆星" width="100%"><br><b>恆星</b><br><sub>連點兩下：恆星被潮汐扯成一條亮帶</sub></td><td width="50%" valign="top"><img src="docs/gallery/neutron.webp" alt="中子星" width="100%"><br><b>中子星</b><br><sub>5 小時或每週額度用完</sub></td></tr>
 </table>
 
 </details>
 
 ## 運作原理
 
-完全不改 App 本體，全部走 Claude Code 的標準外掛 API：一個帶八道 GPU 著色器的主題、一行狀態列和幾個 hook。
+完全不改 App 本體，全部走 Claude Code 的標準外掛 API：一個分八道步驟繪製的 GPU 著色器主題、一行狀態列和幾個 hook。
 
 ```
 hooks/register.tsx          theme, sound, status line, right-click menu; events → eight numbers for the shader
@@ -176,11 +178,11 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 - **著色器最多只能從外掛接收八個數字**，所以多個訊號先打包進同一個數字，再到 GPU 上拆開。
 - **透鏡效果**採用解析式的點質量偏折，不是測地線積分。伴星畫在被透鏡扭曲後的座標上，所以它的弧線與愛因斯坦環都由同一條公式順帶算出，不必另外計算。
 - **吸積盤旋轉**採克卜勒轉速，用兩層交叉淡入淡出的紋理，即使跑上好幾個小時也不會捲成細環。
-- **音效是數字，不是檔案。** 環境音、樂句與醒來和弦都宣告在主題裡，由應用程式自己合成，並交給它的喇叭選單控制。唯一的音檔是選用的額外音效（子代理併入的啾聲）。
+- **音效是數字，不是檔案。** 環境音、樂句與喚醒和弦都宣告在主題裡，由App自己合成，並交給它的喇叭選單控制。唯一的音檔是選用的額外音效（子代理併入的啾聲）。
 
 ## 效能
 
-`claude plugin validate` 給它最高一級評等：**「在任何 GPU 上都能以 30 fps 執行」**。開啟「減少動態效果」、在行動裝置上，或 GPU 跟不上時，應用程式會改顯示對應的靜態圖片。
+`claude plugin validate` 給它最高一級評等：**「在任何 GPU 上都能以 30 fps 執行」**。開啟「減少動態效果」、在行動裝置上，或 GPU 跟不上時，App會改顯示對應的靜態圖片。
 
 ## 安裝
 
@@ -190,7 +192,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 需求：Claude Code 2.1.287 或更新版本，以及能執行主題著色器的 GPU。黑洞顯示在桌面版的 Code 分頁；安裝可以在 App 裡做，也可以用終端機。
 
-**桌面版**：點提示框旁的 **+** → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`。結束並重新開啟應用程式。
+**桌面版**：點輸入框旁的 **+** → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`。結束並重新開啟App。
 
 **終端機**：
 
@@ -208,7 +210,7 @@ claude plugin install black-hole-theme@black-hole-theme
 
 - 確認版本：`claude --version` 要 2.1.287 以上。
 - 黑洞背景出現在桌面版的 **Code** 分頁，不在聊天分頁，也不在終端機。
-- 系統設定開了**減少動態效果**，或顯示卡跟不上時，App 會改顯示一張靜態圖。
+- 系統設定開了**減少動態效果**，或GPU跟不上時，App 會改顯示一張靜態圖。
 - 安裝後要完全結束 App 再打開，然後輸入 `/blackhole` 重新套用主題。
 - 沒有聲音？點標題列的喇叭；要在那裡打開，主題才會出聲。
 
@@ -229,7 +231,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | Companion eclipse | 開 | 伴星及其透鏡弧線 |
 | Planet trails | 開 | 飛行中行星後方的淡淡軌跡 |
 | Frosted glass | 開 | 黑洞與對話之間一層淡淡的毛玻璃；關掉就是清晰無模糊的星空 |
-| Status line | 開 | 提示框下方的那一行 |
+| Status line | 開 | 輸入框下方的那一行 |
 | Merge chirp | 關 | 子代理黑洞併入時一聲短促上揚的「啾」。走系統喇叭，不受 App 喇叭選單控制，所以預設關閉 |
 | Ambience | quiet | 工作時背景播的聲音：quiet、deep space、focus、432 resonance 或 528 bright（見[聽聽看](#聽聽看)）。右鍵選單選過的優先 |
 | Done sound | classic | Claude 完成時的管風琴樂句：classic（A E A E）或 falling（E B A）。右鍵選單也能選 |
@@ -241,7 +243,7 @@ claude plugin install black-hole-theme@black-hole-theme
 > 人類生於地球，但從未注定要死在這裡<br>
 > <sub><i>Interstellar</i> (2014)</sub>
 
-目前所有效果都維持最高評等「任何 GPU 都能跑」。更吃效能的呈現會放在**高畫質**設定後面，只給快的顯示卡開，預設關閉，不讓筆電陪著付代價。
+目前所有效果都維持最高評等「任何 GPU 都能跑」。更吃效能的呈現會放在**高畫質**設定後面，只給快的GPU開，預設關閉，不讓筆電陪著付代價。
 
 **更吃效能的呈現（選用，需快的 GPU）**
 
@@ -268,7 +270,7 @@ claude plugin install black-hole-theme@black-hole-theme
 
 - [ ] 依模型分別設定 context 上限
 
-歡迎到 [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) 提點子或送 PR。
+歡迎到 [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) 提點子或送 PR。也歡迎到[留言板](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1)打聲招呼。
 
 ## 致謝與授權
 

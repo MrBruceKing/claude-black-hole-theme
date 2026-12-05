@@ -4,7 +4,9 @@
 
 # Black Hole Theme
 
-**Un plugin de Claude Code que pone un agujero negro vivo, inspirado en Interstellar, detrás de la aplicación de escritorio de Claude. Lee lo que hace Claude (si trabaja, si te espera, qué modelo usa, cuánto te queda de límite) y lo convierte en gravedad y luz. Los subagentes lo orbitan, los errores disparan chorros y puedes lanzarle planetas y estrellas.**
+**Un plugin de Claude Code que pone un agujero negro vivo, inspirado en Interstellar, detrás de la aplicación de escritorio de Claude.**
+
+Lee lo que hace Claude (si trabaja, si te espera, qué modelo usa, cuánto te queda de límite) y lo convierte en gravedad y luz. Los subagentes lo orbitan, los errores disparan chorros y puedes lanzarle planetas y estrellas.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
@@ -24,7 +26,7 @@ La misma escena en una página web, con botones para simular que Claude trabaja.
 
 Si Gargantúa, de *Interstellar*, se te quedó grabado, esto es para ti. Deja el puntero sobre el disco y el tiempo se ralentiza, un poco como en el planeta de Miller.
 
-> Un agujero negro frente al que trabajas, con más física real (la sombra en forma de D de un agujero en rotación, el arrastre del espacio-tiempo, el anillo de fotones, la disrupción por marea, puntos calientes, chorros, el corrimiento al rojo gravitacional en el horizonte), y cada efecto responde a lo que Claude está haciendo. No hay botones que aprender: todo vive en el fondo, la línea de estado, el menú de altavoz de la propia aplicación y un menú de clic derecho para el sonido.
+> Un agujero negro frente al que trabajas, con más física real (la sombra en forma de D de un agujero en rotación, el arrastre del espacio-tiempo, el anillo de fotones, la disrupción de marea, puntos calientes, chorros, el corrimiento al rojo gravitacional en el horizonte), y cada efecto responde a lo que Claude está haciendo. No hay botones que aprender: todo vive en el fondo, la línea de estado, el menú de altavoz de la propia aplicación y un menú de clic derecho para el sonido.
 
 ## La línea de estado
 
@@ -47,9 +49,9 @@ Activa el sonido desde el **menú de altavoz de la barra de título de la aplica
 | Done sound | |
 |---|---|
 | **Classic** (por defecto) | A E A E. Un órgano que pregunta y responde, como la campana de una estación espacial: el trabajo está hecho, ven a ver. El órgano, porque es el instrumento más cercano a que el propio espacio suene. |
-| **Falling** | E B A. Tres notas que bajan a descansar en A, como un aterrizaje tras la misión. Más callado que Classic, más un punto final. |
+| **Falling** | E B A. Tres notas que bajan a descansar en A, como un aterrizaje tras la misión. Más discreto que Classic, más un punto final. |
 
-https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
+https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Prueba todos los ambientes y ambos sonidos de finalización en la [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/): activa 🔊 y aparecen las opciones.
 
@@ -59,7 +61,7 @@ Prueba todos los ambientes y ambos sonidos de finalización en la [demo web](htt
 Todo empezó con una pregunta: ¿qué quieres oír mientras trabajas horas con Claude? Música no; la música te arrastra. Una sala. Una sensación de espacio alrededor del trabajo.
 
 - **Hecho para olvidarse.** Sin ritmo, nada repentino, la luz estelar escasa y suave. La prueba era simple: debe notarse más cuando se detiene que mientras suena.
-- **Una sola paleta.** Cada ambiente se construye con las mismas pocas notas que las señales (A B C D E, con E la más frecuente), así que cuando Claude termina, el sonido de finalización cae dentro del ambiente en vez de encima. La luz estelar está una octava por encima del motivo de finalización, para que nunca se confunda con Claude terminando.
+- **Una sola paleta.** Cada ambiente se construye con las mismas pocas notas que las señales (A B C D E, con E como la más frecuente), así que cuando Claude termina, el sonido de finalización cae dentro del ambiente en vez de encima. La luz estelar está una octava por encima del motivo de finalización, para que nunca se confunda con el aviso de que Claude ha terminado.
 - **Vivo, no en bucle.** 432 y 528 tienen cada uno tres variantes cercanas que se turnan cada 3 a 5 minutos, y los cuencos llevan su propio tiempo, como un segundo intérprete en la sala. Tras horas, sigue sin repetirse.
 - **Ni una sola grabación.** Cada capa está escrita como una línea de partitura (onda, tono, volumen, filtro, trémolo, paneo), y la aplicación la interpreta en vivo. El plugin no incluye archivos de audio de ambiente; el volumen lo maneja el menú de altavoz de la propia aplicación.
 - **Tallado a oído.** Unos cincuenta borradores breves y dos rondas de crítica con Gemini como segundo par de oídos, cada uno escuchado y recortado hasta que nada en él pedía atención.
@@ -83,7 +85,7 @@ Todo empezó con una pregunta: ¿qué quieres oír mientras trabajas horas con C
 | 🪐 **Lanza planetas** | Mantén pulsado sobre el fondo vacío: aparece un planeta bajo el cursor. Suéltalo con suavidad y la gravedad real lo hace dar unas vueltas en una espiral cada vez más cerrada, estirado y enrojecido por las mareas. **Lánzalo rápido y saldrá disparado en una honda gravitacional.** Hasta tres a la vez, cada uno con un tenue rastro; se atraen entre sí, y los agujeros de los subagentes también tiran de ellos. Nunca se ve nada cruzar el horizonte: un planeta que cae se frena, se enrojece y se desvanece en el borde, tal como lo vería un observador lejano. |
 
 <details>
-<summary>Los otros 17 efectos</summary>
+<summary>Los otros 17 efectos: colores por modelo, la luz dorada en el borde, cuásares, supernovas, el rebote tras compactar, lanzar estrellas y un huevo de Pascua</summary>
 
 ### Te muestra lo que hace Claude
 
@@ -199,9 +201,9 @@ claude plugin marketplace add MrBruceKing/claude-black-hole-theme
 claude plugin install black-hole-theme@black-hole-theme
 ```
 
-El tema se aplica solo al inicio de cada sesión; `/blackhole` lo vuelve a aplicar. Para el sonido, haz clic en el altavoz de la barra de título.
+El tema se aplica automáticamente al inicio de cada sesión; `/blackhole` lo vuelve a aplicar. Para el sonido, haz clic en el altavoz de la barra de título.
 
-Es un plugin normal de Claude Code y no modifica la app. Elige otro tema para desactivarlo, o elimínalo con `claude plugin uninstall black-hole-theme@black-hole-theme`.
+Es un plugin normal de Claude Code y no modifica la aplicación. Elige otro tema para desactivarlo, o elimínalo con `claude plugin uninstall black-hole-theme@black-hole-theme`.
 
 <details>
 <summary>¿Lo instalaste pero no ves ningún agujero negro?</summary>
@@ -220,13 +222,13 @@ Es un plugin normal de Claude Code y no modifica la app. Elige otro tema para de
 
 ## Ajustes
 
-Se preguntan al instalar y se pueden cambiar en cualquier momento con `/config`:
+Se configuran al instalar y se pueden cambiar en cualquier momento con `/config`:
 
 | Ajuste | Valor por defecto | Qué hace |
 |---|---|---|
-| Límite de contexto | 400,000 | Tamaño de contexto que se considera lleno (tamaño del halo; rojo y palpitante desde el 85%) |
+| Límite de contexto | 400.000 | Tamaño de contexto que se considera lleno (tamaño del halo; rojo y palpitante desde el 85%) |
 | Cometas | activado | Un cometa cada medio minuto aproximadamente |
-| Eclipse de la compañera | activado | La estrella compañera y sus arcos lenteados |
+| Eclipse de la compañera | activado | La estrella compañera y sus arcos deformados por la lente |
 | Rastros de planetas | activado | Tenues rastros tras los planetas en vuelo |
 | Vidrio esmerilado | activado | Un velo esmerilado suave entre el agujero y el chat; desactívalo para un cielo nítido |
 | Línea de estado | activado | La línea bajo el cuadro de texto |
@@ -249,13 +251,13 @@ Todo lo que ya existe mantiene la máxima valoración, «funciona en cualquier G
 - [ ] Anillos de fotones de orden superior (la segunda y la tercera imagen del disco, cada vez más finas)
 - [ ] Color relativista completo: el corrimiento al rojo gravitacional y el [beaming Doppler](https://en.wikipedia.org/wiki/Relativistic_beaming) como un desplazamiento del espectro, no como un tinte
 - [ ] Un disco turbulento, de mayor resolución y con bloom
-- [ ] Ángulos de cámara que derivan despacio, de frente a de canto
+- [ ] Ángulos de cámara que derivan despacio, desde una vista frontal hasta de canto
 
 **Más fenómenos cósmicos**
 
 - [ ] Planetas que chocan entre sí: se fusionan o se rompen en un anillo de escombros
 - [ ] Caos de [tres cuerpos](https://en.wikipedia.org/wiki/Three-body_problem): planetas y agujeros de subagentes que tiran unos de otros hasta que uno sale despedido
-- [ ] Espiral de acercamiento de un [agujero negro binario](https://en.wikipedia.org/wiki/Binary_black_hole): dos subagentes que terminan a la vez giran cada vez más rápido uno alrededor del otro y se fusionan con un chirrido más fuerte
+- [ ] Espiral de acercamiento de un [agujero negro binario](https://en.wikipedia.org/wiki/Binary_black_hole): dos subagentes que terminan a la vez giran cada vez más rápido uno alrededor del otro y se fusionan con un pitido ascendente más fuerte
 - [ ] [Kilonova](https://en.wikipedia.org/wiki/Kilonova): la estrella de neutrones sin combustible se traga un agujero de subagente
 - [ ] [Ergosfera](https://en.wikipedia.org/wiki/Ergosphere) y [proceso de Penrose](https://en.wikipedia.org/wiki/Penrose_process): un planeta roza el agujero que gira y se va más rápido de lo que llegó
 - [ ] Erupciones de [magnetar](https://en.wikipedia.org/wiki/Magnetar) en la estrella de neutrones
@@ -268,7 +270,7 @@ Todo lo que ya existe mantiene la máxima valoración, «funciona en cualquier G
 
 - [ ] Elegir el límite de contexto por modelo
 
-Las ideas y los pull requests son bienvenidos en [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues).
+Las ideas y los pull requests son bienvenidos en [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues). O simplemente saluda en el [libro de visitas](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1).
 
 ## Créditos y licencia
 
@@ -278,8 +280,8 @@ Las ideas y los pull requests son bienvenidos en [Issues](https://github.com/MrB
 - **Física**: la curvatura de la luz alrededor de un agujero negro de [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric) (Karl Schwarzschild, 1916), el giro de un agujero negro de [Kerr](https://en.wikipedia.org/wiki/Kerr_metric) (Roy Kerr, 1963), los puntos calientes observados alrededor de [Sagitario A*](https://en.wikipedia.org/wiki/Sagittarius_A*) y los [eventos de disrupción de marea](https://en.wikipedia.org/wiki/Tidal_disruption_event). La lente es una aproximación analítica, no un trazado completo de geodésicas. Referencias visuales: representaciones científicas públicas de discos de acreción finos, como la [visualización de agujeros negros de la NASA](https://svs.gsfc.nasa.gov/13326).
 - **Inspiración**: la película [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014), dirigida por [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), con [banda sonora](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) de [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) y el físico [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) como asesor científico. Su agujero negro, Gargantúa, hizo que toda una generación se imaginara uno. Aquí no se usa ninguna imagen, metraje, música ni otro material de la película, y este proyecto no tiene relación alguna con la película ni con sus creadores.
 - **Tipografía**: la marca de agua, la vista previa social y el título del panel de la demo están compuestos en [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), una tipografía de código abierto encargada por la [Agencia Espacial de Taiwán](https://www.tasa.org.tw/en-US) y diseñada por [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection), bajo la SIL Open Font License 1.1 ([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
-- **`hooks/make-colors.js`**: ayudante de color del kit de creación de plugins de Claude Code.
-- **Hecho con** Claude (Anthropic) y Gemini (Google). Gemini redactó partes de los efectos de giro, arrastre de marcos y compactación, y revisó el shader.
+- **`hooks/make-colors.js`**: utilidad de color del kit de creación de plugins de Claude Code.
+- **Hecho con** Claude (Anthropic) y Gemini (Google). Gemini escribió partes de los efectos de giro, arrastre del espacio-tiempo y compactación, y revisó el shader.
 
 ## Enlaces
 
