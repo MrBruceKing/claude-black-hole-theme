@@ -85,7 +85,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 | 🪐 **행성 던지기** | 빈 배경을 길게 누르면 커서 아래에 행성이 나타납니다. 살며시 놓으면 실제 중력이 행성을 몇 바퀴 돌리며 점점 조여드는 나선으로 끌고 가고, 조석력에 늘어나며 붉게 변합니다. **빠르게 던지면 스윙바이로 튕겨 나갑니다.** 동시에 세 개까지, 각각 희미한 궤적을 남기며 서로 끌어당기고 서브에이전트 블랙홀도 행성을 끌어당깁니다. 사건의 지평선을 넘어가는 모습은 결코 보이지 않습니다. 먼 관측자에게 보이듯, 떨어지는 행성은 가장자리에서 느려지고 붉어지다가 서서히 사라집니다. |
 
 <details>
-<summary>나머지 효과 17가지: 모델별 빛, 창을 도는 금빛, 퀘이사, 초신성, 압축 후 반동, 항성 던지기, 그리고 이스터 에그</summary>
+<summary>나머지 효과 17가지: 모델별 빛, 창을 도는 금빛, 퀘이사, 초신성, 압축 후 반동, 별 던지기, 그리고 이스터 에그</summary>
 
 ### Claude가 무엇을 하는지 보여 줍니다
 
@@ -95,20 +95,20 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 | 🔥 **오래 생각할수록 뜨겁게 타오릅니다** | 한 턴이 시작되고 30초가 지나면 안쪽 원반이 달아오르고, 5분이 지나면 청백색으로 빛납니다. |
 | ✨ **금빛이 창 테두리를 돕니다** | Claude가 일하는 동안 금빛 한 줄기가 창 전체의 가장자리를 천천히 돕니다(약 12초에 한 바퀴). 블랙홀 곁을 지날 때는 중력에 끌리듯 느려집니다. 당신의 응답을 기다리는 동안에는 멈추고, 테두리 전체가 광자 고리와 함께 숨 쉽니다. |
 | 🎨 **도구 호출을 색으로** | 도구를 호출할 때마다 물질 덩어리가 가장자리에서 나선을 그리며 빨려 들어오고, 종류별로 색이 다릅니다. 셸은 파랑, 파일 쓰기는 주황, 웹은 초록, 읽기는 회색, 밖으로 내보내는 작업은 빨강(git push, 릴리스, 배포, 메시지 발송), 위임은 보라입니다. 덩어리가 떨어질 때 광자 고리가 번쩍입니다. |
-| 🌈 **모델마다 고유한 빛** | 낮은 쪽부터 높은 쪽까지 네 단계입니다. Haiku는 차가운 파랑, Sonnet은 비취색, Opus는 금백색, Fable 이상(Mythos 포함)은 보라빛 분홍입니다. 알 수 없는 모델은 Opus의 빛을 받습니다. 모델을 바꾸면 원반 색이 천천히 바뀝니다. |
+| 🌈 **모델마다 고유한 빛** | 낮은 쪽부터 높은 쪽까지 네 단계입니다. Haiku는 차가운 파랑, Sonnet은 비취색, Opus는 금백색, Fable 이상(Mythos 포함)은 보랏빛 분홍입니다. 알 수 없는 모델은 Opus의 빛을 받습니다. 모델을 바꾸면 원반 색이 천천히 바뀝니다. |
 | ⚠️ **오류는 제트를 뿜습니다** | 오류로 끝난 턴은 양극에서 청백색 제트 두 줄기를 쏘아 냅니다. |
 | 🗜️ **압축은 수축했다가 되튑니다** | 블랙홀이 1초도 안 되어 움츠러들며 자신의 원반을 삼킨 뒤 섬광과 함께 되튑니다. 충격파가 별빛을 바깥으로 일렁이게 하고, 원반이 안쪽에서 이전보다 더 밝게 다시 자라납니다. |
 | 📈 **세션과 함께 자랍니다** | 도구 호출 400회에서 최대 25%까지 커집니다. 새 세션은 다시 작게 시작합니다. |
 | 🌀 **바쁠수록 더 빠르게 회전합니다** | 실제 블랙홀이 자전하듯 이 블랙홀도 회전합니다. Claude가 작업하는 동안 더 빠르게 돌면서 회전하는(커) 블랙홀처럼 그림자 한쪽이 D 모양으로 납작해지고, 별빛이 주위로 끌려가며, 원반의 안쪽 가장자리가 안으로 당겨져 틈을 가로질러 떨어지는 가느다란 줄기만 남습니다. |
 | 💫 **메시지마다 뜨거운 점이 남습니다** | 메시지를 보낼 때마다 궁수자리 A* 주변에서 관측되는 플레어처럼 원반의 안쪽 가장자리 바로 바깥을 도는 밝은 점이 생깁니다. 몇 분에 걸쳐 서서히 사라지며, 동시에 세 개까지 유지됩니다. |
 | 🔆 **최대 출력에서는 퀘이사가 됩니다** | 도구 호출이 여덟 번가량 빠르게 이어지면 원반이 타오르고, 긴 황금빛 제트 두 줄기가 뻗어 나가며 몇 초 동안 주변이 환하게 밝아집니다. |
-| 🌟 **이정표마다 초신성이 남습니다** | 5번째, 15번째, 50번째, 100번째 턴에 먼 별이 폭발해 세션이 끝날 때까지 남는 성운을 남깁니다. 매번 이전의 두 배 크기입니다. |
+| 🌟 **이정표마다 초신성이 남습니다** | 5번째, 15번째, 50번째, 100번째 턴에 먼 별이 폭발해 세션이 끝날 때까지 유지되는 성운을 남깁니다. 매번 이전의 두 배 크기입니다. |
 
 ### 가지고 놀기
 
 | | |
 |---|---|
-| ⭐ **별 던지기** | 더블 클릭하면 별이 떨어져 들어옵니다. 세 반지름 안에서 빛나는 흐름으로 찢기고, 감겨 돌다가 조석 파괴 섬광과 함께 삼켜집니다. |
+| ⭐ **별 던지기** | 더블클릭하면 별이 떨어져 들어옵니다. 반지름의 세 배 안쪽에서 빛나는 흐름으로 찢기고, 감겨 돌다가 조석 파괴 섬광과 함께 삼켜집니다. |
 | ⏳ **시간 지연** | 원반 위에 마우스를 올리면 그곳의 시간이 느려집니다. 포인터 주변에서 더 느리게 돌고 붉어집니다. 클릭하면 중력파가 퍼집니다. |
 | 💥 **이스터 에그** | 15초 안에 행성 세 개를 먹여 보세요. |
 
@@ -116,7 +116,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 | | |
 |---|---|
-| ☄️ **혜성** | 30초에 한 번쯤 혜성이 화면을 가로지릅니다. 경로는 블랙홀에 휘고, 꼬리는 블랙홀 반대편을 향합니다. |
+| ☄️ **혜성** | 30초에 한 번쯤 혜성이 화면을 가로지릅니다. 경로는 블랙홀의 중력에 휘고, 꼬리는 블랙홀 반대편을 향합니다. |
 | 🌗 **동반성 식** | 2분마다 동반성이 한 바퀴 돕니다. 블랙홀 뒤에서는 호로 휘고, 일직선이 되면 완전한 고리가 됩니다. |
 
 </details>
@@ -126,9 +126,9 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 [웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서 캡처했습니다. 포인터 효과(커서 주변에서 휘는 별빛, 원반 위에서 느려지는 시간, 클릭 시 중력파)는 움직일 때만 보입니다.
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="모델마다 다른 빛" width="100%"><br><b>모델마다 다른 빛</b><br><sub>낮은 쪽부터: Haiku 차가운 파랑, Sonnet 비취색, Opus 금백색, Fable 이상 보라분홍</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>권한 요청이나 질문이 열림: 고리가 숨 쉬듯 빛남</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="모델마다 다른 빛" width="100%"><br><b>모델마다 다른 빛</b><br><sub>낮은 쪽부터: Haiku 차가운 파랑, Sonnet 비취색, Opus 금백색, Fable 이상 보라분홍</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="승인 대기" width="100%"><br><b>승인 대기</b><br><sub>권한 요청이나 질문이 뜸: 고리가 숨 쉬듯 빛남</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="압축" width="100%"><br><b>압축</b><br><sub>컨텍스트 압축: 원반이 삼켜졌다 다시 자람</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="컨텍스트 거의 참" width="100%"><br><b>컨텍스트 거의 참</b><br><sub>한도의 85%: 바로 붉어지며 맥동</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="휴면 블랙홀" width="100%"><br><b>휴면 블랙홀</b><br><sub>마지막 답변 후 한 시간(캐시 만료): 멈춘 잔불</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>끝나면 나선으로 합쳐지고 헤일로가 번쩍</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="휴면 블랙홀" width="100%"><br><b>휴면 블랙홀</b><br><sub>마지막 답변 후 한 시간(캐시 만료): 멈춘 잔불</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="서브에이전트 완료" width="100%"><br><b>서브에이전트 완료</b><br><sub>끝나면 나선으로 합쳐지고 후광이 번쩍</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="퀘이사" width="100%"><br><b>퀘이사</b><br><sub>짧은 시간에 도구 호출 약 8번: 황금빛 제트</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="초신성" width="100%"><br><b>초신성</b><br><sub>5, 15, 50, 100번째 턴: 성운이 매번 이전의 두 배</sub></td></tr>
 </table>
 
@@ -175,10 +175,10 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 ```
 
 - **천체는 실제 중력으로 날아갑니다.** 위치와 속도는 버퍼에 저장되어 매 프레임 적분됩니다. 반암시적 오일러 2단계, 주 블랙홀과 각 서브에이전트 블랙홀에서 오는 완화된 1/r² 인력, 느린 궤도가 나선으로 줄어들게 하는 약간의 항력을 씁니다.
-- **여덟 개의 숫자가 한계입니다.** 셰이더가 모드로부터 받을 수 있는 값이 그만큼이라, 여러 신호를 하나로 묶어 GPU에서 풀어 씁니다.
+- **여덟 개의 숫자가 한계입니다.** 셰이더가 플러그인으로부터 받을 수 있는 값이 그만큼이라, 여러 신호를 하나로 묶어 GPU에서 풀어 씁니다.
 - **렌즈 효과**는 측지선 적분이 아니라 점질량 편향의 해석식입니다. 동반성은 렌즈로 휜 좌표에 그려지므로, 호와 아인슈타인 고리가 같은 공식에서 공짜로 나옵니다.
 - **원반 회전**은 케플러 회전이며 두 텍스처 층을 교차 페이드해서, 몇 시간이 지나도 가는 고리로 감기지 않습니다.
-- **소리는 파일이 아니라 숫자입니다.** 앰비언스, 선율, 깨어남 화음은 테마에 선언되어 있어 앱이 직접 합성하고, 앱의 스피커 메뉴가 이를 제어합니다. 오디오 파일은 선택적으로 켤 수 있는 추가 효과(merge chirp) 하나뿐입니다.
+- **소리는 파일이 아니라 숫자입니다.** 앰비언스, 완료음, Wake chord는 테마에 선언되어 있어 앱이 직접 합성하고, 앱의 스피커 메뉴가 이를 제어합니다. 오디오 파일은 선택적으로 켤 수 있는 추가 효과(merge chirp) 하나뿐입니다.
 
 ## 성능
 
@@ -190,7 +190,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 > 우리는 방법을 찾을 거야. 늘 그래왔듯이<br>
 > <sub><i>Interstellar</i> (2014)</sub>
 
-요구 사항: Claude Code 2.1.287 이상, 테마 셰이더를 재생할 수 있는 GPU. 배경은 데스크톱 앱의 Code 탭에 표시되며, 설치는 앱에서도 터미널에서도 할 수 있습니다.
+요구 사항: Claude Code 2.1.287 이상, 테마 셰이더를 실행할 수 있는 GPU. 배경은 데스크톱 앱의 Code 탭에 표시되며, 설치는 앱에서도 터미널에서도 할 수 있습니다.
 
 **데스크톱 앱**: 프롬프트 입력창 옆의 **+** 클릭 → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. 앱을 완전히 종료한 뒤 다시 엽니다.
 
@@ -232,7 +232,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | 행성 궤적 | 켬 | 날아가는 행성 뒤의 희미한 궤적 |
 | 젖빛 유리 | 켬 | 블랙홀과 대화 사이의 옅은 젖빛 유리. 끄면 흐림 없는 선명한 하늘 |
 | 상태 표시줄 | 켬 | 프롬프트 입력창 아래의 줄 |
-| Merge chirp | 끔 | 서브에이전트 블랙홀이 합쳐질 때 울리는 짧고 올라가는 처프음. 앱의 스피커 메뉴가 아니라 시스템 스피커로 재생됩니다 |
+| Merge chirp | 끔 | 서브에이전트 블랙홀이 합쳐질 때 울리는, 음이 올라가는 짧은 처프음. 앱의 스피커 메뉴가 아니라 시스템 스피커로 재생됩니다 |
 | Ambience | quiet | 작업 배경에 재생되는 소리: quiet, deep space, focus, 432 resonance 또는 528 bright([들어 보기](#들어-보기) 참고). 오른쪽 클릭 메뉴에서 선택한 항목이 이 설정보다 우선합니다 |
 | Done sound | classic | Claude가 작업을 마쳤을 때 울리는 오르간 모티프: classic (A E A E) 또는 falling (E B A). 오른쪽 클릭 메뉴에도 있습니다 |
 | Wake chord | 켬 | 휴면 상태의 블랙홀을 다시 밝힐 때 울리는 오르간 화음. 앱의 스피커 메뉴로 재생되므로, 거기서 소리를 켰을 때만 들립니다 |
@@ -249,7 +249,7 @@ claude plugin install black-hole-theme@black-hole-theme
 
 - [ ] 진짜 레이 트레이싱: 해석적 렌즈 효과 대신 회전하는 블랙홀의 [커 계량](https://en.wikipedia.org/wiki/Kerr_metric)을 따라 빛의 경로를 적분합니다. [인터스텔라의 DNGR 렌더러](https://arxiv.org/abs/1502.03808)가 한 방식과 같습니다
 - [ ] 고차 광자 고리 (원반의 두 번째, 세 번째 상, 갈수록 더 가늘어짐)
-- [ ] 완전한 상대론적 색: 중력 적색편이와 [도플러 빔잉](https://en.wikipedia.org/wiki/Relativistic_beaming)을 색조가 아니라 스펙트럼 이동으로 표현
+- [ ] 완전한 상대론적 색: 중력 적색편이와 [도플러 비밍](https://en.wikipedia.org/wiki/Relativistic_beaming)을 색조가 아니라 스펙트럼 이동으로 표현
 - [ ] 난류가 있는 고해상도 원반과 블룸
 - [ ] 정면에서 측면까지 천천히 떠도는 카메라 각도
 
@@ -259,11 +259,11 @@ claude plugin install black-hole-theme@black-hole-theme
 - [ ] [삼체](https://en.wikipedia.org/wiki/Three-body_problem) 혼돈: 행성과 서브에이전트 블랙홀이 서로 끌어당기다 하나가 튕겨 나감
 - [ ] [쌍성 블랙홀](https://en.wikipedia.org/wiki/Binary_black_hole) 나선 접근: 서브에이전트 둘이 동시에 끝나면 서로 점점 빠르게 돌다가 더 큰 처프음과 함께 합쳐짐
 - [ ] [킬로노바](https://en.wikipedia.org/wiki/Kilonova): 연료가 바닥난 중성자별이 서브에이전트 블랙홀을 삼킴
-- [ ] [에르고 영역](https://en.wikipedia.org/wiki/Ergosphere)과 [펜로즈 과정](https://en.wikipedia.org/wiki/Penrose_process): 행성이 회전하는 블랙홀을 스치고 올 때보다 빠르게 떠남
+- [ ] [에르고 영역](https://en.wikipedia.org/wiki/Ergosphere)과 [펜로즈 과정](https://en.wikipedia.org/wiki/Penrose_process): 행성이 회전하는 블랙홀을 스쳐 지나가며 들어올 때보다 빠르게 떠남
 - [ ] 중성자별의 [마그네타](https://en.wikipedia.org/wiki/Magnetar) 플레어
 - [ ] [미세 중력렌즈](https://en.wikipedia.org/wiki/Gravitational_microlensing): 배경 별이 블랙홀 뒤로 지나갈 때 밝아짐
-- [ ] 자전에 따라 세차하는 제트
-- [ ] 사건의 지평선에 희미하게 일렁이는 [호킹 복사](https://en.wikipedia.org/wiki/Hawking_radiation) (현실에서는 너무 약해서 보이지 않습니다, 그게 포인트입니다)
+- [ ] 자전에 따라 세차 운동하는 제트
+- [ ] 사건의 지평선에 희미하게 일렁이는 [호킹 복사](https://en.wikipedia.org/wiki/Hawking_radiation) (현실에서는 너무 약해서 보이지 않지만, 그게 포인트입니다)
 - [ ] [웜홀](https://en.wikipedia.org/wiki/Wormhole) 이스터 에그
 
 **설정**
@@ -278,8 +278,8 @@ claude plugin install black-hole-theme@black-hole-theme
 - **코드**: MIT, © 2026 Bruce Po Shu King. [LICENSE](../../LICENSE) 참고.
 - **원래 아이디어**: Olivier BERTHIER Msc([MoebiuS451](https://github.com/MoebiuS451))의 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)(MIT). Claude 데스크톱 앱 뒤에 블랙홀을 두고 그림자 둘레에 컨텍스트 게이지를 두른 프로젝트입니다. 이 저장소의 나머지는 모두 오리지널입니다.
 - **물리**: [슈바르츠실트](https://en.wikipedia.org/wiki/Schwarzschild_metric) 블랙홀 주변의 빛 휨(Karl Schwarzschild, 1916), [커](https://en.wikipedia.org/wiki/Kerr_metric) 블랙홀의 자전(Roy Kerr, 1963), [궁수자리 A*](https://en.wikipedia.org/wiki/Sagittarius_A*) 주변에서 관측된 핫스팟, 그리고 [조석 파괴 사건](https://en.wikipedia.org/wiki/Tidal_disruption_event). 렌즈 효과는 해석적 근사이며 완전한 측지선 레이 트레이싱이 아닙니다. 시각 자료: 얇은 강착 원반을 다룬 공개 과학 렌더링, 예를 들어 [NASA의 블랙홀 시각화](https://svs.gsfc.nasa.gov/13326).
-- **영감**: 영화 [《인터스텔라》](https://en.wikipedia.org/wiki/Interstellar_(film))(*Interstellar*, 2014). 감독 [크리스토퍼 놀란](https://en.wikipedia.org/wiki/Christopher_Nolan), [음악](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))은 [한스 짐머](https://en.wikipedia.org/wiki/Hans_Zimmer), 과학 자문은 물리학자 [킵 손](https://en.wikipedia.org/wiki/Kip_Thorne). 작중 블랙홀 가르강튀아는 한 세대가 블랙홀을 떠올리게 만든 존재입니다. 영화의 이미지, 영상, 음악, 그 밖의 자료는 전혀 쓰지 않았으며, 이 프로젝트는 영화나 제작진과 아무 관련이 없습니다.
-- **서체**: 워터마크, 소셜 미리보기, 데모의 패널 제목은 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)로 짰습니다. [대만 우주국(TASA)](https://www.tasa.org.tw/en-US)의 의뢰로 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection)가 디자인한 오픈소스 서체이며, SIL Open Font License 1.1을 따릅니다([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
+- **영감**: 영화 [《인터스텔라》](https://en.wikipedia.org/wiki/Interstellar_(film))(*Interstellar*, 2014). 감독 [크리스토퍼 놀란](https://en.wikipedia.org/wiki/Christopher_Nolan), [음악](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))은 [한스 짐머](https://en.wikipedia.org/wiki/Hans_Zimmer), 과학 자문은 물리학자 [킵 손](https://en.wikipedia.org/wiki/Kip_Thorne). 작중 블랙홀 가르강튀아는 한 세대의 머릿속에 블랙홀의 모습을 각인시킨 존재입니다. 영화의 이미지, 영상, 음악, 그 밖의 자료는 전혀 쓰지 않았으며, 이 프로젝트는 영화나 제작진과 아무 관련이 없습니다.
+- **서체**: 워터마크, 소셜 미리보기, 데모의 패널 제목에는 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter) 서체를 사용했습니다. [대만 우주국(TASA)](https://www.tasa.org.tw/en-US)의 의뢰로 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection)가 디자인한 오픈소스 서체이며, SIL Open Font License 1.1을 따릅니다([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
 - **`hooks/make-colors.js`**: Claude Code의 plugin-authoring 키트에서 가져온 색상 헬퍼.
 - **함께 만든 도구**: Claude(Anthropic)와 Gemini(Google). Gemini는 회전, 시공간 끌림, 압축 효과의 일부 초안을 쓰고 셰이더를 검토했습니다.
 
