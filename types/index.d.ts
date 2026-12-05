@@ -10,6 +10,7 @@ declare module 'claude-code' {
       ctx: number
       busy: number
       cold: number
+      spent: number
       agents: string[]
       errs: number
       compacts: number

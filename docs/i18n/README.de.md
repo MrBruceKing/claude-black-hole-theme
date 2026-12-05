@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.4-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.4.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#leistung)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -24,7 +24,7 @@ Dieselbe Szene als Webseite, mit Schaltflächen, die Claudes Arbeit simulieren.
 
 Wenn dich Gargantua aus *Interstellar* nicht mehr losgelassen hat, ist das hier für dich. Lass den Zeiger auf der Scheibe ruhen und die Zeit verlangsamt sich, ein bisschen wie auf Millers Planet.
 
-> Eine erweiterte, vollständigere Variante von [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). Dieselbe Idee, ein Schwarzes Loch, vor dem du arbeitest, aber ausgebaut: mehr echte Physik (der D-förmige Schatten eines rotierenden Lochs, Frame-Dragging, der Photonenring, Gezeitenzerrissenheit, Hotspots, Jets, gravitative Rotverschiebung am Horizont), und jeder Effekt folgt dem, was Claude gerade tut. Keine Bedienelemente zum Lernen: Alles steckt im Hintergrund, in der Statuszeile und im Lautsprechermenü der App.
+> Eine erweiterte Variante von [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). Dieselbe Idee, ein Schwarzes Loch, vor dem du arbeitest, ausgebaut zu einer vollständigeren Version: mehr echte Physik (der D-förmige Schatten eines rotierenden Lochs, Frame-Dragging, der Photonenring, Gezeitenzerrissenheit, Hotspots, Jets, gravitative Rotverschiebung am Horizont), und jeder Effekt folgt dem, was Claude gerade tut. Keine Bedienelemente zum Lernen: Alles steckt im Hintergrund, in der Statuszeile, im Lautsprechermenü der App und in einem Rechtsklick-Menü für den Ton.
 
 ## Die Statuszeile
 
@@ -34,11 +34,36 @@ Unter dem Eingabefeld vier Werte auf einen Blick: welcher Rechner, was vom 5-Stu
 
 ## Hören
 
-Ton an. Ein tiefes Brummen während der Arbeit (mit einer Schicht eine Oktave höher, damit auch Laptop-Lautsprecher es übertragen), ab und zu ein Sternenglöckchen, ein langsames Orgelmotiv, wenn Claude fertig ist (E B A, absteigend nach Hause) oder dich etwas fragt (B E, ansteigend), und ein absinkender Ton mit einer tiefen Glocke beim Verdichten des Kontexts. Alles läuft über das **Lautsprechermenü in der Titelleiste der App**: Low / Mid / High, plus ein eigener Schalter für das Brummen.
+Schalte den Ton über das **Lautsprechermenü in der Titelleiste der App** ein (Lautstärke Low / Mid / High, plus ein eigener Schalter für die Ambience). Klicke dann mit der rechten Maustaste auf eine beliebige Nachricht oder öffne `/config`, um eine Ambience und einen Done sound auszuwählen:
+
+| Ambience | Was du hörst |
+|---|---|
+| **Deep Space** (Standard) | Ein tiefer Bordunton auf A mit einer Schicht eine Oktave höher (damit auch Laptop-Lautsprecher ihn übertragen), einer Schicht, die langsam heller und dunkler wird, etwas braunem Rauschen und etwa alle 25 Sekunden einem sanften hohen Glöckchen, links oder rechts im Panorama. |
+| **Focus** | Braunes Rauschen auf beiden Kanälen mit gegenläufig wandernden Filtern über einem schwachen tiefen A. Reine Textur: keine Melodie, keine Glöckchen. |
+| **432 Hz Resonance** (432-Hz-Resonanz) | Ein durchgehender Bordunton auf A = 432, der etwa alle 10 Sekunden anschwillt, ein dezentes Stereo-Schimmern und Klangschalen, angeschlagen oder angerieben, zu ihren eigenen zufälligen Momenten. Drei eng verwandte Varianten wechseln alle 3 bis 5 Minuten. |
+| **528 Hz Bright** (528 Hz Hell) | Derselbe Aufbau rund um 528 Hz (drei wechselnde Varianten, zufällige Klangschalen), leichter und heller, mit einem flacheren, langsameren Anschwellen (etwa alle 12 Sekunden). |
+
+| Done sound | |
+|---|---|
+| **Classic** (Standard) | A E A E, ein langsamer Orgel-Ruf und eine Antwort |
+| **Falling** | E B A, absteigend nach A aufgelöst |
+
+**Weitere Signale und Ruhezustand:** Eine Frage oder Berechtigungsanfrage steigt an und bleibt stehen (B E); beim Verdichten des Kontexts sinkt der Ton über einem tiefen Anschwellen um zwei Oktaven ab. Nach einer Stunde Abwesenheit geht der Ton zusammen mit dem Loch in den Ruhezustand (zwei tiefe Töne, die langsam wiegen, hin und wieder ein Glöckchen) und kehrt zurück, sobald du eine Nachricht schickst.
 
 https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 
-Die [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) hat denselben Klang hinter ihrem 🔊-Knopf.
+Probiere alle vier Ambiences und beide Done sounds in der [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) aus: Schalte 🔊 ein, und die Auswahl erscheint.
+
+<details>
+<summary>Wie der Ton entstanden ist</summary>
+
+- **Gemacht, um vergessen zu werden.** Kein Beat, nichts Plötzliches, Glöckchen selten und leise. Der Test war, ob man ihn eher bemerkt, wenn er aufhört, als während er läuft.
+- **Eine Palette, unabhängige Schichten.** Die Ambiences bauen auf denselben wenigen Tönen auf wie die Signale (A B C D E, wobei E am häufigsten vorkommt), sodass ein Signal innerhalb der Ambience landet statt obenauf. In Deep Space liegen die Glöckchen eine Oktave oder mehr über dem Done-Motiv, damit man eines nie damit verwechselt, dass Claude fertig ist. In 432 und 528 ignorieren die Klangschalen das Anschwellen des Borduntons, wie ein zweiter Spieler im Raum.
+- **Nichts ist aufgenommen.** Jede Schicht ist eine Handvoll Zahlen (Wellenform, Töne, Lautstärke, Filter, Tremolo, Panorama), die die App in Echtzeit synthetisiert. Das Plugin liefert kein Ambience-Audio mit, und das eigene Lautsprechermenü der App steuert Lautstärke und Stummschaltung.
+- **Nach Gehör abgestimmt.** Etwa fünfzig kurze Entwürfe, jeder angehört und gekürzt, bis nichts darin mehr um Aufmerksamkeit bat.
+- **Einfach eine Frage der Stimmung.** 432 Hz und 528 Hz sind alternative Stimmtonhöhen, die eine wärmer, die andere heller. Nimm einfach die, die für dich am besten klingt.
+
+</details>
 
 ## Highlights
 
@@ -50,9 +75,9 @@ Die [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) hat d
 |---|---|
 | ✋ **Es ruft dich, wenn es dich braucht** | Solange eine Berechtigungsabfrage oder eine Frage auf dich wartet, dimmt die Scheibe ab, ein warmes bernsteinfarbenes Glühen pulsiert um den Photonenring und direkt außerhalb leuchtet ein schwächerer zweiter Ring auf. Zurück am Schreibtisch siehst du es auf einen Blick. |
 | 🧠 **Kontextanzeige ohne Zahl** | Der Halo wächst mit dem Kontext. Ab 85 % wird er rot, ab 90 % pulsiert er langsam: ein Hinweis zum Verdichten. |
-| ⛽ **Dein 5-Stunden-Limit ist sein Treibstoff** | Je mehr vom Limit du verbrauchst, desto dünner und dunkler die Scheibe. Fast leer bleiben nur die hellsten Streifen. |
+| ⛽ **Dein 5-Stunden-Limit ist sein Treibstoff** | Je mehr vom Limit du verbrauchst, desto dünner und dunkler die Scheibe. Fast leer bleiben nur die hellsten Streifen. Wenn das 5-Stunden- oder Wochenlimit aufgebraucht ist, kollabiert das Loch zu einem Neutronenstern mit kreisenden Pulsarstrahlen, bis es sich zurücksetzt. |
 | 🕳️ **Subagenten kreisen als kleine Schwarze Löcher** | Jeder laufende Subagent (bis zu drei) umkreist das große Loch mit eigenem Photonenring und eigener Linsenwirkung. Ist er fertig, stürzt er in zwei Sekunden spiralförmig hinein, der Ring flammt auf, der Halo lodert und eine Gravitationswelle rollt hinaus. |
-| ✴️ **Kalter Cache wird zum Neutronenstern** | Eine Stunde nach Claudes letzter Antwort ist der Prompt-Cache abgelaufen: Das Loch kollabiert zu einem Neutronenstern mit kreisenden Pulsarstrahlen. Schick eine Nachricht, und es wird wieder ein Schwarzes Loch. |
+| 💤 **Ein kalter Cache legt es schlafen** | Eine Stunde nach Claudes letzter Antwort ist der Prompt-Cache abgelaufen: Die Scheibe brennt zu einem langsamen, schwachen Ring aus Glut herunter, der Photonenring atmet kaum noch und der Ton wird mit ihm leise. Schick eine Nachricht, und es flammt mit einem Blitz wieder auf. |
 | 🪐 **Planeten werfen** | Auf dem leeren Hintergrund gedrückt halten: Ein Planet erscheint unter deinem Cursor. Lass sanft los, und echte Schwerkraft zieht ihn ein paar Runden in eine sich verengende Spirale, von den Gezeiten gedehnt und gerötet. **Schleudere ihn schnell, und er katapultiert sich davon.** Bis zu drei gleichzeitig, jeder mit einer schwachen Spur; sie ziehen einander an, und auch Subagenten-Löcher ziehen an ihnen. Nichts ist je beim Überqueren des Horizonts zu sehen: Ein fallender Planet wird am Rand langsamer, rötet sich und verblasst, genau wie aus Sicht eines fernen Beobachters. |
 
 <details>
@@ -98,18 +123,19 @@ Aufnahmen aus der [Web-Demo](https://mrbruceking.github.io/claude-black-hole-the
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="Jedes Modell hat sein eigenes Licht" width="100%"><br><b>Jedes Modell hat sein eigenes Licht</b><br><sub>Von niedrig nach hoch: Haiku kaltblau, Sonnet jadegrün, Opus goldweiß, Fable+ violettrosa</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="Wartet auf dich" width="100%"><br><b>Wartet auf dich</b><br><sub>Eine Freigabe oder Frage ist offen: der Ring atmet</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="Kompaktierung" width="100%"><br><b>Kompaktierung</b><br><sub>Der Kontext wird kompaktiert: die Scheibe wird verschluckt und wächst nach</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="Kontext fast voll" width="100%"><br><b>Kontext fast voll</b><br><sub>Rot ab 85 % des Limits, pulsierend ab 90 %</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="Neutronenstern" width="100%"><br><b>Neutronenstern</b><br><sub>Eine Stunde nach der letzten Antwort (Cache abgelaufen)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="Subagent fertig" width="100%"><br><b>Subagent fertig</b><br><sub>Er stürzt spiralförmig hinein, der Halo flammt auf</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="Ruhendes Loch" width="100%"><br><b>Ruhendes Loch</b><br><sub>Eine Stunde nach der letzten Antwort (Cache abgelaufen): Glut</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="Subagent fertig" width="100%"><br><b>Subagent fertig</b><br><sub>Er stürzt spiralförmig hinein, der Halo flammt auf</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Etwa 8 Tool-Aufrufe kurz hintereinander: goldene Jets</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>5., 15., 50. und 100. Runde: jeder Nebel größer als der vorige</sub></td></tr>
 </table>
 
 <details>
-<summary>Weitere Zustände: Tool-Aufruf, Wenig Treibstoff, Langer Turn, heiße Scheibe, Wachstum, Fehler, Planeten, Stern, Komet</summary>
+<summary>Weitere Zustände: Tool-Aufruf, Wenig Treibstoff, Langer Turn, heiße Scheibe, Wachstum, Fehler, Planeten, Stern, Komet, Neutronenstern</summary>
 
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="Tool-Aufruf" width="100%"><br><b>Tool-Aufruf</b><br><sub>Jeder Aufruf; der Klumpen ist nach Art gefärbt (grün = Web)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="Wenig Treibstoff" width="100%"><br><b>Wenig Treibstoff</b><br><sub>Wenig vom 5-Stunden-Limit übrig: dünne, matte Scheibe</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="Langer Turn, heiße Scheibe" width="100%"><br><b>Langer Turn, heiße Scheibe</b><br><sub>Ein Turn über 30 s; nach 5 min blauweiß</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="Wachstum" width="100%"><br><b>Wachstum</b><br><sub>Tool-Aufrufe bringen Masse: +25 % bei 400</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="Fehler" width="100%"><br><b>Fehler</b><br><sub>Ein Turn endet mit Fehler: Jets aus den Polen</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="Planeten" width="100%"><br><b>Planeten</b><br><sub>Du: gedrückt halten, dann loslassen oder schleudern</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="Stern" width="100%"><br><b>Stern</b><br><sub>Du: Doppelklick; Gezeiten zerreißen ihn</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="Komet" width="100%"><br><b>Komet</b><br><sub>Etwa alle halbe Minute, vom Loch abgelenkt</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="Neutronenstern" width="100%"><br><b>Neutronenstern</b><br><sub>Das 5-Stunden- oder Wochenlimit ist aufgebraucht</sub></td><td width="50%" valign="top"></td></tr>
 </table>
 
 </details>
@@ -119,17 +145,18 @@ Aufnahmen aus der [Web-Demo](https://mrbruceking.github.io/claude-black-hole-the
 An der App wird nichts gepatcht. Alles läuft über die normale Plugin-API von Claude Code: ein Theme mit einem GPU-Shader in sieben Durchgängen, eine Statuszeile und Hooks.
 
 ```
-hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
+hooks/register.tsx          theme, sound, status line, right-click menu; events → eight numbers for the shader
+hooks/ambience.js           the four ambience scenes and the dormant one, as numbers the app synthesizes
   fill     context / limit
   calls    tool calls, mod 1024
-  mode     busy + 2 × waiting for you + 4 × cache expired
+  mode     busy + 2 × waiting for you + 4 × limit used up + 8 × cache expired
   agents   running subagents, 0 to 3
   evts     errors + 32 × compactions (each mod 32)
   mass     tool calls / 400
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
 hooks/scenes/black-hole.ts  the GPU shader, seven passes; only pass 3 touches every pixel
-  pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
+  pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
   pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
@@ -148,7 +175,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 - **Acht Zahlen sind das Limit**, das ein Shader von seiner Mod übernehmen darf. Deshalb sind mehrere Signale in eine gepackt und werden auf der GPU entpackt.
 - **Die Linsenwirkung** ist eine analytische Punktmassen-Ablenkung, keine Geodäten-Integration. Der Begleitstern wird an der gelinsten Koordinate gezeichnet, sodass seine Bögen und der Einstein-Ring aus derselben Formel gratis entstehen.
 - **Die Scheibenrotation** ist keplersch, mit zwei überblendenden Texturschichten, damit sie sich auch nach Stunden nicht zu dünnen Ringen aufwickelt.
-- **Ton sind Zahlen, keine Dateien.** Das Brummen und das Motiv sind im Theme deklariert, sodass die App sie synthetisiert und ihr eigenes Lautsprechermenü sie steuert.
+- **Ton sind Zahlen, keine Dateien.** Die Ambience und die Motive sind im Theme deklariert, sodass die App sie synthetisiert und ihr eigenes Lautsprechermenü sie steuert. Die einzigen zwei Audiodateien sind optionale Extras (Merge chirp, Wake chord).
 
 ## Leistung
 
@@ -167,8 +194,9 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 | Modell / Limits | Nichts | **Scheibenfarbe je Modell; Scheibe wird dünner, wenn das 5-Stunden-Limit schwindet** |
 | Subagenten | Nichts | **Kleine Schwarze Löcher im Orbit, die bei Abschluss verschmelzen** |
 | Fehler / Verdichtung | Nichts | **Polare Jets / Scheibe verschluckt und neu gewachsen** |
-| Kalter Cache | Szene rotverschoben | **Kollabiert zum Neutronenstern** |
-| Ton | Nichts | **Weltraumbrummen und Orgelmotiv über das Lautsprechermenü der App** |
+| Kalter Cache | Szene rotverschoben | **Geht in den Ruhezustand: Die Scheibe brennt zu Glut herunter** |
+| Limit aufgebraucht | Nichts | **Kollabiert zum Neutronenstern** |
+| Ton | Nichts | **Vier Ambience-Szenen und Orgelmotive über das Lautsprechermenü der App** |
 | Statuszeile | Nichts | **Rechner · 5-Stunden-Limit · Kontext · Cache-Countdown** |
 
 Das Original verfolgt jeden Lichtstrahl exakt in der Schwarzschild-Raumzeit und bietet fünf Kameraansichten; dafür nimm das Original. Dieses hier bleibt bei einer komponierten Ansicht und geht in die Breite: mehr physikalische Phänomene und ein Bild, das sich mit jedem Zustand deiner Sitzung ändert.
@@ -222,6 +250,9 @@ Werden bei der Installation abgefragt und lassen sich jederzeit in `/config` än
 | Frosted glass | an | Eine leichte Milchglasschicht zwischen Loch und Chat; aus für einen gestochen scharfen Himmel |
 | Status line | an | Die Zeile unter dem Eingabefeld |
 | Merge chirp | aus | Ein kurzes ansteigendes Zirpen, wenn das Loch eines Subagenten verschmilzt. Läuft über den Systemlautsprecher, unabhängig vom Lautsprechermenü der App |
+| Ambience | deep space | Was im Hintergrund während deiner Arbeit läuft: deep space, focus, 432 resonance oder 528 bright (siehe [Hören](#hören)). Eine Auswahl im Rechtsklickmenü hat Vorrang vor dieser Einstellung |
+| Done sound | classic | Das Orgelmotiv, wenn Claude fertig ist: classic (A E A E) oder falling (E B A). Auch im Rechtsklickmenü |
+| Wake chord | aus | Ein Orgelakkord, wenn du das ruhende Loch wieder entfachst. Läuft über den Systemlautsprecher, unabhängig vom Lautsprechermenü der App |
 
 ## Roadmap
 
@@ -244,7 +275,7 @@ Alles, was bisher dabei ist, behält die Bestnote „läuft auf jeder GPU“. Sc
 - [ ] Planeten, die ineinander krachen: Sie verschmelzen oder zersplittern zu einem Trümmerring
 - [ ] [Dreikörper](https://en.wikipedia.org/wiki/Three-body_problem)-Chaos: Planeten und Subagenten-Löcher zerren aneinander, bis eines hinausgeschleudert wird
 - [ ] Spiralbewegung eines [Doppel-Schwarzlochs](https://en.wikipedia.org/wiki/Binary_black_hole): Zwei Subagenten, die gleichzeitig fertig werden, kreisen immer schneller umeinander und verschmelzen dann mit einem lauteren Chirp
-- [ ] [Kilonova](https://en.wikipedia.org/wiki/Kilonova): Der Neutronenstern mit kaltem Cache verschluckt ein Subagenten-Loch
+- [ ] [Kilonova](https://en.wikipedia.org/wiki/Kilonova): Der Neutronenstern ohne Treibstoff verschluckt ein Subagenten-Loch
 - [ ] [Ergosphäre](https://en.wikipedia.org/wiki/Ergosphere) und [Penrose-Prozess](https://en.wikipedia.org/wiki/Penrose_process): Ein Planet streift das rotierende Loch und verlässt es schneller, als er kam
 - [ ] [Magnetar](https://en.wikipedia.org/wiki/Magnetar)-Ausbrüche auf dem Neutronenstern
 - [ ] [Mikrolinsen](https://en.wikipedia.org/wiki/Gravitational_microlensing): Hintergrundsterne werden heller, wenn sie hinter dem Loch vorbeiziehen

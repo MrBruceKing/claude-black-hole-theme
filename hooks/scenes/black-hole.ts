@@ -3,8 +3,10 @@
 // The plugin sends in 8 numbers (8 is the limit, so several are packed together):
 //   fill   context (full = the configured limit): the halo keeps growing; red from 85%, fully red and slowly pulsing at 90%
 //   calls  tool calls: each call sends a clump of matter spiraling in from the rim, colored by tool kind; the photon ring flashes as it falls in
-//   mode   = busy 1 + waiting for approval 2 + cache expired 4: busy spins faster and long turns heat the inner disk white; waiting makes the photon ring breathe;
-//          an expired cache collapses the hole into a neutron star (blue-white ball, two pulsar beams, cooled dull-red disk); a message turns it back
+//   mode   = busy 1 + waiting for approval 2 + limit used up 4 + cache expired 8: busy spins faster and long turns heat the inner disk white;
+//          waiting makes the photon ring breathe; a used-up 5-hour or weekly limit collapses the hole into a neutron star (blue-white ball,
+//          two pulsar beams, cooled dull-red disk) until it resets; an expired cache puts the hole to sleep: the disk burns down to a slow,
+//          dim ember ring and the photon ring barely breathes; a message relights it with a flash
 //   agents subagents (up to 3): small holes in orbit; when one is done it spirals in over 2.2 s, ring flash, gravitational wave
 //   evts   = errors % 32 + 32 × (compactions % 32): an error fires blue-white jets from the poles; compaction swallows the disk and regrows it
 //   mass   tool calls so far this session: the hole slowly grows, up to 25% larger
@@ -31,7 +33,7 @@ import {
 } from 'claude-code/shader'
 import type { Buffer } from 'claude-code/shader'
 
-const v = values({ fill: [0, 1], calls: [0, 1023], mode: [0, 7], agents: [0, 3], evts: [0, 1023], mass: [0, 1], fuel: [0, 1], look: [0, 255] })
+const v = values({ fill: [0, 1], calls: [0, 1023], mode: [0, 15], agents: [0, 3], evts: [0, 1023], mass: [0, 1], fuel: [0, 1], look: [0, 255] })
 
 const hash = (x: number, y: number) => {
   let h = int(int(x) * 0x27d4eb2d + int(y) * 0x165667b1 + 977)
@@ -142,8 +144,8 @@ const miniBoost = (k: number) => {
 //      state 0 none, 1 dragged, 2 flying, 3 just eaten, 4 being torn by tides (star)
 //  8–12 body velocities (x, y; comet: when it next appears)
 //  13 last seen error count, jet start, last seen compaction count, disk swallow start
-//  14 last seen subagent count, merge time, tidal disruption time
-//  15 presence of the three small holes
+//  14 last seen subagent count, merge time, tidal disruption time, wake time (the dormant hole relit)
+//  15 presence of the three small holes, dormant blend
 //  16 model tint (rgb) and tint strength
 //  17 busy last frame, turns so far, tool call rate (20 s decay), quasar time
 //  18 the four supernova times (turns 5, 15, 50, 100)
@@ -180,7 +182,8 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
 
   if (ci < 0.5) {
     const busy = bit(mode, 1)
-    const omega = mix(c0.y, mix(0.3, 1.5, busy), min(1, dt * 1.5))
+    const asleep = bit(mode, 8) * (1 - busy)
+    const omega = mix(c0.y, mix(mix(0.3, 1.5, busy), 0.06, asleep), min(1, dt * mix(1.5, 0.4, asleep)))
     const ph = mod(c0.x + dt * omega * 2.2, PI * 200)
     const cm = mix(c0.z, bit(mode, 4), min(1, dt * 0.25))
     const bt = mix(c0.w * max(0, 1 - dt * 0.5), c0.w + dt, busy)
@@ -249,6 +252,9 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
     const tOn = step(0.5, ev2.z) * (1 - step(3.5, tA))
     const tdePulse = exp(-((tA - 0.15) * (tA - 0.15)) / 0.006) + exp(-((tA - 0.6) * (tA - 0.6)) / 0.006) + exp(-((tA - 1.05) * (tA - 1.05)) / 0.006)
     flash = max(flash, max(tdePulse * tOn, cOn * exp(-((cA - 0.85) * (cA - 0.85)) / 0.02)))
+    // Relit from dormancy: one bright flash of the ring
+    const wA = time - ev2.w
+    flash = max(flash, step(0.5, ev2.w) * (1 - step(2.5, wA)) * exp(-wA * 1.6) * 1.3)
     flash = max(flash, mBoom * 1.6)
     const tdeGlow = 1 + 1.3 * tOn * (1 - smoothstep(0, 3.5, tA))
     // Spin: busier is faster (0.3 to 0.9), plus a little more the longer the turn runs; no spin as a neutron star
@@ -309,7 +315,10 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
     const cur = vec3(c15.x, c15.y, c15.z)
     const tg = vec3(step(0.5, v.agents), step(1.5, v.agents), step(2.5, v.agents))
     const rate = vec3(mix(vec3(dt * 3, dt * 3, dt * 3), vec3(dt * 0.7, dt * 0.7, dt * 0.7), step(cur, tg)))
-    return vec4(mix(cur, tg, min(vec3(1, 1, 1), rate)), 1)
+    // Dormant blend: falls asleep over a few seconds, wakes faster; a message (busy) wakes it at once
+    const md = floor(v.mode + 0.5)
+    const sl = bit(md, 8) * (1 - bit(md, 1))
+    return vec4(mix(cur, tg, min(vec3(1, 1, 1), rate)), mix(c15.w, sl, min(1, dt * mix(1.2, 0.35, sl))))
   }
   if (ci > 13.5) {
     const c14 = clock.at(vec2(14, 0))
@@ -318,7 +327,9 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
     const S = clock.at(vec2(POS + 3, 0))
     const starEat = (1 - step(0.5, abs(S.w - 3))) * (1 - step(0.05, time - S.z))
     const tde = starEat * step(1, time - c14.z)
-    return vec4(na, mix(c14.y, time, merged), mix(c14.z, time, tde), 1)
+    // Woken: the dormant blend is still high but the hole is no longer asleep (at most once a second)
+    const woke = step(0.5, clock.at(vec2(15, 0)).w) * (1 - bit(floor(v.mode + 0.5), 8)) * step(1, time - c14.w)
+    return vec4(na, mix(c14.y, time, merged), mix(c14.z, time, tde), mix(c14.w, time, woke))
   }
   if (ci > 12.5) {
     const c13 = clock.at(vec2(13, 0))
@@ -487,6 +498,8 @@ const world = picture(p => {
   const c0 = clock.at(vec2(0, 0))
   const ph = c0.x
   const cm = c0.z
+  // Dormant (cache expired): embers instead of a disk
+  const dz = clock.at(vec2(15, 0)).w
   const Rs = R * mix(1, 0.22, cm)
   // The longer this turn runs, the hotter: starts at 30 s, peaks at 5 minutes
   const heatX = smoothstep(30, 300, c0.w)
@@ -618,7 +631,7 @@ const world = picture(p => {
   const lively = (0.85 + 0.3 * bit(mode, 1)) * (1 + 1.0 * heatX * t)
   const diskI =
     (inner * swirl + fil) * outer * sparse * beam * (0.55 + 1.1 * t * t) * lively * eatM * mix(0.35, 1, smoothstep(0, 0.5, fuel)) *
-      (1 - 0.7 * cm) * (1 - 0.25 * dil) * tdeGlow * (1 + 0.5 * regrow + 1.2 * quasar) * cDim +
+      (1 - 0.7 * cm) * (1 - 0.25 * dil) * tdeGlow * (1 + 0.5 * regrow + 1.2 * quasar) * cDim * mix(1, 0.13 + 0.25 * smoothstep(0.55, 0.95, t), dz) +
     cFront * 0.6 * outer * beam * inner
   let diskC = heat(sat(t * (1 - 0.6 * cm) * (1 - 0.35 * dil) * (1 + 0.3 * heatX + 0.5 * quasar)), max(hot, cm))
   // Model tint: keep brightness, change hue; long turns shift toward blue-white
@@ -627,6 +640,8 @@ const world = picture(p => {
   diskC = vec3(mix(diskC, vec3(0.72, 0.88, 1.4) * lum * 1.35, min(0.92, heatX * (0.35 + 0.65 * t))))
   // While waiting for you the disk dims so the breathing ring stands out
   diskC = vec3(diskC * (1 - 0.3 * waiting))
+  // Dormant: a thin, dull-red ember ring, brightest at its inner edge
+  diskC = vec3(mix(diskC, vec3(0.85, 0.2, 0.05) * (0.6 + 0.8 * t * t), dz * 0.9))
   const arcC = vec3(mix(heat(0.78, hot), vec3(tint.x, tint.y, tint.z) * 0.8, tint.w * (1 - cm)))
 
   // The clump a tool call sends in: colored by tool kind; at the inner edge it freezes, reddens and fades
@@ -650,7 +665,7 @@ const world = picture(p => {
   const arcLow = smoothstep(1.02, 1.06, rn2) * (1 - smoothstep(1.12, 1.3, rn2)) * down * 0.45
   const arcS = 0.8 + 0.2 * sin(phi * 3 - ph * 1.1)
   const arcBeam = 1 + 0.5 * -cos(phi)
-  col = vec3(col + arcC * (arcTop + arcLow) * arcS * arcBeam * 0.9 * (1 - cm) * mix(0.4, 1, smoothstep(0, 0.4, fuel)))
+  col = vec3(col + arcC * (arcTop + arcLow) * arcS * arcBeam * 0.9 * (1 - cm) * (1 - 0.82 * dz) * mix(0.4, 1, smoothstep(0, 0.4, fuel)))
 
   // Photon ring; while waiting for approval it breathes about every 3 s
   const breathe = 1 + 3.2 * waiting * (0.5 + 0.5 * s21)
@@ -662,7 +677,9 @@ const world = picture(p => {
   const sub1 = u1 * u1 * u1
   const sub2 = u2 * u2 * u2
   const wb = waiting * (0.5 + 0.5 * s21)
-  col = vec3(col + vec3(1, 0.9, 0.75) * ring * (1.4 + 2.4 * flash) * breathe * (1 + 0.7 * heatX) * (1 - cm))
+  // Dormant: the photon ring sinks to a faint glow that breathes about every 7 s
+  const sleepy = mix(1, 0.18 + 0.32 * (0.5 + 0.5 * sin(time * 0.9)), dz)
+  col = vec3(col + vec3(1, 0.9, 0.75) * ring * (1.4 + 2.4 * flash) * breathe * (1 + 0.7 * heatX) * (1 - cm) * sleepy)
   col = vec3(col + vec3(1, 0.86, 0.66) * ((sub1 * (0.35 + 2.6 * wb) + sub2 * (0.15 + 0.5 * wb)) * (1 + 0.5 * appr) * (1 - cm)))
   // Shock wave running outward after the compaction rebound
   col = vec3(col + vec3(0.875, 0.8, 0.725) * (ksG * ksG * ksG * 0.3 * cOn * step(0, sA) * (1 - smoothstep(0.2, 1.4, sA))))
@@ -881,7 +898,7 @@ const spots = shapes(
     const waiting = bit(floor(v.mode + 0.5), 2)
     const amp =
       step(0.5, st0) * (1 - step(300, sa)) * (0.9 + 1.5 * exp(-sa * 1.5)) * exp(-sa / 120) * smoothstep(0, 0.3, sa) * (1 + 0.65 * -cos(a)) *
-      (1 - cm) * (1 - 0.3 * waiting) * sh2.z
+      (1 - cm) * (1 - 0.3 * waiting) * sh2.z * (1 - clock.at(vec2(15, 0)).w)
     const half = R * 0.5
     const off = vec2(QX[vi]! * half, QY[vi]! * half)
     return {

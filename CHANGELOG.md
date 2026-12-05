@@ -2,10 +2,19 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.4.0] - 2026-12-06
 
 ### Added
+- **Four ambience scenes**, picked in `/config` or from the right-click menu on a message: Deep Space (the default, a reworked hum with rarer, softer starlight chimes), Focus (brown noise), 432 Hz Resonance and 528 Hz Bright (slow-breathing drones with singing bowls; three close variants each, taking turns every 3 to 5 minutes). All synthesized by the app from numbers in `hooks/ambience.js`.
+- **Done sound** setting: the classic A E A E again by default, or the falling E B A. Also in the right-click menu.
+- **Dormant hole**: when the prompt cache expires (an hour after Claude's last answer) the disk burns down to a slow, dim ring of embers, the photon ring barely breathes and the ambience turns to a quiet dormant one. A message relights it with a flash.
+- **Wake chord** setting (off by default): an organ chord when you relight the dormant hole, played through the system speaker.
+- Web demo: a sound panel (turn on 🔊, then pick any of the four ambiences and either done sound), and buttons for the cache expiring and for the 5-hour or weekly limit running out.
+- README (all ten languages): the sound section now describes each ambience and done sound, with notes on how the sound was made; a new gallery cell for the dormant hole.
 - README (all ten languages): four *Interstellar* lines as epigraphs, one above the title and one each opening Highlights, Install and Roadmap, with a translation under each in the non-English versions.
+
+### Changed
+- The neutron star now means the **5-hour or weekly limit is used up** (it stays until the limit resets), instead of a cold cache.
 
 ## [1.3.4] - 2026-12-04
 

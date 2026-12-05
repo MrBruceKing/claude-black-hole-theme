@@ -49,6 +49,9 @@
   button[aria-pressed=true]::before { opacity: 1; box-shadow: 0 0 8px var(--c); animation: led 1.6s ease-in-out infinite; }
   @keyframes led { 50% { opacity: 0.45; } }
   .wide { grid-column: 1 / -1; }
+  .snd { display: none; } .snd.on { display: block; }
+  .sub { margin: 9px 0 5px; font: 600 10px/1 var(--hud); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242, 200, 121, 0.75); }
+  .sub span { text-transform: none; letter-spacing: 0; font-weight: 400; color: rgba(236, 238, 248, 0.45); }
   .hide { position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; padding: 0; text-align: center; line-height: 21px; border-radius: 999px; }
   .panel.min > :not(.hide):not(header) { display: none; }
   .panel.min header p { display: none; }
@@ -119,7 +122,9 @@
     <button class="ev" id="agentDone" style="--c:#B873FF">Subagent done<small>merger, chirp</small></button>
     <button class="ev" id="err" style="--c:#FF4D40">Error<small>polar jets</small></button>
     <button class="ev" id="compact" style="--c:#8FC4FF">Compact<small>collapse, rebound</small></button>
-    <button class="ev" id="cold" style="--c:#BFD8FF" aria-pressed="false">Cache expired<small>neutron star</small></button>
+    <button class="ev" id="dorm" style="--c:#FF7A45" aria-pressed="false">Cache expired<small>an hour idle: dormant; again to relight</small></button>
+    <button class="ev" id="cold" style="--c:#BFD8FF" aria-pressed="false">5-hour limit used up<small>out of fuel: neutron star</small></button>
+    <button class="ev" id="coldW" style="--c:#9FB8FF" aria-pressed="false">Weekly limit used up<small>neutron star until it resets</small></button>
     <button class="ev" id="burst" style="--c:#FFD27A">Burst of tool calls<small>quasar</small></button>
     <button class="ev wide" id="turnsBtn" style="--c:#FF9AD5">Next milestone (<span id="turns">0</span> turns)<small>supernova, a nebula that stays</small></button>
   </div>
@@ -128,7 +133,21 @@
     <button id="three">🪐 Planets</button><button id="star">⭐ A star</button><button id="comet">☄️ Comet</button>
   </div>
   <div class="sec">Sound</div>
-  <button class="ev" id="sound" style="--c:#F2C879; width: 100%" aria-pressed="false">🔊 Turn on sound<small>the hum, plus a motif when Claude finishes or asks</small></button>
+  <button class="ev" id="sound" style="--c:#F2C879; width: 100%" aria-pressed="false">🔊 Turn on sound<small>the app's speaker menu, in one button</small></button>
+  <div class="snd" id="snd">
+    <div class="sub">Ambience</div>
+    <div class="grid" role="radiogroup" aria-label="Ambience">
+      <button class="ev" data-amb="deep space" style="--c:#9DB2FF" aria-pressed="true">Deep Space<small>low hum, rare starlight bells</small></button>
+      <button class="ev" data-amb="focus" style="--c:#C9A27A" aria-pressed="false">Focus<small>brown noise, no melody</small></button>
+      <button class="ev" data-amb="432 resonance" style="--c:#7FD1C1" aria-pressed="false">432 Hz Resonance<small>slow breath, singing bowls</small></button>
+      <button class="ev" data-amb="528 bright" style="--c:#FFD27A" aria-pressed="false">528 Hz Bright<small>lighter breath, brighter bowls</small></button>
+    </div>
+    <div class="sub">Done sound <span>(tap to hear)</span></div>
+    <div class="grid" role="radiogroup" aria-label="Done sound">
+      <button class="ev" data-done="classic" style="--c:#F2C879" aria-pressed="true">Classic<small>A E A E</small></button>
+      <button class="ev" data-done="falling" style="--c:#F2C879" aria-pressed="false">Falling<small>E B A</small></button>
+    </div>
+  </div>
 </div>
 <script>
 'use strict'
@@ -148,6 +167,7 @@ precision highp float;
 precision highp int;
 out vec4 outColor;
 uniform vec2 uSize; uniform vec3 uLay; uniform float uDpr; uniform float uTime;
+uniform float uDm;
 uniform float uPh, uCm, uFill, uBusy, uMass, uFlash, uGlow, uDil, uFuel, uHeat, uWait;
 uniform vec4 uTint;           // model color rgb, strength
 uniform vec4 uPtr;            // x, y, hover weight
@@ -289,6 +309,8 @@ void main() {
   float lum = dot(diskC, vec3(0.3, 0.55, 0.15));
   diskC = mix(diskC, uTint.rgb * lum, uTint.w * (1.0 - cm));
   diskC = mix(diskC, vec3(0.72, 0.88, 1.4) * lum * 1.35, min(0.92, uHeat * (0.35 + 0.65 * t)));
+  diskC = mix(diskC, vec3(0.85, 0.2, 0.05) * (0.6 + 0.8 * t * t), uDm * 0.9);
+  diskI *= mix(1.0, 0.13 + 0.25 * smoothstep(0.55, 0.95, t), uDm);
   diskC *= 1.0 - 0.3 * uWait;
   vec3 arcC = mix(heat(0.78, hot), uTint.rgb * 0.8, uTint.w * (1.0 - cm));
   // Tool clump: spirals in, then freezes at the inner edge, reddening and fading (no one outside sees it cross)
@@ -304,7 +326,7 @@ void main() {
     float a = float(i) * 2.1 + 1.0 - sa * 1.25; vec2 sv = dc / R - vec2(cos(a), sin(a)) * (isco + 0.25);
     spotC += vec3(1.0, 0.92, 0.78) * exp(-dot(sv, sv) / 0.035) * (0.9 + 1.5 * exp(-sa * 1.5)) * exp(-sa / 120.0) * smoothstep(0.0, 0.3, sa);
   }
-  spotC *= beam * (1.0 - cm) * (1.0 - 0.3 * uWait);
+  spotC *= beam * (1.0 - cm) * (1.0 - 0.3 * uWait) * (1.0 - uDm);
   // Spin flattens the shadow on the approaching side (a D shape, as in Kerr); sd is the signed distance to its edge
   float shadow = (1.0 - smoothstep(R - 1.2, R + 1.2, rn2 * R)) * (1.0 - cm) + (1.0 - smoothstep(Rs - 1.2, Rs + 1.2, r)) * cm;
   float back = smoothstep(-2.0, 2.0, e.y);
@@ -312,7 +334,7 @@ void main() {
   float phi = atan(e.y, e.x); float up = smoothstep(-0.35, 0.55, e.y / max(r, 1.0)); float dn = smoothstep(-0.35, 0.55, -e.y / max(r, 1.0));
   float arcTop = smoothstep(1.03, 1.07, rn2) * (1.0 - smoothstep(1.16, 1.42, rn2)) * up;
   float arcLow = smoothstep(1.02, 1.06, rn2) * (1.0 - smoothstep(1.12, 1.3, rn2)) * dn * 0.45;
-  col += arcC * (arcTop + arcLow) * (0.8 + 0.2 * sin(phi * 3.0 - uPh * 1.1)) * (1.0 + 0.5 * -cos(phi)) * 0.9 * (1.0 - cm) * mix(0.4, 1.0, smoothstep(0.0, 0.4, fuel));
+  col += (1.0 - 0.82 * uDm) * arcC * (arcTop + arcLow) * (0.8 + 0.2 * sin(phi * 3.0 - uPh * 1.1)) * (1.0 + 0.5 * -cos(phi)) * 0.9 * (1.0 - cm) * mix(0.4, 1.0, smoothstep(0.0, 0.4, fuel));
   float breathe = 1.0 + 3.2 * uWait * (0.5 + 0.5 * sin(uTime * 2.1));
   // Photon ring, brighter and thinner on the approaching side when spinning, plus two fainter sub-rings
   // (light that went once and twice more around the hole); the second lights up while Claude waits for you
@@ -321,7 +343,7 @@ void main() {
   float u1 = sat(1.0 - abs(rn2 - 1.07) / max(0.012, 1.3 / R)); float u2 = sat(1.0 - abs(rn2 - 1.105) / max(0.009, 1.0 / R));
   float sub1 = u1 * u1 * u1; float sub2 = u2 * u2 * u2;
   float wb = uWait * (0.5 + 0.5 * sin(uTime * 2.1));
-  col += vec3(1.0, 0.9, 0.75) * ring * (1.4 + 2.4 * max(uFlash, mBoom * 1.6)) * breathe * (1.0 + 0.7 * uHeat) * (1.0 - cm);
+  col += mix(1.0, 0.18 + 0.32 * (0.5 + 0.5 * sin(uTime * 0.9)), uDm) * vec3(1.0, 0.9, 0.75) * ring * (1.4 + 2.4 * max(uFlash, mBoom * 1.6)) * breathe * (1.0 + 0.7 * uHeat) * (1.0 - cm);
   col += vec3(1.0, 0.86, 0.66) * (sub1 * (0.35 + 2.6 * wb) + sub2 * (0.15 + 0.5 * wb)) * (1.0 + 0.5 * appr) * (1.0 - cm);
   // Compaction shock wave: a thin shell of light racing outward after the rebound
   { float sr = max(sA, 0.0) * 700.0; float sw = (r - sr) / (6.0 + max(sA, 0.0) * 16.0);
@@ -371,7 +393,7 @@ const UL = {}; const U = n => UL[n] ?? (UL[n] = gl.getUniformLocation(prog, n))
 
 // ---- state (mirrors the mod's GPU buffer) ----
 const TINTS = [[1, 1, 1, 0], [0.45, 1.25, 0.95, 0.85], [0.32, 0.68, 1.55, 0.82], [1.15, 0.5, 1.2, 0.82]]
-const S = { ph: 0, omega: 0.3, cm: 0, cold: 0, busy: 0, wait: 1, fill: 0.3, fuel: 0.8, mass: 0, turn: 0, agents: 3, pres: [1, 1, 1], tint: [1, 1, 1, 0], model: 0,
+const S = { dorm: 0, dm: 0, wakeAt: -99, ph: 0, omega: 0.3, cm: 0, cold: 0, busy: 0, wait: 1, fill: 0.3, fuel: 0.8, mass: 0, turn: 0, agents: 3, pres: [1, 1, 1], tint: [1, 1, 1, 0], model: 0,
   blobAt: -99, blobFrom: 0, blobKind: 0, jet: -99, compact: -99, merge: -99, tde: -99, nextComet: 4,
   quasar: -99, qRate: 0, turns: 0, spots: [-999, -999, -999], nextSpot: 0, novae: [] }
 const MILESTONES = [5, 15, 50, 100]
@@ -477,7 +499,8 @@ function stepBodies(dt) {
 
 function frame(nowMs) {
   const now = nowMs / 1000, dt = Math.min(0.1, now - last); last = now; t += dt
-  S.omega += ((S.busy ? 1.5 : 0.3) - S.omega) * Math.min(1, dt * 1.5)
+  S.omega += ((S.busy ? 1.5 : S.dorm ? 0.06 : 0.3) - S.omega) * Math.min(1, dt * (S.dorm ? 0.4 : 1.5))
+  S.dm += (S.dorm - S.dm) * Math.min(1, dt * (S.dorm ? 0.35 : 1.2))
   S.ph = (S.ph + dt * S.omega * 2.2) % (Math.PI * 200)
   S.cm += (S.cold - S.cm) * Math.min(1, dt * 0.25)
   for (let k = 0; k < 3; k++) { const tg = k < S.agents ? 1 : 0; S.pres[k] += (tg - S.pres[k]) * Math.min(1, dt * (tg > S.pres[k] ? 0.7 : 3)) }
@@ -490,6 +513,7 @@ function frame(nowMs) {
   for (const p of bodies.slice(0, 3)) if (p.st === 3) flash = Math.max(flash, 1 - (t - p.t0) / 0.8)
   const tA = t - S.tde, tOn = tA < 3.5 ? 1 : 0, g = c => Math.exp(-((tA - c) ** 2) / 0.006)
   flash = Math.max(flash, tOn * (g(0.15) + g(0.6) + g(1.05)))
+  const wA = t - S.wakeAt; if (wA < 2.5) flash = Math.max(flash, Math.exp(-wA * 1.6) * 1.3)
   const cA = t - S.compact, cOn = cA < 5.5 ? 1 : 0
   flash = Math.max(flash, cOn * Math.exp(-((cA - 0.85) ** 2) / 0.02))
   const heatX = Math.max(0, Math.min(1, (S.turn - 30) / 270)), hx = heatX * heatX * (3 - 2 * heatX)
@@ -497,7 +521,7 @@ function frame(nowMs) {
   gl.uniform2f(U('uSize'), W, H); gl.uniform3f(U('uLay'), ...lay()); gl.uniform1f(U('uDpr'), dpr); gl.uniform1f(U('uTime'), t)
   gl.uniform1f(U('uPh'), S.ph); gl.uniform1f(U('uCm'), S.cm); gl.uniform1f(U('uFill'), S.fill); gl.uniform1f(U('uBusy'), S.busy)
   gl.uniform1f(U('uMass'), S.mass); gl.uniform1f(U('uFlash'), Math.min(1.5, flash)); gl.uniform1f(U('uGlow'), 1 + 1.3 * tOn * (1 - Math.min(1, tA / 3.5)))
-  gl.uniform1f(U('uDil'), ptr.down ? 0 : ptr.w); gl.uniform1f(U('uFuel'), S.fuel); gl.uniform1f(U('uHeat'), hx); gl.uniform1f(U('uWait'), S.wait)
+  gl.uniform1f(U('uDil'), ptr.down ? 0 : ptr.w); gl.uniform1f(U('uFuel'), S.fuel); gl.uniform1f(U('uHeat'), hx); gl.uniform1f(U('uWait'), S.wait); gl.uniform1f(U('uDm'), S.dm)
   gl.uniform4f(U('uTint'), ...S.tint); gl.uniform4f(U('uPtr'), ptr.x, ptr.y, ptr.w, 0)
   const wv = new Float32Array(16); waves.forEach((w, i) => { const a = t - w.t; wv.set([w.x, w.y, a, a < 1 ? 1 : 0], i * 4) }); gl.uniform4fv(U('uWave'), wv)
   const pv = new Float32Array(12)
@@ -535,13 +559,29 @@ requestAnimationFrame(frame)
 const $ = id => document.getElementById(id)
 const toggle = (id, key) => $(id).addEventListener('click', () => { S[key] = S[key] ? 0 : 1; $(id).setAttribute('aria-pressed', String(!!S[key])) })
 toggle('busy', 'busy'); toggle('cold', 'cold'); toggle('wait', 'wait')
+$('dorm').addEventListener('click', () => {
+  if (!BHS.on) $('sound').click()
+  if (S.dorm) { S.dorm = 0; S.wakeAt = t; BHS.wake() }
+  else { S.dorm = 1; S.cold = 0; $('cold').setAttribute('aria-pressed', 'false'); S.busy = 0; $('busy').setAttribute('aria-pressed', 'false'); S.wait = 0; $('wait').setAttribute('aria-pressed', 'false'); BHS.setDormant(true) }
+  $('dorm').setAttribute('aria-pressed', String(!!S.dorm))
+})
+function quota(src) {
+  if (S.cold && S.dorm) { S.dorm = 0; $('dorm').setAttribute('aria-pressed', 'false'); BHS.setDormant(false) }
+  $('cold').setAttribute('aria-pressed', String(!!S.cold && src === 'cold')); $('coldW').setAttribute('aria-pressed', String(!!S.cold && src === 'coldW'))
+  $('fuel').value = S.cold ? 0 : 100; $('fuel').dispatchEvent(new Event('input'))
+}
+$('cold').addEventListener('click', () => quota('cold'))
+$('coldW').addEventListener('click', () => { S.cold = S.cold ? 0 : 1; quota('coldW') })
 // A turn starts when Claude starts working (a hot spot joins the disk) and ends when it stops; milestones leave a supernova
 function turnStart() { S.spots[S.nextSpot] = t; S.nextSpot = (S.nextSpot + 1) % 3 }
 function turnEnd(n = 1) {
   let lag = 0; for (let k = 0; k < n; k++) { S.turns++; if (MILESTONES.includes(S.turns) && S.novae.length < 4) { S.novae.push(t + lag); lag += 0.6 } }
   $('turns').textContent = S.turns
 }
-$('busy').addEventListener('click', () => { if (S.busy) turnStart(); else turnEnd() })
+$('busy').addEventListener('click', () => {
+  if (S.busy && S.dorm) { S.dorm = 0; S.wakeAt = t; $('dorm').setAttribute('aria-pressed', 'false'); BHS.wake() }
+  if (S.busy) turnStart(); else turnEnd()
+})
 $('turnsBtn').addEventListener('click', () => { const nx = MILESTONES.find(m => m > S.turns); turnEnd(nx ? nx - S.turns : 1) })
 function toolCall(kind) {
   S.blobAt = t; S.blobFrom = Math.random() * Math.PI * 2; S.blobKind = kind
@@ -552,7 +592,7 @@ $('burst').addEventListener('click', () => { for (let i = 0; i < 10; i++) setTim
 // Ambience: A1 sine + E2 triangle drones under low-pass filters with slow tremolo, the odd bell (A5 E6 B5 E5).
 // Cues: an organ-like motif, fundamental plus the octave below; "done" E B A (settling down), "ask" B E (rising).
 const BHS = (() => {
-  const hz = n => { const m = /^([A-G])(\d)$/.exec(n); return 440 * 2 ** (({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + 12 * (+m[2] + 1) - 69) / 12) }
+  const hz = n => { if (typeof n === 'number') return n; const m = /^([A-G])(#?)(\d)$/.exec(n); return 440 * 2 ** (({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] ? 1 : 0) + 12 * (+m[3] + 1) - 69) / 12) }
   const buses = new WeakMap()
   function bus(ctx) {
     if (buses.has(ctx)) return buses.get(ctx)
@@ -574,17 +614,18 @@ const BHS = (() => {
     o.connect(g); send(ctx, g, wet); o.start(t); o.stop(t + attack + release + 0.1)
   }
   function bell(ctx, t, n, gain = 0.03) { [[1, 1], [2.76, 0.4], [5.4, 0.2]].forEach(([k, a]) => note(ctx, 'sine', hz(n) * k, t, gain * a, 0.01, 2.5 / k, 0.7)) }
-  function drone(ctx, t, wave, n, gain, cut, trem, depth) {
-    const o = ctx.createOscillator(), fl = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain()
-    o.type = wave; o.frequency.value = hz(n); fl.type = 'lowpass'; fl.frequency.value = cut
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain * (1 - depth / 2), t + 2)
-    lfo.frequency.value = trem; lg.gain.value = gain * depth / 2; lfo.connect(lg).connect(g.gain)
-    o.connect(fl).connect(g); send(ctx, g, 0.7); o.start(t); lfo.start(t)
+  // Relit from dormancy: an organ-like A chord in open fifths, voices entering one after another (sounds/wake-chord.wav in the plugin)
+  function organ(ctx, t) {
+    const parts = [[1, 1], [2, 0.55], [3, 0.3], [4, 0.2], [6, 0.08], [8, 0.06]]
+    ;[[110, 0.3, 0], [164.81, 0.22, 0.12], [220, 0.18, 0.25], [329.63, 0.12, 0.4]].forEach(([f, gn, d]) => parts.forEach(([k, a]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), s0 = t + d, L = 3.6 - d
+      o.type = 'sine'; o.frequency.value = f * k
+      g.gain.setValueAtTime(0, s0); g.gain.linearRampToValueAtTime(gn * a * 0.35, s0 + 0.8); g.gain.setValueAtTime(gn * a * 0.35, s0 + L - 1.4); g.gain.exponentialRampToValueAtTime(0.0001, s0 + L)
+      o.connect(g); send(ctx, g, 0.6); o.start(s0); o.stop(s0 + L + 0.1)
+    }))
   }
-  // The A2 layer is an octave above the hum, so laptop and phone speakers still hear it
-  function ambience(ctx, t) { drone(ctx, t, 'sine', 'A1', 0.16, 180, 0.07, 0.4); drone(ctx, t, 'triangle', 'E2', 0.05, 260, 0.11, 0.6); drone(ctx, t, 'sine', 'A2', 0.05, 400, 0.07, 0.4) }
-  // done falls home to A (it sounds finished); ask rises and hangs (a question)
-  const MOTIF = { done: [['E5', 'B4', 'A4'], ['E4', 'B3', 'A3']], ask: [['B4', 'E5'], ['B3', 'E4']] }
+  // done: the classic A E A E, or E B A falling home; ask rises and hangs (a question)
+  const MOTIF = { classic: [['A4', 'E5', 'A4', 'E5'], ['A3', 'E4', 'A3', 'E4']], falling: [['E5', 'B4', 'A4'], ['E4', 'B3', 'A3']], ask: [['B4', 'E5'], ['B3', 'E4']] }
   // compact: a tone sinking two octaves as the disk is swallowed, over a low swell that peaks at the rebound
   function compact(ctx, t) {
     const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'
@@ -603,27 +644,120 @@ const BHS = (() => {
   }
   function cue(ctx, kind, t) {
     if (kind === 'compact') return compact(ctx, t)
-    const [hi, lo] = MOTIF[kind]
+    const [hi, lo] = MOTIF[kind === 'done' ? doneName : kind]
     hi.forEach((n, i) => note(ctx, 'sine', hz(n), t + i * 0.62, 0.2, 0.06, 1.1, 0.55))
     lo.forEach((n, i) => note(ctx, 'sine', hz(n), t + i * 0.62, 0.14, 0.08, 1.1, 0.55))
   }
-  const BELLS = ['A5', 'E6', 'B5', 'E5']
-  let live = null, timer = 0
-  function chimeLoop() { if (!live) return; bell(live, live.currentTime + 0.05, BELLS[Math.floor(Math.random() * 4)]); timer = setTimeout(chimeLoop, 10000 + Math.random() * 15000) }
+  // ---- Ambience: plays the same numbers the plugin hands the app (hooks/ambience.js), with Web Audio ----
+  // Drone layers hold all their notes; scatter layers strike one random note at random times (scatter = hits per second)
+  let noise = null
+  function brown(ctx) {
+    if (noise && noise.sampleRate === ctx.sampleRate) return noise
+    const sr = ctx.sampleRate, len = sr * 8, M = sr / 2, a = new Float32Array(len + M)
+    let x = 0
+    for (let i = 0; i < a.length; i++) { x = (x + (Math.random() * 2 - 1) * 0.02) * 0.998; a[i] = x }
+    const b = ctx.createBuffer(1, len, sr), d = b.getChannelData(0)
+    for (let i = 0; i < len; i++) d[i] = i < M ? a[i] * (i / M) + a[len + i] * (1 - i / M) : a[i] // seamless loop
+    let mean = 0, peak = 1e-6
+    for (let i = 0; i < len; i++) mean += d[i] / len
+    for (let i = 0; i < len; i++) { d[i] -= mean; peak = Math.max(peak, Math.abs(d[i])) }
+    for (let i = 0; i < len; i++) d[i] /= peak
+    return (noise = b)
+  }
+  function lfo(ctx, param, hzRate, amount, t, stops) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = hzRate; g.gain.value = amount
+    o.connect(g).connect(param); o.start(t); stops.push(o)
+  }
+  function droneLayer(ctx, L, dest, t, stops) {
+    const g = ctx.createGain(), base = L.gain ?? 0.1, tr = L.tremolo
+    g.gain.value = tr ? base * (1 - tr.depth / 2) : base
+    if (tr) lfo(ctx, g.gain, tr.hz, (base * tr.depth) / 2, t, stops)
+    g.connect(dest)
+    let head = g
+    if (L.filter) {
+      const f = ctx.createBiquadFilter(), lo = L.filter.hz, hi = L.filter.to ?? lo
+      f.type = L.filter.type; f.frequency.value = (lo + hi) / 2
+      if (hi !== lo) lfo(ctx, f.frequency, 1 / 32, (hi - lo) / 2, t, stops) // 16 s one way, 16 s back
+      f.connect(g); head = f
+    }
+    if (/brown|pink|white|noise/.test(L.wave)) { const n = ctx.createBufferSource(); n.buffer = brown(ctx); n.loop = true; n.connect(head); n.start(t); stops.push(n) }
+    else for (const n of L.notes) { const o = ctx.createOscillator(); o.type = L.wave; o.frequency.value = hz(n); o.connect(head); o.start(t); stops.push(o) }
+  }
+  function hit(ctx, L, dest, t) {
+    const f = hz(L.notes[Math.floor(Math.random() * L.notes.length)]), A = L.attack ?? 0.01, Rl = L.release ?? 1, end = t + A + Rl
+    const parts = L.wave === 'bell' ? [[1, 1], [2.76, 0.4], [5.4, 0.2]] : [[1, 1]]
+    for (const [k, amp] of parts) {
+      const o = ctx.createOscillator(), g = ctx.createGain(), peak = (L.gain ?? 0.05) * amp
+      o.type = L.wave === 'bell' ? 'sine' : L.wave; o.frequency.setValueAtTime(f * k, t)
+      if (L.glide) o.frequency.exponentialRampToValueAtTime(f * k * 2 ** (L.glide / 12), end)
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + A); g.gain.exponentialRampToValueAtTime(0.0001, t + A + Rl / k)
+      let out = g
+      if (L.tremolo) { const tg = ctx.createGain(); tg.gain.value = 1 - L.tremolo.depth / 2; const lo = ctx.createOscillator(), lg = ctx.createGain(); lo.frequency.value = L.tremolo.hz; lg.gain.value = L.tremolo.depth / 2; lo.connect(lg).connect(tg.gain); lo.start(t); lo.stop(end + 0.1); g.connect(tg); out = tg }
+      out.connect(dest); o.connect(g); o.start(t); o.stop(end + 0.1)
+    }
+  }
+  // One running ambience: its own fader, so a new one can fade in over the old (as the app does)
+  function startAmbience(ctx, spec, at) {
+    const g = ctx.createGain(), t = at ?? ctx.currentTime, stops = [], scat = []
+    g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime(1, t, 1)
+    send(ctx, g, (spec.reverb ?? 0.5) * 0.8)
+    for (const L of spec.layers) {
+      let dest = g
+      if (L.pan) { const p = ctx.createStereoPanner(); p.pan.value = L.pan; p.connect(g); dest = p }
+      if (L.drone) droneLayer(ctx, L, dest, t, stops)
+      else if (L.scatter) scat.push([L, dest])
+    }
+    // Offline (recording): lay the random hits out ahead of time; live: roll the dice four times a second
+    const pre = secs => { for (const [L, dest] of scat) for (let x = t + 1; x < t + secs; x += 0.25) if (Math.random() < L.scatter * 0.25) hit(ctx, L, dest, x) }
+    const iv = ctx instanceof AudioContext ? setInterval(() => { for (const [L, dest] of scat) if (Math.random() < L.scatter * 0.25) hit(ctx, L, dest, ctx.currentTime + 0.05) }, 250) : 0
+    return {
+      pre,
+      stop(sec = 3, when) {
+        clearInterval(iv); const n = when ?? ctx.currentTime
+        g.gain.cancelScheduledValues(n); g.gain.setTargetAtTime(0, n, sec / 3)
+        for (const o of stops) o.stop(n + sec + 0.5)
+      },
+    }
+  }
+  // hooks/ambience.js is the plugin's own file: one source for the app and the demo
+  const lib = import('../hooks/ambience.js')
+  let A = null
+  lib.then(m => { A = m }).catch(() => {})
+  let live = null, amb = null, scene = 'deep space', variant = 0, rot = 0, dormant = false, doneName = 'classic'
+  function current() { return dormant ? A.DORMANT : A.ambienceFor(scene, variant) }
+  function swap(fade = 3) {
+    if (!live || !A) return
+    const old = amb; amb = startAmbience(live, current()); if (old) old.stop(fade)
+    clearTimeout(rot)
+    // 432 and 528 move to a close variant: every 3 to 5 minutes in the app, sooner here so you can hear it
+    if (!dormant && A.variantCount(scene) > 1) rot = setTimeout(() => { variant++; swap(6) }, 45000 + Math.random() * 30000)
+  }
   return {
-    bell, ambience, cue, BELLS,
-    toggle(on) {
-      if (on && !live) { live = new AudioContext(); ambience(live, live.currentTime); timer = setTimeout(chimeLoop, 3000) }
-      else if (!on && live) { clearTimeout(timer); live.close(); live = null }
+    bell, cue, hit, startAmbience, lib,
+    async toggle(on) {
+      if (on && !live) { live = new AudioContext(); await lib.catch(() => {}); swap(2) }
+      else if (!on && live) { clearTimeout(rot); live.close(); live = null; amb = null }
     },
     play(kind) { if (live) cue(live, kind, live.currentTime + 0.05) },
     chirp() { if (live) chirp(live, live.currentTime + 0.02) },
+    setScene(name) { scene = name; variant = 0; if (!dormant) swap(3) },
+    setDone(name) { doneName = name; if (live) cue(live, 'done', live.currentTime + 0.05) },
+    setDormant(on) { if (dormant === on) return; dormant = on; swap(on ? 6 : 2) },
+    wake() { dormant = false; swap(2); if (live) organ(live, live.currentTime + 0.05) },
+    get on() { return !!live },
+    get done() { return doneName },
   }
 })()
 $('sound').addEventListener('click', e => {
   const btn = e.currentTarget, on = btn.getAttribute('aria-pressed') !== 'true'
   btn.setAttribute('aria-pressed', String(on)); btn.firstChild.textContent = on ? '🔇 Turn off sound' : '🔊 Turn on sound'; BHS.toggle(on)
+  $('snd').classList.toggle('on', on)
 })
+const pick = (sel, attr, fn) => document.querySelectorAll(sel).forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll(sel).forEach(o => o.setAttribute('aria-pressed', String(o === b))); fn(b.getAttribute(attr))
+}))
+pick('[data-amb]', 'data-amb', n => BHS.setScene(n))
+pick('[data-done]', 'data-done', n => BHS.setDone(n))
 $('busy').addEventListener('click', () => { if (!S.busy) BHS.play('done') })
 $('wait').addEventListener('click', () => { if (S.wait) BHS.play('ask') })
 const fillPct = el => el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%')

@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.3.4-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.4.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#性能)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -24,7 +24,7 @@
 
 如果看完《星际穿越》，卡冈图雅（Gargantua）那颗黑洞一直留在你脑海里，这个主题就是为你做的。把光标停在吸积盘上，时间会变慢，有点像电影里的米勒星球。
 
-> 这是 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) 的延伸完整版。理念相同：一个陪你工作的黑洞，但长成更完整的样子：补进更多真实物理现象（自转黑洞的 D 字阴影、时空拖曳、光子环、潮汐撕裂、热点、喷流、视界边缘的引力红移），而且每个效果都随 Claude 当下的状态变化。无需学习任何按钮：一切都在背景、状态栏和应用自带的喇叭菜单里。
+> 这是 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) 的延伸完整版。理念相同：一个陪你工作的黑洞，但长成更完整的样子：补进更多真实物理现象（自转黑洞的 D 字阴影、时空拖曳、光子环、潮汐撕裂、热点、喷流、视界边缘的引力红移），而且每个效果都随 Claude 当下的状态变化。无需学习任何按钮：一切都在背景、状态栏、应用自带的喇叭菜单，以及控制声音的右键菜单里。
 
 ## 状态栏
 
@@ -34,11 +34,36 @@
 
 ## 听听看
 
-请打开声音。工作时低沉的嗡鸣（叠加高八度的一层，笔记本扬声器也能听清），偶尔一声星光铃响；Claude 完成时响起缓慢的管风琴乐句（E B A，落回主音），问你问题时则是上扬的两个音（B E），压缩上下文时伴随下沉音与一声深沉的钟响。全部通过**应用标题栏的扬声器菜单**播放，分低、中、高三档，嗡鸣可单独开关。
+从**应用标题栏的扬声器菜单**开启声音（分低、中、高三档音量，环境音可单独开关）。然后右键点击任意消息，或打开 `/config`，即可选择环境音与完成提示音：
+
+| Ambience | 听到的声音 |
+|---|---|
+| **Deep Space** 深空（默认） | 低沉的 A 音持续嗡鸣，叠加高八度的一层（笔记本扬声器也能听清），再加一层缓慢明暗起伏的音色、少量布朗噪音，以及大约每 25 秒一次、偏左或偏右声道的轻柔高音铃响。 |
+| **Focus** 专注 | 左右双声道中带有反向扫频滤波的布朗噪音，底下衬着微弱的低音 A。纯粹的质感声景：没有旋律，也没有铃响。 |
+| **432 Hz Resonance** 432 Hz 共鸣 | 以 A = 432 调音的持续嗡鸣，大约每 10 秒起伏一次，带有细微的立体声闪烁感，并伴随随机时刻敲击或摩擦发声的颂钵声。三个相近变体每 3 到 5 分钟轮换一次。 |
+| **528 Hz Bright** 528 Hz 明亮 | 与上方相同的配置，但中心频率改为 528 Hz（同样三个轮换变体与随机颂钵），更轻盈明亮，起伏也更浅、更慢（约每 12 秒一次）。 |
+
+| Done sound | |
+|---|---|
+| **Classic** 经典（默认） | A E A E，一段缓慢的管风琴呼应乐句 |
+| **Falling** 下落 | E B A，下行落回主音 A |
+
+**其他提示音与休眠：** 提问或权限确认提示会响起上扬悬停的两个音（B E）；压缩上下文时伴随深沉的起伏声，音高下沉两个八度。离开一小时后，声音会随黑洞一同进入休眠（两个低音缓缓摇曳，偶尔一声铃响），发出消息后便会恢复。
 
 https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 
-[网页试玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)按 🔊 也能听到同样的声音。
+在[网页试玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)里可以试听全部四种环境音与两种完成提示音：打开 🔊 就会出现选项。
+
+<details>
+<summary>声音是怎么做出来的</summary>
+
+- **为了让你忘记它的存在。** 没有节拍，没有突兀的变化，铃响稀疏而轻柔。检验的标准是：你在它停下时比它在播放时更容易察觉。
+- **同一套音阶，彼此独立的声部。** 环境音和提示音围绕相同的几个音符构建（A B C D E，其中 E 出现最多），因此提示音会融进环境音里，而不是压在上面。在 Deep Space 中，铃响比完成乐句高出一个八度以上，不会让人误以为 Claude 已经完成。在 432 和 528 中，颂钵不会跟随嗡鸣的强弱起伏，就像房间里另一位独立演奏的乐手。
+- **没有任何录音文件。** 每一层只是一组数字（波形、音符、音量、滤波、颤音、声像），由应用实时合成。插件本身不附带环境音音频，音量与静音由应用自带的喇叭菜单控制。
+- **靠耳朵一遍遍调校。** 大约五十版短小草稿，逐一试听并删减，直到没有任何声音会抢走注意力。
+- **只是调音基准的选择。** 432 Hz 和 528 Hz 是两种不同的音高基准，一个更温暖，一个更明亮，选你听着最舒服的就行。
+
+</details>
 
 ## 亮点
 
@@ -50,9 +75,9 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 |---|---|
 | ✋ **需要你时会叫你** | 权限提示或问题在等你时，吸积盘会变暗，光子环周围泛起温暖的琥珀色脉动光晕，外侧还会亮起一道更淡的第二光环。回到座位上，一眼就能看出来。 |
 | 🧠 **没有数字的 context 仪表** | context 越满，光晕越大。到 85% 变红，到 90% 缓慢脉动，提醒你该压缩了。 |
-| ⛽ **5 小时额度就是它的燃料** | 额度用得越多，吸积盘越薄越暗。快见底时只剩最亮的几道光痕。 |
+| ⛽ **5 小时额度就是它的燃料** | 额度用得越多，吸积盘越薄越暗。快见底时只剩最亮的几道光痕。当 5 小时或每周额度用尽时，黑洞会坍缩成中子星，并扫出脉冲星光束，直到额度重置。 |
 | 🕳️ **子代理化为小黑洞公转** | 每个运行中的子代理（最多三个）都带着自己的光子环与透镜效果绕着大黑洞转。完成时它会在两秒内螺旋坠入，光子环爆亮、光晕炽燃，并扩散出一道引力波。 |
-| ✴️ **缓存变冷就成为中子星** | Claude 上次回答一小时后，提示缓存已过期：黑洞坍缩成中子星，并扫出脉冲星光束。发出消息后又变回黑洞。 |
+| 💤 **缓存变冷就进入休眠** | Claude 上次回答一小时后，提示缓存已过期：吸积盘燃尽为一圈缓慢暗淡的余烬，光子环几乎不再呼吸，声音也随之安静下来。发出消息后，它就会伴随一道闪光重新点亮。 |
 | 🪐 **扔行星** | 在空白背景上按住不放，光标下会出现一颗行星。轻轻松开，真实的引力会带着它绕行几圈，滑入越缩越紧的螺旋，被潮汐拉长、染红。**用力甩出去，它会被弹弓效应甩走。** 最多同时三颗，各自拖着淡淡的轨迹；它们彼此吸引，子代理黑洞也会拉扯它们。你永远不会看到任何东西跨过视界：坠落的行星会在边缘变慢、变红并逐渐淡去，正如远方观测者看到的那样。 |
 
 <details>
@@ -98,18 +123,19 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="每个模型有自己的光" width="100%"><br><b>每个模型有自己的光</b><br><sub>由低到高：Haiku 冷蓝、Sonnet 翠绿、Opus 金白、Fable 及以上紫粉</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="等你批准" width="100%"><br><b>等你批准</b><br><sub>权限询问或问题开着：光环呼吸发亮</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="压缩" width="100%"><br><b>压缩</b><br><sub>上下文被压缩：盘被吞掉再长回来</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="上下文快满" width="100%"><br><b>上下文快满</b><br><sub>超过上限 85% 转红，90% 起脉动</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="中子星" width="100%"><br><b>中子星</b><br><sub>最后一次回复后一小时（缓存过期）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理完成：螺旋并入、光晕大亮</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="休眠黑洞" width="100%"><br><b>休眠黑洞</b><br><sub>最后一次回复后一小时（缓存过期）：余烬</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理完成：螺旋并入、光晕大亮</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="类星体" width="100%"><br><b>类星体</b><br><sub>短时间内约 8 次工具调用：金色长喷流</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、15、50、100 轮：星云一次比一次大</sub></td></tr>
 </table>
 
 <details>
-<summary>更多状态：工具调用、燃料见底、回合太久，盘变热、长大、出错、行星、恒星、彗星</summary>
+<summary>更多状态：工具调用、燃料见底、回合太久，盘变热、长大、出错、行星、恒星、彗星、中子星</summary>
 
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="工具调用" width="100%"><br><b>工具调用</b><br><sub>每次调用工具；物质团按种类上色（绿＝网页）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="燃料见底" width="100%"><br><b>燃料见底</b><br><sub>5 小时额度剩不多：盘变稀薄暗淡</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="回合太久，盘变热" width="100%"><br><b>回合太久，盘变热</b><br><sub>一个回合超过 30 秒；5 分钟后偏蓝白</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="长大" width="100%"><br><b>长大</b><br><sub>工具次数累积质量：400 次时大 25%</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="出错" width="100%"><br><b>出错</b><br><sub>回合以错误结束：两极喷流</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>你：按住，再松手或甩出去</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>你：双击，被潮汐扯成一条亮带</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>约每半分钟一颗，被黑洞弯折</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="中子星" width="100%"><br><b>中子星</b><br><sub>5 小时或每周额度已用尽</sub></td><td width="50%" valign="top"></td></tr>
 </table>
 
 </details>
@@ -119,17 +145,18 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 不改动应用本身，全部走 Claude Code 的标准插件 API：一个带七遍 GPU 着色器的主题、一行状态栏和几个 hook。
 
 ```
-hooks/register.tsx          theme, sound, status line; events → eight numbers for the shader
+hooks/register.tsx          theme, sound, status line, right-click menu; events → eight numbers for the shader
+hooks/ambience.js           the four ambience scenes and the dormant one, as numbers the app synthesizes
   fill     context / limit
   calls    tool calls, mod 1024
-  mode     busy + 2 × waiting for you + 4 × cache expired
+  mode     busy + 2 × waiting for you + 4 × limit used up + 8 × cache expired
   agents   running subagents, 0 to 3
   evts     errors + 32 × compactions (each mod 32)
   mass     tool calls / 400
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
 hooks/scenes/black-hole.ts  the GPU shader, seven passes; only pass 3 touches every pixel
-  pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star blend, clump in flight,
+  pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
   pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
@@ -148,7 +175,7 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 - **八个数字是上限**，着色器只能从它的 mod 获取这么多，所以多个信号被打包进同一个数字，再在 GPU 上拆开。
 - **透镜效果**采用解析式的点质量偏折，不是测地线积分。伴星画在被透镜扭曲后的坐标上，所以它的弧线与爱因斯坦环都由同一个公式免费得到。
 - **吸积盘旋转**采用开普勒转速，用两层交叉淡入淡出的纹理，即使跑上好几个小时也不会卷成细环。
-- **音效是数字，不是文件。** 嗡鸣与乐句都声明在主题里，由应用自己合成，并交给它的喇叭菜单控制。
+- **音效是数字，不是文件。** 嗡鸣与乐句都声明在主题里，由应用自己合成，并交给它的喇叭菜单控制。仅有的两个音频文件是可选的额外音效（合并啁啾 merge chirp、唤醒和弦 wake chord）。
 
 ## 性能
 
@@ -167,8 +194,9 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 | 模型 / 额度 | 无 | **每个模型有各自的盘色；5 小时额度耗尽时吸积盘变薄** |
 | 子代理 | 无 | **公转的小黑洞，完成时并入** |
 | 错误 / 压缩 | 无 | **两极喷流 / 吸积盘被吞没后重生** |
-| 缓存变冷 | 场景红移 | **坍缩成中子星** |
-| 音效 | 无 | **通过应用喇叭菜单播放太空嗡鸣与管风琴乐句** |
+| 缓存变冷 | 场景红移 | **进入休眠：吸积盘燃尽成余烬** |
+| 额度用尽 | 无 | **坍缩成中子星** |
+| 音效 | 无 | **通过应用喇叭菜单播放四种环境音场景与管风琴乐句** |
 | 状态栏 | 无 | **电脑 · 5 小时额度 · context · 缓存倒计时** |
 
 原版在史瓦西时空里精确追踪每一道光，还有五种镜头视角，想要这些请用原版。这个版本守住一个编排好的视角，往广度延伸：更多物理现象，画面随会话的每个状态改变。
@@ -222,6 +250,9 @@ claude plugin install black-hole-theme@black-hole-theme
 | Frosted glass | 开 | 黑洞与对话之间一层淡淡的毛玻璃；关掉就是清晰无模糊的星空 |
 | Status line | 开 | 提示框下方的那一行 |
 | Merge chirp | 关 | 子代理黑洞合并时发出一声短促上扬的啁啾声。通过系统扬声器播放，不受应用喇叭菜单控制 |
+| Ambience | deep space | 工作时的背景音：deep space、focus、432 resonance 或 528 bright（参见[听听看](#听听看)）。右键菜单中的选择优先于此设置 |
+| Done sound | classic | Claude 完成时的管风琴主题音：classic (A E A E) 或 falling (E B A)。也可在右键菜单中选择 |
+| Wake chord | 关 | 重新点亮休眠的黑洞时响起一声管风琴和弦。通过系统扬声器播放，不受应用喇叭菜单控制 |
 
 ## 路线图
 
@@ -244,7 +275,7 @@ claude plugin install black-hole-theme@black-hole-theme
 - [ ] 行星互撞：合并成一颗，或碎成一圈碎屑环
 - [ ] [三体运动](https://en.wikipedia.org/wiki/Three-body_problem)：行星和子代理黑洞互相拉扯，直到其中一个被甩出去
 - [ ] [双黑洞](https://en.wikipedia.org/wiki/Binary_black_hole)旋近：两个子代理同时完成时互相绕得越来越快，再带着更响的啁啾声合并
-- [ ] [千新星](https://en.wikipedia.org/wiki/Kilonova)：缓存变冷后的中子星吞下一个子代理黑洞
+- [ ] [千新星](https://en.wikipedia.org/wiki/Kilonova)：燃料耗尽后的中子星吞下一个子代理黑洞
 - [ ] [能层](https://en.wikipedia.org/wiki/Ergosphere)与[彭罗斯过程](https://en.wikipedia.org/wiki/Penrose_process)：行星擦过自转黑洞，离开时比来时更快
 - [ ] 中子星上的[磁星](https://en.wikipedia.org/wiki/Magnetar)耀斑
 - [ ] [微引力透镜](https://en.wikipedia.org/wiki/Gravitational_microlensing)：背景恒星滑到黑洞后方时短暂变亮

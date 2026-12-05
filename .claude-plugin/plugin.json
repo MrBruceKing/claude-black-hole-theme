@@ -1,7 +1,7 @@
 {
   "name": "black-hole-theme",
-  "version": "1.3.4",
-  "description": "A living black hole behind the Claude desktop app: it reacts to Claude's work, model and limits, keeps subagents in orbit, fires jets on errors, lets you throw planets and stars at it, and has a status line and space sound.",
+  "version": "1.4.0",
+  "description": "A living black hole behind the Claude desktop app: it reacts to Claude's work, model and limits, keeps subagents in orbit, fires jets on errors, lets you throw planets and stars at it, goes dormant when the cache goes cold, and has a status line and four ambience scenes.",
   "license": "MIT",
   "types": "./types/index.d.ts",
   "userConfig": {
@@ -39,6 +39,34 @@
       "type": "boolean",
       "title": "Merge chirp",
       "description": "A short rising chirp when a subagent's black hole merges. Plays through the system speaker, outside the app's speaker menu, so it is off by default.",
+      "default": false
+    },
+    "ambience": {
+      "type": "string",
+      "title": "Ambience",
+      "description": "The sound behind your work: deep space (a low hum with rare starlight bells), focus (brown noise), 432 resonance or 528 bright (slow-breathing drones with singing bowls, changing variant every few minutes). Also in the right-click menu on a message.",
+      "options": [
+        "deep space",
+        "focus",
+        "432 resonance",
+        "528 bright"
+      ],
+      "default": "deep space"
+    },
+    "doneCue": {
+      "type": "string",
+      "title": "Done sound",
+      "description": "The organ motif when Claude finishes: classic (A E A E) or falling (E B A). Also in the right-click menu on a message.",
+      "options": [
+        "classic",
+        "falling"
+      ],
+      "default": "classic"
+    },
+    "wakeChord": {
+      "type": "boolean",
+      "title": "Wake chord",
+      "description": "An organ chord when you relight the dormant hole after an hour away. Plays through the system speaker, outside the app's speaker menu, so it is off by default.",
       "default": false
     },
     "statusLine": {

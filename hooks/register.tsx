@@ -1,8 +1,10 @@
 import { atom, read, update } from 'claude-code'
-import type { EngineInterface, Register, SessionRateLimit, ThemeCue, ThemeSetArgs } from 'claude-code'
+import type { EngineInterface, Register, SessionRateLimit, ThemeAmbience, ThemeCue, ThemeSetArgs } from 'claude-code'
 
 import type { Phase } from '../types'
 import { makeColors } from './make-colors.js'
+import { DORMANT, ambienceFor, nextSwapMs, toAmbienceName, variantCount } from './ambience.js'
+import type { AmbienceName } from './ambience.js'
 
 const P = 'black-hole-theme'
 const SCENE = 'black-hole'
@@ -14,7 +16,8 @@ const FIVE_MIN = 300_000
 const tools = atom({ plugin: 'black-hole-theme', key: 'tools' } as const, 0)
 const ctx = atom({ plugin: 'black-hole-theme', key: 'ctx' } as const, 0)
 const busy = atom({ plugin: 'black-hole-theme', key: 'busy' } as const, 0)
-const cold = atom({ plugin: 'black-hole-theme', key: 'cold' } as const, 0) // 1 once the prompt cache has expired
+const cold = atom({ plugin: 'black-hole-theme', key: 'cold' } as const, 0) // 1 once the prompt cache has expired: the hole goes dormant
+const spent = atom({ plugin: 'black-hole-theme', key: 'spent' } as const, 0) // 1 while the 5-hour or weekly limit is used up: a neutron star
 const agents = atom({ plugin: 'black-hole-theme', key: 'agents' } as const, [] as string[]) // running subagents
 const errs = atom({ plugin: 'black-hole-theme', key: 'errs' } as const, 0) // turns that ended in an error
 const compacts = atom({ plugin: 'black-hole-theme', key: 'compacts' } as const, 0) // compactions seen
@@ -109,22 +112,32 @@ const MOTIF = (notes: string[], low: string[]): ThemeCue => ({
   reverb: 0.55,
 })
 
-const BH_SOUND: ThemeSetArgs['sound'] = {
-  // A deep space hum with the odd starlight chime; the speaker menu can turn just this off
-  ambience: {
-    layers: [
-      { wave: 'sine', notes: ['A1'], drone: true, gain: 0.16, filter: { type: 'lowpass', hz: 180 }, tremolo: { hz: 0.07, depth: 0.4 } },
-      { wave: 'triangle', notes: ['E2'], drone: true, gain: 0.05, filter: { type: 'lowpass', hz: 260 }, tremolo: { hz: 0.11, depth: 0.6 } },
-      // An octave above the hum, so laptop speakers (which can't play 55 Hz) still carry it
-      { wave: 'sine', notes: ['A2'], drone: true, gain: 0.05, filter: { type: 'lowpass', hz: 400 }, tremolo: { hz: 0.07, depth: 0.4 } },
-      // Rarer and softer than before, so a chime isn't mistaken for Claude finishing
-      { wave: 'bell', notes: ['A5', 'E6', 'B5', 'E5'], scatter: 0.04, gain: 0.03, attack: 0.01, release: 2.5 },
-    ],
-    reverb: 0.7,
-  },
+// The done motif, chosen in /config: the classic A E A E, or the falling E B A
+const DONE_CUES: Record<string, ThemeCue> = {
+  classic: MOTIF(['A4', 'E5', 'A4', 'E5'], ['A3', 'E4', 'A3', 'E4']),
+  falling: MOTIF(['E5', 'B4', 'A4'], ['E4', 'B3', 'A3']),
+}
+type DoneName = 'classic' | 'falling'
+const DONE_NAMES: readonly DoneName[] = ['classic', 'falling']
+
+// What plays now. /config sets the starting choice; a pick from the right-click menu is kept in $.store and wins.
+// 432 and 528 move to their next close variant every 3 to 5 minutes (hooks/ambience.js)
+let ambName: AmbienceName = 'deep space'
+let ambVariant = 0
+let ambSwapAt = 0
+let doneName: DoneName = 'classic'
+// Whether our theme is the one applied (another theme may have replaced it); reset on reload, set again when applied
+let themeOn = false
+// Menu labels are fixed English (they don't follow the system language): short enough to read at a glance
+const AMB_LABEL: Record<AmbienceName, string> = { 'deep space': 'Deep Space', focus: 'Focus', '432 resonance': '432 Hz Resonance', '528 bright': '528 Hz Bright' }
+const DONE_LABEL: Record<DoneName, string> = { classic: 'Classic (A E A E)', falling: 'Falling (E B A)' }
+
+const bhSound = (ambience: ThemeAmbience): ThemeSetArgs['sound'] => ({
+  // The speaker menu can turn just the ambience off and keep the cues
+  ambience,
   cues: {
-    // done falls home to A, so it sounds finished; ask rises and hangs, like a question
-    done: MOTIF(['E5', 'B4', 'A4'], ['E4', 'B3', 'A3']),
+    // done sounds finished (classic A E A E, or E B A falling home); ask rises and hangs, like a question
+    done: DONE_CUES[doneName],
     ask: MOTIF(['B4', 'E5'], ['B3', 'E4']),
     // compaction: a tone sinking two octaves as the disk is swallowed, over a low swell that peaks at the rebound
     // (cue layers all start together and attack is a fade-in, not a delay, so the swell does the timing)
@@ -136,7 +149,7 @@ const BH_SOUND: ThemeSetArgs['sound'] = {
       reverb: 0.5,
     },
   },
-}
+})
 
 // The still shown before the shader loads, or when it can't play (Reduce Motion, mobile, slow GPU).
 // Drawn to match the shader's first frame (same center, size, tilt, planet), so switching only fades the stars in.
@@ -184,17 +197,59 @@ ${DISK_G}
 
 async function applyTheme($: EngineInterface): Promise<void> {
   const base: ThemeSetArgs = { ...BH_BASE, backdrop: { scene: SCENE, glass } }
-  const attempts: ThemeSetArgs[] = [{ ...base, style: BH_STYLE, sound: BH_SOUND }, { ...base, style: BH_STYLE }, base]
+  // While dormant, the dormant ambience; otherwise the chosen scene. If the app refuses a scene, fall back to Deep Space rather than silence
+  const sound = bhSound((await read($, cold)) === 1 ? DORMANT : ambienceFor(ambName, ambVariant))
+  const attempts: ThemeSetArgs[] = [
+    { ...base, style: BH_STYLE, sound },
+    { ...base, style: BH_STYLE, sound: bhSound(ambienceFor('deep space', 0)) },
+    { ...base, style: BH_STYLE },
+    base,
+  ]
   for (const [i, look] of attempts.entries()) {
     try {
       const set = await $.theme.set(look)
       if (!set.isDrawn) $.ui.status(set.reason)
+      themeOn = true
       return
     } catch (error) {
       $.ui.log(String(error))
-      if (i === 0) $.ui.toast(`Theme sound refused, applied without it: ${String(error).slice(0, 80)}`)
+      if (i === 0) $.ui.toast(`This ambience was refused, playing Deep Space instead: ${String(error).slice(0, 80)}`)
     }
   }
+}
+
+// ---- sound picks ----
+async function loadSoundPicks($: EngineInterface): Promise<void> {
+  const a = await $.store.get('ambience')
+  if (a !== undefined) ambName = toAmbienceName(a)
+  const d = await $.store.get('doneCue')
+  if (d === 'classic' || d === 'falling') doneName = d
+}
+
+async function pickAmbience($: EngineInterface, name: AmbienceName): Promise<void> {
+  ambName = name
+  ambVariant = 0
+  ambSwapAt = 0
+  await $.store.set('ambience', name)
+  $.ui.invalidate('ui.render') // the menu's check mark follows the pick
+  await applyTheme($)
+}
+
+async function pickDone($: EngineInterface, name: DoneName): Promise<void> {
+  doneName = name
+  await $.store.set('doneCue', name)
+  $.ui.invalidate('ui.render')
+  await applyTheme($)
+}
+
+async function rotateAmbience($: EngineInterface): Promise<void> {
+  if (!themeOn || variantCount(ambName) < 2 || (await read($, cold)) === 1) return
+  const t = await $.clock.now()
+  if (ambSwapAt === 0) ambSwapAt = t + nextSwapMs()
+  if (t < ambSwapAt) return
+  ambVariant += 1
+  ambSwapAt = t + nextSwapMs()
+  await applyTheme($)
 }
 
 // ---- status line ----
@@ -214,6 +269,9 @@ const timerText = (p: Phase, t: number): string => {
 async function setFiveH($: EngineInterface, rs: readonly SessionRateLimit[]): Promise<void> {
   const r = rs.find(x => x.kind === 'five_hour')
   if (r !== undefined) await update($, fiveH, () => r.percentUsed)
+  // Out of fuel: the 5-hour or the weekly limit is used up
+  const out = rs.some(x => (x.kind === 'five_hour' || x.kind === 'seven_day') && x.percentUsed >= 100) ? 1 : 0
+  if (out !== (await read($, spent))) await update($, spent, () => out)
 }
 
 // A context that drops below half (from over 50K) has just been compacted
@@ -231,9 +289,14 @@ async function readUsage($: EngineInterface): Promise<void> {
   } catch {}
 }
 
-async function startWorking($: EngineInterface): Promise<void> {
+async function startWorking($: EngineInterface, wakeChord: boolean): Promise<void> {
   await update($, busy, () => 1)
-  await update($, cold, () => 0)
+  if ((await read($, cold)) === 1) {
+    // Relit from dormancy: back to the chosen ambience; optionally an organ chord (A, open fifths, about 3.6 s)
+    await update($, cold, () => 0)
+    if (wakeChord) void $.audio.play({ asset: 'sounds/wake-chord.wav' }, { gain: 0.5 }).catch(() => {})
+    if (themeOn) await applyTheme($)
+  }
   if ((await read($, phase)).kind === 'working') return
   const t = await $.clock.now()
   await update($, phase, (): Phase => ({ kind: 'working', startedAt: t }))
@@ -248,8 +311,12 @@ export const register: Register = (on, options) => {
   const flags = (options.comets === false ? 1 : 0) + (options.eclipse === false ? 2 : 0) + (options.trails === false ? 4 : 0)
   const showStatus = options.statusLine !== false
   glass = options.glass === false ? { blur: 0, opacity: 0 } : { blur: 2, opacity: 0.2 }
+  if (options.doneCue === 'falling') doneName = 'falling'
+  ambName = toAmbienceName(options.ambience)
+  const wakeChord = options.wakeChord === true
 
   on('session.start', async ($, e, next) => {
+    await loadSoundPicks($)
     await applyTheme($)
     await $.command.register({ name: 'blackhole', description: 'Apply the Black Hole Theme' })
     // macOS has a friendly ComputerName; elsewhere fall back to the short hostname
@@ -269,7 +336,11 @@ export const register: Register = (on, options) => {
       if (p.kind === 'none') return
       const t = await $.clock.now()
       if (p.kind === 'cached' && t - p.at > HOUR) {
-        if ((await read($, cold)) === 0) await update($, cold, () => 1)
+        if ((await read($, cold)) === 0) {
+          // The hole goes dormant, and so does the sound
+          await update($, cold, () => 1)
+          if (themeOn) await applyTheme($)
+        }
         if (t - p.at > HOUR + 2000) return
       }
       if (p.kind === 'cached' && warnedFor !== p.at && p.at + HOUR - t <= FIVE_MIN) {
@@ -278,6 +349,7 @@ export const register: Register = (on, options) => {
       }
       await update($, now, () => t)
     })
+    $.clock.every(30_000, () => rotateAmbience($))
     return next(e)
   })
 
@@ -297,7 +369,7 @@ export const register: Register = (on, options) => {
   })
 
   on('prompt.submit', async ($, e, next) => {
-    await startWorking($).catch(() => {})
+    await startWorking($, wakeChord).catch(() => {})
     // Gating hook: whatever happens above, the prompt always goes through
     return next(e)
   })
@@ -305,7 +377,7 @@ export const register: Register = (on, options) => {
   on('turn.start', async ($, e, next) => {
     const id = e.agentId
     if (id === undefined) {
-      await startWorking($)
+      await startWorking($, wakeChord)
       await readModel($)
     } else await update($, agents, a => (a.includes(id) ? a : [...a, id]))
     return next(e)
@@ -358,6 +430,31 @@ export const register: Register = (on, options) => {
     return next({ ...e, props: { ...e.props, hint: parts.join('  ·  ') } })
   })
 
+  // Right-click a message: pick the ambience and the done sound (only while this theme is applied).
+  // Not on links, selected text or code, which have their own menus
+  on('ui.render', { component: 'ContextMenu' }, async ($, e, next) => {
+    const p = e.props
+    if (!themeOn || p.link !== undefined || p.selection !== undefined || p.code !== undefined) return next(e)
+    const { Box, Button } = $.ui.resolve(e)
+    const rest = await next(e)
+    const mark = (isOn: boolean) => (isOn ? '✓ ' : '\u2003 ')
+    return (
+      <Box flexDirection="column">
+        {(Object.keys(AMB_LABEL) as AmbienceName[]).map(n => (
+          <Button key={`amb-${n}`} onPress={() => pickAmbience($, n)}>
+            {mark(n === ambName)}Ambience · {AMB_LABEL[n]}
+          </Button>
+        ))}
+        {DONE_NAMES.map(n => (
+          <Button key={`done-${n}`} onPress={() => pickDone($, n)}>
+            {mark(n === doneName)}Done sound · {DONE_LABEL[n]}
+          </Button>
+        ))}
+        {rest}
+      </Box>
+    )
+  })
+
   // Draw only our own scene; any other theme passes through untouched
   on('ui.render', { component: 'Backdrop' }, async ($, e, next) => {
     if (e.surface !== 'desktop' && e.surface !== 'mobile') return next(e)
@@ -374,7 +471,7 @@ export const register: Register = (on, options) => {
         values={{
           fill,
           calls: toolCount % 1024,
-          mode: (await read($, busy)) + 2 * (await read($, waiting)) + 4 * (await read($, cold)),
+          mode: (await read($, busy)) + 2 * (await read($, waiting)) + 4 * (await read($, spent)) + 8 * (await read($, cold)),
           agents: Math.min(3, (await read($, agents)).length),
           evts: ((await read($, errs)) % 32) + 32 * ((await read($, compacts)) % 32),
           mass: Math.min(1, toolCount / MASS_FULL),
