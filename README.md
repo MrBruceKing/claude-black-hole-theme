@@ -141,7 +141,7 @@ Captured from the [web demo](https://mrbruceking.github.io/claude-black-hole-the
 
 ## How it works
 
-Nothing in the app is patched. It is all the regular Claude Code plugin API: a theme with a eight-pass GPU shader, a status line and hooks.
+Nothing in the app is patched. It is all the regular Claude Code plugin API: a theme with an eight-pass GPU shader, a status line and hooks.
 
 ```
 hooks/register.tsx          theme, sound, status line, right-click menu; events → eight numbers for the shader
