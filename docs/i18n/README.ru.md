@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><i>“Do not go gentle into that good night.”</i><br>Не уходи смиренно в сумрак вечной тьмы<br><sub>Dylan Thomas · <i>Interstellar</i> (2014)</sub></p>
+
 # Black Hole Theme
 
 **Плагин Claude Code, который помещает живую чёрную дыру в духе «Интерстеллара» за настольное приложение Claude. Она считывает, что делает Claude (работает, ждёт вас, какая модель, сколько осталось от лимита), и превращает это в гравитацию и свет. Субагенты вращаются вокруг неё, ошибки выпускают джеты, а вы можете бросать в неё планеты и звёзды.**
@@ -39,6 +41,10 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 В [веб-демо](https://mrbruceking.github.io/claude-black-hole-theme/web/) тот же звук включается кнопкой 🔊.
 
 ## Возможности
+
+> <i>“We used to look up at the sky and wonder at our place in the stars.”</i><br>
+> Раньше мы смотрели в небо и гадали, какое место занимаем среди звёзд<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 | | |
 |---|---|
@@ -169,6 +175,10 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 ## Установка
 
+> <i>“We’ll find a way… We always have.”</i><br>
+> Мы найдём способ. Мы всегда находили<br>
+> <sub><i>Interstellar</i> (2014)</sub>
+
 Требования: Claude Code 2.1.287 или новее и видеокарта, способная воспроизводить шейдеры тем. Фон отображается во вкладке Code настольного приложения; установить можно из приложения или из терминала.
 
 **Настольное приложение**: нажмите **+** рядом с полем ввода → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Закройте и снова откройте приложение.
@@ -214,6 +224,10 @@ claude plugin install black-hole-theme@black-hole-theme
 | Merge chirp | выкл. | Короткий нарастающий чирп при слиянии дыры субагента. Воспроизводится через системный динамик, в обход меню динамика приложения |
 
 ## Планы
+
+> <i>“Mankind was born on Earth. It was never meant to die here.”</i><br>
+> Человечество родилось на Земле, но не обязано здесь умереть<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 Всё, что уже есть, сохраняет высшую оценку «работает на любой видеокарте». Более тяжёлые идеи будут спрятаны за настройкой **высокого качества** для быстрых GPU, по умолчанию выключенной, чтобы ничей ноутбук за них не расплачивался.
 

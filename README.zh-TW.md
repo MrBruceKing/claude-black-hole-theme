@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><i>“Do not go gentle into that good night.”</i><br>不要溫和地走進那個良夜<br><sub>Dylan Thomas · <i>Interstellar</i> (2014)</sub></p>
+
 # Black Hole Theme
 
 **一個 Claude Code 外掛，在 Claude 桌面版背後放一顆受《星際效應》啟發、即時運轉的黑洞。它讀取 Claude 正在做什麼（工作中、等你回應、用哪個模型、額度還剩多少），再轉成重力與光。子代理繞著它公轉，錯誤會噴出噴流，你還可以朝它丟行星和恆星。**
@@ -39,6 +41,10 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 [網頁試玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)按 🔊 也聽得到同樣的聲音。
 
 ## 亮點
+
+> <i>“We used to look up at the sky and wonder at our place in the stars.”</i><br>
+> 我們曾經仰望星空，思索自己在群星之間的位置<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 | | |
 |---|---|
@@ -169,6 +175,10 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 ## 安裝
 
+> <i>“We’ll find a way… We always have.”</i><br>
+> 我們會找到辦法的，一直都是如此<br>
+> <sub><i>Interstellar</i> (2014)</sub>
+
 需求：Claude Code 2.1.287 或更新版本，以及能執行主題著色器的 GPU。黑洞顯示在桌面版的 Code 分頁；安裝可以在 App 裡做，也可以用終端機。
 
 **桌面版**：點提示框旁的 **+** → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`。結束並重新開啟應用程式。
@@ -214,6 +224,10 @@ claude plugin install black-hole-theme@black-hole-theme
 | Merge chirp | 關 | 子代理黑洞併入時一聲短促上揚的「啾」。走系統喇叭，不受 App 喇叭選單控制，所以預設關閉 |
 
 ## 路線圖
+
+> <i>“Mankind was born on Earth. It was never meant to die here.”</i><br>
+> 人類生於地球，但從未注定要死在這裡<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 目前所有效果都維持最高評等「任何 GPU 都能跑」。更吃效能的呈現會放在**高畫質**設定後面，只給快的顯示卡開，預設關閉，不讓筆電陪著付代價。
 

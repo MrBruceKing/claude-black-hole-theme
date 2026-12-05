@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><i>“Do not go gentle into that good night.”</i><br>순순히 어두운 밤을 받아들이지 마오<br><sub>Dylan Thomas · <i>Interstellar</i> (2014)</sub></p>
+
 # Black Hole Theme
 
 **Claude 데스크톱 앱 뒤에 《인터스텔라》에서 영감을 받은 블랙홀을 실시간으로 띄우는 Claude Code 플러그인. Claude가 하는 일(작업 중인지, 당신을 기다리는지, 어떤 모델인지, 한도가 얼마나 남았는지)을 읽어 중력과 빛으로 바꿉니다. 서브에이전트는 그 주위를 공전하고, 오류는 제트를 뿜고, 행성과 별을 던져 넣을 수도 있습니다.**
@@ -39,6 +41,10 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 [웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서도 🔊 버튼으로 같은 소리를 들을 수 있습니다.
 
 ## 주요 기능
+
+> <i>“We used to look up at the sky and wonder at our place in the stars.”</i><br>
+> 우리는 하늘을 올려다보며 별들 사이에서 우리의 자리를 궁금해하곤 했다<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 | | |
 |---|---|
@@ -169,6 +175,10 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 ## 설치
 
+> <i>“We’ll find a way… We always have.”</i><br>
+> 우리는 방법을 찾을 거야. 늘 그래왔듯이<br>
+> <sub><i>Interstellar</i> (2014)</sub>
+
 요구 사항: Claude Code 2.1.287 이상, 테마 셰이더를 재생할 수 있는 GPU. 배경은 데스크톱 앱의 Code 탭에 표시되며, 설치는 앱에서도 터미널에서도 할 수 있습니다.
 
 **데스크톱 앱**: 프롬프트 입력창 옆의 **+** 클릭 → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. 앱을 완전히 종료한 뒤 다시 엽니다.
@@ -214,6 +224,10 @@ claude plugin install black-hole-theme@black-hole-theme
 | Merge chirp | 끔 | 서브에이전트 블랙홀이 합쳐질 때 울리는 짧고 올라가는 처프음. 앱의 스피커 메뉴가 아니라 시스템 스피커로 재생됩니다 |
 
 ## 로드맵
+
+> <i>“Mankind was born on Earth. It was never meant to die here.”</i><br>
+> 인류는 지구에서 태어났지만, 이곳에서 죽을 운명은 아니다<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 지금까지 나온 모든 효과는 최고 등급인 "어떤 GPU에서도 돌아간다"를 유지합니다. 더 무거운 아이디어는 빠른 GPU용 **고화질** 설정 뒤에 두고 기본값은 꺼 둡니다. 노트북이 그 값을 치르게 하지 않기 위해서입니다.
 

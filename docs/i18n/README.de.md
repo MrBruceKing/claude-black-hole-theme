@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><i>“Do not go gentle into that good night.”</i><br>Geh nicht gelassen in die gute Nacht<br><sub>Dylan Thomas · <i>Interstellar</i> (2014)</sub></p>
+
 # Black Hole Theme
 
 **Ein Claude-Code-Plugin, das ein lebendiges, von Interstellar inspiriertes Schwarzes Loch hinter die Claude-Desktop-App setzt. Es liest, was Claude gerade tut (arbeiten, auf dich warten, welches Modell, wie viel von deinem Limit übrig ist), und verwandelt es in Schwerkraft und Licht. Subagenten umkreisen es, Fehler feuern Jets, und du kannst Planeten und Sterne hineinwerfen.**
@@ -39,6 +41,10 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 Die [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) hat denselben Klang hinter ihrem 🔊-Knopf.
 
 ## Highlights
+
+> <i>“We used to look up at the sky and wonder at our place in the stars.”</i><br>
+> Früher blickten wir zum Himmel und fragten uns nach unserem Platz zwischen den Sternen<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 | | |
 |---|---|
@@ -169,6 +175,10 @@ Das Original verfolgt jeden Lichtstrahl exakt in der Schwarzschild-Raumzeit und 
 
 ## Installation
 
+> <i>“We’ll find a way… We always have.”</i><br>
+> Wir finden einen Weg. Das haben wir immer<br>
+> <sub><i>Interstellar</i> (2014)</sub>
+
 Voraussetzungen: Claude Code 2.1.287 oder neuer und eine GPU, die Theme-Shader abspielt. Der Hintergrund erscheint im Code-Tab der Desktop-App; installieren lässt er sich in der App oder im Terminal.
 
 **Desktop-App**: Klicke auf **+** neben dem Eingabefeld → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. App beenden und neu öffnen.
@@ -214,6 +224,10 @@ Werden bei der Installation abgefragt und lassen sich jederzeit in `/config` än
 | Merge chirp | aus | Ein kurzes ansteigendes Zirpen, wenn das Loch eines Subagenten verschmilzt. Läuft über den Systemlautsprecher, unabhängig vom Lautsprechermenü der App |
 
 ## Roadmap
+
+> <i>“Mankind was born on Earth. It was never meant to die here.”</i><br>
+> Die Menschheit wurde auf der Erde geboren. Sie war nie dazu bestimmt, hier zu sterben<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 Alles, was bisher dabei ist, behält die Bestnote „läuft auf jeder GPU“. Schwerere Ideen kommen hinter eine Einstellung **Hohe Qualität** für schnelle GPUs, standardmäßig aus, damit niemandes Laptop dafür zahlt.
 

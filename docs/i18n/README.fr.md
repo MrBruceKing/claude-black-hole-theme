@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><i>“Do not go gentle into that good night.”</i><br>N’entre pas sans violence dans cette bonne nuit<br><sub>Dylan Thomas · <i>Interstellar</i> (2014)</sub></p>
+
 # Black Hole Theme
 
 **Un plugin Claude Code qui place un trou noir vivant, inspiré d'Interstellar, derrière l'application de bureau Claude. Il lit ce que fait Claude (au travail, en attente de vous, quel modèle, combien il reste de votre limite) et le transforme en gravité et en lumière. Les sous-agents l'orbitent, les erreurs projettent des jets, et vous pouvez lui lancer des planètes et des étoiles.**
@@ -39,6 +41,10 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 La [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) a le même son derrière son bouton 🔊.
 
 ## Points forts
+
+> <i>“We used to look up at the sky and wonder at our place in the stars.”</i><br>
+> Avant, on levait les yeux vers le ciel en se demandant quelle était notre place parmi les étoiles<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 | | |
 |---|---|
@@ -169,6 +175,10 @@ L'original suit chaque rayon lumineux exactement dans l'espace-temps de Schwarzs
 
 ## Installation
 
+> <i>“We’ll find a way… We always have.”</i><br>
+> On trouvera un moyen. On l’a toujours fait<br>
+> <sub><i>Interstellar</i> (2014)</sub>
+
 Prérequis : Claude Code 2.1.287 ou plus récent, et un GPU capable d'exécuter des shaders de thème. Le fond s'affiche dans l'onglet Code de l'application de bureau ; l'installation peut se faire depuis l'application ou depuis le terminal.
 
 **Application de bureau** : cliquez sur **+** à côté de la zone de saisie → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Quittez puis rouvrez l'application.
@@ -214,6 +224,10 @@ Demandés à l'installation, modifiables à tout moment dans `/config` :
 | Merge chirp | désactivé | Un bref son ascendant lorsqu'un trou de sous-agent fusionne. Joué par le haut-parleur du système, en dehors du menu haut-parleur de l'application |
 
 ## Feuille de route
+
+> <i>“Mankind was born on Earth. It was never meant to die here.”</i><br>
+> L’humanité est née sur Terre. Elle n’a jamais été destinée à y mourir<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 Tout ce qui existe déjà garde la meilleure note, « tourne sur n'importe quel GPU ». Les idées plus lourdes iront derrière un réglage **haute qualité** pour les GPU rapides, désactivé par défaut, pour que personne ne paie leur coût avec son portable.
 

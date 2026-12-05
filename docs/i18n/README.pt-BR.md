@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><i>“Do not go gentle into that good night.”</i><br>Não entres docilmente nessa noite serena<br><sub>Dylan Thomas · <i>Interstellar</i> (2014)</sub></p>
+
 # Black Hole Theme
 
 **Um plugin do Claude Code que coloca um buraco negro vivo, inspirado em Interstellar, atrás do app desktop do Claude. Ele lê o que o Claude está fazendo (trabalhando, esperando por você, qual modelo, quanto sobra do seu limite) e transforma isso em gravidade e luz. Subagentes orbitam ao redor, erros disparam jatos, e você pode jogar planetas e estrelas nele.**
@@ -39,6 +41,10 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 A [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) tem o mesmo som no botão 🔊.
 
 ## Destaques
+
+> <i>“We used to look up at the sky and wonder at our place in the stars.”</i><br>
+> Antes olhávamos para o céu e nos perguntávamos qual era nosso lugar entre as estrelas<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 | | |
 |---|---|
@@ -169,6 +175,10 @@ O original traça cada raio de luz com exatidão no espaço-tempo de Schwarzschi
 
 ## Instalação
 
+> <i>“We’ll find a way… We always have.”</i><br>
+> Vamos encontrar um jeito. Sempre encontramos<br>
+> <sub><i>Interstellar</i> (2014)</sub>
+
 Requisitos: Claude Code 2.1.287 ou superior e uma GPU que rode shaders de tema. O fundo aparece na aba Code do app desktop; dá para instalar pelo app ou pelo terminal.
 
 **App desktop**: clique em **+** ao lado da caixa de prompt → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Feche e reabra o app.
@@ -214,6 +224,10 @@ Perguntadas na instalação e alteráveis a qualquer momento em `/config`:
 | Merge chirp | desligado | Um som curto e ascendente quando o buraco de um subagente se funde. Toca pelo alto-falante do sistema, fora do menu de alto-falante do app |
 
 ## Roteiro
+
+> <i>“Mankind was born on Earth. It was never meant to die here.”</i><br>
+> A humanidade nasceu na Terra. Nunca esteve destinada a morrer aqui<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 Tudo o que já existe mantém a nota máxima, «roda em qualquer GPU». As ideias mais pesadas ficarão atrás de uma configuração de **alta qualidade** para GPUs rápidas, desligada por padrão, para que ninguém pague por elas com o notebook.
 

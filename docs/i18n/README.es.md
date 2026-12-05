@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><i>“Do not go gentle into that good night.”</i><br>No entres dócilmente en esa buena noche<br><sub>Dylan Thomas · <i>Interstellar</i> (2014)</sub></p>
+
 # Black Hole Theme
 
 **Un plugin de Claude Code que pone un agujero negro vivo, inspirado en Interstellar, detrás de la aplicación de escritorio de Claude. Lee lo que hace Claude (si trabaja, si te espera, qué modelo usa, cuánto te queda de límite) y lo convierte en gravedad y luz. Los subagentes lo orbitan, los errores disparan chorros y puedes lanzarle planetas y estrellas.**
@@ -39,6 +41,10 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 La [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) tiene el mismo sonido tras su botón 🔊.
 
 ## Características
+
+> <i>“We used to look up at the sky and wonder at our place in the stars.”</i><br>
+> Antes mirábamos al cielo y nos preguntábamos por nuestro lugar entre las estrellas<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 | | |
 |---|---|
@@ -169,6 +175,10 @@ El original traza cada rayo de luz con exactitud en el espacio-tiempo de Schwarz
 
 ## Instalación
 
+> <i>“We’ll find a way… We always have.”</i><br>
+> Encontraremos la manera. Siempre lo hemos hecho<br>
+> <sub><i>Interstellar</i> (2014)</sub>
+
 Requisitos: Claude Code 2.1.287 o posterior y una GPU capaz de ejecutar shaders de tema. El fondo se ve en la pestaña Code de la aplicación de escritorio; puedes instalarlo desde la aplicación o desde la terminal.
 
 **Aplicación de escritorio**: haz clic en **+** junto al cuadro de texto → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Cierra la aplicación y vuelve a abrirla.
@@ -214,6 +224,10 @@ Se preguntan al instalar y se pueden cambiar en cualquier momento con `/config`:
 | Merge chirp | desactivado | Un breve pitido ascendente cuando se fusiona el agujero de un subagente. Suena por el altavoz del sistema, fuera del menú de altavoz de la aplicación |
 
 ## Hoja de ruta
+
+> <i>“Mankind was born on Earth. It was never meant to die here.”</i><br>
+> La humanidad nació en la Tierra. Nunca estuvo destinada a morir aquí<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 Todo lo que ya existe mantiene la máxima valoración, «funciona en cualquier GPU». Las ideas más pesadas irán detrás de un ajuste de **alta calidad** para GPU rápidas, desactivado por defecto, para que nadie pague su coste con su portátil.
 

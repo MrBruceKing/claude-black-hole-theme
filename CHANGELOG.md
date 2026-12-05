@@ -2,6 +2,11 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- README (all ten languages): four *Interstellar* lines as epigraphs, one above the title and one each opening Highlights, Install and Roadmap, with a translation under each in the non-English versions.
+
 ## [1.3.4] - 2026-12-04
 
 ### Changed

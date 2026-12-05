@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><i>“Do not go gentle into that good night.”</i><br><sub>Dylan Thomas · <i>Interstellar</i> (2014)</sub></p>
+
 # Black Hole Theme
 
 **A Claude Code plugin that puts a live, Interstellar-inspired black hole behind the Claude desktop app. It reads what Claude is doing (working, waiting for you, which model, how much of your limit is left) and turns it into gravity and light. Subagents orbit it, errors fire jets, and you can throw planets and stars at it.**
@@ -39,6 +41,9 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 The [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) has the same sound behind its 🔊 button.
 
 ## Highlights
+
+> <i>“We used to look up at the sky and wonder at our place in the stars.”</i><br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 | | |
 |---|---|
@@ -169,6 +174,9 @@ The original traces every light ray exactly in Schwarzschild spacetime and offer
 
 ## Install
 
+> <i>“We’ll find a way… We always have.”</i><br>
+> <sub><i>Interstellar</i> (2014)</sub>
+
 Requirements: Claude Code 2.1.287 or later, and a GPU that can run theme shaders. The backdrop shows in the desktop app's Code tab; you can install it from the app or from the terminal.
 
 **Desktop app**: click **+** next to the prompt box → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`. Quit and reopen the app.
@@ -214,6 +222,9 @@ Asked at install, changeable any time in `/config`:
 | Merge chirp | off | A short rising chirp when a subagent's hole merges. It plays through your system speaker, outside the app's speaker menu |
 
 ## Roadmap
+
+> <i>“Mankind was born on Earth. It was never meant to die here.”</i><br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 Everything shipped so far keeps the top rating, "runs on any GPU". Heavier ideas will go behind a **High quality** setting for fast GPUs, off by default, so nobody's laptop pays for them.
 

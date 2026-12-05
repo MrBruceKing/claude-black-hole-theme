@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><i>“Do not go gentle into that good night.”</i><br>あの良き夜に穏やかに身をゆだねるな<br><sub>Dylan Thomas · <i>Interstellar</i> (2014)</sub></p>
+
 # Black Hole Theme
 
 **Claude デスクトップアプリの背後で、『インターステラー』に着想を得たブラックホールがリアルタイムに回る Claude Code プラグイン。Claude が何をしているか（作業中、あなたの返事待ち、使用モデル、利用枠の残り）を読み取り、重力と光に変えます。サブエージェントはその周りを公転し、エラーはジェットを噴き出し、惑星や恒星を投げ込むこともできます。**
@@ -39,6 +41,10 @@ https://github.com/user-attachments/assets/7f36325a-1db4-4e68-9d15-a31f02975815
 [Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/)でも 🔊 ボタンで同じ音が聴けます。
 
 ## ハイライト
+
+> <i>“We used to look up at the sky and wonder at our place in the stars.”</i><br>
+> かつて私たちは空を見上げ、星々の中での自分たちの居場所に思いを馳せた<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 | | |
 |---|---|
@@ -169,6 +175,10 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 
 ## インストール
 
+> <i>“We’ll find a way… We always have.”</i><br>
+> 道は見つかる。いつだってそうだった<br>
+> <sub><i>Interstellar</i> (2014)</sub>
+
 必要なもの：Claude Code 2.1.287 以降と、テーマシェーダーを再生できる GPU。背景はデスクトップアプリの Code タブに表示されます。インストールはアプリからでもターミナルからでもできます。
 
 **デスクトップアプリ**：プロンプト欄の横の **+** をクリック → **Plugins** → **Add marketplace** → `MrBruceKing/claude-black-hole-theme` → **Add plugin** → `black-hole-theme`。アプリを終了して開き直してください。
@@ -214,6 +224,10 @@ claude plugin install black-hole-theme@black-hole-theme
 | Merge chirp | オフ | サブエージェントのブラックホールが合体するときに鳴る、短く駆け上がるチャープ音。アプリのスピーカーメニューではなくシステムのスピーカーから再生されます |
 
 ## ロードマップ
+
+> <i>“Mankind was born on Earth. It was never meant to die here.”</i><br>
+> 人類は地球で生まれた。だが、ここで死ぬ運命ではない<br>
+> <sub><i>Interstellar</i> (2014)</sub>
 
 ここまでのすべての表現は、最高評価の「どの GPU でも動く」を保っています。重い表現は、速い GPU 向けの**高画質**設定の後ろに置き、デフォルトはオフ。ノート PC に負担をかけません。
 
