@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.4.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#パフォーマンス)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -24,7 +24,7 @@
 
 『インターステラー』のガルガンチュアが今も忘れられないなら、このテーマはあなたのためのものです。ディスクにポインターを置くと時間がゆっくり流れます。ちょっとミラーの惑星のように。
 
-> [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) を拡張した、より完全な版です。発想は同じ、目の前で一緒に働くブラックホールですが、本物の物理現象をより多く取り込み（自転するブラックホールの D 字型の影、時空の引きずり、光子リング、潮汐破壊、ホットスポット、ジェット、地平面での重力赤方偏移）、すべての効果が Claude の実際の状態に応じて変化します。覚えるボタンはありません。すべて背景、ステータスライン、アプリ自身のスピーカーメニュー、そしてサウンド用の右クリックメニューの中で完結します。
+> 目の前で一緒に働くブラックホールに、本物の物理現象をより多く取り込みました（自転するブラックホールの D 字型の影、時空の引きずり、光子リング、潮汐破壊、ホットスポット、ジェット、地平面での重力赤方偏移）。すべての効果が Claude の実際の状態に応じて変化します。覚えるボタンはありません。すべて背景、ステータスライン、アプリ自身のスピーカーメニュー、そしてサウンド用の右クリックメニューの中で完結します。
 
 ## ステータスライン
 
@@ -38,30 +38,32 @@
 
 | Ambience | 聴こえる音 |
 |---|---|
-| **Deep Space**（ディープスペース、デフォルト） | 低い A のドローンに 1 オクターブ上の層を重ね（ノート PC のスピーカーでも届くようになっています）、ゆっくり明暗が変化する層、少量のブラウンノイズ、そして約 25 秒ごとに左右どちらかに振られて鳴る柔らかな高音のチャイム。 |
-| **Focus**（フォーカス） | かすかな低い A の上に、左右のチャンネルで互いに逆方向へスイープするフィルターをかけたブラウンノイズ。純粋な質感のみで、メロディもチャイムもありません。 |
-| **432 Hz Resonance**（432 Hz 共鳴） | A = 432 にチューニングされ約 10 秒ごとにうねる連続ドローン、わずかなステレオのきらめき、そして思い思いのランダムなタイミングで叩かれたり擦られたりするシンギングボウル。よく似た 3 つのバリエーションが 3〜5 分ごとに切り替わります。 |
-| **528 Hz Bright**（528 Hz ブライト） | 528 Hz を中心にした同じ構成（切り替わる 3 つのバリエーションとランダムなボウル）で、より軽く明るい音色になり、うねりは浅くゆっくり（約 12 秒ごと）になります。 |
+| **Quiet**（クワイエット、デフォルト） | 合図の音だけあればいい、という人のために。ドローンはなく、1 分ほどに一度、かすかな星の光がひとつ鳴るだけ。最良の背景音とは、ほとんど何もないことが多い。だからこれがデフォルトです。 |
+| **Deep Space**（ディープスペース） | 宇宙そのものに音はありません。もし宇宙が鳴るとしたら、という音です。はるか遠くから届く低いうなりと、ときおり左右にきらめく星の光。展望窓の前に座って、円盤が回るのを眺めているような音。 |
+| **Focus**（フォーカス） | ブラウンノイズ。ホワイトノイズより低く柔らかく、遠くの滝や旅客機の客室のうなりのよう。周りの細かな物音を覆い隠しながら、自分は注意を奪いません。勉強やコーディングのお供に多くの人が使う理由です。旋律はなく、追いかけるものもありません。 |
+| **432 Hz Resonance**（432 Hz 共鳴） | A = 432 でチューニング。「ヴェルディのピッチ」とも呼ばれ、宇宙の周波数だという言い伝えもあり、標準の 440 より温かく丸く聴こえると言われます。約 10 秒ごとに呼吸するドローンに、シンギングボウルがそれぞれのタイミングで打たれ、こすられます。 |
+| **528 Hz Bright**（528 Hz ブライト） | 528 Hz はソルフェジオの伝承で「愛の周波数」と呼ばれ、穏やかさと癒やしの感覚をもたらすと言い伝えられています。こちらはより軽く明るく、呼吸は浅くゆっくり（約 12 秒ごと）、ボウルも明るめです。 |
 
 | Done sound | |
 |---|---|
-| **Classic**（クラシック、デフォルト） | A E A E、ゆったりとしたオルガンの掛け合い |
-| **Falling**（フォーリング） | E B A、A へと降りて落ち着く音 |
-
-**その他の合図と休眠：** 質問や許可プロンプトでは問いかけるように上昇して余韻を残し（B E）、コンテキストの圧縮では深いうねりの上で 2 オクターブ沈み込みます。1 時間離れると、サウンドもブラックホールと一緒に休眠状態に入り（低い 2 つの音がゆっくり揺れ、ときどきチャイムが鳴る）、メッセージを送ると戻ってきます。
+| **Classic**（クラシック、デフォルト） | A E A E。オルガンの問いかけと応え、宇宙ステーションの時報のように：終わったよ、見においで。オルガンを選んだのは、空間そのものが鳴っているのにいちばん近い楽器だからです。 |
+| **Falling**（フォーリング） | E B A。三つの音が A へと降りて落ち着く、任務を終えた着陸のように。クラシックより静かで、より句点らしい響きです。 |
 
 https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
-[Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/)では 4 種類のアンビエンスと 2 種類の完了音をすべて試せます。🔊 をオンにすると選択肢が表示されます。
+[Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/)で 🔊 をオンにすると選択肢が現れ、すべてのアンビエンスと 2 種類の完了音を試聴できます。
 
 <details>
-<summary>サウンドの作り方</summary>
+<summary>サウンドに込めたこと</summary>
 
-- **意識から消えるように作られています。** ビートはなく、急な変化もなく、チャイムはまれで柔らか。判断基準は、鳴っている間よりも止まったときに気づくかどうかでした。
-- **ひとつのパレット、独立した層。** アンビエンスは合図と同じ少数の音（A B C D E、特に E が多め）を中心に組まれているため、合図がアンビエンスの上に被さるのではなく、その中に溶け込みます。Deep Space ではチャイムを完了モチーフより 1 オクターブ以上高く配置しているため、Claude の完了と聞き間違えることはありません。432 と 528 では、シンギングボウルがドローンのうねりとは無関係に鳴り、同じ部屋にいる 2 人目の奏者のように振る舞います。
-- **録音は一切ありません。** 各層は少数の数値（波形、音程、音量、フィルター、トレモロ、パン）だけで構成され、アプリがリアルタイムに合成します。プラグインにはアンビエンス音声を同梱しておらず、音量やミュートはアプリ自身のスピーカーメニューで制御します。
-- **耳で調整しました。** 約 50 本の短い試作をひとつずつ聴いて削り、注意を引く要素が何も残らなくなるまで仕上げました。
-- **あくまでチューニングの違いです。** 432 Hz と 528 Hz は異なる基準ピッチの選択肢で、一方はより温かく、もう一方はより明るい響きになります。一番心地よく聴こえる方を選んでください。
+始まりはひとつの問いでした。Claude と何時間も働くあいだ、何が聴こえていてほしいか。音楽ではありません。音楽は人を連れていってしまう。欲しかったのは部屋、仕事を包む空間の感覚です。
+
+- **忘れられるように作る。** ビートも、突然の音もなく、星の光はまれで柔らかい。基準は単純です。鳴っているときより、止まったときのほうが気づく音であること。
+- **ひとつのパレット。** どのアンビエンスも合図と同じわずかな音（A B C D E、E がいちばん多い）でできているので、Claude が終えたときの完了音はアンビエンスの上に重なるのではなく、その中に溶け込みます。星の光は完了音より 1 オクターブ上にあり、Claude の完了と取り違えることはありません。
+- **ループではなく、生きている音。** 432 と 528 にはそれぞれ近い 3 つのバリエーションがあり、3〜5 分ごとに入れ替わります。シンギングボウルは自分のテンポを保ち、部屋にいるもう一人の奏者のよう。何時間聴いても繰り返しに気づきません。
+- **録音はひとつもない。** 各レイヤーは楽譜の一行のように（波形、音高、音量、フィルター、トレモロ、パン）書かれ、アプリがその場で演奏します。プラグインにアンビエンスの音声ファイルはなく、音量はアプリ自身のスピーカーメニューに任せています。
+- **耳で削り出す。** 約 50 本の短い試作を、Gemini を二人目の耳にして 2 回講評し、一本ずつ聴いては削り、注意を引く音が何も残らなくなるまで続けました。
+- **言い伝えであって、治療ではない。** 432 と 528 にまつわる物語はその魅力の一部ですが、ここでは効能をうたいません。耳が好きなほうを選んでください。
 
 </details>
 
@@ -74,14 +76,14 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 | | |
 |---|---|
 | ✋ **用があるときは呼びかける** | 権限の確認や質問が待っているあいだ、円盤が暗くなり、フォトンリングの周りに温かな琥珀色の光が脈打ち、そのすぐ外側にも淡い 2 つ目のリングが灯ります。席に戻ったとき、ひと目で分かります。 |
-| 🧠 **数字のないコンテキストゲージ** | コンテキストが埋まるほどハローが大きくなります。85% で赤くなり、90% からはゆっくり脈打って、圧縮のタイミングを知らせます。 |
+| 🧠 **数字のないコンテキストゲージ** | コンテキストが埋まるほどハローが大きくなります。85% で赤くなり、そのままゆっくり脈打って圧縮のタイミングを知らせます。 |
 | ⛽ **5 時間の利用枠が燃料** | 使うほど円盤は薄く暗くなり、残りわずかになると最も明るい筋だけが残ります。5 時間または週間の利用枠を使い切ると、リセットされるまでブラックホールは中性子星に崩壊してパルサービームを振り回します。 |
 | 🕳️ **サブエージェントは小さなブラックホールとして公転** | 実行中のサブエージェント（最大 3 つ）は、それぞれ独自のフォトンリングと重力レンズを持って大きなブラックホールを周回します。完了すると 2 秒かけて螺旋を描いて落ち込み、リングが閃き、ハローが燃え上がり、重力波が広がります。 |
-| 💤 **キャッシュが冷えると眠りにつく** | Claude の最後の回答から 1 時間でプロンプトキャッシュが切れると、円盤はゆっくりと暗い残り火の輪へと燃え尽き、光子リングはわずかに息づくだけになり、音もそれに合わせて静まります。メッセージを送ると閃光とともに再び灯ります。 |
+| 💤 **キャッシュが冷えると眠りにつく** | Claude の最後の回答から 1 時間でプロンプトキャッシュが切れると、円盤は静かで暗い残り火の輪へと燃え尽き、光子リングとハローはかすかで穏やかな光だけになり、音も低く暗い息づかいに変わります。メッセージを送ると閃光とともに再び灯ります（サウンドがオンならオルガンの和音も）。 |
 | 🪐 **惑星を投げる** | 何もない背景を長押しすると、カーソルの下に惑星が現れます。そっと離すと本物の重力が働き、潮汐で引き伸ばされ赤く染まりながら、数周かけてきつさを増す螺旋を描いていきます。**勢いよく弾けばスイングバイで飛び去ります。** 同時に最大 3 つ、それぞれ淡い軌跡を残し、互いに引き合うほか、サブエージェントのブラックホールも引力を及ぼします。事象の地平面を越える瞬間は決して見えません。落ち込む惑星は遠くの観測者から見えるように、縁で減速し、赤みを増しながら消えていきます。 |
 
 <details>
-<summary>ほかの 16 の効果</summary>
+<summary>ほかの 17 の効果</summary>
 
 ### Claude の状況が見える
 
@@ -89,6 +91,7 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 |---|---|
 | ⚙️ **作業中か待機中か** | Claude が忙しいあいだは円盤が速く回り、あなたの返事を待つあいだはゆっくり漂います。 |
 | 🔥 **考えるほど熱くなる** | ターン開始から 30 秒で内側の円盤が熱を帯び、5 分後には青白く輝きます。 |
+| ✨ **金色の光がウィンドウを巡る** | Claude が作業している間、金色の光がウィンドウ全体の縁をゆっくり一周します（約 12 秒で一周）。ブラックホールのそばを通るときは、重力に引きずられるように遅くなります。あなたの応答を待つ間は止まり、枠全体が光子リングと一緒に呼吸します。 |
 | 🎨 **ツール呼び出しを色で表示** | ツールを呼ぶたびに、縁から物質の塊が渦を巻いて流れ込みます。色は種類別で、shell は青、ファイル書き込みはオレンジ、Web は緑、読み取りはグレー、外へ出す操作は赤（git push、リリース、デプロイ、メッセージ送信）、委任は紫。落ち込む瞬間にフォトンリングが光ります。 |
 | 🌈 **モデルごとに違う光** | 低い方から高い方へ四段階：Haiku は冷たい青、Sonnet は翡翠色、Opus は金白色、Fable 以上（Mythos も）は紫がかったピンク。知らないモデルには Opus の光が付きます。モデルを切り替えると、円盤の色がゆっくり変わります。 |
 | ⚠️ **エラーはジェットになる** | エラーで終わったターンでは、両極から青白いジェットが 2 本噴き出します。 |
@@ -97,7 +100,7 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 | 🌀 **忙しいほど速く自転する** | 本物のブラックホールと同じように、これも自転しています。Claude が作業しているあいだは回転が速まり、回転する（カー）ブラックホールのように影の片側が D 字型に潰れ、星明かりが周囲へ引きずられ、円盤の内縁が内側へ寄り、隙間を越えて落ち込む細い流れだけが残ります。 |
 | 💫 **メッセージごとにホットスポットが生まれる** | メッセージを送るたび、いて座 A* の周囲で観測されるフレアのように、円盤の内縁すぐ外側を周回する明るい点が加わります。数分かけて薄れ、同時に最大 3 つまで現れます。 |
 | 🔆 **フルパワーでクエーサーに変わる** | 短時間にツール呼び出しが 8 回ほど続くと円盤が激しく輝き、2 本の長い黄金色のジェットが噴き出して、数秒間あたり一面を照らします。 |
-| 🌟 **節目に超新星が残る** | 5、15、50、100 ターン目に、遠くの星が爆発し、そのセッションが終わるまで残る星雲を残します。回を追うごとに大きくなります。 |
+| 🌟 **節目に超新星が残る** | 5、15、50、100 ターン目に、遠くの星が爆発し、そのセッションが終わるまで残る星雲を残します。毎回、前回の 2 倍の大きさになります。 |
 
 ### 遊べること
 
@@ -122,31 +125,28 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="モデルごとの光" width="100%"><br><b>モデルごとの光</b><br><sub>低い方から：Haiku は冷たい青、Sonnet は翡翠色、Opus は金白、Fable 以上は紫ピンク</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="あなた待ち" width="100%"><br><b>あなた待ち</b><br><sub>許可確認や質問が開いている：リングが呼吸</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="コンパクト" width="100%"><br><b>コンパクト</b><br><sub>コンテキスト圧縮：ディスクが飲み込まれ、また育つ</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="コンテキスト残りわずか" width="100%"><br><b>コンテキスト残りわずか</b><br><sub>上限の 85% で赤、90% から脈動</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="休眠中のブラックホール" width="100%"><br><b>休眠中のブラックホール</b><br><sub>最後の回答から 1 時間（キャッシュ期限切れ）：残り火</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="サブエージェント完了" width="100%"><br><b>サブエージェント完了</b><br><sub>完了すると螺旋を描いて合体、ハローが輝く</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="クエーサー" width="100%"><br><b>クエーサー</b><br><sub>短時間に約 8 回のツール呼び出し：金色のジェット</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>5・15・50・100 ターン目：星雲が回ごとに大きくなる</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="コンパクト" width="100%"><br><b>コンパクト</b><br><sub>コンテキスト圧縮：ディスクが飲み込まれ、また育つ</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="コンテキスト残りわずか" width="100%"><br><b>コンテキスト残りわずか</b><br><sub>上限の 85% で、すぐに赤くなり脈打つ</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="休眠中のブラックホール" width="100%"><br><b>休眠中のブラックホール</b><br><sub>最後の回答から 1 時間（キャッシュ期限切れ）：静かな残り火</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="サブエージェント完了" width="100%"><br><b>サブエージェント完了</b><br><sub>完了すると螺旋を描いて合体、ハローが輝く</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="クエーサー" width="100%"><br><b>クエーサー</b><br><sub>短時間に約 8 回のツール呼び出し：金色のジェット</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>5・15・50・100 ターン目：星雲は毎回前回の 2 倍</sub></td></tr>
 </table>
 
 <details>
-<summary>その他の状態：ツール呼び出し、燃料切れ間近、長いターン、熱いディスク、成長、エラー、惑星、恒星、彗星、中性子星</summary>
+<summary>その他の状態：エラー、惑星、恒星、中性子星</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="ツール呼び出し" width="100%"><br><b>ツール呼び出し</b><br><sub>呼び出しごと；塊は種類で色分け（緑＝Web）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="燃料切れ間近" width="100%"><br><b>燃料切れ間近</b><br><sub>5 時間枠の残りが少ない：ディスクが薄暗く</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="長いターン、熱いディスク" width="100%"><br><b>長いターン、熱いディスク</b><br><sub>30 秒を超えるターン；5 分で青白く</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="成長" width="100%"><br><b>成長</b><br><sub>ツール呼び出しで質量増加：400 回で +25%</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="エラー" width="100%"><br><b>エラー</b><br><sub>ターンがエラーで終わる：両極からジェット</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="惑星" width="100%"><br><b>惑星</b><br><sub>あなた：長押しして放す、または投げる</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>あなた：ダブルクリック；潮汐で引き裂かれる</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>30 秒ほどごとに、穴に曲げられて通過</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="中性子星" width="100%"><br><b>中性子星</b><br><sub>5 時間または週間の利用枠を使い切った状態</sub></td><td width="50%" valign="top"></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>あなた：ダブルクリック；潮汐で引き裂かれる</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="中性子星" width="100%"><br><b>中性子星</b><br><sub>5 時間または週間の利用枠を使い切った状態</sub></td></tr>
 </table>
 
 </details>
 
 ## 仕組み
 
-アプリには一切手を加えていません。すべて Claude Code の通常のプラグイン API だけで動いています：7 パスの GPU シェーダーを持つテーマ、ステータスライン、フック。
+アプリには一切手を加えていません。すべて Claude Code の通常のプラグイン API だけで動いています：8 パスの GPU シェーダーを持つテーマ、ステータスライン、フック。
 
 ```
 hooks/register.tsx          theme, sound, status line, right-click menu; events → eight numbers for the shader
-hooks/ambience.js           the four ambience scenes and the dormant one, as numbers the app synthesizes
+hooks/ambience.js           the five ambience scenes, the dormant one and the wake chord, as numbers the app synthesizes
   fill     context / limit
   calls    tool calls, mod 1024
   mode     busy + 2 × waiting for you + 4 × limit used up + 8 × cache expired
@@ -155,7 +155,7 @@ hooks/ambience.js           the four ambience scenes and the dormant one, as num
   mass     tool calls / 400
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
-hooks/scenes/black-hole.ts  the GPU shader, seven passes; only pass 3 touches every pixel
+hooks/scenes/black-hole.ts  the GPU shader, eight passes; only pass 3 touches every pixel
   pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
@@ -167,7 +167,8 @@ hooks/scenes/black-hole.ts  the GPU shader, seven passes; only pass 3 touches ev
   pass 5  shapes (spots)      hot spots, one per message
   pass 6  shapes (bodies)     planets, the star and the comet head
   pass 7  shapes (minis)      rings and halos of the subagent holes
-  passes 4–7 draw only small squares around what they show, which is why it runs on any GPU
+  pass 8  shapes (edge)       the gold edge light: four thin strips along the window's sides
+  passes 4–8 draw only small squares or thin strips around what they show, which is why it runs on any GPU
 web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
 ```
 
@@ -175,31 +176,11 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 - **8 つの数値が上限です。** シェーダーが mod から受け取れる数がそれだけなので、複数の信号を 1 つにまとめ、GPU 側で取り出しています。
 - **重力レンズ**は測地線の積分ではなく、点質量の解析的な偏向です。伴星はレンズ後の座標に描かれるので、その弧もアインシュタインリングも同じ式から無料で得られます。
 - **円盤の回転**はケプラー回転で、2 枚のテクスチャ層をクロスフェードさせるため、何時間経っても細いリングに巻き込まれません。
-- **サウンドはファイルではなく数値です。** アンビエンスとモチーフはテーマの中で宣言され、アプリ自身が合成し、アプリのスピーカーメニューで制御されます。音声ファイルとして用意されているのは、任意でオンにする 2 つの追加機能（merge chirp、wake chord）だけです。
+- **サウンドはファイルではなく数値です。** アンビエンス、モチーフ、目覚めの和音はテーマの中で宣言され、アプリ自身が合成し、アプリのスピーカーメニューで制御されます。音声ファイルは任意でオンにする追加機能（merge chirp）ひとつだけです。
 
 ## パフォーマンス
 
 `claude plugin validate`：**どの GPU でも 30 fps で動作します**。視差効果を減らす設定、モバイル、または GPU の性能が足りない場合は、アプリが代わりに対応する静止画を表示します。
-
-## オリジナルとの比較
-
-| | claude-desktop-event-horizon | Black Hole Theme |
-|---|---|---|
-| 光の経路 | シュヴァルツシルト時空でのレイトレーシング | 解析的なレンズ効果 |
-| ビュー | 5 つのカメラビューを巡回 | 構図を決めた 1 つのビューと伴星の食 |
-| ライトモード | 写真のネガ | 意図的にダークのみ |
-| ポインタ | 時間の遅れ、クリックで物質の流れを供給 | 時間の遅れ、クリックで重力波、**惑星と恒星を投げられる** |
-| Claude の作業中 | 物質の流れ、リングの閃光 | **円盤の回転速度、ターンの熱、色付きのツール物質塊** |
-| あなたを待つ間 | なし | **呼吸するフォトンリング** |
-| モデル / 利用枠 | なし | **モデルごとの円盤色、5 時間枠が減ると円盤が薄くなる** |
-| サブエージェント | なし | **公転する小さなブラックホール、完了で合体** |
-| エラー / 圧縮 | なし | **極ジェット / 円盤が飲み込まれ再生** |
-| キャッシュ切れ | シーンが赤方偏移 | **休眠状態に：円盤が残り火へと燃え尽きる** |
-| 利用枠の使い切り | なし | **中性子星に崩壊** |
-| サウンド | なし | **アプリのスピーカーメニューで 4 つのアンビエンスシーンとオルガンのモチーフ** |
-| ステータスライン | なし | **マシン · 5 時間枠 · コンテキスト · キャッシュのカウントダウン** |
-
-オリジナルはシュワルツシルト時空ですべての光線を正確に追跡し、5 つのカメラ視点を持っています。それが欲しいならオリジナルを。こちらは構図を一つに絞り、幅を広げました。より多くの物理現象と、セッションのあらゆる状態に応じて変わる画面です。
 
 ## インストール
 
@@ -243,16 +224,16 @@ claude plugin install black-hole-theme@black-hole-theme
 
 | 設定 | 既定値 | 内容 |
 |---|---|---|
-| Context limit | 400,000 | 満杯とみなすコンテキストサイズ（ハローの大きさ、85% から赤） |
+| Context limit | 400,000 | 満杯とみなすコンテキストサイズ（ハローの大きさ、85% から赤く脈打つ） |
 | Comets | オン | 30 秒に一度ほど彗星が通過 |
 | Companion eclipse | オン | 伴星とそのレンズ効果の弧 |
 | Planet trails | オン | 飛ぶ惑星の後ろに残る淡い軌跡 |
 | Frosted glass | オン | ブラックホールと会話のあいだの薄いすりガラス。オフにするとくっきりした星空 |
 | Status line | オン | プロンプト欄の下の 1 行 |
 | Merge chirp | オフ | サブエージェントのブラックホールが合体するときに鳴る、短く駆け上がるチャープ音。アプリのスピーカーメニューではなくシステムのスピーカーから再生されます |
-| Ambience | deep space | 作業中に背後で流れる音: deep space、focus、432 resonance または 528 bright（[音を聴く](#音を聴く)を参照）。右クリックメニューでの選択がこちらより優先されます |
+| Ambience | quiet | 作業中に背後で流れる音: quiet、deep space、focus、432 resonance または 528 bright（[音を聴く](#音を聴く)を参照）。右クリックメニューでの選択がこちらより優先されます |
 | Done sound | classic | Claude の完了時に鳴るオルガンモチーフ: classic (A E A E) または falling (E B A)。右クリックメニューにもあります |
-| Wake chord | オフ | 休眠中のブラックホールを再び灯したときに鳴るオルガンの和音。アプリのスピーカーメニューではなくシステムのスピーカーから再生されます |
+| Wake chord | オン | 休眠中のブラックホールを再び灯したときに鳴るオルガンの和音。アプリのスピーカーメニューから再生されるので、そこでサウンドがオンのときだけ鳴ります |
 
 ## ロードマップ
 
@@ -303,7 +284,7 @@ claude plugin install black-hole-theme@black-hole-theme
 ## リンク
 
 - **このプロジェクト**：[リポジトリ](https://github.com/MrBruceKing/claude-black-hole-theme) · [ライブ Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [リリース](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [ゲストブック](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1) · [CHANGELOG](../../CHANGELOG.md)
-- **オリジナル**：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+- **着想元**：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 - **Claude Code**：[プラグイン](https://code.claude.com/docs/en/plugins) · [プラグインマーケットプレイス](https://code.claude.com/docs/en/plugin-marketplaces) · [プラグインの検索とインストール](https://code.claude.com/docs/en/discover-plugins)
 - **科学**：[イベント・ホライズン・テレスコープ](https://eventhorizontelescope.org/) · [NASA：ブラックホール](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808)（James、von Tunzelmann、Franklin、Thorne、2015）
 - **映画**：[『インターステラー』](https://en.wikipedia.org/wiki/Interstellar_(film)) · [クリストファー・ノーラン](https://en.wikipedia.org/wiki/Christopher_Nolan) · [ハンス・ジマー](https://en.wikipedia.org/wiki/Hans_Zimmer) · [キップ・ソーン](https://en.wikipedia.org/wiki/Kip_Thorne)

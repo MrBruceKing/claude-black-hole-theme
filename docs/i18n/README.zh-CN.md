@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.4.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#性能)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -24,7 +24,7 @@
 
 如果看完《星际穿越》，卡冈图雅（Gargantua）那颗黑洞一直留在你脑海里，这个主题就是为你做的。把光标停在吸积盘上，时间会变慢，有点像电影里的米勒星球。
 
-> 这是 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) 的延伸完整版。理念相同：一个陪你工作的黑洞，但长成更完整的样子：补进更多真实物理现象（自转黑洞的 D 字阴影、时空拖曳、光子环、潮汐撕裂、热点、喷流、视界边缘的引力红移），而且每个效果都随 Claude 当下的状态变化。无需学习任何按钮：一切都在背景、状态栏、应用自带的喇叭菜单，以及控制声音的右键菜单里。
+> 一个陪你工作的黑洞，放进更多真实物理现象（自转黑洞的 D 字阴影、时空拖曳、光子环、潮汐撕裂、热点、喷流、视界边缘的引力红移），而且每个效果都随 Claude 当下的状态变化。不必学任何按钮：一切都在背景、状态栏、应用自己的喇叭菜单，以及选声音用的右键菜单里。
 
 ## 状态栏
 
@@ -38,30 +38,32 @@
 
 | Ambience | 听到的声音 |
 |---|---|
-| **Deep Space** 深空（默认） | 低沉的 A 音持续嗡鸣，叠加高八度的一层（笔记本扬声器也能听清），再加一层缓慢明暗起伏的音色、少量布朗噪音，以及大约每 25 秒一次、偏左或偏右声道的轻柔高音铃响。 |
-| **Focus** 专注 | 左右双声道中带有反向扫频滤波的布朗噪音，底下衬着微弱的低音 A。纯粹的质感声景：没有旋律，也没有铃响。 |
-| **432 Hz Resonance** 432 Hz 共鸣 | 以 A = 432 调音的持续嗡鸣，大约每 10 秒起伏一次，带有细微的立体声闪烁感，并伴随随机时刻敲击或摩擦发声的颂钵声。三个相近变体每 3 到 5 分钟轮换一次。 |
-| **528 Hz Bright** 528 Hz 明亮 | 与上方相同的配置，但中心频率改为 528 Hz（同样三个轮换变体与随机颂钵），更轻盈明亮，起伏也更浅、更慢（约每 12 秒一次）。 |
+| **Quiet 静谧**（默认） | 给只想要提示音、其余越少越好的人。没有底音，大约一两分钟才有一点极轻的星光。把它设为默认，是因为最好的背景音，常常是几乎没有。 |
+| **Deep Space 深空** | 太空本身没有声音。这是「如果太空会发声」的样子：一个从很远很远传来的低鸣，偶尔在左边或右边闪过一点星光。像坐在舷窗前，看着吸积盘慢慢转。 |
+| **Focus 专注** | 棕噪音：比白噪音更低、更柔，像远方的瀑布，或飞机客舱里的低鸣。它把身边零碎的声音盖住，自己却不抢注意力，所以很多人读书、写代码都开着它。没有旋律，没有要跟的东西。 |
+| **432 Hz Resonance 共鸣** | 以 A = 432 调音。有人称它「威尔第音高」，相传它是宇宙的频率，听起来比标准的 440 更温暖、更圆润。底音大约每 10 秒呼吸一次，颂钵在各自的时刻被敲响或磨响。 |
+| **528 Hz Bright 明亮** | 528 Hz 是索尔费吉奥传说里的「爱的频率」，相传能带来平静与修复感。这一版更轻、更亮：呼吸更浅更慢（大约每 12 秒一次），颂钵也更明亮。 |
 
 | Done sound | |
 |---|---|
-| **Classic** 经典（默认） | A E A E，一段缓慢的管风琴呼应乐句 |
-| **Falling** 下落 | E B A，下行落回主音 A |
-
-**其他提示音与休眠：** 提问或权限确认提示会响起上扬悬停的两个音（B E）；压缩上下文时伴随深沉的起伏声，音高下沉两个八度。离开一小时后，声音会随黑洞一同进入休眠（两个低音缓缓摇曳，偶尔一声铃响），发出消息后便会恢复。
+| **Classic 经典**（默认） | A E A E。管风琴一问一答，像空间站的报时钟：做完了，回来看看。选管风琴，是因为它最像空间本身在发声。 |
+| **Falling 下行** | E B A。三个音一路落回 A，像任务结束后缓缓降落。比经典版更安静，更像一个句号。 |
 
 https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
-在[网页试玩版](https://mrbruceking.github.io/claude-black-hole-theme/web/)里可以试听全部四种环境音与两种完成提示音：打开 🔊 就会出现选项。
+[在线试玩](https://mrbruceking.github.io/claude-black-hole-theme/web/)打开 🔊 后会出现选项，每种环境音与两种完成音都能试听。
 
 <details>
-<summary>声音是怎么做出来的</summary>
+<summary>声音背后的故事</summary>
 
-- **为了让你忘记它的存在。** 没有节拍，没有突兀的变化，铃响稀疏而轻柔。检验的标准是：你在它停下时比它在播放时更容易察觉。
-- **同一套音阶，彼此独立的声部。** 环境音和提示音围绕相同的几个音符构建（A B C D E，其中 E 出现最多），因此提示音会融进环境音里，而不是压在上面。在 Deep Space 中，铃响比完成乐句高出一个八度以上，不会让人误以为 Claude 已经完成。在 432 和 528 中，颂钵不会跟随嗡鸣的强弱起伏，就像房间里另一位独立演奏的乐手。
-- **没有任何录音文件。** 每一层只是一组数字（波形、音符、音量、滤波、颤音、声像），由应用实时合成。插件本身不附带环境音音频，音量与静音由应用自带的喇叭菜单控制。
-- **靠耳朵一遍遍调校。** 大约五十版短小草稿，逐一试听并删减，直到没有任何声音会抢走注意力。
-- **只是调音基准的选择。** 432 Hz 和 528 Hz 是两种不同的音高基准，一个更温暖，一个更明亮，选你听着最舒服的就行。
+一切从一个问题开始：和 Claude 一起工作好几个小时，你想听到什么？不是音乐，音乐会拉着你走。是一个房间，一种包围着工作的空间感。
+
+- **让人忘记它在响。** 没有节拍、没有突兀的声响，星光少而轻。检验标准很简单：关掉的时候，要比播放时更容易察觉。
+- **同一组音。** 每种环境音都由提示音用的那几个音组成（A B C D E，E 出现最多），所以 Claude 完成时，完成音会融进环境音里，而不是叠在上面。星光比完成音高一个八度，不会被误以为 Claude 做完了。
+- **活的，不是循环播放。** 432 与 528 各有三个相近版本，每 3 到 5 分钟轮换；颂钵各走各的节奏，像房间里的第二位演奏者。听上好几个小时，也听不到重复。
+- **没有任何一段录音。** 每一层都像乐谱上的一行（波形、音高、音量、滤波、颤音、左右声道），由应用现场演奏。插件里没有任何环境音音频文件，音量交给应用自己的喇叭菜单。
+- **一刀一刀用耳朵刻出来。** 大约五十段试听稿，请 Gemini 当第二双耳朵评了两轮，一段段听、一段段删，直到剩下的声音都不再抢注意力。
+- **是传说，不是疗法。** 432 与 528 的故事是它们迷人的一部分，但这里不宣称任何疗效。哪个你的耳朵喜欢，就选哪个。
 
 </details>
 
@@ -74,14 +76,14 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 | | |
 |---|---|
 | ✋ **需要你时会叫你** | 权限提示或问题在等你时，吸积盘会变暗，光子环周围泛起温暖的琥珀色脉动光晕，外侧还会亮起一道更淡的第二光环。回到座位上，一眼就能看出来。 |
-| 🧠 **没有数字的 context 仪表** | context 越满，光晕越大。到 85% 变红，到 90% 缓慢脉动，提醒你该压缩了。 |
+| 🧠 **没有数字的 context 仪表** | context 越满，光晕越大。到 85% 直接变红并缓慢脉动，提醒你该压缩了。 |
 | ⛽ **5 小时额度就是它的燃料** | 额度用得越多，吸积盘越薄越暗。快见底时只剩最亮的几道光痕。当 5 小时或每周额度用尽时，黑洞会坍缩成中子星，并扫出脉冲星光束，直到额度重置。 |
 | 🕳️ **子代理化为小黑洞公转** | 每个运行中的子代理（最多三个）都带着自己的光子环与透镜效果绕着大黑洞转。完成时它会在两秒内螺旋坠入，光子环爆亮、光晕炽燃，并扩散出一道引力波。 |
-| 💤 **缓存变冷就进入休眠** | Claude 上次回答一小时后，提示缓存已过期：吸积盘燃尽为一圈缓慢暗淡的余烬，光子环几乎不再呼吸，声音也随之安静下来。发出消息后，它就会伴随一道闪光重新点亮。 |
+| 💤 **缓存变冷，黑洞就休眠** | Claude 上次回答一小时后，prompt 缓存已过期：吸积盘烧成一圈静止、暗红的余烬，光子环与光晕只剩微弱而稳定的光，声音也换成低沉的呼吸。发送消息，它会一闪重新点燃（开着声音时还有一声管风琴和弦）。 |
 | 🪐 **扔行星** | 在空白背景上按住不放，光标下会出现一颗行星。轻轻松开，真实的引力会带着它绕行几圈，滑入越缩越紧的螺旋，被潮汐拉长、染红。**用力甩出去，它会被弹弓效应甩走。** 最多同时三颗，各自拖着淡淡的轨迹；它们彼此吸引，子代理黑洞也会拉扯它们。你永远不会看到任何东西跨过视界：坠落的行星会在边缘变慢、变红并逐渐淡去，正如远方观测者看到的那样。 |
 
 <details>
-<summary>其余 16 项效果</summary>
+<summary>其余 17 项效果</summary>
 
 ### 让你看见 Claude 在做什么
 
@@ -89,6 +91,7 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 |---|---|
 | ⚙️ **工作中或空闲** | Claude 忙碌时吸积盘高速旋转，等你回应时慢下来缓缓漂移。 |
 | 🔥 **想得越久，烧得越旺** | 一个回合进行 30 秒后内盘开始升温，五分钟后发出蓝白色光。 |
+| ✨ **金光绕着窗口走** | Claude 工作时，一道金光沿着整个窗口边缘慢慢绕，大约 12 秒一圈，经过黑洞附近时会被引力拖慢。等你回应时它停下来，整圈外框跟着光子环一起呼吸。 |
 | 🎨 **工具调用有颜色** | 每次工具调用都会从边缘送进一团物质，按类型着色：shell 蓝、写文件橙、联网绿、读取灰、送出去的红（git push、发版、部署、发出消息）、委派紫。物质落入时光子环会闪一下。 |
 | 🌈 **每个模型有自己的光色** | Haiku 是冷蓝色，Sonnet 是翠绿色，Opus 是金白色，Fable 及以上（含 Mythos）是紫粉色，由低到高共四档。遇到不认识的模型，就用 Opus 的光色。切换模型时，吸积盘会慢慢变色。 |
 | ⚠️ **报错会喷出喷流** | 回合以错误收场时，两极会各射出一道蓝白色喷流。 |
@@ -97,7 +100,7 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 | 🌀 **越忙碌，转得越快** | 真实的黑洞会自转，这颗也不例外。Claude 工作时它转得更快：阴影一侧会压扁成 D 字形，就像旋转的克尔黑洞那样；星光会被拖曳着绕行，吸积盘的内缘也会向内收缩，只剩下几缕细流跨过空隙坠入其中。 |
 | 💫 **每条消息都会留下热点** | 你发出的每条消息都会在吸积盘内缘外侧添上一处绕行的亮点，宛如人马座 A* 周围观测到的耀斑。它会在几分钟内渐暗，最多同时存在三个。 |
 | 🔆 **全速运转时化作类星体** | 短时间内连续触发约八次工具调用，吸积盘就会骤然爆亮，射出两道修长的金色喷流，把周围照亮好几秒。 |
-| 🌟 **里程碑会留下超新星** | 在第 5、15、50 和 100 个回合，远处会有一颗恒星爆发，留下一片会保留到本次会话结束的星云。每一次都比上一次更大。 |
+| 🌟 **里程碑留下超新星** | 第 5、15、50、100 个回合时，远方一颗恒星爆炸，留下一团星云，整场都在。每一团都是上一团的两倍大。 |
 
 ### 可以玩的东西
 
@@ -122,31 +125,28 @@ https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="每个模型有自己的光" width="100%"><br><b>每个模型有自己的光</b><br><sub>由低到高：Haiku 冷蓝、Sonnet 翠绿、Opus 金白、Fable 及以上紫粉</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="等你批准" width="100%"><br><b>等你批准</b><br><sub>权限询问或问题开着：光环呼吸发亮</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="压缩" width="100%"><br><b>压缩</b><br><sub>上下文被压缩：盘被吞掉再长回来</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="上下文快满" width="100%"><br><b>上下文快满</b><br><sub>超过上限 85% 转红，90% 起脉动</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="休眠黑洞" width="100%"><br><b>休眠黑洞</b><br><sub>最后一次回复后一小时（缓存过期）：余烬</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理完成：螺旋并入、光晕大亮</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="类星体" width="100%"><br><b>类星体</b><br><sub>短时间内约 8 次工具调用：金色长喷流</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、15、50、100 轮：星云一次比一次大</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="压缩" width="100%"><br><b>压缩</b><br><sub>上下文被压缩：盘被吞掉再长回来</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="上下文快满" width="100%"><br><b>上下文快满</b><br><sub>到上限 85%：直接变红并脉动</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="休眠黑洞" width="100%"><br><b>休眠黑洞</b><br><sub>最后一次回复后一小时（缓存过期）：静止的余烬</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="子代理完成" width="100%"><br><b>子代理完成</b><br><sub>子代理完成：螺旋并入、光晕大亮</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="类星体" width="100%"><br><b>类星体</b><br><sub>短时间内约 8 次工具调用：金色长喷流</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="超新星" width="100%"><br><b>超新星</b><br><sub>第 5、15、50、100 回合：每团星云是上一团的两倍大</sub></td></tr>
 </table>
 
 <details>
-<summary>更多状态：工具调用、燃料见底、回合太久，盘变热、长大、出错、行星、恒星、彗星、中子星</summary>
+<summary>更多状态：出错、行星、恒星、中子星</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="工具调用" width="100%"><br><b>工具调用</b><br><sub>每次调用工具；物质团按种类上色（绿＝网页）</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="燃料见底" width="100%"><br><b>燃料见底</b><br><sub>5 小时额度剩不多：盘变稀薄暗淡</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="回合太久，盘变热" width="100%"><br><b>回合太久，盘变热</b><br><sub>一个回合超过 30 秒；5 分钟后偏蓝白</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="长大" width="100%"><br><b>长大</b><br><sub>工具次数累积质量：400 次时大 25%</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="出错" width="100%"><br><b>出错</b><br><sub>回合以错误结束：两极喷流</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="行星" width="100%"><br><b>行星</b><br><sub>你：按住，再松手或甩出去</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>你：双击，被潮汐扯成一条亮带</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="彗星" width="100%"><br><b>彗星</b><br><sub>约每半分钟一颗，被黑洞弯折</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="中子星" width="100%"><br><b>中子星</b><br><sub>5 小时或每周额度已用尽</sub></td><td width="50%" valign="top"></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="恒星" width="100%"><br><b>恒星</b><br><sub>你：双击，被潮汐扯成一条亮带</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="中子星" width="100%"><br><b>中子星</b><br><sub>5 小时或每周额度已用尽</sub></td></tr>
 </table>
 
 </details>
 
 ## 工作原理
 
-不改动应用本身，全部走 Claude Code 的标准插件 API：一个带七遍 GPU 着色器的主题、一行状态栏和几个 hook。
+不改动应用本身，全部走 Claude Code 的标准插件 API：一个带八遍 GPU 着色器的主题、一行状态栏和几个 hook。
 
 ```
 hooks/register.tsx          theme, sound, status line, right-click menu; events → eight numbers for the shader
-hooks/ambience.js           the four ambience scenes and the dormant one, as numbers the app synthesizes
+hooks/ambience.js           the five ambience scenes, the dormant one and the wake chord, as numbers the app synthesizes
   fill     context / limit
   calls    tool calls, mod 1024
   mode     busy + 2 × waiting for you + 4 × limit used up + 8 × cache expired
@@ -155,7 +155,7 @@ hooks/ambience.js           the four ambience scenes and the dormant one, as num
   mass     tool calls / 400
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
-hooks/scenes/black-hole.ts  the GPU shader, seven passes; only pass 3 touches every pixel
+hooks/scenes/black-hole.ts  the GPU shader, eight passes; only pass 3 touches every pixel
   pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
@@ -167,7 +167,8 @@ hooks/scenes/black-hole.ts  the GPU shader, seven passes; only pass 3 touches ev
   pass 5  shapes (spots)      hot spots, one per message
   pass 6  shapes (bodies)     planets, the star and the comet head
   pass 7  shapes (minis)      rings and halos of the subagent holes
-  passes 4–7 draw only small squares around what they show, which is why it runs on any GPU
+  pass 8  shapes (edge)       the gold edge light: four thin strips along the window's sides
+  passes 4–8 draw only small squares or thin strips around what they show, which is why it runs on any GPU
 web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
 ```
 
@@ -175,31 +176,11 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 - **八个数字是上限**，着色器只能从它的 mod 获取这么多，所以多个信号被打包进同一个数字，再在 GPU 上拆开。
 - **透镜效果**采用解析式的点质量偏折，不是测地线积分。伴星画在被透镜扭曲后的坐标上，所以它的弧线与爱因斯坦环都由同一个公式免费得到。
 - **吸积盘旋转**采用开普勒转速，用两层交叉淡入淡出的纹理，即使跑上好几个小时也不会卷成细环。
-- **音效是数字，不是文件。** 嗡鸣与乐句都声明在主题里，由应用自己合成，并交给它的喇叭菜单控制。仅有的两个音频文件是可选的额外音效（合并啁啾 merge chirp、唤醒和弦 wake chord）。
+- **音效是数字，不是文件。** 环境音、乐句与唤醒和弦都声明在主题里，由应用自己合成，并交给它的喇叭菜单控制。唯一的音频文件是可选的额外音效（合并啁啾 merge chirp）。
 
 ## 性能
 
 `claude plugin validate`：**在任何 GPU 上都能以 30 fps 运行**。在“减少动态效果”模式下、移动设备上，或 GPU 太慢时，应用会改为显示对应的静态图片。
-
-## 与原版对比
-
-| | claude-desktop-event-horizon | Black Hole Theme |
-|---|---|---|
-| 光线路径 | 在史瓦西时空中做光线追踪 | 解析式透镜 |
-| 视角 | 五种镜头视角轮播 | 一个编排好的视角，外加伴星食 |
-| 浅色模式 | 照片底片 | 刻意只做深色 |
-| 光标 | 时间膨胀；点击喂出一道物质流 | 时间膨胀；点击发出引力波；**可扔行星与恒星** |
-| Claude 工作时 | 物质流、光环闪光 | **吸积盘转速、回合热度、彩色工具物质团** |
-| 等你回应时 | 无 | **会呼吸的光子环** |
-| 模型 / 额度 | 无 | **每个模型有各自的盘色；5 小时额度耗尽时吸积盘变薄** |
-| 子代理 | 无 | **公转的小黑洞，完成时并入** |
-| 错误 / 压缩 | 无 | **两极喷流 / 吸积盘被吞没后重生** |
-| 缓存变冷 | 场景红移 | **进入休眠：吸积盘燃尽成余烬** |
-| 额度用尽 | 无 | **坍缩成中子星** |
-| 音效 | 无 | **通过应用喇叭菜单播放四种环境音场景与管风琴乐句** |
-| 状态栏 | 无 | **电脑 · 5 小时额度 · context · 缓存倒计时** |
-
-原版在史瓦西时空里精确追踪每一道光，还有五种镜头视角，想要这些请用原版。这个版本守住一个编排好的视角，往广度延伸：更多物理现象，画面随会话的每个状态改变。
 
 ## 安装
 
@@ -243,16 +224,16 @@ claude plugin install black-hole-theme@black-hole-theme
 
 | 设置 | 默认 | 作用 |
 |---|---|---|
-| Context limit | 400,000 | 视为已满的 context 大小（影响光晕大小，85% 起变红） |
+| Context limit | 400,000 | 视为已满的 context 大小（影响光晕大小，85% 起变红并脉动） |
 | Comets | 开 | 大约每半分钟一颗彗星 |
 | Companion eclipse | 开 | 伴星及其透镜弧线 |
 | Planet trails | 开 | 飞行中行星后方的淡淡轨迹 |
 | Frosted glass | 开 | 黑洞与对话之间一层淡淡的毛玻璃；关掉就是清晰无模糊的星空 |
 | Status line | 开 | 提示框下方的那一行 |
 | Merge chirp | 关 | 子代理黑洞合并时发出一声短促上扬的啁啾声。通过系统扬声器播放，不受应用喇叭菜单控制 |
-| Ambience | deep space | 工作时的背景音：deep space、focus、432 resonance 或 528 bright（参见[听听看](#听听看)）。右键菜单中的选择优先于此设置 |
+| Ambience | quiet | 工作时的背景音：quiet、deep space、focus、432 resonance 或 528 bright（参见[听听看](#听听看)）。右键菜单中的选择优先于此设置 |
 | Done sound | classic | Claude 完成时的管风琴主题音：classic (A E A E) 或 falling (E B A)。也可在右键菜单中选择 |
-| Wake chord | 关 | 重新点亮休眠的黑洞时响起一声管风琴和弦。通过系统扬声器播放，不受应用喇叭菜单控制 |
+| Wake chord | 开 | 唤醒休眠黑洞时一声管风琴和弦。走应用的喇叭菜单，所以只有在那里开着声音时才会响 |
 
 ## 路线图
 
@@ -303,7 +284,7 @@ claude plugin install black-hole-theme@black-hole-theme
 ## 链接
 
 - **本项目**：[仓库](https://github.com/MrBruceKing/claude-black-hole-theme) · [在线试玩](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [Issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [版本发布](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [留言板](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1) · [CHANGELOG](../../CHANGELOG.md)
-- **原版**：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+- **灵感来源**：[MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 - **Claude Code**：[插件](https://code.claude.com/docs/en/plugins) · [插件市场](https://code.claude.com/docs/en/plugin-marketplaces) · [发现与安装插件](https://code.claude.com/docs/en/discover-plugins)
 - **科学**：[事件视界望远镜（EHT）](https://eventhorizontelescope.org/) · [NASA：黑洞](https://science.nasa.gov/universe/black-holes/) · [自转黑洞的引力透镜：天体物理与电影《星际穿越》](https://arxiv.org/abs/1502.03808)（James、von Tunzelmann、Franklin、Thorne，2015）
 - **电影**：[《星际穿越》](https://en.wikipedia.org/wiki/Interstellar_(film)) · [克里斯托弗·诺兰](https://en.wikipedia.org/wiki/Christopher_Nolan) · [汉斯·季默](https://en.wikipedia.org/wiki/Hans_Zimmer) · [基普·索恩](https://en.wikipedia.org/wiki/Kip_Thorne)

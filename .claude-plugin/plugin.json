@@ -1,14 +1,14 @@
 {
   "name": "black-hole-theme",
-  "version": "1.4.0",
-  "description": "A living black hole behind the Claude desktop app: it reacts to Claude's work, model and limits, keeps subagents in orbit, fires jets on errors, lets you throw planets and stars at it, goes dormant when the cache goes cold, and has a status line and four ambience scenes.",
+  "version": "1.5.0",
+  "description": "A living black hole behind the Claude desktop app: it reacts to Claude's work, model and limits, keeps subagents in orbit, fires jets on errors, lets you throw planets and stars at it, goes dormant when the cache goes cold, runs a gold light round the window while Claude works, and has a status line and five ambience scenes.",
   "license": "MIT",
   "types": "./types/index.d.ts",
   "userConfig": {
     "contextLimit": {
       "type": "number",
       "title": "Context limit (tokens)",
-      "description": "Context size treated as full: the halo grows toward it and turns red near it.",
+      "description": "Context size treated as full: the halo grows toward it, and at 85% turns red and slowly pulses.",
       "default": 400000
     },
     "comets": {
@@ -44,14 +44,15 @@
     "ambience": {
       "type": "string",
       "title": "Ambience",
-      "description": "The sound behind your work: deep space (a low hum with rare starlight bells), focus (brown noise), 432 resonance or 528 bright (slow-breathing drones with singing bowls, changing variant every few minutes). Also in the right-click menu on a message.",
+      "description": "The sound behind your work: quiet (the default: no drone, only a faint point of starlight now and then), deep space (a low hum with rare starlight bells), focus (brown noise), 432 resonance or 528 bright (slow-breathing drones with singing bowls, changing variant every few minutes). Also in the right-click menu on a message.",
       "options": [
+        "quiet",
         "deep space",
         "focus",
         "432 resonance",
         "528 bright"
       ],
-      "default": "deep space"
+      "default": "quiet"
     },
     "doneCue": {
       "type": "string",
@@ -66,8 +67,8 @@
     "wakeChord": {
       "type": "boolean",
       "title": "Wake chord",
-      "description": "An organ chord when you relight the dormant hole after an hour away. Plays through the system speaker, outside the app's speaker menu, so it is off by default.",
-      "default": false
+      "description": "An organ chord when you relight the dormant hole after an hour away. It plays through the app's speaker menu, so you hear it only when the theme's sound is on there.",
+      "default": true
     },
     "statusLine": {
       "type": "boolean",

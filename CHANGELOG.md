@@ -2,6 +2,21 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-06
+
+### Added
+- **Edge light**: while Claude works, a gold light runs slowly round the edge of the whole window (about 12 s a lap, dragged slower as it passes the hole); while Claude waits for you it stops and the whole frame breathes with the photon ring. Drawn as four thin strips, so the shader still runs on any GPU.
+- **Quiet ambience**, now the default: no drone at all, only a faint point of starlight now and then.
+
+### Changed
+- The **dormant hole** is now simply asleep: the ember ring is still, the photon ring and the halo sink to a steady faint glow instead of breathing.
+- The **dormant sound** is now nothing like the working ambiences: a low, dark breath of noise over a faint E1, no hum and no starlight bells.
+- The **wake chord** is on by default and plays through the app's speaker menu (as the "message sent" cue while the hole is dormant), so it is heard only when the theme's sound is on there. The ambience comes back about 3.5 s later, after the chord. `sounds/wake-chord.wav` is gone.
+- **Context gauge**: at 85% the halo turns red and starts its slow pulse at once (it used to redden from 85% and pulse from 90%). The status line's ⚠ appears at 85% too.
+- **Supernovae** grow exponentially: each milestone's nebula is twice the size of the last.
+- Web demo: one "Limit used up" button (5-hour or weekly) instead of two; the cache-expired button clears the subagents, since nothing runs while the cache is cold; the dormant sound no longer carries the Deep Space hum and chimes; Quiet added and selected by default.
+- README (all ten languages): the sound section now says why each ambience and done sound is the way it is, and how the sound was made; no more "compared with the original" section; the intro no longer describes the inspiring project (it stays credited in the badge, the credits and the links); the gallery's "more" section keeps four cells (error, planets, star, neutron star); new clips for waiting (three full breaths), context nearly full, the dormant hole (no subagents), supernovae and the quasar.
+
 ## [1.4.0] - 2026-12-06
 
 ### Added

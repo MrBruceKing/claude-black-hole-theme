@@ -1,10 +1,20 @@
 // Ambience scenes, chosen in /config or from the right-click menu on a message.
-// Deep Space and Focus play as they are; 432 Hz Resonance and 528 Hz Bright each have three close variants
+// Quiet (the default), Deep Space and Focus play as they are; 432 Hz Resonance and 528 Hz Bright each have three close variants
 // that take turns every 3 to 5 minutes (the app fades the new one in over the old).
 // In those two, the drone breathes slowly (it never goes silent), and the singing bowls are a separate line:
 // struck bowls and rubbed rims, each at its own random times and pitches, centered on E.
 // Everything is synthesized by the app from these numbers; nothing here is a recording.
-export const AMBIENCES = ['deep space', 'focus', '432 resonance', '528 bright']
+export const AMBIENCES = ['quiet', 'deep space', 'focus', '432 resonance', '528 bright']
+
+// Quiet: no drone at all, only now and then a faint, high point of starlight, left or right (both lines together:
+// one about every minute and a half). For people who want the cues and almost nothing else
+const QUIET = {
+  layers: [
+    { wave: 'bell', notes: ['E6', 'A6'], scatter: 0.006, gain: 0.014, attack: 0.08, release: 3, pan: -0.6 },
+    { wave: 'bell', notes: ['B6', 'E7'], scatter: 0.006, gain: 0.012, attack: 0.08, release: 3, pan: 0.6 },
+  ],
+  reverb: 0.8,
+}
 
 const tone = (wave, notes, gain, hz, tremolo, pan) => ({
   wave, notes, drone: true, gain, filter: { type: 'lowpass', hz }, ...(tremolo ? { tremolo } : {}), ...(pan ? { pan } : {}),
@@ -84,26 +94,34 @@ const AMB_528 = [
   { layers: [tone('sine', [66, 132], 0.09, 150, B528), tone('triangle', [99, 198], 0.03, 320, B528, -0.25), tone('sine', [165, 330], 0.005, 600, B528, 0.25), ...ring(264, B528), ...bowls(S528, R528)], reverb: 1 },
 ]
 
-// Dormant (the prompt cache has expired): two low tones 0.33 Hz apart sway about every three seconds over a fifth,
-// soft bells now and then and an occasional sinking thud. Quiet enough to leave on for an hour
+// Dormant (the prompt cache has expired): nothing like the working scenes, so you can tell it is asleep:
+// no hum, no bells, only a low, dark breath of noise rising and falling about every 16 s, over a very faint E1.
+// Quiet enough to leave on for an hour
 export const DORMANT = {
   layers: [
-    { wave: 'sine', notes: [55], drone: true, gain: 0.09, filter: { type: 'lowpass', hz: 160 }, tremolo: { hz: 0.05, depth: 0.6 } },
-    { wave: 'sine', notes: [55.33], drone: true, gain: 0.06, filter: { type: 'lowpass', hz: 160 } },
-    { wave: 'sine', notes: ['E2'], drone: true, gain: 0.03, filter: { type: 'lowpass', hz: 220 }, tremolo: { hz: 0.07, depth: 0.5 } },
-    { wave: 'sine', notes: ['A2'], drone: true, gain: 0.03, filter: { type: 'lowpass', hz: 300 }, tremolo: { hz: 0.05, depth: 0.6 } },
-    { wave: 'bell', notes: ['A5', 'E6'], scatter: 0.2, gain: 0.025, attack: 0.004, release: 2.5 },
-    { wave: 'sine', notes: ['A2'], scatter: 0.05, gain: 0.08, attack: 0.01, release: 0.6, glide: -12 },
+    { wave: 'brown', drone: true, gain: 0.06, filter: { type: 'lowpass', hz: 120, to: 240 }, tremolo: { hz: 0.06, depth: 0.8 } },
+    { wave: 'sine', notes: ['E1'], drone: true, gain: 0.05, filter: { type: 'lowpass', hz: 120 }, tremolo: { hz: 0.06, depth: 0.6 } },
   ],
-  reverb: 0.75,
+  reverb: 0.5,
 }
 
-export const toAmbienceName = v => (AMBIENCES.includes(String(v)) ? String(v) : 'deep space')
+// Played as the "message sent" cue only while the hole is dormant, so it goes through the app's speaker menu
+// (heard only when the sound is on there): an organ-like A chord in open fifths, swelling in and dying away
+export const WAKE_CUE = {
+  layers: [
+    { wave: 'sine', notes: ['A2', 'E3', 'A3', 'E4'], attack: 0.8, release: 2.6, gain: 0.24 },
+    { wave: 'triangle', notes: ['A3', 'E4'], attack: 1, release: 2.4, gain: 0.06, filter: { type: 'lowpass', hz: 1200 } },
+  ],
+  reverb: 0.6,
+}
+
+export const toAmbienceName = v => (AMBIENCES.includes(String(v)) ? String(v) : 'quiet')
 
 /** How many variants the scene rotates through (1 = no rotation) */
 export const variantCount = name => (name === '432 resonance' ? AMB_432.length : name === '528 bright' ? AMB_528.length : 1)
 
 export const ambienceFor = (name, variant) => {
+  if (name === 'quiet') return QUIET
   if (name === 'focus') return FOCUS
   if (name === '432 resonance') return AMB_432[variant % AMB_432.length]
   if (name === '528 bright') return AMB_528[variant % AMB_528.length]

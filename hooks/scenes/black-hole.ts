@@ -1,12 +1,12 @@
 // Black hole: a deep starfield bent by gravitational lensing, a tilted accretion disk (inner rings turn faster than outer ones, Keplerian),
 // the back half of the disk bent up over the hole as an arc, a thin photon ring hugging the shadow; the side coming toward us is brighter (Doppler beaming).
 // The plugin sends in 8 numbers (8 is the limit, so several are packed together):
-//   fill   context (full = the configured limit): the halo keeps growing; red from 85%, fully red and slowly pulsing at 90%
+//   fill   context (full = the configured limit): the halo keeps growing; at 85% it turns red and slowly pulses
 //   calls  tool calls: each call sends a clump of matter spiraling in from the rim, colored by tool kind; the photon ring flashes as it falls in
 //   mode   = busy 1 + waiting for approval 2 + limit used up 4 + cache expired 8: busy spins faster and long turns heat the inner disk white;
 //          waiting makes the photon ring breathe; a used-up 5-hour or weekly limit collapses the hole into a neutron star (blue-white ball,
-//          two pulsar beams, cooled dull-red disk) until it resets; an expired cache puts the hole to sleep: the disk burns down to a slow,
-//          dim ember ring and the photon ring barely breathes; a message relights it with a flash
+//          two pulsar beams, cooled dull-red disk) until it resets; an expired cache puts the hole to sleep: the disk burns down to a still,
+//          dim ember ring and the photon ring to a faint steady glow; a message relights it with a flash
 //   agents subagents (up to 3): small holes in orbit; when one is done it spirals in over 2.2 s, ring flash, gravitational wave
 //   evts   = errors % 32 + 32 × (compactions % 32): an error fires blue-white jets from the poles; compaction swallows the disk and regrows it
 //   mass   tool calls so far this session: the hole slowly grows, up to 25% larger
@@ -183,7 +183,7 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
   if (ci < 0.5) {
     const busy = bit(mode, 1)
     const asleep = bit(mode, 8) * (1 - busy)
-    const omega = mix(c0.y, mix(mix(0.3, 1.5, busy), 0.06, asleep), min(1, dt * mix(1.5, 0.4, asleep)))
+    const omega = mix(c0.y, mix(mix(0.3, 1.5, busy), 0.015, asleep), min(1, dt * mix(1.5, 0.4, asleep)))
     const ph = mod(c0.x + dt * omega * 2.2, PI * 200)
     const cm = mix(c0.z, bit(mode, 4), min(1, dt * 0.25))
     const bt = mix(c0.w * max(0, 1 - dt * 0.5), c0.w + dt, busy)
@@ -494,7 +494,7 @@ const world = picture(p => {
   const mode = floor(v.mode + 0.5)
   const waiting = bit(mode, 2)
   const flags = floor(floor(v.look + 0.5) / 28)
-  const hot = smoothstep(0.85, 0.9, v.fill)
+  const hot = smoothstep(0.845, 0.855, v.fill)
   const c0 = clock.at(vec2(0, 0))
   const ph = c0.x
   const cm = c0.z
@@ -566,7 +566,7 @@ const world = picture(p => {
   const haloR = R * (2.4 + 4.4 * v.fill) * (1 - 0.6 * collapse)
   const out = max(rn2 - 1, 0) * R / haloR
   const pulse = 1 + 0.3 * hot * s21
-  const halo = exp(-out * out) * (0.05 + 0.36 * v.fill) * pulse * (1 + 3 * rebound)
+  const halo = exp(-out * out) * (0.05 + 0.36 * v.fill) * pulse * (1 + 3 * rebound) * (1 - 0.6 * dz)
 
   const ct = cos(TILT)
   const st = sin(TILT)
@@ -677,8 +677,8 @@ const world = picture(p => {
   const sub1 = u1 * u1 * u1
   const sub2 = u2 * u2 * u2
   const wb = waiting * (0.5 + 0.5 * s21)
-  // Dormant: the photon ring sinks to a faint glow that breathes about every 7 s
-  const sleepy = mix(1, 0.18 + 0.32 * (0.5 + 0.5 * sin(time * 0.9)), dz)
+  // Dormant: the photon ring sinks to a faint, steady glow
+  const sleepy = mix(1, 0.26, dz)
   col = vec3(col + vec3(1, 0.9, 0.75) * ring * (1.4 + 2.4 * flash) * breathe * (1 + 0.7 * heatX) * (1 - cm) * sleepy)
   col = vec3(col + vec3(1, 0.86, 0.66) * ((sub1 * (0.35 + 2.6 * wb) + sub2 * (0.15 + 0.5 * wb)) * (1 + 0.5 * appr) * (1 - cm)))
   // Shock wave running outward after the compaction rebound
@@ -826,12 +826,12 @@ const minis = shapes(
 )
 
 // Supernova remnants (shapes): one each at turns 5, 15, 50, 100, in four corners of the right half; a flash first, then slowly growing into a filamentary nebula
-// Each milestone's remnant is bigger than the last (a per-instance constant, so it costs nothing per pixel; total area stays close to four equal ones)
-const NS = [0.7, 0.9, 1.1, 1.35]
+// Each milestone's remnant is twice the size of the last (a per-instance constant, so it costs nothing per pixel)
+const NS = [0.5, 1, 2, 4]
 const NX = [0.88, 0.56, 0.96, 0.62]
 const NY = [0.9, 0.88, 0.3, 0.14]
 const novae = shapes(
-  { count: 6, instances: 4, cover: 0.065 },
+  { count: 6, instances: 4, cover: 0.32 },
   (vi, k) => {
     const R = radius() * (k < 0.5 ? NS[0]! : k < 1.5 ? NS[1]! : k < 2.5 ? NS[2]! : NS[3]!)
     const c18 = clock.at(vec2(18, 0))
@@ -929,4 +929,64 @@ const spots = shapes(
   },
 )
 
-export default shader({ fps: 30, passes: [clock, trail, world, novae, spots, bodies, minis] })
+// Edge light (shapes): while Claude works, a gold light runs slowly round the whole window, like a ship's viewport at work.
+//   Disk colors (warm white core, amber glow), not the model's, so it doesn't read as an ordinary app frame; one lap in about 12 s,
+//   dragged by gravity along the stretch nearest the hole (down to 65% speed); the long left and right sides are 40% dimmer so they
+//   don't get in the way of reading; it fades in and out with the disk's speed; while waiting for you it stops and the whole frame breathes.
+//   Four thin strips along the edges (bottom, top full width; left, right between them), so only the border is computed, not every pixel.
+const EW = 44
+const edgeLight = shapes(
+  { count: 6, instances: 4, cover: 0.12 },
+  (vi, k) => {
+    const c0 = clock.at(vec2(0, 0))
+    const run = clamp((c0.y - 0.3) / 1.2, 0, 1)
+    const waiting = bit(floor(v.mode + 0.5), 2)
+    const horiz = 1 - step(1.5, k)
+    const top = mod(k, 2)
+    const x0 = mix(top * (size.x - EW), 0, horiz)
+    const x1 = mix(x0 + EW, size.x, horiz)
+    const y0 = mix(EW, top * (size.y - EW), horiz)
+    const y1 = mix(size.y - EW, y0 + EW, horiz)
+    const px = QX[vi]! < 0 ? x0 : x1
+    const py = QY[vi]! < 0 ? y0 : y1
+    return {
+      at: vec2((vec2(px, py) / size) * 2 - 1),
+      a: vec4(px, py, run, waiting),
+      b: vec4(0, 0, 0, 0),
+      hide: run + waiting < 0.01,
+    }
+  },
+  s => {
+    const run = s.a.z
+    const waiting = s.a.w
+    const C = center()
+    const hw = size.x * 0.5 - 3
+    const hh = size.y * 0.5 - 3
+    const rad = 10
+    const per = 4 * (hw + hh)
+    const param = (qx: number, qy: number) =>
+      abs(qy) / max(hh, 1) > abs(qx) / max(hw, 1)
+        ? (qy > 0 ? hw + qx : 3 * hw + 2 * hh - qx)
+        : (qx > 0 ? 2 * hw + hh - qy : 4 * hw + 3 * hh + qy)
+    const qx = s.a.x - size.x * 0.5
+    const qy = s.a.y - size.y * 0.5
+    const ex = abs(qx) - (hw - rad)
+    const ey = abs(qy) - (hh - rad)
+    const ax = max(ex, 0)
+    const ay = max(ey, 0)
+    const sd = sqrt(ax * ax + ay * ay) + min(max(ex, ey), 0) - rad
+    const hole = param(C.x - size.x * 0.5, C.y - size.y * 0.5) / per
+    const u = time / 12
+    const warp = u - (0.35 * sin(2 * PI * (u - hole))) / (2 * PI)
+    const dd = mod(fract(warp) * per - param(qx, qy) + per * 2, per)
+    const beam = exp(-dd / (per * 0.06)) * (1 - smoothstep(per * 0.16, per * 0.18, dd))
+    const side = abs(qy) / max(hh, 1) > abs(qx) / max(hw, 1) ? 1 : 0.6
+    const line = exp(-(sd * sd) / 1.2)
+    const glow = (exp(-abs(sd) / 6) * 0.3 + exp(-abs(sd) / 24) * 0.06) * (1 - smoothstep(EW - 14, EW, -sd))
+    const breath = waiting * (0.5 + 0.5 * sin(time * 2.1)) * (line * 0.35 + glow * 0.5)
+    const lit = beam * run * (1 - waiting) * side
+    return vec4(tone(vec3(vec3(1, 0.965, 0.9) * (lit * line * 1.5) + vec3(0.85, 0.6, 0.3) * (lit * glow + breath))), 0)
+  },
+)
+
+export default shader({ fps: 30, passes: [clock, trail, world, novae, spots, bodies, minis, edgeLight] })

@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.4.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#performances)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -24,7 +24,7 @@ La même scène dans une page web, avec des boutons pour simuler le travail de C
 
 Si Gargantua, dans *Interstellar*, ne vous a jamais vraiment quitté, ce thème est pour vous. Posez le pointeur sur le disque et le temps ralentit, un peu comme sur la planète de Miller.
 
-> Une version étendue et plus complète de [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon). La même idée, un trou noir devant lequel on travaille, mais développée : davantage de vraie physique (l'ombre en D d'un trou en rotation, l'entraînement de l'espace-temps, l'anneau de photons, la rupture par effet de marée, les points chauds, les jets, le décalage gravitationnel vers le rouge à l'horizon), et chaque effet suit ce que Claude fait réellement. Aucun bouton à apprendre : tout se passe dans l'arrière-plan, la ligne d'état, le menu haut-parleur de l'application et un menu clic droit pour le son.
+> Un trou noir devant lequel on travaille, avec davantage de vraie physique (l'ombre en D d'un trou en rotation, l'entraînement de l'espace-temps, l'anneau de photons, la rupture par effet de marée, les points chauds, les jets, le décalage gravitationnel vers le rouge à l'horizon), et chaque effet suit ce que Claude fait réellement. Aucun bouton à apprendre : tout se passe dans l'arrière-plan, la ligne d'état, le menu haut-parleur de l'application et un menu clic droit pour le son.
 
 ## La ligne d’état
 
@@ -38,30 +38,32 @@ Activez le son depuis le **menu haut-parleur de la barre de titre de l'applicati
 
 | Ambience | Ce que vous entendez |
 |---|---|
-| **Deep Space** (espace profond, par défaut) | Un bourdon grave en A doublé d'une couche une octave plus haut (pour rester audible sur les haut-parleurs d'ordinateur portable), une couche qui s'éclaircit et s'assombrit lentement, un peu de bruit brun et un doux carillon aigu toutes les 25 secondes environ, panoramiqué à gauche ou à droite. |
-| **Focus** (concentration) | Du bruit brun dans les deux canaux avec des filtres balayant en sens opposés, sur un léger A grave. Pure texture : pas de mélodie, pas de carillons. |
-| **432 Hz Resonance** (résonance à 432 Hz) | Un bourdon continu accordé sur A = 432 qui enfle toutes les 10 secondes environ, un léger miroitement stéréo et des bols chantants, frappés ou frottés, à des moments aléatoires indépendants. Trois variantes proches alternent toutes les 3 à 5 minutes. |
-| **528 Hz Bright** (brillance à 528 Hz) | Le même dispositif centré sur 528 Hz (trois variantes en rotation, bols aléatoires), plus léger et plus lumineux, avec une ondulation plus douce et plus lente (toutes les 12 secondes environ). |
+| **Quiet** (silence, par défaut) | Pour qui veut les signaux et presque rien d'autre. Pas de bourdon, seulement un léger point de lumière d'étoile toutes les minutes environ. C'est le réglage par défaut, car le meilleur fond sonore est souvent presque aucun. |
+| **Deep Space** (espace profond) | L'espace est silencieux. Voici ce qu'il pourrait faire entendre s'il ne l'était pas : un bourdonnement grave venu de très loin et, de temps en temps, un éclat de lumière d'étoile à gauche ou à droite. Le son d'un hublot devant lequel on regarde tourner le disque. |
+| **Focus** (concentration) | Du bruit brun : plus grave et plus doux que le bruit blanc, comme une cascade lointaine ou le ronronnement d'une cabine d'avion. Il couvre les petits bruits autour de vous sans réclamer d'attention, c'est pourquoi tant de gens étudient et codent avec. Pas de mélodie, rien à suivre. |
+| **432 Hz Resonance** (résonance à 432 Hz) | Accordé sur A = 432, le diapason que certains appellent « le La de Verdi » et que la légende nomme la fréquence de l'univers ; il sonnerait plus chaud et plus rond que le 440 standard. Un bourdon qui respire toutes les 10 secondes, avec des bols chantants frappés ou frottés chacun à son moment. |
+| **528 Hz Bright** (brillance à 528 Hz) | 528 Hz est la « fréquence de l'amour » de la légende du Solfège, réputée apporter le calme et un sentiment de renouveau. Ici, plus léger et plus lumineux : une respiration plus douce et plus lente (toutes les 12 secondes) et des bols plus brillants. |
 
 | Done sound | |
 |---|---|
-| **Classic** (classique, par défaut) | A E A E, un lent appel-réponse d'orgue |
-| **Falling** (descendant) | E B A, qui redescend se poser sur le A |
-
-**Autres signaux et mise en veille :** une question ou une demande d'autorisation monte et reste suspendue (B E) ; une compaction descend de deux octaves sur une houle profonde. Après une heure d'absence, le son passe en veille avec le trou (deux tons graves qui oscillent lentement, un carillon de temps en temps) et revient dès que vous envoyez un message.
+| **Classic** (classique, par défaut) | A E A E. Un orgue qui pose une question et y répond, comme le carillon d'une station : c'est fini, venez voir. L'orgue, parce que c'est l'instrument le plus proche de l'espace lui-même qui résonne. |
+| **Falling** (descendant) | E B A. Trois notes qui descendent se poser sur le A, comme un atterrissage après la mission. Plus discret que Classic, davantage un point final. |
 
 https://github.com/user-attachments/assets/9beb5679-7387-470b-8051-d22b0a2f3879
 
-Essayez les quatre ambiances et les deux sons de fin dans la [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) : activez 🔊 et les choix apparaissent.
+Essayez toutes les ambiances et les deux sons de fin dans la [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) : activez 🔊 et les choix apparaissent.
 
 <details>
-<summary>Comment le son a été conçu</summary>
+<summary>L'histoire derrière le son</summary>
 
-- **Fait pour se faire oublier.** Pas de rythme, rien de brusque, des carillons rares et doux. Le critère était de savoir si on le remarque davantage quand il s'arrête que pendant qu'il joue.
-- **Une seule palette, des couches indépendantes.** Les ambiances sont construites autour des mêmes quelques notes que les signaux (A B C D E, avec E qui revient le plus souvent), de sorte qu'un signal s'intègre dans l'ambiance au lieu de s'y superposer. Dans Deep Space, les carillons se situent une octave ou plus au-dessus du motif de fin, pour qu'on ne les confonde jamais avec la fin d'une réponse de Claude. Dans 432 et 528, les bols chantants ignorent l'ondulation du bourdon, comme un second musicien dans la pièce.
-- **Rien n'est enregistré.** Chaque couche tient en une poignée de nombres (forme d'onde, notes, volume, filtre, trémolo, panoramique) que l'application synthétise en temps réel. Le plugin ne contient aucun fichier audio d'ambiance, et c'est le menu haut-parleur de l'application qui gère le volume et la coupure du son.
-- **Réglé à l'oreille.** Une cinquantaine de courts essais, écoutés puis élagués un à un, jusqu'à ce que rien n'y réclame l'attention.
-- **Un simple choix d'accordage.** 432 Hz et 528 Hz sont d'autres diapasons de référence, l'un plus chaleureux, l'autre plus lumineux. Choisissez celui qui vous plaît le plus.
+Tout est parti d'une question : que voulez-vous entendre pendant des heures de travail avec Claude ? Pas de la musique ; la musique vous emporte. Une pièce. Une sensation d'espace autour du travail.
+
+- **Fait pour être oublié.** Pas de rythme, rien de soudain, la lumière d'étoile rare et douce. Le critère était simple : on doit le remarquer davantage quand il s'arrête que pendant qu'il joue.
+- **Une seule palette.** Chaque ambiance est faite des mêmes quelques notes que les signaux (A B C D E, le E revenant le plus souvent), si bien que lorsque Claude termine, le son de fin se pose dans l'ambiance au lieu de s'y superposer. La lumière d'étoile se tient une octave au-dessus du motif de fin, pour ne jamais être prise pour Claude qui termine.
+- **Vivant, pas en boucle.** 432 et 528 ont chacun trois variantes proches qui se relaient toutes les 3 à 5 minutes, et les bols chantants gardent leur propre tempo, comme un second musicien dans la pièce. Au bout de plusieurs heures, rien ne se répète.
+- **Pas un seul enregistrement.** Chaque couche est écrite comme une ligne de partition (onde, hauteur, volume, filtre, trémolo, panoramique), et l'application la joue en direct. Le plugin ne contient aucun fichier audio d'ambiance ; le volume revient au menu haut-parleur de l'application.
+- **Sculpté à l'oreille.** Une cinquantaine de courtes ébauches et deux tours de critique avec Gemini comme seconde paire d'oreilles, chacune écoutée et coupée jusqu'à ce que plus rien n'y attire l'attention.
+- **Légende, pas médecine.** Les histoires autour de 432 et 528 font partie de leur charme ; aucune vertu thérapeutique n'est revendiquée ici. Choisissez celle que votre oreille préfère.
 
 </details>
 
@@ -74,14 +76,14 @@ Essayez les quatre ambiances et les deux sons de fin dans la [démo web](https:/
 | | |
 |---|---|
 | ✋ **Il vous appelle quand il a besoin de vous** | Tant qu'une demande d'autorisation ou une question attend votre réponse, le disque s'assombrit, une douce lueur ambrée pulse autour de l'anneau de photons et un second anneau plus discret s'illumine juste à l'extérieur. De retour à votre bureau, vous le voyez d'un coup d'œil. |
-| 🧠 **Jauge de contexte sans chiffre** | Le halo grandit à mesure que le contexte se remplit. À partir de 85 %, il vire au rouge ; à partir de 90 %, il pulse lentement, une invitation à compacter. |
+| 🧠 **Jauge de contexte sans chiffre** | Le halo grandit à mesure que le contexte se remplit. À 85 %, il vire au rouge et se met à pulser lentement, une invitation à compacter. |
 | ⛽ **Votre limite de 5 heures est son carburant** | Plus vous consommez de limite, plus le disque s'amincit et pâlit. Presque à sec, il ne reste que les traînées les plus brillantes. Quand la limite de 5 heures ou la limite hebdomadaire est épuisée, le trou s'effondre en étoile à neutrons balayée par des faisceaux de pulsar jusqu'à la réinitialisation. |
 | 🕳️ **Les sous-agents orbitent en petits trous noirs** | Chaque sous-agent en cours (jusqu'à trois) tourne autour du grand trou avec son propre anneau de photons et sa lentille. À la fin, il y tombe en spirale en deux secondes, l'anneau flambe, le halo s'embrase et une onde gravitationnelle se propage. |
-| 💤 **Un cache froid l'endort** | Une heure après la dernière réponse de Claude, le cache du prompt a expiré : le disque se consume en un anneau de braises lent et terne, l'anneau de photons respire à peine et le son s'éteint avec lui. Envoyez un message et il se rallume d'un éclair. |
+| 💤 **Un cache froid l'endort** | Une heure après la dernière réponse de Claude, le cache du prompt a expiré : le disque se consume en un anneau de braises immobile et terne, l'anneau de photons et le halo se réduisent à une lueur faible et stable, et le son devient une respiration grave et sombre. Envoyez un message et il se rallume d'un éclair (avec un accord d'orgue, si le son est activé). |
 | 🪐 **Lancer des planètes** | Maintenez le clic sur l'arrière-plan vide : une planète apparaît sous votre curseur. Relâchez doucement et la vraie gravité lui fait faire quelques tours dans une spirale de plus en plus serrée, étirée et rougie par les marées. **Lancez-la vite et elle repart en fronde gravitationnelle.** Jusqu'à trois à la fois, chacune laissant une traînée discrète ; elles s'attirent entre elles, et les trous des sous-agents les attirent aussi. On ne voit jamais rien franchir l'horizon : une planète qui tombe ralentit, rougit et s'efface au bord, comme le verrait un observateur lointain. |
 
 <details>
-<summary>Les 16 autres effets</summary>
+<summary>Les 17 autres effets</summary>
 
 ### Il vous montre ce que fait Claude
 
@@ -89,6 +91,7 @@ Essayez les quatre ambiances et les deux sons de fin dans la [démo web](https:/
 |---|---|
 | ⚙️ **Au travail ou au repos** | Le disque tourne vite quand Claude est occupé et ralentit jusqu'à dériver quand il vous attend. |
 | 🔥 **Plus il réfléchit, plus il brûle** | Après 30 secondes dans un tour, le disque intérieur chauffe ; après cinq minutes, il rougeoie en blanc bleuté. |
+| ✨ **Une lumière dorée fait le tour de la fenêtre** | Pendant que Claude travaille, une lumière dorée parcourt lentement le bord de toute la fenêtre, un tour toutes les 12 secondes environ, et ralentit en passant près du trou, comme retenue par sa gravité. Quand Claude vous attend, elle s'arrête et tout le cadre respire avec l'anneau de photons. |
 | 🎨 **Appels d'outils en couleur** | Chaque appel d'outil envoie un amas de matière qui spirale depuis le bord, coloré selon son type : shell en bleu, écriture de fichiers en orange, web en vert, lecture en gris, ce qui part vers l'extérieur en rouge (git push, une release, un déploiement, un message envoyé), délégation en violet. L'anneau de photons s'illumine à sa chute. |
 | 🌈 **Chaque modèle a sa lumière** | Quatre niveaux, du plus bas au plus haut : Haiku bleu froid, Sonnet vert jade, Opus blanc doré, Fable et au-delà (Mythos aussi) rose violacé. Un modèle qu’il ne reconnaît pas reçoit la lumière d’Opus. Changez de modèle et le disque change lentement de couleur. |
 | ⚠️ **Les erreurs projettent des jets** | Un tour qui se termine en erreur lance deux jets blanc bleuté depuis les pôles. |
@@ -97,7 +100,7 @@ Essayez les quatre ambiances et les deux sons de fin dans la [démo web](https:/
 | 🌀 **Plus il est occupé, plus il tourne vite** | Les vrais trous noirs tournent sur eux-mêmes, et celui-ci aussi. Quand Claude travaille, il accélère : son ombre s'aplatit en forme de D d'un côté, comme celle d'un trou noir en rotation (de Kerr), la lumière des étoiles est entraînée autour de lui et le bord intérieur du disque se rapproche, ne laissant que de fins filets tomber dans l'interstice. |
 | 💫 **Chaque message laisse un point chaud** | Chaque message que vous envoyez ajoute un point lumineux en orbite juste au-delà du bord intérieur du disque, comme les éruptions observées autour de Sagittarius A*. Il s'estompe en quelques minutes ; jusqu'à trois à la fois. |
 | 🔆 **À pleine puissance, il devient un quasar** | Environ huit appels d'outils coup sur coup et le disque s'embrase, deux longs jets dorés jaillissent et tout l'environnement s'illumine pendant quelques secondes. |
-| 🌟 **Les paliers laissent une supernova** | Aux 5e, 15e, 50e et 100e tours, une étoile lointaine explose et laisse une nébuleuse qui reste visible jusqu’à la fin de la session. Chacune est plus grande que la précédente. |
+| 🌟 **Les paliers laissent une supernova** | Aux 5e, 15e, 50e et 100e tours, une étoile lointaine explose et laisse une nébuleuse qui reste visible jusqu’à la fin de la session. Chacune fait le double de la précédente. |
 
 ### De quoi jouer
 
@@ -122,31 +125,28 @@ Captures de la [démo web](https://mrbruceking.github.io/claude-black-hole-theme
 
 <table>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/models.webp" alt="Chaque modèle a sa propre lumière" width="100%"><br><b>Chaque modèle a sa propre lumière</b><br><sub>Du plus bas au plus haut : Haiku bleu froid, Sonnet vert jade, Opus blanc doré, Fable+ rose violet</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/waiting.webp" alt="En attente de vous" width="100%"><br><b>En attente de vous</b><br><sub>Une autorisation ou une question ouverte : l’anneau respire</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="Compactage" width="100%"><br><b>Compactage</b><br><sub>Le contexte est compacté : le disque est avalé puis repousse</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="Contexte presque plein" width="100%"><br><b>Contexte presque plein</b><br><sub>Rouge dès 85 % de la limite, pulse dès 90 %</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="Trou en veille" width="100%"><br><b>Trou en veille</b><br><sub>Une heure après la dernière réponse (cache expiré) : braises</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="Sous-agent terminé" width="100%"><br><b>Sous-agent terminé</b><br><sub>Il plonge en spirale, le halo s’embrase</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Environ 8 appels d'outils d'affilée : jets dorés</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>Tours 5, 15, 50, 100 : chaque nébuleuse plus grande que la précédente</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/compact.webp" alt="Compactage" width="100%"><br><b>Compactage</b><br><sub>Le contexte est compacté : le disque est avalé puis repousse</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/context-red.webp" alt="Contexte presque plein" width="100%"><br><b>Contexte presque plein</b><br><sub>Contexte à 85 % de la limite : rouge et pulsant aussitôt</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/dormant.webp" alt="Trou en veille" width="100%"><br><b>Trou en veille</b><br><sub>Une heure après la dernière réponse (cache expiré) : braises immobiles</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/merge.webp" alt="Sous-agent terminé" width="100%"><br><b>Sous-agent terminé</b><br><sub>Il plonge en spirale, le halo s’embrase</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/quasar.webp" alt="Quasar" width="100%"><br><b>Quasar</b><br><sub>Environ 8 appels d'outils d'affilée : jets dorés</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/supernova.webp" alt="Supernova" width="100%"><br><b>Supernova</b><br><sub>Tours 5, 15, 50, 100 : chaque nébuleuse double la précédente</sub></td></tr>
 </table>
 
 <details>
-<summary>Autres états : Appel d’outil, Carburant bas, Tour long, disque chaud, Croissance, Erreur, Planètes, Étoile, Comète, Étoile à neutrons</summary>
+<summary>Autres états : Erreur, Planètes, Étoile, Étoile à neutrons</summary>
 
 <table>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/tool-clump.jpg" alt="Appel d’outil" width="100%"><br><b>Appel d’outil</b><br><sub>Chaque appel ; l’amas prend la couleur du type (vert = web)</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/fuel-low.jpg" alt="Carburant bas" width="100%"><br><b>Carburant bas</b><br><sub>Peu de la limite de 5 h restante : disque fin et terne</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/hot.jpg" alt="Tour long, disque chaud" width="100%"><br><b>Tour long, disque chaud</b><br><sub>Un tour de plus de 30 s ; blanc bleuté après 5 min</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/growth.jpg" alt="Croissance" width="100%"><br><b>Croissance</b><br><sub>Les appels ajoutent de la masse : +25 % à 400</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="../../docs/gallery/error-jet.webp" alt="Erreur" width="100%"><br><b>Erreur</b><br><sub>Un tour se termine en erreur : jets aux pôles</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/planets.webp" alt="Planètes" width="100%"><br><b>Planètes</b><br><sub>Vous : maintenez puis relâchez ou lancez</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="Étoile" width="100%"><br><b>Étoile</b><br><sub>Vous : double-clic ; les marées la déchirent</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/comet.webp" alt="Comète" width="100%"><br><b>Comète</b><br><sub>Toutes les trente secondes environ, déviée par le trou</sub></td></tr>
-<tr><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="Étoile à neutrons" width="100%"><br><b>Étoile à neutrons</b><br><sub>La limite de 5 heures ou la limite hebdomadaire est épuisée</sub></td><td width="50%" valign="top"></td></tr>
+<tr><td width="50%" valign="top"><img src="../../docs/gallery/star.webp" alt="Étoile" width="100%"><br><b>Étoile</b><br><sub>Vous : double-clic ; les marées la déchirent</sub></td><td width="50%" valign="top"><img src="../../docs/gallery/neutron.webp" alt="Étoile à neutrons" width="100%"><br><b>Étoile à neutrons</b><br><sub>La limite de 5 heures ou la limite hebdomadaire est épuisée</sub></td></tr>
 </table>
 
 </details>
 
 ## Fonctionnement
 
-Rien n’est modifié dans l’application. Tout passe par l’API de plugins standard de Claude Code : un thème avec un shader GPU en sept passes, une ligne d’état et des hooks.
+Rien n’est modifié dans l’application. Tout passe par l’API de plugins standard de Claude Code : un thème avec un shader GPU en huit passes, une ligne d’état et des hooks.
 
 ```
 hooks/register.tsx          theme, sound, status line, right-click menu; events → eight numbers for the shader
-hooks/ambience.js           the four ambience scenes and the dormant one, as numbers the app synthesizes
+hooks/ambience.js           the five ambience scenes, the dormant one and the wake chord, as numbers the app synthesizes
   fill     context / limit
   calls    tool calls, mod 1024
   mode     busy + 2 × waiting for you + 4 × limit used up + 8 × cache expired
@@ -155,7 +155,7 @@ hooks/ambience.js           the four ambience scenes and the dormant one, as num
   mass     tool calls / 400
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
-hooks/scenes/black-hole.ts  the GPU shader, seven passes; only pass 3 touches every pixel
+hooks/scenes/black-hole.ts  the GPU shader, eight passes; only pass 3 touches every pixel
   pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
@@ -167,7 +167,8 @@ hooks/scenes/black-hole.ts  the GPU shader, seven passes; only pass 3 touches ev
   pass 5  shapes (spots)      hot spots, one per message
   pass 6  shapes (bodies)     planets, the star and the comet head
   pass 7  shapes (minis)      rings and halos of the subagent holes
-  passes 4–7 draw only small squares around what they show, which is why it runs on any GPU
+  pass 8  shapes (edge)       the gold edge light: four thin strips along the window's sides
+  passes 4–8 draw only small squares or thin strips around what they show, which is why it runs on any GPU
 web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
 ```
 
@@ -175,31 +176,11 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 - **Huit nombres, c'est la limite** qu'un shader peut recevoir de son mod : plusieurs signaux sont donc empaquetés en un seul puis dépaquetés sur le GPU.
 - **La lentille** est une déflexion analytique de masse ponctuelle, pas une intégration de géodésiques. L'étoile compagne est dessinée à la coordonnée lentillée, si bien que ses arcs et l'anneau d'Einstein sortent gratuitement de la même formule.
 - **La rotation du disque** est képlérienne, avec deux couches de texture en fondu enchaîné : il ne s'enroule jamais en anneaux fins, même après des heures.
-- **Le son, ce sont des nombres, pas des fichiers.** L'ambiance et les motifs sont déclarés dans le thème : l'application les synthétise et son propre menu haut-parleur les commande. Les deux seuls fichiers audio sont des suppléments optionnels (merge chirp, wake chord).
+- **Le son, ce sont des nombres, pas des fichiers.** Les ambiances, les motifs et l'accord de réveil sont déclarés dans le thème : l'application les synthétise et son propre menu haut-parleur les commande. Le seul fichier audio est un supplément optionnel (merge chirp).
 
 ## Performances
 
 `claude plugin validate` : **fonctionne sur n'importe quel GPU à 30 i/s**. Avec Réduire les animations activé, sur mobile, ou sur un GPU trop lent, l'application affiche à la place l'image fixe correspondante.
-
-## Comparaison avec l'original
-
-| | claude-desktop-event-horizon | Black Hole Theme |
-|---|---|---|
-| Trajets de la lumière | Lancer de rayons dans l'espace-temps de Schwarzschild | Lentille analytique |
-| Vues | Cinq vues de caméra en alternance | Une vue composée, plus une éclipse de la compagne |
-| Mode clair | Négatif photographique | Sombre uniquement, par choix |
-| Pointeur | Dilatation du temps ; le clic alimente un flux | Dilatation du temps ; le clic envoie une onde ; **lancez planètes et étoiles** |
-| Claude au travail | Flux de matière, éclairs de l'anneau | **Vitesse du disque, chaleur du tour, amas d'outils colorés** |
-| En attente de vous | Rien | **Anneau de photons qui respire** |
-| Modèle / limites | Rien | **Couleur du disque selon le modèle ; le disque s'amincit à mesure que la limite de 5 heures s'épuise** |
-| Sous-agents | Rien | **Petits trous noirs en orbite, qui fusionnent à la fin** |
-| Erreurs / compaction | Rien | **Jets polaires / disque avalé puis régénéré** |
-| Cache froid | Scène décalée vers le rouge | **Passe en veille : le disque se consume en braises** |
-| Limite épuisée | Rien | **S'effondre en étoile à neutrons** |
-| Son | Rien | **Quatre scènes d'ambiance et motifs d'orgue via le menu haut-parleur de l'application** |
-| Ligne d'état | Rien | **Ordinateur · limite 5h · contexte · compte à rebours du cache** |
-
-L'original suit chaque rayon lumineux exactement dans l'espace-temps de Schwarzschild et propose cinq vues de caméra ; pour cela, prenez l'original. Celui-ci garde une seule vue composée et va en largeur : plus de phénomènes physiques, et une scène qui change avec chaque état de votre session.
 
 ## Installation
 
@@ -243,16 +224,16 @@ Demandés à l'installation, modifiables à tout moment dans `/config` :
 
 | Réglage | Par défaut | Effet |
 |---|---|---|
-| Limite de contexte | 400,000 | Taille de contexte considérée comme pleine (taille du halo, rouge à partir de 85 %) |
+| Limite de contexte | 400,000 | Taille de contexte considérée comme pleine (taille du halo ; rouge et pulsant dès 85 %) |
 | Comètes | activé | Une comète environ toutes les demi-minutes |
 | Éclipse de la compagne | activé | L'étoile compagne et ses arcs lentillés |
 | Traînées de planètes | activé | Traînées discrètes derrière les planètes en vol |
 | Verre dépoli | activé | Un léger voile dépoli entre le trou et la conversation ; désactivez-le pour un ciel net |
 | Ligne d'état | activé | La ligne sous la zone de saisie |
 | Merge chirp | désactivé | Un bref son ascendant lorsqu'un trou de sous-agent fusionne. Joué par le haut-parleur du système, en dehors du menu haut-parleur de l'application |
-| Ambience | deep space | Ce qui joue en arrière-plan pendant votre travail : deep space, focus, 432 resonance ou 528 bright (voir [Écoutez](#écoutez)). Un choix dans le menu du clic droit prime sur ce réglage |
+| Ambience | quiet | Ce qui joue en arrière-plan pendant votre travail : quiet, deep space, focus, 432 resonance ou 528 bright (voir [Écoutez](#écoutez)). Un choix dans le menu du clic droit prime sur ce réglage |
 | Done sound | classic | Le motif d'orgue quand Claude a terminé : classic (A E A E) ou falling (E B A). Aussi dans le menu du clic droit |
-| Wake chord | désactivé | Un accord d'orgue lorsque vous rallumez le trou en veille. Joué par le haut-parleur du système, en dehors du menu haut-parleur de l'application |
+| Wake chord | activé | Un accord d'orgue lorsque vous rallumez le trou en veille. Joué via le menu haut-parleur de l'application : vous ne l'entendez que si le son y est activé |
 
 ## Feuille de route
 
@@ -303,7 +284,7 @@ Les idées et les pull requests sont les bienvenues dans les [Issues](https://gi
 ## Liens
 
 - **Ce projet** : [dépôt](https://github.com/MrBruceKing/claude-black-hole-theme) · [démo web en ligne](https://mrbruceking.github.io/claude-black-hole-theme/web/) · [issues](https://github.com/MrBruceKing/claude-black-hole-theme/issues) · [versions](https://github.com/MrBruceKing/claude-black-hole-theme/releases) · [livre d'or](https://github.com/MrBruceKing/claude-black-hole-theme/issues/1) · [CHANGELOG](../../CHANGELOG.md)
-- **L'original** : [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
+- **Inspiration** : [MoebiuS451/claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 - **Claude Code** : [plugins](https://code.claude.com/docs/en/plugins) · [places de marché de plugins](https://code.claude.com/docs/en/plugin-marketplaces) · [découvrir et installer des plugins](https://code.claude.com/docs/en/discover-plugins)
 - **La science** : [Event Horizon Telescope](https://eventhorizontelescope.org/) · [NASA : trous noirs](https://science.nasa.gov/universe/black-holes/) · [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808) (James, von Tunzelmann, Franklin, Thorne, 2015)
 - **Le film** : [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) · [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan) · [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) · [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne)

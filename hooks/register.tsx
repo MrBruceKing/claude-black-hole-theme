@@ -3,7 +3,7 @@ import type { EngineInterface, Register, SessionRateLimit, ThemeAmbience, ThemeC
 
 import type { Phase } from '../types'
 import { makeColors } from './make-colors.js'
-import { DORMANT, ambienceFor, nextSwapMs, toAmbienceName, variantCount } from './ambience.js'
+import { DORMANT, WAKE_CUE, ambienceFor, nextSwapMs, toAmbienceName, variantCount } from './ambience.js'
 import type { AmbienceName } from './ambience.js'
 
 const P = 'black-hole-theme'
@@ -122,20 +122,26 @@ const DONE_NAMES: readonly DoneName[] = ['classic', 'falling']
 
 // What plays now. /config sets the starting choice; a pick from the right-click menu is kept in $.store and wins.
 // 432 and 528 move to their next close variant every 3 to 5 minutes (hooks/ambience.js)
-let ambName: AmbienceName = 'deep space'
+let ambName: AmbienceName = 'quiet'
 let ambVariant = 0
 let ambSwapAt = 0
 let doneName: DoneName = 'classic'
+// Wake chord (on by default): while dormant, the "message sent" cue is an organ chord, played through the app's speaker menu
+let wakeChord = true
+// When the dormant hole was relit: the ambience changes back a few seconds later, so the chord sounds first
+let relitAt = 0
 // Whether our theme is the one applied (another theme may have replaced it); reset on reload, set again when applied
 let themeOn = false
 // Menu labels are fixed English (they don't follow the system language): short enough to read at a glance
-const AMB_LABEL: Record<AmbienceName, string> = { 'deep space': 'Deep Space', focus: 'Focus', '432 resonance': '432 Hz Resonance', '528 bright': '528 Hz Bright' }
+const AMB_LABEL: Record<AmbienceName, string> = { quiet: 'Quiet', 'deep space': 'Deep Space', focus: 'Focus', '432 resonance': '432 Hz Resonance', '528 bright': '528 Hz Bright' }
 const DONE_LABEL: Record<DoneName, string> = { classic: 'Classic (A E A E)', falling: 'Falling (E B A)' }
 
-const bhSound = (ambience: ThemeAmbience): ThemeSetArgs['sound'] => ({
+const bhSound = (ambience: ThemeAmbience, wake = false): ThemeSetArgs['sound'] => ({
   // The speaker menu can turn just the ambience off and keep the cues
   ambience,
   cues: {
+    // Only while dormant: the next message relights the hole with an organ chord
+    ...(wake ? { send: WAKE_CUE } : {}),
     // done sounds finished (classic A E A E, or E B A falling home); ask rises and hangs, like a question
     done: DONE_CUES[doneName],
     ask: MOTIF(['B4', 'E5'], ['B3', 'E4']),
@@ -198,7 +204,8 @@ ${DISK_G}
 async function applyTheme($: EngineInterface): Promise<void> {
   const base: ThemeSetArgs = { ...BH_BASE, backdrop: { scene: SCENE, glass } }
   // While dormant, the dormant ambience; otherwise the chosen scene. If the app refuses a scene, fall back to Deep Space rather than silence
-  const sound = bhSound((await read($, cold)) === 1 ? DORMANT : ambienceFor(ambName, ambVariant))
+  const asleep = (await read($, cold)) === 1 || relitAt > 0
+  const sound = asleep ? bhSound(DORMANT, wakeChord) : bhSound(ambienceFor(ambName, ambVariant))
   const attempts: ThemeSetArgs[] = [
     { ...base, style: BH_STYLE, sound },
     { ...base, style: BH_STYLE, sound: bhSound(ambienceFor('deep space', 0)) },
@@ -289,13 +296,14 @@ async function readUsage($: EngineInterface): Promise<void> {
   } catch {}
 }
 
-async function startWorking($: EngineInterface, wakeChord: boolean): Promise<void> {
+async function startWorking($: EngineInterface): Promise<void> {
   await update($, busy, () => 1)
   if ((await read($, cold)) === 1) {
-    // Relit from dormancy: back to the chosen ambience; optionally an organ chord (A, open fifths, about 3.6 s)
+    // Relit from dormancy: the app plays the wake chord as this message's "sent" cue (when it's on), and the chosen
+    // ambience comes back about 3.5 s later, from the clock below, so the chord isn't swapped out before it sounds
     await update($, cold, () => 0)
-    if (wakeChord) void $.audio.play({ asset: 'sounds/wake-chord.wav' }, { gain: 0.5 }).catch(() => {})
-    if (themeOn) await applyTheme($)
+    if (wakeChord) relitAt = await $.clock.now()
+    else if (themeOn) await applyTheme($)
   }
   if ((await read($, phase)).kind === 'working') return
   const t = await $.clock.now()
@@ -313,7 +321,7 @@ export const register: Register = (on, options) => {
   glass = options.glass === false ? { blur: 0, opacity: 0 } : { blur: 2, opacity: 0.2 }
   if (options.doneCue === 'falling') doneName = 'falling'
   ambName = toAmbienceName(options.ambience)
-  const wakeChord = options.wakeChord === true
+  wakeChord = options.wakeChord !== false
 
   on('session.start', async ($, e, next) => {
     await loadSoundPicks($)
@@ -332,6 +340,10 @@ export const register: Register = (on, options) => {
     await readUsage($)
     await readModel($)
     $.clock.every(1000, async () => {
+      if (relitAt > 0 && (await $.clock.now()) - relitAt > 3500) {
+        relitAt = 0
+        if (themeOn) await applyTheme($)
+      }
       const p = await read($, phase)
       if (p.kind === 'none') return
       const t = await $.clock.now()
@@ -369,7 +381,7 @@ export const register: Register = (on, options) => {
   })
 
   on('prompt.submit', async ($, e, next) => {
-    await startWorking($, wakeChord).catch(() => {})
+    await startWorking($).catch(() => {})
     // Gating hook: whatever happens above, the prompt always goes through
     return next(e)
   })
@@ -377,7 +389,7 @@ export const register: Register = (on, options) => {
   on('turn.start', async ($, e, next) => {
     const id = e.agentId
     if (id === undefined) {
-      await startWorking($, wakeChord)
+      await startWorking($)
       await readModel($)
     } else await update($, agents, a => (a.includes(id) ? a : [...a, id]))
     return next(e)
@@ -424,7 +436,7 @@ export const register: Register = (on, options) => {
     const parts = [
       name !== '' ? `💻 ${name}` : '',
       five >= 0 ? `⚡ 5h ${Math.max(0, Math.round(100 - five))}%` : '',
-      used > 0 ? `🧠 ${Math.round(used / 1000)}k${used >= limit * 0.9 ? ' ⚠' : ''}` : '',
+      used > 0 ? `🧠 ${Math.round(used / 1000)}k${used >= limit * 0.85 ? ' ⚠' : ''}` : '',
       timerText(await read($, phase), await read($, now)),
     ].filter(s => s !== '')
     return next({ ...e, props: { ...e.props, hint: parts.join('  ·  ') } })

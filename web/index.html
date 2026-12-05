@@ -123,8 +123,7 @@
     <button class="ev" id="err" style="--c:#FF4D40">Error<small>polar jets</small></button>
     <button class="ev" id="compact" style="--c:#8FC4FF">Compact<small>collapse, rebound</small></button>
     <button class="ev" id="dorm" style="--c:#FF7A45" aria-pressed="false">Cache expired<small>an hour idle: dormant; again to relight</small></button>
-    <button class="ev" id="cold" style="--c:#BFD8FF" aria-pressed="false">5-hour limit used up<small>out of fuel: neutron star</small></button>
-    <button class="ev" id="coldW" style="--c:#9FB8FF" aria-pressed="false">Weekly limit used up<small>neutron star until it resets</small></button>
+    <button class="ev" id="cold" style="--c:#BFD8FF" aria-pressed="false">Limit used up<small>5-hour or weekly: neutron star</small></button>
     <button class="ev" id="burst" style="--c:#FFD27A">Burst of tool calls<small>quasar</small></button>
     <button class="ev wide" id="turnsBtn" style="--c:#FF9AD5">Next milestone (<span id="turns">0</span> turns)<small>supernova, a nebula that stays</small></button>
   </div>
@@ -137,7 +136,8 @@
   <div class="snd" id="snd">
     <div class="sub">Ambience</div>
     <div class="grid" role="radiogroup" aria-label="Ambience">
-      <button class="ev" data-amb="deep space" style="--c:#9DB2FF" aria-pressed="true">Deep Space<small>low hum, rare starlight bells</small></button>
+      <button class="ev wide" data-amb="quiet" style="--c:#DCE2FF" aria-pressed="true">Quiet<small>no drone, a faint point of starlight now and then</small></button>
+      <button class="ev" data-amb="deep space" style="--c:#9DB2FF" aria-pressed="false">Deep Space<small>low hum, rare starlight bells</small></button>
       <button class="ev" data-amb="focus" style="--c:#C9A27A" aria-pressed="false">Focus<small>brown noise, no melody</small></button>
       <button class="ev" data-amb="432 resonance" style="--c:#7FD1C1" aria-pressed="false">432 Hz Resonance<small>slow breath, singing bowls</small></button>
       <button class="ev" data-amb="528 bright" style="--c:#FFD27A" aria-pressed="false">528 Hz Bright<small>lighter breath, brighter bowls</small></button>
@@ -168,7 +168,7 @@ precision highp int;
 out vec4 outColor;
 uniform vec2 uSize; uniform vec3 uLay; uniform float uDpr; uniform float uTime;
 uniform float uDm;
-uniform float uPh, uCm, uFill, uBusy, uMass, uFlash, uGlow, uDil, uFuel, uHeat, uWait;
+uniform float uOmega; uniform float uPh, uCm, uFill, uBusy, uMass, uFlash, uGlow, uDil, uFuel, uHeat, uWait;
 uniform vec4 uTint;           // model color rgb, strength
 uniform vec4 uPtr;            // x, y, hover weight
 uniform vec4 uWave[4];        // x, y, age, on
@@ -235,7 +235,7 @@ void main() {
   float sA = cA0 - 0.85; float rebound = cOn0 * step(0.0, sA) * exp(-sA * 2.5);
   float R = min(uSize.x, uSize.y) * uLay.z * (1.0 + 0.25 * uMass) * (1.0 - 0.14 * collapse + 0.1 * rebound);
   vec2 C = uSize * uLay.xy;
-  float hot = smoothstep(0.85, 0.9, uFill); float cm = uCm; float Rs = R * mix(1.0, 0.22, cm);
+  float hot = smoothstep(0.845, 0.855, uFill); float cm = uCm; float Rs = R * mix(1.0, 0.22, cm);
   vec2 pt = P;
   { vec2 dm = P - C; float dl = length(dm); float ks = (dl - max(sA, 0.0) * 700.0) / 60.0;
     pt += dm / max(dl, 1.0) * (24.0 * cOn0 * step(0.0, sA) * (1.0 - smoothstep(0.2, 2.2, sA)) * -2.0 * ks * exp(-ks * ks)); }
@@ -261,7 +261,7 @@ void main() {
   vec2 eK = e - vec2(0.11 * sp * R, 0.0); float rK = length(eK) / R; float exK = eK.x / max(rK * R, 1.0);
   float kL = max(-exK, 0.0); float rn2 = rK / (1.0 - 0.22 * sp * kL * kL * kL);
   float haloR = R * (2.4 + 4.4 * uFill) * (1.0 - 0.6 * collapse); float o = max(rn2 - 1.0, 0.0) * R / haloR;
-  float halo = exp(-o * o) * (0.05 + 0.36 * uFill) * (1.0 + 0.3 * hot * sin(uTime * 2.1)) * (1.0 + 3.0 * rebound);
+  float halo = exp(-o * o) * (0.05 + 0.36 * uFill) * (1.0 + 0.3 * hot * sin(uTime * 2.1)) * (1.0 + 3.0 * rebound) * (1.0 - 0.6 * uDm);
   vec3 sCol = vec3(0.0); float sDark = 0.0; vec2 sLens = vec2(0.0);
   for (int k = 0; k < 3; k++) {
     float pk0 = k == 0 ? uPres.x : k == 1 ? uPres.y : uPres.z; float alive = step(float(k) + 0.5, uAgents);
@@ -276,7 +276,7 @@ void main() {
   }
   vec2 ql = q0 + sLens;
   vec3 col = spaceAt(P) + starsAt(ql);
-  for (int i = 0; i < 4; i++) { vec4 nv = uNova[i]; vec2 nd = P - nv.xy; float nR = R * (i == 0 ? 0.7 : i == 1 ? 0.9 : i == 2 ? 1.1 : 1.35); if (nv.w > 0.5 && nv.z > 0.0 && dot(nd, nd) < nR * nR * 2.4) col += nova(P, nv, nR, float(i) + 1.0); } // each milestone's remnant is bigger than the last
+  for (int i = 0; i < 4; i++) { vec4 nv = uNova[i]; vec2 nd = P - nv.xy; float nR = R * (i == 0 ? 0.5 : i == 1 ? 1.0 : i == 2 ? 2.0 : 4.0); if (nv.w > 0.5 && nv.z > 0.0 && dot(nd, nd) < nR * nR * 2.4) col += nova(P, nv, nR, float(i) + 1.0); } // each milestone's remnant is twice the size of the last
   // companion star: lensed into arcs and a ring when it passes behind
   float th = uTime * 0.052 + 1.3; float behind = step(0.0, sin(th));
   vec2 comp = C + vec2(cos(th) * R * 8.5, sin(th) * R * 0.4 + R * 0.12);
@@ -343,7 +343,7 @@ void main() {
   float u1 = sat(1.0 - abs(rn2 - 1.07) / max(0.012, 1.3 / R)); float u2 = sat(1.0 - abs(rn2 - 1.105) / max(0.009, 1.0 / R));
   float sub1 = u1 * u1 * u1; float sub2 = u2 * u2 * u2;
   float wb = uWait * (0.5 + 0.5 * sin(uTime * 2.1));
-  col += mix(1.0, 0.18 + 0.32 * (0.5 + 0.5 * sin(uTime * 0.9)), uDm) * vec3(1.0, 0.9, 0.75) * ring * (1.4 + 2.4 * max(uFlash, mBoom * 1.6)) * breathe * (1.0 + 0.7 * uHeat) * (1.0 - cm);
+  col += mix(1.0, 0.26, uDm) * vec3(1.0, 0.9, 0.75) * ring * (1.4 + 2.4 * max(uFlash, mBoom * 1.6)) * breathe * (1.0 + 0.7 * uHeat) * (1.0 - cm);
   col += vec3(1.0, 0.86, 0.66) * (sub1 * (0.35 + 2.6 * wb) + sub2 * (0.15 + 0.5 * wb)) * (1.0 + 0.5 * appr) * (1.0 - cm);
   // Compaction shock wave: a thin shell of light racing outward after the rebound
   { float sr = max(sA, 0.0) * 700.0; float sw = (r - sr) / (6.0 + max(sA, 0.0) * 16.0);
@@ -380,6 +380,24 @@ void main() {
   float front = 1.0 - back; float near = 1.0 - smoothstep(R * 1.05, R * 1.5, r);
   col = col * (1.0 - sat(diskI * 1.4) * front * near) + (diskC * diskI + blobC * blob + spotC) * front;
   col = col * (1.0 - sDark) + sCol * (1.0 - sDark);
+  // Edge light: while Claude works a gold light runs round the window (about 12 s a lap, slowed near the hole);
+  // while waiting for you it stops and the whole frame breathes with the photon ring
+  { float hw = uSize.x * 0.5 - 3.0, hh = uSize.y * 0.5 - 3.0, rad = 10.0, per = 4.0 * (hw + hh);
+    vec2 q = P - uSize * 0.5; vec2 ee = abs(q) - vec2(hw - rad, hh - rad);
+    float sd = length(max(ee, 0.0)) + min(max(ee.x, ee.y), 0.0) - rad;
+    if (sd > -60.0) {
+      vec2 hq = C - uSize * 0.5;
+      bool hT = abs(hq.y) / hh > abs(hq.x) / hw; float hole = (hT ? (hq.y > 0.0 ? hw + hq.x : 3.0 * hw + 2.0 * hh - hq.x) : (hq.x > 0.0 ? 2.0 * hw + hh - hq.y : 4.0 * hw + 3.0 * hh + hq.y)) / per;
+      bool isH = abs(q.y) / hh > abs(q.x) / hw; float sp0 = isH ? (q.y > 0.0 ? hw + q.x : 3.0 * hw + 2.0 * hh - q.x) : (q.x > 0.0 ? 2.0 * hw + hh - q.y : 4.0 * hw + 3.0 * hh + q.y);
+      float u = uTime / 12.0; float warp = u - 0.35 * sin(2.0 * PI * (u - hole)) / (2.0 * PI);
+      float dd = mod(fract(warp) * per - sp0 + per * 2.0, per);
+      float beam = exp(-dd / (per * 0.06)) * (1.0 - smoothstep(per * 0.16, per * 0.18, dd));
+      float line = exp(-(sd * sd) / 1.2); float glow = exp(-abs(sd) / 6.0) * 0.3 + exp(-abs(sd) / 24.0) * 0.06;
+      float run = clamp((uOmega - 0.3) / 1.2, 0.0, 1.0);
+      float lit = beam * run * (1.0 - uWait) * (isH ? 1.0 : 0.6);
+      float breath = uWait * (0.5 + 0.5 * sin(uTime * 2.1)) * (line * 0.35 + glow * 0.5);
+      col += vec3(1.0, 0.965, 0.9) * lit * line * 1.5 + vec3(0.85, 0.6, 0.3) * (lit * glow + breath);
+    } }
   outColor = vec4(vec3(1.0) - exp(-col * 1.35), 1.0);
 }`
 const VS = `#version 300 es
@@ -499,7 +517,7 @@ function stepBodies(dt) {
 
 function frame(nowMs) {
   const now = nowMs / 1000, dt = Math.min(0.1, now - last); last = now; t += dt
-  S.omega += ((S.busy ? 1.5 : S.dorm ? 0.06 : 0.3) - S.omega) * Math.min(1, dt * (S.dorm ? 0.4 : 1.5))
+  S.omega += ((S.busy ? 1.5 : S.dorm ? 0.015 : 0.3) - S.omega) * Math.min(1, dt * (S.dorm ? 0.4 : 1.5))
   S.dm += (S.dorm - S.dm) * Math.min(1, dt * (S.dorm ? 0.35 : 1.2))
   S.ph = (S.ph + dt * S.omega * 2.2) % (Math.PI * 200)
   S.cm += (S.cold - S.cm) * Math.min(1, dt * 0.25)
@@ -519,7 +537,7 @@ function frame(nowMs) {
   const heatX = Math.max(0, Math.min(1, (S.turn - 30) / 270)), hx = heatX * heatX * (3 - 2 * heatX)
 
   gl.uniform2f(U('uSize'), W, H); gl.uniform3f(U('uLay'), ...lay()); gl.uniform1f(U('uDpr'), dpr); gl.uniform1f(U('uTime'), t)
-  gl.uniform1f(U('uPh'), S.ph); gl.uniform1f(U('uCm'), S.cm); gl.uniform1f(U('uFill'), S.fill); gl.uniform1f(U('uBusy'), S.busy)
+  gl.uniform1f(U('uOmega'), S.omega); gl.uniform1f(U('uPh'), S.ph); gl.uniform1f(U('uCm'), S.cm); gl.uniform1f(U('uFill'), S.fill); gl.uniform1f(U('uBusy'), S.busy)
   gl.uniform1f(U('uMass'), S.mass); gl.uniform1f(U('uFlash'), Math.min(1.5, flash)); gl.uniform1f(U('uGlow'), 1 + 1.3 * tOn * (1 - Math.min(1, tA / 3.5)))
   gl.uniform1f(U('uDil'), ptr.down ? 0 : ptr.w); gl.uniform1f(U('uFuel'), S.fuel); gl.uniform1f(U('uHeat'), hx); gl.uniform1f(U('uWait'), S.wait); gl.uniform1f(U('uDm'), S.dm)
   gl.uniform4f(U('uTint'), ...S.tint); gl.uniform4f(U('uPtr'), ptr.x, ptr.y, ptr.w, 0)
@@ -562,16 +580,13 @@ toggle('busy', 'busy'); toggle('cold', 'cold'); toggle('wait', 'wait')
 $('dorm').addEventListener('click', () => {
   if (!BHS.on) $('sound').click()
   if (S.dorm) { S.dorm = 0; S.wakeAt = t; BHS.wake() }
-  else { S.dorm = 1; S.cold = 0; $('cold').setAttribute('aria-pressed', 'false'); S.busy = 0; $('busy').setAttribute('aria-pressed', 'false'); S.wait = 0; $('wait').setAttribute('aria-pressed', 'false'); BHS.setDormant(true) }
+  else { S.dorm = 1; S.agents = 0; S.cold = 0; $('cold').setAttribute('aria-pressed', 'false'); S.busy = 0; $('busy').setAttribute('aria-pressed', 'false'); S.wait = 0; $('wait').setAttribute('aria-pressed', 'false'); BHS.setDormant(true) }
   $('dorm').setAttribute('aria-pressed', String(!!S.dorm))
 })
-function quota(src) {
+$('cold').addEventListener('click', () => {
   if (S.cold && S.dorm) { S.dorm = 0; $('dorm').setAttribute('aria-pressed', 'false'); BHS.setDormant(false) }
-  $('cold').setAttribute('aria-pressed', String(!!S.cold && src === 'cold')); $('coldW').setAttribute('aria-pressed', String(!!S.cold && src === 'coldW'))
   $('fuel').value = S.cold ? 0 : 100; $('fuel').dispatchEvent(new Event('input'))
-}
-$('cold').addEventListener('click', () => quota('cold'))
-$('coldW').addEventListener('click', () => { S.cold = S.cold ? 0 : 1; quota('coldW') })
+})
 // A turn starts when Claude starts working (a hot spot joins the disk) and ends when it stops; milestones leave a supernova
 function turnStart() { S.spots[S.nextSpot] = t; S.nextSpot = (S.nextSpot + 1) % 3 }
 function turnEnd(n = 1) {
@@ -614,7 +629,7 @@ const BHS = (() => {
     o.connect(g); send(ctx, g, wet); o.start(t); o.stop(t + attack + release + 0.1)
   }
   function bell(ctx, t, n, gain = 0.03) { [[1, 1], [2.76, 0.4], [5.4, 0.2]].forEach(([k, a]) => note(ctx, 'sine', hz(n) * k, t, gain * a, 0.01, 2.5 / k, 0.7)) }
-  // Relit from dormancy: an organ-like A chord in open fifths, voices entering one after another (sounds/wake-chord.wav in the plugin)
+  // Relit from dormancy: an organ-like A chord in open fifths, voices entering one after another (the plugin's wake chord, WAKE_CUE in hooks/ambience.js)
   function organ(ctx, t) {
     const parts = [[1, 1], [2, 0.55], [3, 0.3], [4, 0.2], [6, 0.08], [8, 0.06]]
     ;[[110, 0.3, 0], [164.81, 0.22, 0.12], [220, 0.18, 0.25], [329.63, 0.12, 0.4]].forEach(([f, gn, d]) => parts.forEach(([k, a]) => {
@@ -723,7 +738,7 @@ const BHS = (() => {
   const lib = import('../hooks/ambience.js')
   let A = null
   lib.then(m => { A = m }).catch(() => {})
-  let live = null, amb = null, scene = 'deep space', variant = 0, rot = 0, dormant = false, doneName = 'classic'
+  let live = null, amb = null, scene = 'quiet', variant = 0, rot = 0, dormant = false, doneName = 'classic'
   function current() { return dormant ? A.DORMANT : A.ambienceFor(scene, variant) }
   function swap(fade = 3) {
     if (!live || !A) return
