@@ -10,7 +10,7 @@ Es liest, was Claude gerade tut (arbeiten, auf dich warten, welches Modell, wie 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.3-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#kosten-und-grenzen)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -81,7 +81,7 @@ Warum jede Klangwelt so klingt (Deep Space, Focus, 432, 528) und wie der Klang e
 |---|---|
 | ⚙️ **Arbeit oder Leerlauf** | Die Scheibe dreht sich schnell, solange Claude beschäftigt ist, und driftet langsam, wenn Claude auf dich wartet. |
 | 🔥 **Je länger Claude nachdenkt, desto heißer glüht es** | Ab 30 Sekunden in einem Durchgang heizt sich die innere Scheibe auf; nach fünf Minuten glüht sie blauweiß. |
-| ✨ **Ein goldenes Licht läuft um das Fenster** | Während Claude arbeitet, wandert ein goldenes Licht langsam am Rand des ganzen Fensters entlang, etwa alle 12 Sekunden eine Runde, und wird langsamer, wenn es am Loch vorbeizieht, als würde dessen Schwerkraft es bremsen. Während Claude auf dich wartet, hält es an, und der ganze Rahmen atmet mit dem Photonenring. |
+| ✨ **Ein goldenes Licht läuft um das Fenster** | Während Claude arbeitet, wandert ein goldenes Licht am Fensterrand entlang, etwa alle 8 Sekunden eine Runde, und wird langsamer, wenn es am Loch vorbeizieht, als würde dessen Schwerkraft es bremsen. Wenn du dran bist oder Claude auf deine Freigabe wartet, hält es an, und der ganze Rahmen atmet mit dem Photonenring. Bei geöffneter Seitenleiste läuft das Licht links hinter ihr durch. |
 | 🎨 **Tool-Aufrufe in Farbe** | Jeder Tool-Aufruf schickt einen Materieklumpen vom Rand spiralförmig nach innen, gefärbt nach Art: Shell blau, Dateischreiben orange, Web grün, Lesen grau, alles, was rausgeht, rot (git push, Release, Deploy, gesendete Nachricht), Delegation violett. Beim Einfallen blitzt der Photonenring auf. |
 | 🌈 **Jedes Modell hat sein eigenes Licht** | Vier Stufen, von niedrig nach hoch: Haiku kaltblau, Sonnet jadegrün, Opus goldweiß, Fable und darüber (auch Mythos) violettrosa. Ein unbekanntes Modell bekommt das Licht von Opus. Wechselst du das Modell, ändert die Scheibe langsam ihre Farbe. |
 | ⚠️ **Fehler feuern Jets** | Ein Durchgang, der mit einem Fehler endet, schießt zwei blauweiße Jets aus den Polen. |

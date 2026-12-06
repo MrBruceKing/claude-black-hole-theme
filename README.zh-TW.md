@@ -10,7 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.3-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#代價與限制)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -81,7 +81,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 |---|---|
 | ⚙️ **工作中或閒置** | Claude 忙碌時吸積盤高速旋轉，等你回應時慢下來緩緩漂移。 |
 | 🔥 **想得越久，燒得越旺** | 一個回合進行 30 秒後內盤開始升溫，五分鐘後發出藍白色光。 |
-| ✨ **金光繞著視窗走** | Claude 工作時，一道金光沿著整個視窗邊緣慢慢繞，大約 12 秒一圈，經過黑洞附近時會被重力拖慢。等你回應時它停下來，整圈外框跟著光子環一起呼吸。 |
+| ✨ **金光繞著視窗走** | Claude 工作時，一道金光沿著視窗邊緣繞，大約 8 秒一圈，經過黑洞附近時會被重力拖慢。輪到你回話、或等你允許時，它停下來，整圈外框跟著光子環一起呼吸。側欄打開時，左邊那段會從側欄後面經過。 |
 | 🎨 **工具呼叫有顏色** | 每次工具呼叫都會從邊緣送進一團物質，依類型上色：shell 藍、寫檔橘、網頁綠、讀取灰、送出去的紅（git push、發版、部署、寄出訊息）、委派紫。物質落入時光子環會閃一下。 |
 | 🌈 **每個模型有自己的光色** | 分四檔，由低到高：Haiku 冷藍、Sonnet 翠綠、Opus 金白、Fable 及以上（含 Mythos）紫粉。認不得的模型先用 Opus 的光。切換模型時，吸積盤會慢慢變色。 |
 | ⚠️ **錯誤會噴出噴流** | 回合以錯誤收場時，兩極會各射出一道藍白色噴流。 |

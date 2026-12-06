@@ -10,7 +10,7 @@ Lee lo que hace Claude (si trabaja, si te espera, qué modelo usa, cuánto te qu
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.3-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#costes-y-límites)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -81,7 +81,7 @@ Por qué cada ambiente suena así (Deep Space, Focus, 432, 528) y cómo se dise�
 |---|---|
 | ⚙️ **Trabajando o en espera** | El disco gira rápido mientras Claude está ocupado y se vuelve una lenta deriva cuando te espera. |
 | 🔥 **Cuanto más piensa, más arde** | A partir de los 30 segundos de un turno, el disco interior se calienta; tras cinco minutos brilla en blanco azulado. |
-| ✨ **Una luz dorada recorre la ventana** | Mientras Claude trabaja, una luz dorada recorre despacio el borde de toda la ventana, una vuelta cada 12 segundos más o menos, y se frena al pasar junto al agujero, como arrastrada por su gravedad. Mientras Claude te espera, se detiene y todo el marco respira con el anillo de fotones. |
+| ✨ **Una luz dorada recorre la ventana** | Mientras Claude trabaja, una luz dorada recorre el borde de la ventana, una vuelta cada 8 segundos más o menos, y se frena al pasar junto al agujero, como arrastrada por su gravedad. Cuando te toca a ti, o Claude espera tu aprobación, se detiene y todo el marco respira con el anillo de fotones. Con la barra lateral abierta, la luz pasa por detrás de ella a la izquierda. |
 | 🎨 **Llamadas a herramientas en color** | Cada llamada a una herramienta envía un grumo de materia en espiral desde el borde, coloreado según su tipo: shell azul, escritura de archivos naranja, web verde, lectura gris, lo que sale hacia fuera rojo (git push, una release, un despliegue, un mensaje enviado), delegación morado. El anillo de fotones destella cuando cae. |
 | 🌈 **Cada modelo tiene su luz** | Cuatro niveles, de menor a mayor: Haiku azul frío, Sonnet verde jade, Opus blanco dorado, Fable y superiores (también Mythos) rosa violáceo. Un modelo que no reconoce recibe la luz de Opus. Cambia de modelo y el disco cambia de color lentamente. |
 | ⚠️ **Los errores disparan chorros** | Un turno que termina en error lanza dos chorros blanco azulados desde los polos. |

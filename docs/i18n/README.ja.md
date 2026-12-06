@@ -10,7 +10,7 @@ Claude が何をしているか（作業中、あなたの返事待ち、使用�
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.3-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#代償と制限)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -81,7 +81,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 |---|---|
 | ⚙️ **作業中か待機中か** | Claude が忙しいあいだは円盤が速く回り、あなたの返事を待つあいだはゆっくり漂います。 |
 | 🔥 **考えるほど熱くなる** | ターン開始から 30 秒で内側の円盤が熱を帯び、5 分後には青白く輝きます。 |
-| ✨ **金色の光がウィンドウを巡る** | Claude が作業している間、金色の光がウィンドウ全体の縁をゆっくり一周します（約 12 秒で一周）。ブラックホールのそばを通るときは、重力に引きずられるように遅くなります。あなたの応答を待つ間は止まり、枠全体が光子リングと一緒に呼吸します。 |
+| ✨ **金色の光がウィンドウを巡る** | Claude が作業している間、金色の光がウィンドウの縁を一周します（約 8 秒で一周）。ブラックホールのそばを通るときは、重力に引きずられるように遅くなります。あなたの番になったときや、許可を待っている間は止まり、枠全体が光子リングと一緒に呼吸します。サイドバーを開いていると、左側では光がその後ろを通ります。 |
 | 🎨 **ツール呼び出しを色で表示** | ツールを呼ぶたびに、縁から物質の塊が渦を巻いて流れ込みます。色は種類別で、shell は青、ファイル書き込みはオレンジ、Web は緑、読み取りはグレー、外へ出す操作は赤（git push、リリース、デプロイ、メッセージ送信）、委任は紫。落ち込む瞬間に光子リングが光ります。 |
 | 🌈 **モデルごとに違う光** | 低い方から高い方へ四段階：Haiku は冷たい青、Sonnet は翡翠色、Opus は金白色、Fable 以上（Mythos も）は紫がかったピンク。知らないモデルには Opus の光が付きます。モデルを切り替えると、円盤の色がゆっくり変わります。 |
 | ⚠️ **エラーはジェットになる** | エラーで終わったターンでは、両極から青白いジェットが 2 本噴き出します。 |

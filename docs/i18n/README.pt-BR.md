@@ -10,7 +10,7 @@ Ele lê o que o Claude está fazendo (trabalhando, esperando por você, qual mod
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.3-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#custos-e-limites)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -81,7 +81,7 @@ Por que cada ambiente soa assim (Deep Space, Focus, 432, 528) e como o som foi p
 |---|---|
 | ⚙️ **Trabalhando ou parado** | O disco gira rápido enquanto o Claude está ocupado e vai à deriva, devagar, quando ele espera por você. |
 | 🔥 **Quanto mais ele pensa, mais quente fica** | A partir de 30 segundos em um turno, o disco interno esquenta; depois de cinco minutos, brilha em branco-azulado. |
-| ✨ **Uma luz dourada percorre a janela** | Enquanto o Claude trabalha, uma luz dourada percorre devagar a borda da janela inteira, uma volta a cada 12 segundos mais ou menos, e desacelera ao passar perto do buraco, como se fosse arrastada pela gravidade dele. Enquanto o Claude espera por você, ela para, e a moldura inteira respira junto com o anel de fótons. |
+| ✨ **Uma luz dourada percorre a janela** | Enquanto o Claude trabalha, uma luz dourada percorre a borda da janela, uma volta a cada 8 segundos mais ou menos, e desacelera ao passar perto do buraco, como se fosse arrastada pela gravidade dele. Quando é a sua vez, ou o Claude espera sua aprovação, ela para, e a moldura inteira respira junto com o anel de fótons. Com a barra lateral aberta, a luz passa por trás dela à esquerda. |
 | 🎨 **Chamadas de ferramenta em cores** | Cada chamada de ferramenta manda um grumo de matéria em espiral desde a borda, colorido por tipo: shell azul, escrita de arquivos laranja, web verde, leitura cinza, o que vai para fora vermelho (git push, uma release, um deploy, uma mensagem enviada), delegação roxo. O anel de fótons pisca quando ele cai. |
 | 🌈 **Cada modelo tem sua própria luz** | Quatro níveis, do mais baixo ao mais alto: Haiku azul frio, Sonnet verde jade, Opus branco dourado, Fable e acima (Mythos também) rosa violeta. Um modelo que ele não reconhece recebe a luz do Opus. Troque de modelo e o disco muda de cor lentamente. |
 | ⚠️ **Erros disparam jatos** | Um turno que termina em erro lança dois jatos branco-azulados pelos polos. |

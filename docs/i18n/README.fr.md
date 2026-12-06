@@ -10,7 +10,7 @@ Il lit ce que fait Claude (au travail, en attente de vous, quel modèle, combien
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.3-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#contreparties-et-limites)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -81,7 +81,7 @@ Pourquoi chaque ambiance sonne ainsi (Deep Space, Focus, 432, 528) et comment le
 |---|---|
 | ⚙️ **Au travail ou au repos** | Le disque tourne vite quand Claude est occupé et ralentit jusqu'à dériver quand il vous attend. |
 | 🔥 **Plus il réfléchit, plus il brûle** | Après 30 secondes dans un tour, le disque intérieur chauffe ; après cinq minutes, il brille d'un blanc bleuté. |
-| ✨ **Une lumière dorée fait le tour de la fenêtre** | Pendant que Claude travaille, une lumière dorée parcourt lentement le bord de toute la fenêtre, un tour toutes les 12 secondes environ, et ralentit en passant près du trou, comme retenue par sa gravité. Quand Claude vous attend, elle s'arrête et tout le cadre respire avec l'anneau de photons. |
+| ✨ **Une lumière dorée fait le tour de la fenêtre** | Pendant que Claude travaille, une lumière dorée parcourt le bord de la fenêtre, un tour toutes les 8 secondes environ, et ralentit en passant près du trou, comme retenue par sa gravité. Quand c'est à vous, ou que Claude attend votre accord, elle s'arrête et tout le cadre respire avec l'anneau de photons. Avec la barre latérale ouverte, la lumière passe derrière elle à gauche. |
 | 🎨 **Appels d'outils en couleur** | Chaque appel d'outil envoie un amas de matière qui plonge en spirale depuis le bord, coloré selon son type : shell en bleu, écriture de fichiers en orange, web en vert, lecture en gris, ce qui part vers l'extérieur en rouge (git push, une release, un déploiement, un message envoyé), délégation en violet. L'anneau de photons s'illumine à sa chute. |
 | 🌈 **Chaque modèle a sa lumière** | Quatre niveaux, du plus bas au plus haut : Haiku bleu froid, Sonnet vert jade, Opus blanc doré, Fable et au-delà (Mythos aussi) rose violacé. Un modèle qu’il ne reconnaît pas reçoit la lumière d’Opus. Changez de modèle et le disque change lentement de couleur. |
 | ⚠️ **Les erreurs projettent des jets** | Un tour qui se termine en erreur lance deux jets blanc bleuté depuis les pôles. |

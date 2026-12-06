@@ -10,7 +10,7 @@ It reads what Claude is doing (working, waiting for you, which model, how much o
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.3-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#trade-offs-and-limits)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -80,7 +80,7 @@ Why each ambience sounds the way it does (Deep Space, Focus, 432, 528) and how t
 |---|---|
 | ⚙️ **Working or idle** | The disk turns fast while Claude is busy and slows to a drift while it waits for you. |
 | 🔥 **The longer it thinks, the hotter it burns** | From 30 seconds into a turn the inner disk heats up; after five minutes it glows blue-white. |
-| ✨ **A gold light runs round the window** | While Claude works, a gold light travels slowly round the edge of the whole window, about once every 12 seconds, slowing as it passes the hole as if dragged by its gravity. While Claude waits for you it stops, and the whole frame breathes with the photon ring. |
+| ✨ **A gold light runs round the window** | While Claude works, a gold light travels round the edge of the window, about once every 8 seconds, slowing as it passes the hole as if dragged by its gravity. When it is your turn, or Claude waits for your OK, it stops and the whole frame breathes with the photon ring. With the sidebar open, the light passes behind it on the left. |
 | 🎨 **Tool calls in color** | Every tool call sends a clump of matter spiraling in from the rim, colored by kind: shell blue, file writes orange, web green, reads gray, shipping out red (git push, a release, a deploy, a message sent), delegation purple. The photon ring flashes as the clump falls in. |
 | 🌈 **Each model has its own light** | Four tiers, low to high: Haiku cold blue, Sonnet jade green, Opus gold-white, Fable and above (Mythos too) violet-pink. A model it does not recognize gets Opus's light. Switch models and the disk slowly changes color. |
 | ⚠️ **Errors fire jets** | A turn that ends in an error shoots two blue-white jets out of the poles. |

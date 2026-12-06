@@ -10,7 +10,7 @@ Claude가 하는 일(작업 중인지, 당신을 기다리는지, 어떤 모델�
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.3-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#대가와-한계)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -81,7 +81,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 |---|---|
 | ⚙️ **작업 중 또는 대기 중** | Claude가 바쁠 때 원반이 빠르게 돌고, 당신을 기다릴 때는 천천히 흘러갑니다. |
 | 🔥 **오래 생각할수록 뜨겁게 타오릅니다** | 한 턴이 시작되고 30초가 지나면 안쪽 원반이 달아오르고, 5분이 지나면 청백색으로 빛납니다. |
-| ✨ **금빛이 창 테두리를 돕니다** | Claude가 일하는 동안 금빛 한 줄기가 창 전체의 가장자리를 천천히 돕니다(약 12초에 한 바퀴). 블랙홀 곁을 지날 때는 중력에 끌리듯 느려집니다. 당신의 응답을 기다리는 동안에는 멈추고, 테두리 전체가 광자 고리와 함께 숨 쉽니다. |
+| ✨ **금빛이 창 테두리를 돕니다** | Claude가 일하는 동안 금빛 한 줄기가 창 가장자리를 돕니다(약 8초에 한 바퀴). 블랙홀 곁을 지날 때는 중력에 끌리듯 느려집니다. 당신 차례가 되거나 Claude가 승인을 기다리는 동안에는 멈추고, 테두리 전체가 광자 고리와 함께 숨 쉽니다. 사이드바를 열어 두면 왼쪽에서는 빛이 사이드바 뒤로 지나갑니다. |
 | 🎨 **도구 호출을 색으로** | 도구를 호출할 때마다 물질 덩어리가 가장자리에서 나선을 그리며 빨려 들어오고, 종류별로 색이 다릅니다. 셸은 파랑, 파일 쓰기는 주황, 웹은 초록, 읽기는 회색, 밖으로 내보내는 작업은 빨강(git push, 릴리스, 배포, 메시지 발송), 위임은 보라입니다. 덩어리가 떨어질 때 광자 고리가 번쩍입니다. |
 | 🌈 **모델마다 고유한 빛** | 낮은 쪽부터 높은 쪽까지 네 단계입니다. Haiku는 차가운 파랑, Sonnet은 비취색, Opus는 금백색, Fable 이상(Mythos 포함)은 보랏빛 분홍입니다. 알 수 없는 모델은 Opus의 빛을 받습니다. 모델을 바꾸면 원반 색이 천천히 바뀝니다. |
 | ⚠️ **오류는 제트를 뿜습니다** | 오류로 끝난 턴은 양극에서 청백색 제트 두 줄기를 쏘아 냅니다. |

@@ -4,6 +4,18 @@ All notable changes to Black Hole Theme. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [1.5.4] - 2026-12-06
+
+### Fixed
+- **The gold edge light never showed in most windows.** Its draw declared too small an area, so in a window wider than about 1,100 points the app skipped it entirely. It now declares enough for windows up to about 2,700 points wide, in thinner strips, and still runs on any GPU.
+- **432 Hz Resonance was refused every few minutes.** Its third variant came to 274 seconds of pre-rendered audio, over the app's 256-second cap, so each time the rotation reached it a toast appeared and the sound fell back to Deep Space. One quiet drone note and one rim note are gone (247 seconds); E and C are still in the drones and bowls.
+
+### Changed
+- The edge light runs round the window below the title bar, so the top edge is no longer hidden behind it. With the sidebar open, the light passes behind it on the left.
+- A tighter, sharper line with a short halo, one lap in about 8 seconds instead of 12, and the long sides no longer dimmed.
+- The frame now also breathes when the turn is done and it is your move, not only while Claude waits for your OK; a dormant hole stays dark.
+- README (all ten languages): the edge light entry describes the above.
+
 ## [1.5.3] - 2026-12-06
 
 ### Fixed

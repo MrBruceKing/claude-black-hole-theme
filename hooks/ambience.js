@@ -63,19 +63,22 @@ const bowls = (strike, rim) => [
 // One breath every 10 s; at its quietest about 8 dB down
 const B432 = { hz: 0.1, depth: 0.6 }
 // No repeated notes in a list: the app renders every note ahead of time and refuses an ambience past 256 s of audio.
+// How the app counts (Claude Code 2.1.335): each drone note 16 s; each scatter note (attack + release) plus
+// (attack + release + 3 x reverb); 16 s more when reverb > 0. Run `node ../scripts/check-ambience.mjs` after any change here.
 // E sits in two octaves so it comes up more often
 const S432_NO_C = [162, 324, 108, 216, 243, 288] // the variant with OM (136.1 Hz, a C#) leaves out C
 const S432_FULL = [...S432_NO_C, 259.2]
 const R432 = [162, 108, 121.5]
-const R432_FULL = [...R432, 129.6]
 
 const AMB_432 = [
   // 1: A1, A2, E3 and OM at 136.1 Hz; the beating ring on E4
   { layers: [tone('sine', [54], 0.09, 150, B432), tone('sine', [108], 0.06, 300, B432), tone('triangle', [161.8], 0.035, 480, B432), tone('sine', [136.1], 0.03, 300, B432), ...ring(323.6, B432), ...bowls(S432_NO_C, R432)], reverb: 1 },
   // 2: octaves and fifths stacked, plus OM; the ring down on A3
   { layers: [tone('sine', [54, 108], 0.09, 150, B432), tone('triangle', [81, 162], 0.03, 320, B432, -0.25), tone('sine', [216, 324], 0.012, 700, B432, 0.25), tone('sine', [136.1], 0.03, 300, B432), ...ring(216, B432), ...bowls(S432_NO_C, R432)], reverb: 1 },
-  // 3: no OM, mostly fifths and octaves; C kept very quiet, just a hint of minor color (a full minor chord sounded too sad)
-  { layers: [tone('sine', [54, 108], 0.09, 150, B432), tone('triangle', [81, 162], 0.03, 320, B432, -0.25), tone('sine', [216, 324], 0.01, 700, B432, 0.25), tone('sine', [259.2], 0.005, 500, B432, 0.25), ...ring(216, B432), ...bowls(S432_FULL, R432_FULL)], reverb: 1 },
+  // 3: no OM, mostly fifths and octaves; C kept very quiet, just a hint of minor color (a full minor chord sounded too sad).
+  // 2026-12-06: E4 left out of the quiet octave pair and the rim back to three notes: with both it came to 274 s (the cap is 256),
+  // so the app refused it every time the rotation reached it. E is still in the E3 drone and the struck bowls, C in the bowls
+  { layers: [tone('sine', [54, 108], 0.09, 150, B432), tone('triangle', [81, 162], 0.03, 320, B432, -0.25), tone('sine', [216], 0.01, 700, B432, 0.25), tone('sine', [259.2], 0.005, 500, B432, 0.25), ...ring(216, B432), ...bowls(S432_FULL, R432)], reverb: 1 },
 ]
 
 // 528: just intonation on C = 264 (A220 B247.5 C264 D297 E330). One breath every 12 s, shallower (about 6 dB),

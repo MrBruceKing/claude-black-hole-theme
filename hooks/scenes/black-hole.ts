@@ -929,62 +929,78 @@ const spots = shapes(
   },
 )
 
-// Edge light (shapes): while Claude works, a gold light runs slowly round the whole window, like a ship's viewport at work.
-//   Disk colors (warm white core, amber glow), not the model's, so it doesn't read as an ordinary app frame; one lap in about 12 s,
-//   dragged by gravity along the stretch nearest the hole (down to 65% speed); the long left and right sides are 40% dimmer so they
-//   don't get in the way of reading; it fades in and out with the disk's speed; while waiting for you it stops and the whole frame breathes.
-//   Four thin strips along the edges (bottom, top full width; left, right between them), so only the border is computed, not every pixel.
-const EW = 44
+// Edge light (shapes): while Claude works, a gold light runs round the window, like a ship's viewport at work.
+//   Disk colors (warm white core, amber glow), not the model's, so it doesn't read as an ordinary app frame; one lap in about 8 s,
+//   dragged by gravity along the stretch nearest the hole (down to 65% speed); it fades in and out with the disk's speed.
+//   While waiting for you (a permission ask, or the turn is done and it is your move) it stops and the whole frame breathes;
+//   asleep (cache expired) it is dark.
+//   The frame is the window below the title bar (TOP points): the right, bottom and top edges are fixed, so nothing has to be
+//   estimated and it stays put across displays. The left edge is the window's own; with the sidebar open the light slips
+//   behind it and comes out at the top. (12-06 a left edge estimated from the prompt box went wrong after moving the window
+//   to another display: the box position only updates on the app's next layout.)
+//   Four thin strips along that frame, so only the border is computed, not every pixel.
+//   1.5.4: cover was 0.12, past which a window wider than about 1100 points drew nothing; now 0.2 with 30-point strips.
+const EW = 30
+const TOP = 42
+const frameL = () => 0
 const edgeLight = shapes(
-  { count: 6, instances: 4, cover: 0.12 },
+  { count: 6, instances: 4, cover: 0.2 },
   (vi, k) => {
     const c0 = clock.at(vec2(0, 0))
     const run = clamp((c0.y - 0.3) / 1.2, 0, 1)
-    const waiting = bit(floor(v.mode + 0.5), 2)
+    const md = floor(v.mode + 0.5)
+    const idle = (1 - bit(md, 1)) * (1 - bit(md, 8))
+    const waiting = max(bit(md, 2), idle)
+    const L = frameL()
+    const T = size.y - TOP
     const horiz = 1 - step(1.5, k)
     const top = mod(k, 2)
-    const x0 = mix(top * (size.x - EW), 0, horiz)
+    const x0 = mix(mix(L, size.x - EW, top), L, horiz)
     const x1 = mix(x0 + EW, size.x, horiz)
-    const y0 = mix(EW, top * (size.y - EW), horiz)
-    const y1 = mix(size.y - EW, y0 + EW, horiz)
-    const px = QX[vi]! < 0 ? x0 : x1
-    const py = QY[vi]! < 0 ? y0 : y1
+    const y0 = mix(EW, mix(0, T - EW, top), horiz)
+    const y1 = mix(T - EW, y0 + EW, horiz)
+    const px = mix(x0, x1, step(0, QX[vi]!))
+    const py = mix(y0, y1, step(0, QY[vi]!))
     return {
       at: vec2((vec2(px, py) / size) * 2 - 1),
       a: vec4(px, py, run, waiting),
-      b: vec4(0, 0, 0, 0),
+      b: vec4(L, T, 0, 0),
       hide: run + waiting < 0.01,
     }
   },
   s => {
     const run = s.a.z
     const waiting = s.a.w
+    const L = s.b.x
+    const T = s.b.y
     const C = center()
-    const hw = size.x * 0.5 - 3
-    const hh = size.y * 0.5 - 3
+    const mx = (L + size.x) * 0.5
+    const my = T * 0.5
+    const hw = (size.x - L) * 0.5 - 3
+    const hh = T * 0.5 - 3
     const rad = 10
     const per = 4 * (hw + hh)
     const param = (qx: number, qy: number) =>
       abs(qy) / max(hh, 1) > abs(qx) / max(hw, 1)
         ? (qy > 0 ? hw + qx : 3 * hw + 2 * hh - qx)
         : (qx > 0 ? 2 * hw + hh - qy : 4 * hw + 3 * hh + qy)
-    const qx = s.a.x - size.x * 0.5
-    const qy = s.a.y - size.y * 0.5
+    const qx = s.a.x - mx
+    const qy = s.a.y - my
     const ex = abs(qx) - (hw - rad)
     const ey = abs(qy) - (hh - rad)
     const ax = max(ex, 0)
     const ay = max(ey, 0)
     const sd = sqrt(ax * ax + ay * ay) + min(max(ex, ey), 0) - rad
-    const hole = param(C.x - size.x * 0.5, C.y - size.y * 0.5) / per
-    const u = time / 12
+    const hole = param(C.x - mx, C.y - my) / per
+    const u = time / 8
     const warp = u - (0.35 * sin(2 * PI * (u - hole))) / (2 * PI)
     const dd = mod(fract(warp) * per - param(qx, qy) + per * 2, per)
     const beam = exp(-dd / (per * 0.06)) * (1 - smoothstep(per * 0.16, per * 0.18, dd))
-    const side = abs(qy) / max(hh, 1) > abs(qx) / max(hw, 1) ? 1 : 0.6
-    const line = exp(-(sd * sd) / 1.2)
-    const glow = (exp(-abs(sd) / 6) * 0.3 + exp(-abs(sd) / 24) * 0.06) * (1 - smoothstep(EW - 14, EW, -sd))
-    const breath = waiting * (0.5 + 0.5 * sin(time * 2.1)) * (line * 0.35 + glow * 0.5)
-    const lit = beam * run * (1 - waiting) * side
+    const line = exp(-(sd * sd) / 0.8)
+    // Tight halo (Bruce 12-06: less spread reads better): no long tail, gone within about 12 points of the line
+    const glow = exp(-abs(sd) / 3.5) * 0.4 * (1 - smoothstep(10, 16, abs(sd)))
+    const breath = waiting * (0.5 + 0.5 * sin(time * 2.1)) * (line * 0.45 + glow * 0.6)
+    const lit = beam * run * (1 - waiting)
     return vec4(tone(vec3(vec3(1, 0.965, 0.9) * (lit * line * 1.5) + vec3(0.85, 0.6, 0.3) * (lit * glow + breath))), 0)
   },
 )
