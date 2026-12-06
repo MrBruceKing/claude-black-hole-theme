@@ -177,7 +177,7 @@ Das Theme wird zu Beginn jeder Sitzung automatisch angewendet; `/blackhole` wend
 
 </details>
 
-**Datenschutz**: Alles läuft lokal auf deinem Rechner und das Plugin sendet keinerlei Netzwerkanfragen. Es sieht nur Ereignissignale (Tool-Namen und -Anzahl, das Modell, Kontextgröße und -limits), niemals deine Prompts, deine Dateien oder Claudes Antworten.
+**Datenschutz**: Alles läuft lokal auf deinem Rechner und das Plugin sendet keinerlei Netzwerkanfragen. Es sieht nur Ereignissignale (Tool-Namen und -Anzahl, das Modell, Kontextgröße und -limits), niemals deine Prompts, deine Dateien oder Claudes Antworten. Das einzige Programm, das es ausführt, ist `scutil --get ComputerName` (außerhalb von macOS `hostname`), einmal pro Sitzung, um den Rechnernamen in der Statuszeile anzuzeigen.
 
 **Hinweis**: Ein persönliches, inoffizielles Plugin. Es wird weder von Anthropic entwickelt noch unterstützt oder empfohlen.
 

@@ -175,7 +175,7 @@ The theme applies itself at the start of every session; `/blackhole` re-applies 
 
 </details>
 
-**Privacy**: everything runs on your computer and the plugin makes no network requests. It only sees event signals (tool names and counts, the model, context size and limits), never your prompts, your files or Claude's replies.
+**Privacy**: everything runs on your computer and the plugin makes no network requests. It only sees event signals (tool names and counts, the model, context size and limits), never your prompts, your files or Claude's replies. The one program it runs is `scutil --get ComputerName` (or `hostname` outside macOS), once per session, to show your machine name in the status line.
 
 **Disclaimer**: a personal, unofficial plugin. It is not made, endorsed or supported by Anthropic.
 

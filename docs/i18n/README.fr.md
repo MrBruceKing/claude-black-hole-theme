@@ -177,7 +177,7 @@ Le thème s'applique tout seul au début de chaque session ; `/blackhole` le ré
 
 </details>
 
-**Confidentialité** : tout s'exécute sur votre ordinateur et le plugin n'effectue aucune requête réseau. Il ne voit que des signaux d'événements (noms et nombres d'outils, modèle, taille et limites du contexte), jamais vos prompts, vos fichiers ni les réponses de Claude.
+**Confidentialité** : tout s'exécute sur votre ordinateur et le plugin n'effectue aucune requête réseau. Il ne voit que des signaux d'événements (noms et nombres d'outils, modèle, taille et limites du contexte), jamais vos prompts, vos fichiers ni les réponses de Claude. Le seul programme qu'il lance est `scutil --get ComputerName` (ou `hostname` hors macOS), une fois par session, pour afficher le nom de votre machine dans la ligne d'état.
 
 **Avertissement** : plugin personnel et non officiel. Il n'est ni créé, ni approuvé, ni pris en charge par Anthropic.
 

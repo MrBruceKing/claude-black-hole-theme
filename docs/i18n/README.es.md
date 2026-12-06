@@ -177,7 +177,7 @@ El tema se aplica automáticamente al inicio de cada sesión; `/blackhole` lo vu
 
 </details>
 
-**Privacidad**: todo se ejecuta en tu equipo y el plugin no realiza ninguna petición de red. Solo ve señales de eventos (nombres y recuentos de herramientas, el modelo, tamaño y límites del contexto), nunca tus prompts, tus archivos ni las respuestas de Claude.
+**Privacidad**: todo se ejecuta en tu equipo y el plugin no realiza ninguna petición de red. Solo ve señales de eventos (nombres y recuentos de herramientas, el modelo, tamaño y límites del contexto), nunca tus prompts, tus archivos ni las respuestas de Claude. El único programa que ejecuta es `scutil --get ComputerName` (o `hostname` fuera de macOS), una vez por sesión, para mostrar el nombre de tu equipo en la línea de estado.
 
 **Aviso legal**: es un plugin personal y no oficial. No está creado, avalado ni soportado por Anthropic.
 

@@ -4,6 +4,9 @@ All notable changes to Black Hole Theme. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Changed
+- README (all ten languages): the privacy note now names the one program the plugin runs, `scutil --get ComputerName` (or `hostname`), once per session for the machine name in the status line.
+
 ## [1.5.4] - 2026-12-06
 
 ### Fixed

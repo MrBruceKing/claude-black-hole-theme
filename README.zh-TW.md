@@ -177,7 +177,7 @@ claude plugin install black-hole-theme@black-hole-theme
 
 </details>
 
-**隱私**：全部在你的電腦上執行，外掛不連任何網路。它只看得到事件訊號（工具名稱與次數、模型、context 大小與用量額度），看不到你打的訊息、你的檔案，也看不到 Claude 的回答。
+**隱私**：全部在你的電腦上執行，外掛不連任何網路。它只看得到事件訊號（工具名稱與次數、模型、context 大小與用量額度），看不到你打的訊息、你的檔案，也看不到 Claude 的回答。外掛唯一會執行的程式是 `scutil --get ComputerName`（非 macOS 改用 `hostname`），每次開場跑一次，用來在狀態列顯示電腦名稱。
 
 **免責聲明**：個人製作的非官方外掛，不是 Anthropic 製作，也未經 Anthropic 認可或支援。
 
