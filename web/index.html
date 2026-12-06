@@ -841,7 +841,7 @@ const tour = (() => {
     at(21.6, () => set('dorm', true))
     at(25, () => { say('You send a message: an organ chord, and it lights up again.'); set('busy', true) })
     // 5 · the limit runs out
-    at(28, () => { say('5 / 5 · Your 5-hour or weekly limit runs out: it collapses into a neutron star until it resets.'); set('busy', false); set('cold', true) })
+    at(28, () => { say('5 / 5 · Your 5-hour or weekly limit runs out: it collapses into a neutron star until it resets.'); S.busy = 0; $('busy').setAttribute('aria-pressed', 'false'); turnEnd(); BHS.play('falling'); set('cold', true) })
     at(32.5, () => say('Now try the buttons yourself.'))
     at(35, () => { set('cold', false); stop() })
   }
