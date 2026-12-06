@@ -4,6 +4,9 @@ All notable changes to Black Hole Theme. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Changed
+- Web demo: the edge light matches the app: one lap in about 8 seconds, a tighter line, and the frame also breathes when it is your turn (idle), not only while waiting for your OK.
+
 ## [1.5.4] - 2026-12-06
 
 ### Fixed

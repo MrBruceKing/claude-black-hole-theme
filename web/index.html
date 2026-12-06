@@ -386,8 +386,8 @@ void main() {
   float front = 1.0 - back; float near = 1.0 - smoothstep(R * 1.05, R * 1.5, r);
   col = col * (1.0 - sat(diskI * 1.4) * front * near) + (diskC * diskI + blobC * blob + spotC) * front;
   col = col * (1.0 - sDark) + sCol * (1.0 - sDark);
-  // Edge light: while Claude works a gold light runs round the window (about 12 s a lap, slowed near the hole);
-  // while waiting for you it stops and the whole frame breathes with the photon ring
+  // Edge light: while Claude works a gold light runs round the window (about 8 s a lap, slowed near the hole);
+  // when it is your turn, or Claude waits for your OK, it stops and the whole frame breathes; a dormant hole stays dark
   { float hw = uSize.x * 0.5 - 3.0, hh = uSize.y * 0.5 - 3.0, rad = 10.0, per = 4.0 * (hw + hh);
     vec2 q = P - uSize * 0.5; vec2 ee = abs(q) - vec2(hw - rad, hh - rad);
     float sd = length(max(ee, 0.0)) + min(max(ee.x, ee.y), 0.0) - rad;
@@ -395,13 +395,14 @@ void main() {
       vec2 hq = C - uSize * 0.5;
       bool hT = abs(hq.y) / hh > abs(hq.x) / hw; float hole = (hT ? (hq.y > 0.0 ? hw + hq.x : 3.0 * hw + 2.0 * hh - hq.x) : (hq.x > 0.0 ? 2.0 * hw + hh - hq.y : 4.0 * hw + 3.0 * hh + hq.y)) / per;
       bool isH = abs(q.y) / hh > abs(q.x) / hw; float sp0 = isH ? (q.y > 0.0 ? hw + q.x : 3.0 * hw + 2.0 * hh - q.x) : (q.x > 0.0 ? 2.0 * hw + hh - q.y : 4.0 * hw + 3.0 * hh + q.y);
-      float u = uTime / 12.0; float warp = u - 0.35 * sin(2.0 * PI * (u - hole)) / (2.0 * PI);
+      float u = uTime / 8.0; float warp = u - 0.35 * sin(2.0 * PI * (u - hole)) / (2.0 * PI);
       float dd = mod(fract(warp) * per - sp0 + per * 2.0, per);
       float beam = exp(-dd / (per * 0.06)) * (1.0 - smoothstep(per * 0.16, per * 0.18, dd));
-      float line = exp(-(sd * sd) / 1.2); float glow = exp(-abs(sd) / 6.0) * 0.3 + exp(-abs(sd) / 24.0) * 0.06;
+      float line = exp(-(sd * sd) / 0.8); float glow = exp(-abs(sd) / 3.5) * 0.4 * (1.0 - smoothstep(10.0, 16.0, abs(sd)));
       float run = clamp((uOmega - 0.3) / 1.2, 0.0, 1.0);
-      float lit = beam * run * (1.0 - uWait) * (isH ? 1.0 : 0.6);
-      float breath = uWait * (0.5 + 0.5 * sin(uTime * 2.1)) * (line * 0.35 + glow * 0.5);
+      float fw = max(uWait, (1.0 - uBusy) * (1.0 - uDm));
+      float lit = beam * run * (1.0 - fw);
+      float breath = fw * (0.5 + 0.5 * sin(uTime * 2.1)) * (line * 0.45 + glow * 0.6);
       col += vec3(1.0, 0.965, 0.9) * lit * line * 1.5 + vec3(0.85, 0.6, 0.3) * (lit * glow + breath);
     } }
   outColor = vec4(vec3(1.0) - exp(-col * 1.35), 1.0);
