@@ -2,6 +2,12 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Web demo: the tour button is now **Watch a session**, about a minute in six chapters in the order you meet them: waiting for your OK, Claude at work, subagents orbiting and merging, context filling up and turning red, compaction, the cache expiring and a message relighting the hole, and the limit running out (a neutron star). Each step holds long enough to see and hear.
+- README (all ten languages): **Performance** becomes **Trade-offs and limits** (battery use, how to remove it, what an app update can do), and a new **Non-goals** section. The ambience descriptions are one line each; the full descriptions, the story behind the sound and the technical details of how it works move to [docs/design.md](docs/design.md) (English) and [docs/design.zh-TW.md](docs/design.zh-TW.md). The easter egg is no longer spelled out.
+
 ## [1.5.2] - 2026-12-06
 
 ### Added

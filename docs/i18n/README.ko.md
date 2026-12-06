@@ -11,7 +11,7 @@ Claude가 하는 일(작업 중인지, 당신을 기다리는지, 어떤 모델�
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
 [![Version](https://img.shields.io/badge/version-1.5.2-blue.svg)](../../.claude-plugin/plugin.json)
-[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#성능)
+[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#대가와-한계)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
 [English](../../README.md) | [繁體中文](../../README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | **한국어** | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
@@ -40,11 +40,11 @@ Claude가 하는 일(작업 중인지, 당신을 기다리는지, 어떤 모델�
 
 | Ambience | 들리는 소리 |
 |---|---|
-| **Quiet** (고요, 기본값) | 신호음만 있으면 되는 사람을 위해. 드론 없이, 1분에 한 번쯤 희미한 별빛 하나만 울립니다. 가장 좋은 배경음은 거의 아무것도 없는 경우가 많기에, 이것이 기본값입니다. |
-| **Deep Space** (깊은 우주) | 우주 자체에는 소리가 없습니다. 만약 우주가 소리를 낸다면 이럴 것입니다. 아주 먼 곳에서 건너오는 낮은 울림, 그리고 이따금 왼쪽이나 오른쪽에서 반짝이는 별빛. 관측창 앞에 앉아 원반이 도는 것을 바라보는 소리입니다. |
-| **Focus** (집중) | 브라운 노이즈. 화이트 노이즈보다 낮고 부드러워, 먼 폭포나 비행기 객실의 웅웅거림 같습니다. 주변의 자잘한 소리를 덮으면서도 주의를 빼앗지 않아, 많은 사람이 공부하고 코딩할 때 틀어 둡니다. 선율도, 따라갈 것도 없습니다. |
-| **432 Hz Resonance** (432 Hz 공명) | 낮고 두툼한 울림. 커다란 종 옆에 서 있는 듯한 소리입니다. 깊은 드론이 약 10초마다 천천히 부풀었다 가라앉지만 완전히 멈추지는 않습니다. 왼쪽과 오른쪽에서 음높이가 아주 조금 다른 두 긴 음이 서로 맞부딪혀 잔잔한 떨림을 만듭니다. 이따금 싱잉볼을 두드리거나 가장자리를 천천히 문질러 소리를 냅니다.<br>배경: A = 432로 조율했습니다. 지금 표준인 440보다 조금 낮은 음입니다. '베르디 피치'라고 부르는 사람도 있고, 우주의 주파수라고 믿는 사람도 있습니다. |
-| **528 Hz Bright** (528 Hz 밝은 톤) | 432보다 가볍고 밝습니다. 드론은 조금 높고, 숨은 더 얕고 느리며(약 12초마다), 싱잉볼 소리도 더 맑습니다. 약간의 밝음은 원하지만 방해받고 싶지는 않을 때 어울립니다.<br>배경: 528 Hz는 솔페지오 전설에서 나온 '사랑의 주파수'로, 평온과 회복을 가져다준다고 전해집니다. |
+| **Quiet** (고요, 기본값) | 드론 없이, 1분에 한 번쯤 희미한 별빛만. |
+| **Deep Space** (깊은 우주) | 아주 먼 곳에서 오는 낮은 울림, 그리고 이따금 왼쪽이나 오른쪽에서 반짝이는 별빛. |
+| **Focus** (집중) | 브라운 노이즈. 먼 폭포처럼 주변의 자잘한 소리를 덮어 줍니다. |
+| **432 Hz Resonance** (432 Hz 공명) | 깊고 두꺼운 드론이 천천히 부풀었다 가라앉고, 이따금 싱잉볼이 울립니다. |
+| **528 Hz Bright** (528 Hz 밝은 톤) | 더 높고 가벼운 드론에, 맑고 밝게 울리는 싱잉볼. |
 
 | Done sound | |
 |---|---|
@@ -55,19 +55,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 [웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서 🔊를 켜면 선택지가 나타나고, 모든 앰비언스와 두 가지 완료음을 들어 볼 수 있습니다.
 
-<details>
-<summary>소리에 담긴 이야기</summary>
-
-시작은 하나의 질문이었습니다. Claude와 몇 시간씩 일하는 동안, 무엇이 들렸으면 할까? 음악은 아닙니다. 음악은 사람을 끌고 가니까요. 원한 것은 방 하나, 일을 감싸는 공간감이었습니다.
-
-- **잊히도록 만든다.** 박자도, 갑작스러운 소리도 없고, 별빛은 드물고 부드럽습니다. 기준은 간단합니다. 울릴 때보다 멈췄을 때 더 알아차리게 되는 소리일 것.
-- **하나의 팔레트.** 모든 앰비언스는 신호음과 같은 몇 개의 음(A B C D E, E가 가장 자주)으로 만들어져, Claude가 끝냈을 때 완료음이 앰비언스 위에 얹히지 않고 그 안에 녹아듭니다. 별빛은 완료음보다 한 옥타브 위에 있어 Claude의 완료로 착각할 일이 없습니다.
-- **반복이 아니라 살아 있는 소리.** 432와 528은 각각 비슷한 세 가지 변주가 있어 3~5분마다 바뀌고, 싱잉볼은 자기만의 박자를 지켜 방 안의 두 번째 연주자 같습니다. 몇 시간을 들어도 반복이 느껴지지 않습니다.
-- **녹음은 단 하나도 없다.** 각 레이어는 악보의 한 줄처럼(파형, 음높이, 음량, 필터, 트레몰로, 팬) 쓰여 있고, 앱이 그 자리에서 연주합니다. 플러그인에는 앰비언스 오디오 파일이 없으며, 음량은 앱 자체의 스피커 메뉴가 맡습니다.
-- **귀로 깎아 낸 소리.** 짧은 시안 약 50개를, Gemini를 두 번째 귀로 삼아 두 차례 평가받으며 하나씩 듣고 잘라 냈습니다. 주의를 끄는 소리가 하나도 남지 않을 때까지.
-- **치료가 아니라 전설.** 432와 528에 얽힌 이야기는 그 매력의 일부지만, 여기서는 어떤 효능도 내세우지 않습니다. 귀가 좋아하는 쪽을 고르세요.
-
-</details>
+각 환경음이 왜 이런 소리인지(Deep Space, Focus, 432, 528)와 사운드 설계 이야기 → [../design.md](../design.md)
 
 ## 주요 기능
 
@@ -85,7 +73,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 | 🪐 **행성 던지기** | 빈 배경을 길게 누르면 커서 아래에 행성이 나타납니다. 살며시 놓으면 실제 중력이 행성을 몇 바퀴 돌리며 점점 조여드는 나선으로 끌고 가고, 조석력에 늘어나며 붉게 변합니다. **빠르게 던지면 스윙바이로 튕겨 나갑니다.** 동시에 세 개까지, 각각 희미한 궤적을 남기며 서로 끌어당기고 서브에이전트 블랙홀도 행성을 끌어당깁니다. 사건의 지평선을 넘어가는 모습은 결코 보이지 않습니다. 먼 관측자에게 보이듯, 떨어지는 행성은 가장자리에서 느려지고 붉어지다가 서서히 사라집니다. |
 
 <details>
-<summary>나머지 효과 17가지: 모델별 빛, 창을 도는 금빛, 퀘이사, 초신성, 압축 후 반동, 별 던지기, 그리고 이스터 에그</summary>
+<summary>나머지 효과 16가지: 모델별 빛, 창을 도는 금빛, 퀘이사, 초신성, 압축 후 반동, 별 던지기, 그리고 이스터 에그</summary>
 
 ### Claude가 무엇을 하는지 보여 줍니다
 
@@ -110,7 +98,6 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 |---|---|
 | ⭐ **별 던지기** | 더블클릭하면 별이 떨어져 들어옵니다. 반지름의 세 배 안쪽에서 빛나는 흐름으로 찢기고, 감겨 돌다가 조석 파괴 섬광과 함께 삼켜집니다. |
 | ⏳ **시간 지연** | 원반 위에 마우스를 올리면 그곳의 시간이 느려집니다. 포인터 주변에서 더 느리게 돌고 붉어집니다. 클릭하면 중력파가 퍼집니다. |
-| 💥 **이스터 에그** | 15초 안에 행성 세 개를 먹여 보세요. |
 
 ### 분위기
 
@@ -144,45 +131,21 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 ## 작동 원리
 
-앱은 전혀 건드리지 않습니다. 모두 Claude Code의 일반 플러그인 API로 동작합니다: 8패스 GPU 셰이더를 가진 테마, 상태 표시줄, 훅.
+앱은 전혀 건드리지 않습니다. 모두 Claude Code의 일반 플러그인 API로 동작합니다: 8패스 GPU 셰이더를 가진 테마, 상태 표시줄, 훅. 만든 방법 → [../design.md](../design.md)
 
-```
-hooks/register.tsx          theme, sound, status line, right-click menu; events → eight numbers for the shader
-hooks/ambience.js           the five ambience scenes, the dormant one and the wake chord, as numbers the app synthesizes
-  fill     context / limit
-  calls    tool calls, mod 1024
-  mode     busy + 2 × waiting for you + 4 × limit used up + 8 × cache expired
-  agents   running subagents, 0 to 3
-  evts     errors + 32 × compactions (each mod 32)
-  mass     tool calls / 400
-  fuel     5-hour limit left
-  look     model + 4 × kind of the last tool + 28 × switched-off effects
-hooks/scenes/black-hole.ts  the GPU shader, eight passes; only pass 3 touches every pixel
-  pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
-                              pointer and double-click, 5 bodies (3 planets, a star, a comet:
-                              position, velocity, state), event clocks, subagent presence, model tint
-  pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
-  pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
-                              → disk back → arcs → photon ring → trails → horizon / neutron star
-                              → jets → disk front → subagent hole shadows → tone map
-  pass 4  shapes (novae)      supernova remnants at turns 5, 15, 50 and 100
-  pass 5  shapes (spots)      hot spots, one per message
-  pass 6  shapes (bodies)     planets, the star and the comet head
-  pass 7  shapes (minis)      rings and halos of the subagent holes
-  pass 8  shapes (edge)       the gold edge light: four thin strips along the window's sides
-  passes 4–8 draw only small squares or thin strips around what they show, which is why it runs on any GPU
-web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
-```
+## 대가와 한계
 
-- **천체는 실제 중력으로 날아갑니다.** 위치와 속도는 버퍼에 저장되어 매 프레임 적분됩니다. 반암시적 오일러 2단계, 주 블랙홀과 각 서브에이전트 블랙홀에서 오는 완화된 1/r² 인력, 느린 궤도가 나선으로 줄어들게 하는 약간의 항력을 씁니다.
-- **여덟 개의 숫자가 한계입니다.** 셰이더가 플러그인으로부터 받을 수 있는 값이 그만큼이라, 여러 신호를 하나로 묶어 GPU에서 풀어 씁니다.
-- **렌즈 효과**는 측지선 적분이 아니라 점질량 편향의 해석식입니다. 동반성은 렌즈로 휜 좌표에 그려지므로, 호와 아인슈타인 고리가 같은 공식에서 공짜로 나옵니다.
-- **원반 회전**은 케플러 회전이며 두 텍스처 층을 교차 페이드해서, 몇 시간이 지나도 가는 고리로 감기지 않습니다.
-- **소리는 파일이 아니라 숫자입니다.** 앰비언스, 완료음, Wake chord는 테마에 선언되어 있어 앱이 직접 합성하고, 앱의 스피커 메뉴가 이를 제어합니다. 오디오 파일은 선택적으로 켤 수 있는 추가 효과(merge chirp) 하나뿐입니다.
+- `claude plugin validate`: **어떤 GPU에서도 30fps로 동작**합니다. 동작 줄이기 설정을 켰거나, 모바일이거나, GPU가 감당하지 못하면 앱이 해당하는 정지 이미지를 대신 보여 줍니다.
+- 창이 보이는 동안 GPU 셰이더가 계속 돌아가므로, 노트북에서는 배터리를 더 쓸 수 있습니다.
+- 일반 Claude Code 플러그인이며 앱 자체는 수정하지 않습니다. 다른 테마를 고르면 꺼지고, 제거는 `claude plugin uninstall black-hole-theme@black-hole-theme`.
+- Claude 앱이 업데이트되면 플러그인이 따라 업데이트될 때까지 일부 효과가 잠시 어긋날 수 있습니다.
 
-## 성능
+## 하지 않는 것
 
-`claude plugin validate`: **어떤 GPU에서도 30fps로 동작**합니다. 동작 줄이기 설정을 켰거나, 모바일이거나, GPU가 감당하지 못하면 앱이 해당하는 정지 이미지를 대신 보여 줍니다.
+- 데이터를 수집하지 않고 네트워크에도 연결하지 않습니다.
+- 채팅 화면의 레이아웃을 바꾸지 않으며, 프롬프트와 파일, Claude의 답변도 읽지 않습니다.
+- 색상 사용자 지정은 제공하지 않습니다. 색마다 뜻이 있어서(모델, 도구, 컨텍스트가 차면 빨강) 바꾸면 그 신호가 흐려지기 때문입니다.
+- 사운드에 건강 효과를 내세우지 않습니다.
 
 ## 설치
 
@@ -202,8 +165,6 @@ claude plugin install black-hole-theme@black-hole-theme
 ```
 
 테마는 매 세션 시작 때 자동으로 적용되며, `/blackhole`로 다시 적용할 수 있습니다. 소리를 들으려면 제목 표시줄의 스피커를 클릭하세요.
-
-일반 Claude Code 플러그인이며 앱 자체는 수정하지 않습니다. 다른 테마를 고르면 꺼지고, 제거는 `claude plugin uninstall black-hole-theme@black-hole-theme`.
 
 <details>
 <summary>설치했는데 블랙홀이 보이지 않나요?</summary>

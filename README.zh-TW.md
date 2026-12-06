@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
 [![Version](https://img.shields.io/badge/version-1.5.2-blue.svg)](.claude-plugin/plugin.json)
-[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#效能)
+[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#代價與限制)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
 [English](README.md) | **繁體中文** | [简体中文](docs/i18n/README.zh-CN.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [Español](docs/i18n/README.es.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Português](docs/i18n/README.pt-BR.md) | [Русский](docs/i18n/README.ru.md)
@@ -40,11 +40,11 @@
 
 | 環境音 | 聽到的是 |
 |---|---|
-| **Quiet 靜謐**（預設） | 給只想要提示音、其餘越少越好的人。沒有底音，大約一分鐘才有一點極輕的星光。把它設成預設，是因為最好的背景音，常常是幾乎沒有。 |
-| **Deep Space 深空** | 太空本身沒有聲音。這是「如果太空會發聲」的樣子：一個從很遠很遠傳來的低鳴，偶爾在左邊或右邊閃過一點星光。像坐在觀景窗前，看著吸積盤慢慢轉。 |
-| **Focus 專注** | 棕噪音：比白噪音更低、更柔，像遠方的瀑布，或飛機客艙裡的低鳴。它把身邊零碎的聲音蓋住，自己卻不搶注意力，所以很多人讀書、寫程式都開著它。沒有旋律，也沒有需要跟著聽的東西。 |
-| **432 Hz Resonance 共鳴** | 低而厚的共鳴，像站在一口大鐘旁邊。底音很深，大約每 10 秒緩緩起伏一次，但不會完全停下；左右兩道音高差一點點的長音互相拍打，帶著細細的顫動。頌缽偶爾被敲響，或沿著碗緣慢慢磨出聲音。<br>背景：以 A = 432 調音，比現在通用的 440 略低。有人稱它「威爾第音高」，也有人相信它是宇宙的頻率。 |
-| **528 Hz Bright 明亮** | 比 432 輕，也比 432 亮。底音高一些，起伏更淺、更慢（大約每 12 秒一次），頌缽的聲音更清透。適合想要一點光亮感、又不想被打擾的時候。<br>背景：528 Hz 出自索爾費吉奧音階的傳說，被稱為「愛的頻率」，相傳能帶來平靜與修復。 |
+| **Quiet 靜謐**（預設） | 沒有底音，大約一分鐘一點極輕的星光。 |
+| **Deep Space 深空** | 遠方傳來的低鳴，偶爾在左右閃過一點星光。 |
+| **Focus 專注** | 棕噪音，像遠方的瀑布，蓋住身邊零碎的聲音。 |
+| **432 Hz Resonance 共鳴** | 低而厚的底音緩緩起伏，偶爾響起頌缽。 |
+| **528 Hz Bright 明亮** | 底音較高、較輕，頌缽聲清透明亮。 |
 
 | 完成音 | |
 |---|---|
@@ -55,19 +55,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 在[線上試玩](https://mrbruceking.github.io/claude-black-hole-theme/web/)打開 🔊 後會出現選項，每種環境音與兩種完成音都能試聽。
 
-<details>
-<summary>聲音背後的故事</summary>
-
-一切從一個問題開始：跟 Claude 一起工作好幾個小時，你想聽到什麼？不是音樂，音樂會拉著你走。是一個房間，一種包圍著工作的空間感。
-
-- **讓人忘記它在響。** 沒有節拍、沒有突兀的聲響，星光少而輕。檢驗標準很簡單：關掉的時候，要比播放中更容易察覺。
-- **同一組音。** 每種環境音都由提示音用的那幾個音組成（A B C D E，E 出現最多），所以 Claude 做完時，完成音會融進環境音裡，而不是疊在上面。星光比完成音高一個八度，不會被誤以為 Claude 做完了。
-- **活的，不是循環播放。** 432 與 528 各有三個相近版本，每 3 到 5 分鐘輪換；頌缽各走各的節奏，像房間裡的第二位演奏者。聽上好幾個小時，也聽不到重複。
-- **沒有任何一段錄音。** 每一層都像樂譜上的一行（波形、音高、音量、濾波、顫音、左右聲道），由 App 現場演奏。外掛裡沒有任何環境音音檔，音量交給 App 自己的喇叭選單。
-- **一刀一刀用耳朵刻出來。** 大約五十段試聽稿，請 Gemini 當第二雙耳朵評了兩輪，一段段聽、一段段刪，直到剩下的聲音都不再搶注意力。
-- **是傳說，不是療法。** 432 與 528 的故事是它們迷人的一部分，但這裡不宣稱任何療效。你的耳朵喜歡哪個，就選哪個。
-
-</details>
+每種環境音為什麼是這個聲音（深空、專注、432、528），以及聲音怎麼設計的 → [docs/design.zh-TW.md](docs/design.zh-TW.md)
 
 ## 亮點
 
@@ -85,7 +73,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 | 🪐 **丟行星** | 在空白背景上按住不放，游標下會出現一顆行星。輕輕放開，真實的重力會帶著它繞幾圈、越轉越緊，並被潮汐拉長、染紅。**用力甩出去，它會被彈弓效應甩走。** 最多同時三顆，各自拖著淡淡的軌跡；行星之間會互相拉扯，子代理黑洞也會拉它們。你永遠看不到東西穿過視界：落入的行星會貼在邊緣越走越慢、越來越紅，然後淡出，跟遠方觀察者看到的一樣。 |
 
 <details>
-<summary>其餘 17 項效果：模型光色、金光繞視窗、類星體、超新星、壓縮反彈、丟恆星，還有一個彩蛋</summary>
+<summary>其餘 16 項效果：模型光色、金光繞視窗、類星體、超新星、壓縮反彈、丟恆星，還有一個彩蛋</summary>
 
 ### 讓你看見 Claude 在做什麼
 
@@ -110,7 +98,6 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 |---|---|
 | ⭐ **丟恆星** | 連點兩下：一顆恆星墜入，在三倍半徑內被撕成發光的物質流，繞行後被吞沒，爆出一次潮汐瓦解閃光。 |
 | ⏳ **時間膨脹** | 游標停在吸積盤上時，那裡的時間會變慢：游標周圍轉得更慢、顏色偏紅。點一下會送出重力波。 |
-| 💥 **彩蛋** | 在十五秒內餵它三顆行星。 |
 
 ### 氛圍
 
@@ -144,45 +131,21 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 ## 運作原理
 
-完全不改 App 本體，全部走 Claude Code 的標準外掛 API：一個分八道步驟繪製的 GPU 著色器主題、一行狀態列和幾個 hook。
+完全不改 App 本體，全部走 Claude Code 的標準外掛 API：一個分八道步驟繪製的 GPU 著色器主題、一行狀態列和幾個 hook。怎麼做的 → [docs/design.zh-TW.md](docs/design.zh-TW.md)
 
-```
-hooks/register.tsx          theme, sound, status line, right-click menu; events → eight numbers for the shader
-hooks/ambience.js           the five ambience scenes, the dormant one and the wake chord, as numbers the app synthesizes
-  fill     context / limit
-  calls    tool calls, mod 1024
-  mode     busy + 2 × waiting for you + 4 × limit used up + 8 × cache expired
-  agents   running subagents, 0 to 3
-  evts     errors + 32 × compactions (each mod 32)
-  mass     tool calls / 400
-  fuel     5-hour limit left
-  look     model + 4 × kind of the last tool + 28 × switched-off effects
-hooks/scenes/black-hole.ts  the GPU shader, eight passes; only pass 3 touches every pixel
-  pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
-                              pointer and double-click, 5 bodies (3 planets, a star, a comet:
-                              position, velocity, state), event clocks, subagent presence, model tint
-  pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
-  pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
-                              → disk back → arcs → photon ring → trails → horizon / neutron star
-                              → jets → disk front → subagent hole shadows → tone map
-  pass 4  shapes (novae)      supernova remnants at turns 5, 15, 50 and 100
-  pass 5  shapes (spots)      hot spots, one per message
-  pass 6  shapes (bodies)     planets, the star and the comet head
-  pass 7  shapes (minis)      rings and halos of the subagent holes
-  pass 8  shapes (edge)       the gold edge light: four thin strips along the window's sides
-  passes 4–8 draw only small squares or thin strips around what they show, which is why it runs on any GPU
-web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
-```
+## 代價與限制
 
-- **天體依真實重力飛行。** 位置與速度存在緩衝區裡，每一幀積分一次：兩個半隱式尤拉子步階，主黑洞與每個子代理黑洞各提供一股經軟化的 1/r² 引力，再加一點阻力，讓慢速軌道衰減成螺旋。
-- **著色器最多只能從外掛接收八個數字**，所以多個訊號先打包進同一個數字，再到 GPU 上拆開。
-- **透鏡效果**採用解析式的點質量偏折，不是測地線積分。伴星畫在被透鏡扭曲後的座標上，所以它的弧線與愛因斯坦環都由同一條公式順帶算出，不必另外計算。
-- **吸積盤旋轉**採克卜勒轉速，用兩層交叉淡入淡出的紋理，即使跑上好幾個小時也不會捲成細環。
-- **音效是數字，不是檔案。** 環境音、樂句與喚醒和弦都宣告在主題裡，由App自己合成，並交給它的喇叭選單控制。唯一的音檔是選用的額外音效（子代理併入的啾聲）。
+- `claude plugin validate` 給它最高一級評等：**「在任何 GPU 上都能以 30 fps 執行」**。開啟「減少動態效果」、在行動裝置上，或 GPU 跟不上時，App會改顯示對應的靜態圖片。
+- 視窗開著時 GPU 會持續繪圖，筆電可能會比較耗電。
+- 這是一般的 Claude Code 外掛，不會改動 App 本體。換別的主題就會關掉；要移除就跑 `claude plugin uninstall black-hole-theme@black-hole-theme`。
+- Claude App 改版時，個別效果可能暫時失常，要等外掛跟著更新。
 
-## 效能
+## 不做的事
 
-`claude plugin validate` 給它最高一級評等：**「在任何 GPU 上都能以 30 fps 執行」**。開啟「減少動態效果」、在行動裝置上，或 GPU 跟不上時，App會改顯示對應的靜態圖片。
+- 不收集任何資料，也不連網路。
+- 不改聊天介面的排版，也不讀你的對話、檔案或 Claude 的回覆。
+- 不開放自訂配色：每個顏色都帶有意思（模型、工具、context 快滿轉紅），自訂了訊號就失效。
+- 聲音不宣稱任何療效。
 
 ## 安裝
 
@@ -202,8 +165,6 @@ claude plugin install black-hole-theme@black-hole-theme
 ```
 
 主題會在每個工作階段開始時自動套用；輸入 `/blackhole` 可重新套用。要聽音效，請點標題列的喇叭。
-
-這是一般的 Claude Code 外掛，不會改動 App 本體。換別的主題就會關掉；要移除就跑 `claude plugin uninstall black-hole-theme@black-hole-theme`。
 
 <details>
 <summary>裝好了卻沒看到黑洞？</summary>

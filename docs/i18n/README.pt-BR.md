@@ -11,7 +11,7 @@ Ele lê o que o Claude está fazendo (trabalhando, esperando por você, qual mod
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
 [![Version](https://img.shields.io/badge/version-1.5.2-blue.svg)](../../.claude-plugin/plugin.json)
-[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#desempenho)
+[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#custos-e-limites)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
 [English](../../README.md) | [繁體中文](../../README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | **Português** | [Русский](README.ru.md)
@@ -40,11 +40,11 @@ Ligue o som pelo **menu de alto-falante na barra de título do app** (volume Low
 
 | Ambience | O que você ouve |
 |---|---|
-| **Quiet** (silêncio, padrão) | Para quem quer os avisos e quase nada além. Sem zumbido, só um leve ponto de luz estelar a cada minuto mais ou menos. É o padrão porque o melhor som de fundo muitas vezes é quase nenhum. |
-| **Deep Space** | O espaço é silencioso. Assim ele poderia soar se não fosse: um zumbido grave vindo de muito longe e, de vez em quando, um brilho de luz estelar à esquerda ou à direita. O som de sentar diante de uma vigia e ver o disco girar. |
-| **Focus** | Ruído marrom: mais grave e suave que o ruído branco, como uma cachoeira distante ou o zumbido da cabine de um avião. Cobre os pequenos sons ao redor sem pedir atenção, por isso tanta gente estuda e programa com ele. Sem melodia, nada para acompanhar. |
-| **432 Hz Resonance** | Uma ressonância grave e cheia, como estar ao lado de um grande sino. O zumbido profundo cresce e assenta a cada 10 segundos, mais ou menos, mas nunca se cala; dois tons longos, um à esquerda e outro à direita, separados por um fio, batem um contra o outro num tremor fino. De vez em quando uma taça tibetana é tocada, ou tem a borda friccionada devagar até soar.<br>A história: afinado em A = 432, um pouco abaixo do padrão atual de 440. Alguns chamam de "Lá de Verdi"; outros acreditam que é a frequência do universo. |
-| **528 Hz Bright** | Mais leve e mais claro que o 432. O zumbido fica mais alto, a respiração é mais rasa e lenta (a cada 12 segundos) e as taças soam mais límpidas. Para quando você quer um pouco de luz sem ser incomodado.<br>A história: 528 Hz vem da lenda do Solfeggio, onde é chamada de "frequência do amor" e traria calma e renovação. |
+| **Quiet** (silêncio, padrão) | Sem bordão, só um leve ponto de luz estelar mais ou menos uma vez por minuto. |
+| **Deep Space** | Um zumbido grave vindo de muito longe e, de vez em quando, um brilho de estrela à esquerda ou à direita. |
+| **Focus** | Ruído marrom, como uma cachoeira distante, cobrindo os pequenos sons ao seu redor. |
+| **432 Hz Resonance** | Um bordão grave e cheio que cresce e se acalma devagar, com uma tigela tibetana de vez em quando. |
+| **528 Hz Bright** | Um bordão mais agudo e leve, com tigelas tibetanas que soam claras e brilhantes. |
 
 | Done sound | |
 |---|---|
@@ -55,19 +55,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Experimente todas as ambiências e os dois sons de conclusão na [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/): ligue o 🔊 e as opções aparecem.
 
-<details>
-<summary>A história por trás do som</summary>
-
-Tudo começou com uma pergunta: o que você quer ouvir enquanto trabalha horas com o Claude? Música não; música te leva junto. Uma sala. Uma sensação de espaço em volta do trabalho.
-
-- **Feito para ser esquecido.** Sem batida, nada repentino, a luz estelar rara e suave. O teste era simples: você deve notar mais quando para do que enquanto toca.
-- **Uma só paleta.** Cada ambiência é feita das mesmas poucas notas dos avisos (A B C D E, com o E aparecendo mais), então quando o Claude termina, o som de conclusão cai dentro da ambiência em vez de por cima. A luz estelar fica uma oitava acima do motivo de conclusão, para nunca ser confundida com o Claude terminando.
-- **Vivo, não em loop.** 432 e 528 têm cada um três variantes próximas que se revezam a cada 3 a 5 minutos, e as taças seguem seu próprio tempo, como um segundo músico na sala. Horas depois, ainda não se repete.
-- **Nenhuma gravação.** Cada camada é escrita como uma linha de partitura (onda, altura, volume, filtro, trêmolo, pan), e o app a toca ao vivo. O plugin não traz arquivos de áudio de ambiência; o volume fica com o menu de alto-falante do próprio app.
-- **Esculpido de ouvido.** Uns cinquenta rascunhos curtos e duas rodadas de crítica com o Gemini como segundo par de ouvidos, cada um ouvido e cortado até não sobrar nada pedindo atenção.
-- **Lenda, não remédio.** As histórias em torno de 432 e 528 fazem parte do encanto; aqui não se promete nenhum efeito sobre a saúde. Escolha a que seu ouvido preferir.
-
-</details>
+Por que cada ambiente soa assim (Deep Space, Focus, 432, 528) e como o som foi projetado → [../design.md](../design.md)
 
 ## Destaques
 
@@ -85,7 +73,7 @@ Tudo começou com uma pergunta: o que você quer ouvir enquanto trabalha horas c
 | 🪐 **Jogue planetas** | Pressione e segure no fundo vazio: um planeta aparece sob o cursor. Solte com delicadeza e a gravidade de verdade o faz dar algumas voltas em uma espiral cada vez mais fechada, esticado e avermelhado pelas marés. **Arremesse rápido e ele ganha impulso e escapa.** Até três ao mesmo tempo, cada um deixando um rastro fraco; eles se atraem entre si, e os buracos dos subagentes também puxam os planetas. Nunca se vê nada cruzando o horizonte: um planeta caindo desacelera, avermelha e some na borda, exatamente como um observador distante veria. |
 
 <details>
-<summary>Os outros 17 efeitos: cores por modelo, a luz dourada na borda, quasares, supernovas, o rebote após compactar, arremessar estrelas e um easter egg</summary>
+<summary>Os outros 16 efeitos: cores por modelo, a luz dourada na borda, quasares, supernovas, o rebote após compactar, arremessar estrelas e um easter egg</summary>
 
 ### Ele mostra o que o Claude está fazendo
 
@@ -110,7 +98,6 @@ Tudo começou com uma pergunta: o que você quer ouvir enquanto trabalha horas c
 |---|---|
 | ⭐ **Jogue uma estrela** | Clique duplo: uma estrela cai, é rasgada em um fluxo brilhante a menos de três raios, se enrola e é engolida em um clarão de ruptura por maré. |
 | ⏳ **Dilatação do tempo** | Passe o mouse sobre o disco e o tempo desacelera ali: ele gira mais devagar e avermelha ao redor do ponteiro. Um clique envia uma onda gravitacional. |
-| 💥 **Easter egg** | Alimente-o com três planetas em quinze segundos. |
 
 ### Atmosfera
 
@@ -144,45 +131,21 @@ Capturas da [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web
 
 ## Como funciona
 
-Nada no app é modificado. É tudo a API de plugins padrão do Claude Code: um tema com um shader de GPU em oito passadas, uma linha de status e hooks.
+Nada no app é modificado. É tudo a API de plugins padrão do Claude Code: um tema com um shader de GPU em oito passadas, uma linha de status e hooks. Como é feito → [../design.md](../design.md)
 
-```
-hooks/register.tsx          theme, sound, status line, right-click menu; events → eight numbers for the shader
-hooks/ambience.js           the five ambience scenes, the dormant one and the wake chord, as numbers the app synthesizes
-  fill     context / limit
-  calls    tool calls, mod 1024
-  mode     busy + 2 × waiting for you + 4 × limit used up + 8 × cache expired
-  agents   running subagents, 0 to 3
-  evts     errors + 32 × compactions (each mod 32)
-  mass     tool calls / 400
-  fuel     5-hour limit left
-  look     model + 4 × kind of the last tool + 28 × switched-off effects
-hooks/scenes/black-hole.ts  the GPU shader, eight passes; only pass 3 touches every pixel
-  pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
-                              pointer and double-click, 5 bodies (3 planets, a star, a comet:
-                              position, velocity, state), event clocks, subagent presence, model tint
-  pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
-  pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
-                              → disk back → arcs → photon ring → trails → horizon / neutron star
-                              → jets → disk front → subagent hole shadows → tone map
-  pass 4  shapes (novae)      supernova remnants at turns 5, 15, 50 and 100
-  pass 5  shapes (spots)      hot spots, one per message
-  pass 6  shapes (bodies)     planets, the star and the comet head
-  pass 7  shapes (minis)      rings and halos of the subagent holes
-  pass 8  shapes (edge)       the gold edge light: four thin strips along the window's sides
-  passes 4–8 draw only small squares or thin strips around what they show, which is why it runs on any GPU
-web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
-```
+## Custos e limites
 
-- **Os corpos voam com gravidade real.** Posições e velocidades ficam no buffer e são integradas a cada quadro: dois subpassos de Euler semi-implícito, uma atração 1/r² suavizada do buraco principal e de cada buraco de subagente, e um pouco de arrasto para que órbitas lentas decaiam em espiral.
-- **Oito números é o limite** que um shader pode receber do seu mod, então vários sinais são empacotados em um só e desempacotados na GPU.
-- **A lente gravitacional** é uma deflexão analítica de massa pontual, não uma integração de geodésicas. A estrela companheira é desenhada na coordenada distorcida pela lente, então seus arcos e o anel de Einstein saem da mesma fórmula de graça.
-- **A rotação do disco** é kepleriana, com duas camadas de textura em transição suave, para que nunca se enrole em anéis finos, mesmo depois de horas.
-- **Som é número, não arquivo.** As ambiências, os motivos e o acorde de despertar são declarados no tema, então o app os sintetiza e o próprio menu de alto-falante os controla. O único arquivo de áudio é um extra opcional (merge chirp).
+- `claude plugin validate`: **roda em qualquer GPU a 30 fps**. Com Reduzir Movimento ativado, no celular ou em uma GPU lenta demais, o app mostra a imagem estática correspondente.
+- Ele mantém um shader de GPU rodando enquanto a janela está visível, então pode gastar mais bateria num notebook.
+- É um plugin comum do Claude Code e não modifica o app. Escolha outro tema para desligá-lo, ou remova com `claude plugin uninstall black-hole-theme@black-hole-theme`.
+- Quando o app do Claude é atualizado, algum efeito pode falhar por um tempo até o plugin acompanhar.
 
-## Desempenho
+## O que ele não faz
 
-`claude plugin validate`: **roda em qualquer GPU a 30 fps**. Com Reduzir Movimento ativado, no celular ou em uma GPU lenta demais, o app mostra a imagem estática correspondente.
+- Nenhuma coleta de dados e nenhuma requisição de rede.
+- Nenhuma mudança no layout do chat, e ele nunca lê seus prompts, seus arquivos nem as respostas do Claude.
+- Sem seletor de cores próprio: cada cor significa algo (o modelo, a ferramenta, o contexto ficando vermelho), e cores livres borrariam esses sinais.
+- Os sons não prometem nenhum efeito para a saúde.
 
 ## Instalação
 
@@ -202,8 +165,6 @@ claude plugin install black-hole-theme@black-hole-theme
 ```
 
 O tema se aplica sozinho no início de cada sessão; `/blackhole` o aplica de novo. Para ter som, clique no alto-falante da barra de título.
-
-É um plugin comum do Claude Code e não modifica o app. Escolha outro tema para desligá-lo, ou remova com `claude plugin uninstall black-hole-theme@black-hole-theme`.
 
 <details>
 <summary>Instalou mas não vê nenhum buraco negro?</summary>

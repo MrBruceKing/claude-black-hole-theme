@@ -11,7 +11,7 @@ Claude が何をしているか（作業中、あなたの返事待ち、使用�
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
 [![Version](https://img.shields.io/badge/version-1.5.2-blue.svg)](../../.claude-plugin/plugin.json)
-[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#パフォーマンス)
+[![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#代償と制限)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
 [English](../../README.md) | [繁體中文](../../README.zh-TW.md) | [简体中文](README.zh-CN.md) | **日本語** | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
@@ -40,11 +40,11 @@ Claude が何をしているか（作業中、あなたの返事待ち、使用�
 
 | Ambience | 聴こえる音 |
 |---|---|
-| **Quiet**（クワイエット、デフォルト） | 合図の音だけあればいい、という人のために。ドローンはなく、1 分ほどに一度、かすかな星の光がひとつ鳴るだけ。最良の背景音とは、ほとんど何もないことが多い。だからこれがデフォルトです。 |
-| **Deep Space**（ディープスペース） | 宇宙そのものに音はありません。もし宇宙が鳴るとしたら、という音です。はるか遠くから届く低いうなりと、ときおり左右にきらめく星の光。展望窓の前に座って、円盤が回るのを眺めているような音。 |
-| **Focus**（フォーカス） | ブラウンノイズ。ホワイトノイズより低く柔らかく、遠くの滝や旅客機の客室のうなりのよう。周りの細かな物音を覆い隠しながら、自分は注意を奪いません。勉強やコーディングのお供に多くの人が使う理由です。旋律はなく、追いかけるものもありません。 |
-| **432 Hz Resonance**（432 Hz 共鳴） | 低く厚みのある共鳴。大きな鐘のそばに立っているような響きです。深いドローンが約 10 秒ごとにゆっくり膨らんでは落ち着き、途切れることはありません。左右にわずかに音程の違う二つの長い音が重なってうなり、細かな揺らぎを生みます。ときおりシンギングボウルが打たれ、あるいは縁をこすられて鳴ります。<br>背景：A = 432 でチューニング。現在の標準 440 より少し低い音です。「ヴェルディのピッチ」とも呼ばれ、宇宙の周波数だと信じる人もいます。 |
-| **528 Hz Bright**（528 Hz ブライト） | 432 より軽く、明るい響き。ドローンは少し高く、呼吸は浅くゆっくり（約 12 秒ごと）、ボウルの音も澄んでいます。少し明るさが欲しいけれど邪魔はされたくない、そんなときに。<br>背景：528 Hz はソルフェジオの伝承に由来し、「愛の周波数」と呼ばれ、穏やかさと癒やしをもたらすと言い伝えられています。 |
+| **Quiet**（クワイエット、デフォルト） | ドローンはなく、1 分に一度ほどかすかな星の光だけ。 |
+| **Deep Space**（ディープスペース） | はるか遠くから届く低いうなりと、ときおり左右にきらめく星の光。 |
+| **Focus**（フォーカス） | ブラウンノイズ。遠くの滝のように、身の回りの小さな音を包み込みます。 |
+| **432 Hz Resonance**（432 Hz 共鳴） | 深く厚いドローンがゆっくり膨らんでは静まり、ときどきシンギングボウルが鳴ります。 |
+| **528 Hz Bright**（528 Hz ブライト） | 高めで軽いドローンに、澄んだ明るいシンギングボウル。 |
 
 | Done sound | |
 |---|---|
@@ -55,19 +55,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 [Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/)で 🔊 をオンにすると選択肢が現れ、すべてのアンビエンスと 2 種類の完了音を試聴できます。
 
-<details>
-<summary>サウンドに込めたこと</summary>
-
-始まりはひとつの問いでした。Claude と何時間も働くあいだ、何が聴こえていてほしいか。音楽ではありません。音楽は人を連れていってしまう。欲しかったのは部屋、仕事を包む空間の感覚です。
-
-- **忘れられるように作る。** ビートも、突然の音もなく、星の光はまれで柔らかい。基準は単純です。鳴っているときより、止まったときのほうが気づく音であること。
-- **ひとつのパレット。** どのアンビエンスも合図と同じわずかな音（A B C D E、E がいちばん多い）でできているので、Claude が終えたときの完了音はアンビエンスの上に重なるのではなく、その中に溶け込みます。星の光は完了音より 1 オクターブ上にあり、Claude の完了と取り違えることはありません。
-- **ループではなく、生きている音。** 432 と 528 にはそれぞれ近い 3 つのバリエーションがあり、3〜5 分ごとに入れ替わります。シンギングボウルは自分のテンポを保ち、部屋にいるもう一人の奏者のよう。何時間聴いても繰り返しに気づきません。
-- **録音はひとつもない。** 各レイヤーは楽譜の一行のように（波形、音高、音量、フィルター、トレモロ、パン）書かれ、アプリがその場で演奏します。プラグインにアンビエンスの音声ファイルはなく、音量はアプリ自身のスピーカーメニューに任せています。
-- **耳で削り出す。** 約 50 本の短い試作を、Gemini を二人目の耳にして 2 回講評してもらい、一本ずつ聴いては削り、注意を引く音が何も残らなくなるまで続けました。
-- **言い伝えであって、治療ではない。** 432 と 528 にまつわる物語はその魅力の一部ですが、ここでは効能をうたいません。耳が好きなほうを選んでください。
-
-</details>
+それぞれの環境音がなぜこの音なのか（Deep Space、Focus、432、528）と、音の設計について → [../design.md](../design.md)
 
 ## ハイライト
 
@@ -85,7 +73,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 | 🪐 **惑星を投げる** | 何もない背景を長押しすると、ポインターの下に惑星が現れます。そっと離すと本物の重力が働き、潮汐で引き伸ばされ赤く染まりながら、数周かけて次第に狭まる螺旋を描いていきます。**勢いよく弾けばスイングバイで飛び去ります。** 同時に最大 3 つ、それぞれ淡い軌跡を残し、互いに引き合うほか、サブエージェントのブラックホールも引力を及ぼします。事象の地平面を越える瞬間は決して見えません。落ち込む惑星は、遠くの観測者から見えるのと同じように、縁で減速し、赤みを増しながら消えていきます。 |
 
 <details>
-<summary>ほかの 17 の効果：モデルごとの光、ウィンドウを巡る金色の光、クエーサー、超新星、圧縮からの反発、恒星投げ、そしてイースターエッグ</summary>
+<summary>ほかの 16 の効果：モデルごとの光、ウィンドウを巡る金色の光、クエーサー、超新星、圧縮からの反発、恒星投げ、そしてイースターエッグ</summary>
 
 ### Claude の状況が見える
 
@@ -110,7 +98,6 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 |---|---|
 | ⭐ **恒星を投げる** | ダブルクリック：恒星が落ち込み、半径の 3 倍の内側で光る流れに引き裂かれ、巻きついてから潮汐破壊フレアとともに飲み込まれます。 |
 | ⏳ **時間の遅れ** | 円盤の上にポインターを置くと、そこだけ時間が遅くなります。ポインターの周りは回転がゆっくりになり、赤みを帯びます。クリックすると重力波が広がります。 |
-| 💥 **イースターエッグ** | 15 秒以内に惑星を 3 つ食べさせてみてください。 |
 
 ### 雰囲気
 
@@ -144,45 +131,21 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 ## 仕組み
 
-アプリには一切手を加えていません。すべて Claude Code の通常のプラグイン API だけで動いています：8 パスの GPU シェーダーを持つテーマ、ステータスライン、フック。
+アプリには一切手を加えていません。すべて Claude Code の通常のプラグイン API だけで動いています：8 パスの GPU シェーダーを持つテーマ、ステータスライン、フック。作り方 → [../design.md](../design.md)
 
-```
-hooks/register.tsx          theme, sound, status line, right-click menu; events → eight numbers for the shader
-hooks/ambience.js           the five ambience scenes, the dormant one and the wake chord, as numbers the app synthesizes
-  fill     context / limit
-  calls    tool calls, mod 1024
-  mode     busy + 2 × waiting for you + 4 × limit used up + 8 × cache expired
-  agents   running subagents, 0 to 3
-  evts     errors + 32 × compactions (each mod 32)
-  mass     tool calls / 400
-  fuel     5-hour limit left
-  look     model + 4 × kind of the last tool + 28 × switched-off effects
-hooks/scenes/black-hole.ts  the GPU shader, eight passes; only pass 3 touches every pixel
-  pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
-                              pointer and double-click, 5 bodies (3 planets, a star, a comet:
-                              position, velocity, state), event clocks, subagent presence, model tint
-  pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
-  pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
-                              → disk back → arcs → photon ring → trails → horizon / neutron star
-                              → jets → disk front → subagent hole shadows → tone map
-  pass 4  shapes (novae)      supernova remnants at turns 5, 15, 50 and 100
-  pass 5  shapes (spots)      hot spots, one per message
-  pass 6  shapes (bodies)     planets, the star and the comet head
-  pass 7  shapes (minis)      rings and halos of the subagent holes
-  pass 8  shapes (edge)       the gold edge light: four thin strips along the window's sides
-  passes 4–8 draw only small squares or thin strips around what they show, which is why it runs on any GPU
-web/index.html              the same scene in WebGL2 + GLSL, state simulated in JavaScript
-```
+## 代償と制限
 
-- **天体は本物の重力で飛びます。** 位置と速度はバッファに保持され、毎フレーム積分されます。半陰的オイラー法を 2 サブステップ、主ブラックホールと各サブエージェントのブラックホールからの ソフトニング付き 1/r² の引力、そして遅い軌道が螺旋に崩れるよう少しの抵抗を加えています。
-- **8 つの数値が上限です。** シェーダーが mod から受け取れる数がそれだけなので、複数の信号を 1 つにまとめ、GPU 側で取り出しています。
-- **重力レンズ**は測地線の積分ではなく、点質量の解析的な偏向です。伴星はレンズ後の座標に描かれるので、その弧もアインシュタインリングも同じ式から自動的に得られます。
-- **円盤の回転**はケプラー回転で、2 枚のテクスチャ層をクロスフェードさせるため、何時間経っても細いリング状に巻き上がってしまいません。
-- **サウンドはファイルではなく数値です。** アンビエンス、モチーフ、目覚めの和音はテーマの中で宣言され、アプリ自身が合成し、アプリのスピーカーメニューで制御されます。音声ファイルは任意でオンにする追加機能（merge chirp）ひとつだけです。
+- `claude plugin validate`：**どの GPU でも 30 fps で動作します**。視差効果を減らす設定、モバイル、または GPU の性能が足りない場合は、アプリが代わりに対応する静止画を表示します。
+- ウィンドウが見えている間は GPU シェーダーが動き続けるため、ノートパソコンではバッテリー消費が増えることがあります。
+- 通常の Claude Code プラグインで、アプリ本体は変更しません。別のテーマを選べばオフになり、削除は `claude plugin uninstall black-hole-theme@black-hole-theme`。
+- Claude アプリの更新後、プラグインが対応するまで一部の効果がおかしくなることがあります。
 
-## パフォーマンス
+## やらないこと
 
-`claude plugin validate`：**どの GPU でも 30 fps で動作します**。視差効果を減らす設定、モバイル、または GPU の性能が足りない場合は、アプリが代わりに対応する静止画を表示します。
+- データは収集せず、ネットワークにも接続しません。
+- チャット画面のレイアウトは変えず、あなたのプロンプト、ファイル、Claude の返信も読みません。
+- 配色のカスタマイズはできません。色にはそれぞれ意味があり（モデル、ツール、コンテキストが満ちると赤）、自由に変えるとその合図がぼやけるからです。
+- サウンドに健康効果はうたいません。
 
 ## インストール
 
@@ -202,8 +165,6 @@ claude plugin install black-hole-theme@black-hole-theme
 ```
 
 テーマはセッション開始のたびに自動で適用されます。`/blackhole` で再適用もできます。音を出すには、タイトルバーのスピーカーをクリックしてください。
-
-通常の Claude Code プラグインで、アプリ本体は変更しません。別のテーマを選べばオフになり、削除は `claude plugin uninstall black-hole-theme@black-hole-theme`。
 
 <details>
 <summary>インストールしたのにブラックホールが見えない？</summary>
