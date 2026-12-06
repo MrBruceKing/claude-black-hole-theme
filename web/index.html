@@ -106,7 +106,7 @@
 <div class="panel glass" id="panel">
   <header><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><radialGradient id="ring" cx="50%" cy="50%" r="50%"><stop offset="0.55" stop-color="#FFE3A8"/><stop offset="1" stop-color="#F2C879" stop-opacity="0"/></radialGradient></defs><ellipse cx="15" cy="15" rx="14" ry="4.6" fill="none" stroke="#F2C879" stroke-opacity=".9" stroke-width="1.6" transform="rotate(-9 15 15)"/><circle cx="15" cy="15" r="6.2" fill="#020205" stroke="#FFE3A8" stroke-opacity=".8" stroke-width="1"/><path d="M3.6 16.6 A14 4.6 -9 0 0 26.4 13.4" fill="none" stroke="#FFE3A8" stroke-width="1.8" transform="rotate(0 15 15)"/></svg><div><h1>Black Hole Theme</h1><p>Play Claude Code, watch the hole react</p></div></header>
   <button class="hide" id="hide" aria-label="Collapse panel">−</button>
-  <button id="tour" aria-pressed="false">▶ Watch a session<small>About a minute of Claude at work, with sound</small></button>
+  <button id="tour" aria-pressed="false">▶ Watch a session<small>35 seconds of Claude at work, with sound</small></button>
   <div class="sec">Model</div>
   <div class="models" role="radiogroup" aria-label="Model">
     <button data-model="2" style="--c:#8FC4FF" aria-pressed="false"><i class="dot"></i>Haiku</button><button data-model="1" style="--c:#5FE3B0" aria-pressed="false"><i class="dot"></i>Sonnet</button><button data-model="0" style="--c:#FFE9C2" aria-pressed="true"><i class="dot"></i>Opus</button><button data-model="3" style="--c:#E58CFF" aria-pressed="false" title="Fable and above (Mythos)"><i class="dot"></i>Fable+</button>
@@ -826,31 +826,24 @@ const tour = (() => {
     if (!BHS.on) $('sound').click()
     set('dorm', false); set('cold', false); set('wait', false); set('busy', false)
     S.agents = 0; $('turn').value = 0; $('turn').dispatchEvent(new Event('input')); $('fill').value = 120; $('fill').dispatchEvent(new Event('input'))
-    // A day with Claude in six chapters, in the order you meet them; each holds long enough to see and hear
+    // A session in five chapters, in the order you meet them; each holds just long enough to see and hear
     // 1 · it needs you
-    at(0.3, () => { say('1 / 6 · Claude needs your OK: a permission prompt is open. The disk dims, the ring breathes amber, a chime asks.'); set('wait', true) })
-    // 2 · at work
-    at(7, () => { say('2 / 6 · You approve. Claude gets to work and the disk spins up.'); set('wait', false); set('busy', true) })
-    at(10, () => { say('It reads your files: grey matter spirals in.'); toolCall(4) })
-    at(10.8, () => toolCall(4))
-    at(12.5, () => { say('Runs a command: blue. Writes code: orange.'); toolCall(1) })
-    at(13.8, () => toolCall(2))
-    // 3 · subagents
-    at(16, () => { say('3 / 6 · It sends out two subagents: small black holes in orbit.'); $('agentAdd').click() })
-    at(16.8, () => $('agentAdd').click())
-    at(21, () => { say('They finish and merge back into the big one, each with a chirp.'); $('agentDone').click() })
-    at(23, () => $('agentDone').click())
-    // 4 · context fills, then compaction
-    at(27, () => { say('4 / 6 · The conversation grows: context fills, the halo grows, and past 85% it turns red.'); slide('turn', 240, 5); slide('fill', 370, 5) })
-    at(35, () => { say('Compaction: the disk is swallowed, then rebounds brighter.'); $('compact').click() })
-    at(40, () => { say('Done. The disk settles and the done sound plays.'); set('busy', false); $('turn').value = 0; $('turn').dispatchEvent(new Event('input')) })
-    // 5 · the cache expires, a message relights it
-    at(44, () => { say('5 / 6 · An hour idle and the cache expires: the hole goes dormant, still and dim.'); set('dorm', true) })
-    at(50, () => { say('You send a message: an organ chord, and it lights up again.'); set('busy', true) })
-    // 6 · the limit runs out
-    at(55, () => { say('6 / 6 · Your 5-hour or weekly limit runs out: it collapses into a neutron star until the limit resets.'); set('busy', false); set('cold', true) })
-    at(63, () => say('That is a day with Claude. Now try the buttons yourself.'))
-    at(67, () => { set('cold', false); stop() })
+    at(0.3, () => { say('1 / 5 · Claude needs your OK: the disk dims, the ring breathes amber, a chime asks.'); set('wait', true) })
+    // 2 · subagents
+    at(5, () => { say('2 / 5 · Approved. It sends out two subagents: small black holes in orbit.'); set('wait', false); set('busy', true); $('agentAdd').click(); $('agentAdd').click() })
+    at(9.5, () => { say('They finish and merge back, each with a chirp.'); $('agentDone').click() })
+    at(11, () => $('agentDone').click())
+    // 3 · context fills, then compaction
+    at(13, () => { say('3 / 5 · Context fills, the halo grows, and past 85% it turns red.'); slide('turn', 240, 3); slide('fill', 370, 3) })
+    at(17, () => { say('Compaction: the disk is swallowed, then rebounds brighter.'); $('compact').click() })
+    // 4 · done, the cache expires, a message relights it
+    at(21, () => { say('4 / 5 · Done, then an hour idle: the cache expires and the hole goes dormant.'); set('busy', false); $('turn').value = 0; $('turn').dispatchEvent(new Event('input')) })
+    at(21.6, () => set('dorm', true))
+    at(25, () => { say('You send a message: an organ chord, and it lights up again.'); set('busy', true) })
+    // 5 · the limit runs out
+    at(28, () => { say('5 / 5 · Your 5-hour or weekly limit runs out: it collapses into a neutron star until it resets.'); set('busy', false); set('cold', true) })
+    at(32.5, () => say('Now try the buttons yourself.'))
+    at(35, () => { set('cold', false); stop() })
   }
   $('tour').addEventListener('click', () => running ? stop() : start())
   return { stop }
