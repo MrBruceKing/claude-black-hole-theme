@@ -4,6 +4,11 @@ All notable changes to Black Hole Theme. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-12-06
+
+### Fixed
+- **The hole never went dormant after a plugin reload.** When `/reload-plugins` re-read the plugin (after an update, or an edit to a local copy), the time the last turn ended could come back empty: the status line lost its countdown and the hole stayed awake past the hour. That time is now also kept in the plugin's store, one entry per conversation, and restored at start and reload; entries older than three days are cleared.
+
 ### Changed
 - Web demo: the tour button is now **Watch a session**, 35 seconds in five chapters in the order you meet them: waiting for your OK, subagents orbiting and merging, context turning red and compaction, the cache expiring and a message relighting the hole, and the limit running out (a neutron star).
 - README (all ten languages): **Performance** becomes **Trade-offs and limits** (battery use, how to remove it, what an app update can do), and a new **Non-goals** section. The ambience descriptions are one line each; the full descriptions, the story behind the sound and the technical details of how it works move to [docs/design.md](docs/design.md) (English) and [docs/design.zh-TW.md](docs/design.zh-TW.md). The easter egg is no longer spelled out.

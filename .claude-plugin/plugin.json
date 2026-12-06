@@ -1,6 +1,6 @@
 {
   "name": "black-hole-theme",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "A living black hole behind the Claude desktop app: it reacts to Claude's work, model and limits, keeps subagents in orbit, fires jets on errors, lets you throw planets and stars at it, goes dormant when the cache goes cold, runs a gold light round the window while Claude works, and has a status line and five ambience scenes.",
   "license": "MIT",
   "types": "./types/index.d.ts",

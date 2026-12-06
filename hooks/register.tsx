@@ -296,6 +296,46 @@ async function readUsage($: EngineInterface): Promise<void> {
   } catch {}
 }
 
+// When the last turn ended, kept in the plugin store as well, one key per conversation (its transcript path).
+// Seen in 1.5.2: after /reload-plugins re-read the plugin, the session's `phase` came back as 'none', so the
+// countdown had no start and the hole never went dormant. At start and reload an empty phase is restored from here.
+const DONE_KEY = 'doneAt:'
+const KEEP_MS = 3 * 24 * HOUR
+
+async function doneKey($: EngineInterface): Promise<string | undefined> {
+  try {
+    const p = (await $.session.info()).transcriptPath
+    return p ? DONE_KEY + p : undefined
+  } catch {
+    return undefined
+  }
+}
+
+async function saveDoneAt($: EngineInterface, t: number): Promise<void> {
+  const k = await doneKey($)
+  if (k !== undefined) await $.store.set(k, t).catch(() => {})
+}
+
+async function restoreDoneAt($: EngineInterface): Promise<void> {
+  try {
+    const t = await $.clock.now()
+    // Drop keys of conversations older than three days, so the store does not grow without end
+    for (const k of await $.store.keys()) {
+      if (!k.startsWith(DONE_KEY)) continue
+      const v = Number(await $.store.get(k))
+      if (!(v > 0) || t - v > KEEP_MS) await $.store.delete(k)
+    }
+    if ((await read($, phase)).kind !== 'none') return
+    const k = await doneKey($)
+    if (k === undefined) return
+    const at = Number(await $.store.get(k))
+    if (at > 0) {
+      await update($, phase, (): Phase => ({ kind: 'cached', at }))
+      await update($, now, () => t)
+    }
+  } catch {}
+}
+
 async function startWorking($: EngineInterface): Promise<void> {
   await update($, busy, () => 1)
   if ((await read($, cold)) === 1) {
@@ -337,6 +377,7 @@ export const register: Register = (on, options) => {
         }
       } catch {}
     }
+    await restoreDoneAt($)
     await readUsage($)
     await readModel($)
     $.clock.every(1000, async () => {
@@ -410,6 +451,7 @@ export const register: Register = (on, options) => {
       const t = await $.clock.now()
       await update($, phase, (): Phase => ({ kind: 'cached', at: t }))
       await update($, now, () => t)
+      await saveDoneAt($, t)
       await readUsage($)
     }
     return r
