@@ -80,7 +80,7 @@ Why each ambience sounds the way it does (Deep Space, Focus, 432, 528) and how t
 |---|---|
 | ⚙️ **Working or idle** | The disk turns fast while Claude is busy and slows to a drift while it waits for you. |
 | 🔥 **The longer it thinks, the hotter it burns** | From 30 seconds into a turn the inner disk heats up; after five minutes it glows blue-white. |
-| ✨ **A gold light runs round the window** | While Claude works, a gold light travels round the edge of the window, about once every 8 seconds, slowing as it passes the hole as if dragged by its gravity. When it is your turn, or Claude waits for your OK, it stops and the whole frame breathes with the photon ring. With the sidebar open, the light passes behind it on the left. |
+| ✨ **A gold light runs round the window** | While Claude works, a gold light circles the edge of the window, so you can tell at a glance it is still running. When it is your turn, or Claude is waiting for your decision, the frame breathes slowly instead. With the sidebar open, the light passes behind it on the left. |
 | 🎨 **Tool calls in color** | Every tool call sends a clump of matter spiraling in from the rim, colored by kind: shell blue, file writes orange, web green, reads gray, shipping out red (git push, a release, a deploy, a message sent), delegation purple. The photon ring flashes as the clump falls in. |
 | 🌈 **Each model has its own light** | Four tiers, low to high: Haiku cold blue, Sonnet jade green, Opus gold-white, Fable and above (Mythos too) violet-pink. A model it does not recognize gets Opus's light. Switch models and the disk slowly changes color. |
 | ⚠️ **Errors fire jets** | A turn that ends in an error shoots two blue-white jets out of the poles. |

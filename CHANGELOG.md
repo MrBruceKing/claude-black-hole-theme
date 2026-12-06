@@ -4,9 +4,6 @@ All notable changes to Black Hole Theme. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
-### Changed
-- Web demo: the edge light matches the app: one lap in about 8 seconds, a tighter line, and the frame also breathes when it is your turn (idle), not only while waiting for your OK.
-
 ## [1.5.4] - 2026-12-06
 
 ### Fixed
@@ -15,8 +12,9 @@ All notable changes to Black Hole Theme. The format follows [Keep a Changelog](h
 
 ### Changed
 - The edge light runs round the window below the title bar, so the top edge is no longer hidden behind it. With the sidebar open, the light passes behind it on the left.
-- A tighter, sharper line with a short halo, one lap in about 8 seconds instead of 12, and the long sides no longer dimmed.
+- A tighter, sharper line with a short halo, and the long sides no longer dimmed.
 - The frame now also breathes when the turn is done and it is your move, not only while Claude waits for your OK; a dormant hole stays dark.
+- Web demo: the edge light matches the app: a tighter line, and the frame also breathes when it is your turn (idle), not only while waiting for your OK.
 - README (all ten languages): the edge light entry describes the above.
 
 ## [1.5.3] - 2026-12-06

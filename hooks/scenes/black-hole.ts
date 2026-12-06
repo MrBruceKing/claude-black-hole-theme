@@ -930,7 +930,7 @@ const spots = shapes(
 )
 
 // Edge light (shapes): while Claude works, a gold light runs round the window, like a ship's viewport at work.
-//   Disk colors (warm white core, amber glow), not the model's, so it doesn't read as an ordinary app frame; one lap in about 8 s,
+//   Disk colors (warm white core, amber glow), not the model's, so it doesn't read as an ordinary app frame; one lap in about 12 s,
 //   dragged by gravity along the stretch nearest the hole (down to 65% speed); it fades in and out with the disk's speed.
 //   While waiting for you (a permission ask, or the turn is done and it is your move) it stops and the whole frame breathes;
 //   asleep (cache expired) it is dark.
@@ -992,7 +992,7 @@ const edgeLight = shapes(
     const ay = max(ey, 0)
     const sd = sqrt(ax * ax + ay * ay) + min(max(ex, ey), 0) - rad
     const hole = param(C.x - mx, C.y - my) / per
-    const u = time / 8
+    const u = time / 12
     const warp = u - (0.35 * sin(2 * PI * (u - hole))) / (2 * PI)
     const dd = mod(fract(warp) * per - param(qx, qy) + per * 2, per)
     const beam = exp(-dd / (per * 0.06)) * (1 - smoothstep(per * 0.16, per * 0.18, dd))
