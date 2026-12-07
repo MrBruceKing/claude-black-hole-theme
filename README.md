@@ -51,6 +51,8 @@ Turn sound on from the **speaker menu in the app's title bar** (Low / Mid / High
 | **Classic** (default) | A E A E. An organ asking and answering, like a station chime: the work is done, come and look. The organ, because it is the instrument closest to space itself making a sound. |
 | **Falling** | E B A. Three notes coming down to rest on A, like a landing after the mission. Quieter than Classic, more of a full stop. |
 
+Working on two computers at once? Give each one a different done sound, and you'll know by ear which one is calling you back.
+
 https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Try every ambience and both done sounds in the [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/): turn on 🔊 and the choices appear.

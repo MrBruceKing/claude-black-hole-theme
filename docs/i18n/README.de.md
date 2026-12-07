@@ -51,6 +51,8 @@ Schalte den Ton über das **Lautsprechermenü in der Titelleiste der App** ein (
 | **Classic** (Standard) | A E A E. Eine Orgel, die fragt und antwortet, wie der Gong einer Raumstation: Die Arbeit ist fertig, komm schauen. Die Orgel, weil sie dem Klang des Weltraums selbst am nächsten kommt. |
 | **Falling** | E B A. Drei Töne, die sich auf A niederlassen, wie eine Landung nach der Mission. Leiser als Classic, eher ein Schlusspunkt. |
 
+Du arbeitest an zwei Computern gleichzeitig? Gib jedem einen anderen Done sound, dann hörst du sofort, welcher dich gerade zurückruft.
+
 https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Probiere alle Ambiences und beide Done sounds in der [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) aus: 🔊 einschalten, dann erscheinen die Optionen.

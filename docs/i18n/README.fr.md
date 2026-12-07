@@ -51,6 +51,8 @@ Activez le son depuis le **menu haut-parleur de la barre de titre de l'applicati
 | **Classic** (classique, par défaut) | A E A E. Un orgue qui pose une question et y répond, comme le carillon d'une station : c'est fini, venez voir. L'orgue, parce que c'est l'instrument le plus proche de l'espace lui-même qui résonne. |
 | **Falling** (descendant) | E B A. Trois notes qui descendent se poser sur le A, comme un atterrissage après la mission. Plus discret que Classic, davantage un point final. |
 
+Vous travaillez sur deux ordinateurs à la fois ? Donnez à chacun un Done sound différent : vous saurez à l'oreille lequel vous rappelle.
+
 https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Essayez toutes les ambiances et les deux sons de fin dans la [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) : activez 🔊 et les choix apparaissent.

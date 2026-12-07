@@ -51,6 +51,8 @@
 | **Classic 經典**（預設） | A E A E。管風琴一問一答，像太空站的報時鐘：做完了，回來看看。選管風琴，是因為它最像太空本身在發聲。 |
 | **Falling 下行** | E B A。三個音一路落回 A，像任務結束後緩緩降落。比經典版更安靜，更像一個句號。 |
 
+同時開兩台電腦工作時，兩台各設一種完成音，一聽就知道是哪一台在叫你回來。
+
 https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 在[線上試玩](https://mrbruceking.github.io/claude-black-hole-theme/web/)打開 🔊 後會出現選項，每種環境音與兩種完成音都能試聽。

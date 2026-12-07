@@ -51,6 +51,8 @@ Ligue o som pelo **menu de alto-falante na barra de título do app** (volume Low
 | **Classic** (padrão) | A E A E. Um órgão que pergunta e responde, como o sinal de uma estação espacial: o trabalho acabou, venha ver. O órgão, porque é o instrumento mais próximo do próprio espaço soando. |
 | **Falling** | E B A. Três notas que descem para repousar no Lá, como um pouso depois da missão. Mais discreto que o Classic, mais um ponto final. |
 
+Trabalhando em dois computadores ao mesmo tempo? Dê a cada um um Done sound diferente e você saberá pelo ouvido qual está chamando.
+
 https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Experimente todas as ambiências e os dois sons de conclusão na [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/): ligue o 🔊 e as opções aparecem.

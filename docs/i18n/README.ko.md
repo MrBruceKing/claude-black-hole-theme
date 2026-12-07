@@ -51,6 +51,8 @@ Claude가 하는 일(작업 중인지, 당신을 기다리는지, 어떤 모델�
 | **Classic** (기본값) | A E A E. 오르간의 묻고 답하기, 우주 정거장의 시보처럼: 다 됐어요, 와서 보세요. 오르간을 고른 것은 공간 자체가 소리를 내는 것에 가장 가까운 악기이기 때문입니다. |
 | **Falling** | E B A. 임무를 마친 착륙처럼 세 음이 A로 내려와 자리 잡습니다. Classic보다 조용하고, 더 마침표 같습니다. |
 
+컴퓨터 두 대로 동시에 작업한다면 각각 다른 Done sound를 지정해 두세요. 어느 쪽이 부르는지 소리만으로 알 수 있습니다.
+
 https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 [웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서 🔊를 켜면 선택지가 나타나고, 모든 앰비언스와 두 가지 완료음을 들어 볼 수 있습니다.

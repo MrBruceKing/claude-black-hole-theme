@@ -51,6 +51,8 @@ Activa el sonido desde el **menú de altavoz de la barra de título de la aplica
 | **Classic** (por defecto) | A E A E. Un órgano que pregunta y responde, como la campana de una estación espacial: el trabajo está hecho, ven a ver. El órgano, porque es el instrumento más cercano a que el propio espacio suene. |
 | **Falling** | E B A. Tres notas que bajan a descansar en A, como un aterrizaje tras la misión. Más discreto que Classic, más un punto final. |
 
+¿Trabajas con dos computadoras a la vez? Asigna a cada una un Done sound distinto y sabrás de oído cuál te está llamando.
+
 https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Prueba todos los ambientes y ambos sonidos de finalización en la [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/): activa 🔊 y aparecen las opciones.
