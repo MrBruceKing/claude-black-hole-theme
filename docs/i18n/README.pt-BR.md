@@ -26,6 +26,8 @@ A mesma cena em uma página web, com botões que simulam o Claude trabalhando.
 
 > **Novo na 1.6: uma grande melhoria visual.** Agora parece um buraco negro de verdade, não uma estrela escura. O lado distante do disco é curvado por cima da sombra como um chapéu que a abraça, a face de baixo do disco brilha fraca embaixo, o anel de fótons é uma linha fina, e o lado do disco que vem na sua direção é claramente mais brilhante que o que se afasta. Todos os efeitos continuam, e ele ainda roda em qualquer GPU. [O que mudou](../../CHANGELOG.md)
 
+![Antes e depois: 1.5 à esquerda, 1.6 à direita](../compare-1.5-1.6.jpg)
+
 Se o Gargântua de *Interestelar* nunca saiu da sua cabeça, isto é para você. Deixe o ponteiro sobre o disco e o tempo desacelera, um pouco como no planeta de Miller.
 
 > Um buraco negro diante do qual você trabalha, com mais física de verdade (a sombra em forma de D de um buraco em rotação, o arrasto do espaço-tempo, o anel de fótons, a ruptura por maré, pontos quentes, jatos, o desvio gravitacional para o vermelho no horizonte), e cada efeito acompanha o que o Claude está fazendo. Nenhum botão para aprender: tudo fica no fundo, na linha de status, no menu de alto-falante do próprio app e num menu de clique direito para o som.

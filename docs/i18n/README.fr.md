@@ -26,6 +26,8 @@ La même scène dans une page web, avec des boutons pour simuler le travail de C
 
 > **Nouveau en 1.6 : une grande refonte visuelle.** Il ressemble désormais à un vrai trou noir, plus à une étoile sombre. La partie éloignée du disque est courbée par-dessus l’ombre comme un chapeau qui l’épouse, le dessous du disque luit faiblement en bas, l’anneau de photons n’est plus qu’un trait fin, et le côté du disque qui vient vers vous est nettement plus lumineux que celui qui s’éloigne. Tous les effets restent, et il tourne toujours sur n’importe quel GPU. [Ce qui a changé](../../CHANGELOG.md)
 
+![Avant et après : 1.5 à gauche, 1.6 à droite](../compare-1.5-1.6.jpg)
+
 Si Gargantua, dans *Interstellar*, ne vous a jamais vraiment quitté, ce thème est pour vous. Posez le pointeur sur le disque et le temps ralentit, un peu comme sur la planète de Miller.
 
 > Un trou noir devant lequel on travaille, avec davantage de vraie physique (l'ombre en D d'un trou en rotation, l'entraînement de l'espace-temps, l'anneau de photons, la rupture par effet de marée, les points chauds, les jets, le décalage gravitationnel vers le rouge à l'horizon), et chaque effet suit ce que Claude fait réellement. Aucun bouton à apprendre : tout se passe dans l'arrière-plan, la ligne d'état, le menu haut-parleur de l'application et un menu du clic droit pour le son.

@@ -26,6 +26,8 @@ La misma escena en una página web, con botones para simular que Claude trabaja.
 
 > **Novedad en 1.6: una gran mejora visual.** Ahora parece un agujero negro de verdad, no una estrella oscura. La parte lejana del disco se curva sobre la sombra como un sombrero que la abraza, la cara inferior del disco brilla tenue por debajo, el anillo de fotones es una línea fina, y el lado del disco que viene hacia ti es claramente más brillante que el que se aleja. Todos los efectos siguen igual, y sigue funcionando en cualquier GPU. [Qué cambió](../../CHANGELOG.md)
 
+![Antes y después: 1.5 a la izquierda, 1.6 a la derecha](../compare-1.5-1.6.jpg)
+
 Si Gargantúa, de *Interstellar*, se te quedó grabado, esto es para ti. Deja el puntero sobre el disco y el tiempo se ralentiza, un poco como en el planeta de Miller.
 
 > Un agujero negro frente al que trabajas, con más física real (la sombra en forma de D de un agujero en rotación, el arrastre del espacio-tiempo, el anillo de fotones, la disrupción de marea, puntos calientes, chorros, el corrimiento al rojo gravitacional en el horizonte), y cada efecto responde a lo que Claude está haciendo. No hay botones que aprender: todo vive en el fondo, la línea de estado, el menú de altavoz de la propia aplicación y un menú de clic derecho para el sonido.

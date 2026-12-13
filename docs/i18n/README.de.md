@@ -26,6 +26,8 @@ Dieselbe Szene als Webseite, mit Schaltflächen, die Claudes Arbeit simulieren.
 
 > **Neu in 1.6: ein großes visuelles Upgrade.** Es sieht jetzt aus wie ein echtes Schwarzes Loch, nicht wie ein dunkler Stern. Die ferne Seite der Scheibe wird über den Schatten gebogen und legt sich wie ein Hut eng darum, die Unterseite der Scheibe glimmt schwach darunter, der Photonenring ist eine feine Linie, und die Seite der Scheibe, die auf dich zukommt, ist deutlich heller als die, die sich entfernt. Alle Effekte bleiben, und es läuft weiter auf jeder GPU. [Was sich geändert hat](../../CHANGELOG.md)
 
+![Vorher und nachher: links 1.5, rechts 1.6](../compare-1.5-1.6.jpg)
+
 Wenn dich Gargantua aus *Interstellar* nicht mehr losgelassen hat, ist das hier für dich. Lass den Zeiger auf der Scheibe ruhen und die Zeit verlangsamt sich, ein bisschen wie auf Millers Planet.
 
 > Ein Schwarzes Loch, vor dem du arbeitest, mit mehr echter Physik (der D-förmige Schatten eines rotierenden Lochs, Frame-Dragging, der Photonenring, Gezeitenzerreißung, Hotspots, Jets, gravitative Rotverschiebung am Horizont), und jeder Effekt folgt dem, was Claude gerade tut. Keine Bedienelemente, die du erst lernen müsstest: Alles steckt im Hintergrund, in der Statuszeile, im Lautsprechermenü der App und in einem Rechtsklickmenü für den Ton.

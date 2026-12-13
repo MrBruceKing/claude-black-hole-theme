@@ -26,6 +26,8 @@ The same scene running live on the web, with controls to simulate Claude at work
 
 > **New in 1.6: a big visual upgrade.** It now looks like a real black hole, not a dark star. The far side of the disk is bent up and over the shadow into a hat that hugs it, the disk's underside glows faintly below, the photon ring is a fine thin line, and the side of the disk coming toward you is clearly brighter than the side moving away. Every effect works as before, and it still runs on any GPU. [What changed](CHANGELOG.md)
 
+![Before and after: 1.5 on the left, 1.6 on the right](docs/compare-1.5-1.6.jpg)
+
 If Gargantua in *Interstellar* stayed with you long after the credits, this one is for you. Rest your pointer on the disk and time slows down, a little like Miller's planet.
 
 > A black hole you work in front of, with more of the real physics (a spinning hole's D-shaped shadow, frame dragging, the photon ring, tidal disruption, hot spots, jets, gravitational redshift at the horizon), and every effect driven by what Claude is actually doing. No buttons to learn: everything lives in the backdrop, the status line, the app's own speaker menu and a right-click menu for the sound.
