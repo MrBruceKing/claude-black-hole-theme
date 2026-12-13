@@ -10,7 +10,7 @@ Il lit ce que fait Claude (au travail, en attente de vous, quel modèle, combien
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#contreparties-et-limites)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -23,6 +23,8 @@ La même scène dans une page web, avec des boutons pour simuler le travail de C
 [![Claude au travail devant le trou noir : les appels d’outils tombent dans le disque, les sous-agents en orbite](../../docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
+
+> **Nouveau en 1.6 : une grande refonte visuelle.** Il ressemble désormais à un vrai trou noir, plus à une étoile sombre. La partie éloignée du disque est courbée par-dessus l’ombre comme un chapeau qui l’épouse, le dessous du disque luit faiblement en bas, l’anneau de photons n’est plus qu’un trait fin, et le côté du disque qui vient vers vous est nettement plus lumineux que celui qui s’éloigne. Tous les effets restent, et il tourne toujours sur n’importe quel GPU. [Ce qui a changé](../../CHANGELOG.md)
 
 Si Gargantua, dans *Interstellar*, ne vous a jamais vraiment quitté, ce thème est pour vous. Posez le pointeur sur le disque et le temps ralentit, un peu comme sur la planète de Miller.
 
@@ -241,6 +243,7 @@ Les idées et les pull requests sont les bienvenues dans les [Issues](https://gi
 - **Code** : MIT, © 2026 Bruce Po Shu King. Voir [LICENSE](../../LICENSE).
 - **Idée originale** : [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) d'Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT : un trou noir derrière l'application de bureau Claude, et une jauge de contexte autour de son ombre. Tout le reste de ce dépôt est original.
 - **Physique** : la courbure de la lumière autour d'un trou noir de [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric) (Karl Schwarzschild, 1916), la rotation d'un trou noir de [Kerr](https://en.wikipedia.org/wiki/Kerr_metric) (Roy Kerr, 1963), les points chauds observés autour de [Sagittarius A*](https://en.wikipedia.org/wiki/Sagittarius_A*) et les [événements de rupture par effet de marée](https://en.wikipedia.org/wiki/Tidal_disruption_event). La lentille est une approximation analytique, pas un lancer de rayons complet sur les géodésiques. Références visuelles : rendus scientifiques publics de disques d'accrétion minces, comme la [visualisation de trous noirs de la NASA](https://svs.gsfc.nasa.gov/13326).
+- **Références visuelles de la 1.6** : [Kerr Black Hole](https://threejs.cc/en/item/kerr-black-hole-fable-52/) et [Pocket Black Hole](https://threejs.cc/en/item/pocket-black-hole-fable-52/) ([démo en ligne](https://paulgegenyi.com/blackhole/)), tous deux sur threejs.cc. Des captures ont été comparées côte à côte à la même inclinaison, avec Gemini comme second regard, pour régler le chapeau, l’anneau et la luminosité. Aucun code ni aucune image n’en est repris. La position du disque courbé est ajustée sur la lentille analytique de [Beloborodov (2002)](https://arxiv.org/abs/astro-ph/0202199).
 - **Inspiration** : le film [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014), réalisé par [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), avec une [bande originale](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) de [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) et le physicien [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) comme conseiller scientifique. Son trou noir, Gargantua, a fait imaginer cet objet à toute une génération. Aucune image, séquence, musique ni autre matériau du film n'est utilisé ici, et ce projet n'a aucun lien avec le film ni avec ses auteurs.
 - **Police** : le filigrane, l'aperçu social et le titre du panneau de la démo sont composés en [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), une police open source commandée par l'[Agence spatiale de Taïwan](https://www.tasa.org.tw/en-US) et dessinée par [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection), sous licence SIL Open Font License 1.1 ([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
 - **`hooks/make-colors.js`** : utilitaire de couleurs issu du kit de création de plugins de Claude Code.

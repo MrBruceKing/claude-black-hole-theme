@@ -10,7 +10,7 @@ Ele lê o que o Claude está fazendo (trabalhando, esperando por você, qual mod
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#custos-e-limites)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -23,6 +23,8 @@ A mesma cena em uma página web, com botões que simulam o Claude trabalhando.
 [![Claude trabalhando diante do buraco negro: chamadas de ferramentas caem no disco enquanto subagentes orbitam](../../docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
+
+> **Novo na 1.6: uma grande melhoria visual.** Agora parece um buraco negro de verdade, não uma estrela escura. O lado distante do disco é curvado por cima da sombra como um chapéu que a abraça, a face de baixo do disco brilha fraca embaixo, o anel de fótons é uma linha fina, e o lado do disco que vem na sua direção é claramente mais brilhante que o que se afasta. Todos os efeitos continuam, e ele ainda roda em qualquer GPU. [O que mudou](../../CHANGELOG.md)
 
 Se o Gargântua de *Interestelar* nunca saiu da sua cabeça, isto é para você. Deixe o ponteiro sobre o disco e o tempo desacelera, um pouco como no planeta de Miller.
 
@@ -241,6 +243,7 @@ Ideias e pull requests são bem-vindos em [Issues](https://github.com/MrBruceKin
 - **Código**: MIT, © 2026 Bruce Po Shu King. Veja [LICENSE](../../LICENSE).
 - **Ideia original**: [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon), de Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT: um buraco negro atrás do app desktop do Claude e um medidor de contexto ao redor da sua sombra. Todo o resto deste repositório é original.
 - **Física**: a curvatura da luz ao redor de um buraco negro de [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric) (Karl Schwarzschild, 1916), o giro de um buraco negro de [Kerr](https://en.wikipedia.org/wiki/Kerr_metric) (Roy Kerr, 1963), os pontos quentes observados ao redor de [Sagitário A*](https://en.wikipedia.org/wiki/Sagittarius_A*) e os [eventos de ruptura por maré](https://en.wikipedia.org/wiki/Tidal_disruption_event). A lente é uma aproximação analítica, não um ray tracing completo de geodésicas. Referências visuais: representações científicas públicas de discos de acreção finos, como a [visualização de buracos negros da NASA](https://svs.gsfc.nasa.gov/13326).
+- **Referências visuais da 1.6**: [Kerr Black Hole](https://threejs.cc/en/item/kerr-black-hole-fable-52/) e [Pocket Black Hole](https://threejs.cc/en/item/pocket-black-hole-fable-52/) ([demo ao vivo](https://paulgegenyi.com/blackhole/)), ambos no threejs.cc. Capturas foram comparadas lado a lado na mesma inclinação, com o Gemini como segundo olhar, para ajustar o chapéu, o anel e o brilho. Nenhum código ou imagem deles é usado. A posição do disco curvado é ajustada à lente analítica de [Beloborodov (2002)](https://arxiv.org/abs/astro-ph/0202199).
 - **Inspiração**: o filme [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014), dirigido por [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), com [trilha sonora](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) de [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) e o físico [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) como consultor científico. O buraco negro do filme, Gargantua, fez uma geração inteira imaginar um. Nenhuma imagem, filmagem, música ou outro material do filme é usado aqui, e este projeto não tem relação alguma com o filme nem com seus criadores.
 - **Fonte**: a marca d’água, a prévia social e o título do painel da demo são compostos em [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), uma fonte de código aberto encomendada pela [Agência Espacial de Taiwan](https://www.tasa.org.tw/en-US) e desenhada pela [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection), sob a SIL Open Font License 1.1 ([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
 - **`hooks/make-colors.js`**: auxiliar de cores do kit de criação de plugins do Claude Code.

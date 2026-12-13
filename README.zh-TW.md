@@ -10,7 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#代價與限制)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -23,6 +23,8 @@
 [![Claude 在黑洞前工作：工具呼叫落入吸積盤，子代理繞著黑洞運行](docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
+
+> **1.6 大升級：外觀更像真的黑洞。** 不再像一顆黑色的恆星：遠側的吸積盤被重力彎上來，像帽子一樣貼著黑影；黑影下方透出盤底的微光；光子環變成一條細線；盤朝你轉來的那一側明顯比遠離的一側亮。所有效果照舊，一樣任何 GPU 都能跑。[更新內容](CHANGELOG.md)
 
 如果看完《星際效應》，卡岡圖雅（Gargantua）那顆黑洞一直留在你腦海裡，這個主題就是為你做的。把游標停在吸積盤上，時間會變慢，有點像電影裡的米勒星球。
 
@@ -241,6 +243,7 @@ claude plugin install black-hole-theme@black-hole-theme
 - **程式碼**：MIT，© 2026 Bruce Po Shu King。見 [LICENSE](LICENSE)。
 - **原始點子**：Olivier BERTHIER Msc（[MoebiuS451](https://github.com/MoebiuS451)）的 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）：在 Claude 桌面版背後放一個黑洞，並在黑洞陰影周圍顯示 context 儀表。本儲存庫其餘內容皆為原創。
 - **物理**：[史瓦西](https://en.wikipedia.org/wiki/Schwarzschild_metric)黑洞周圍的光線彎曲（Karl Schwarzschild，1916）、[克爾](https://en.wikipedia.org/wiki/Kerr_metric)黑洞的自轉（Roy Kerr，1963）、[人馬座 A*](https://en.wikipedia.org/wiki/Sagittarius_A*) 周圍觀測到的熱點，以及[潮汐瓦解事件](https://en.wikipedia.org/wiki/Tidal_disruption_event)。透鏡效果是解析式近似，不是完整的測地線光線追蹤。視覺參考：公開的科學圖像，例如 [NASA 的黑洞視覺化](https://svs.gsfc.nasa.gov/13326)。
+- **1.6 的視覺參考**：threejs.cc 上的 [Kerr Black Hole](https://threejs.cc/en/item/kerr-black-hole-fable-52/) 與 [Pocket Black Hole](https://threejs.cc/en/item/pocket-black-hole-fable-52/)（[線上版](https://paulgegenyi.com/blackhole/)）。在相同傾角下並排比對截圖，並請 Gemini 一起看，用來調整帽子、光子環與左右亮度；沒有使用它們的程式碼或圖像。彎曲後的盤面位置，依 [Beloborodov（2002）](https://arxiv.org/abs/astro-ph/0202199)的解析式透鏡近似擬合而成。
 - **靈感**：電影[《星際效應》](https://en.wikipedia.org/wiki/Interstellar_(film))（*Interstellar*，2014），導演[克里斯多福・諾蘭](https://en.wikipedia.org/wiki/Christopher_Nolan)，[配樂](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))由[漢斯・季默](https://en.wikipedia.org/wiki/Hans_Zimmer)創作，物理學家[基普・索恩](https://en.wikipedia.org/wiki/Kip_Thorne)擔任科學顧問。片中的黑洞卡岡圖雅，是一整代人心中黑洞的樣子。本專案未使用電影的任何畫面、影片、音樂或其他素材，與電影及其製作方無任何關係。
 - **字體**：浮水印、社群預覽圖與試玩頁面板標題使用 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)：[國家太空中心（TASA）](https://www.tasa.org.tw/en-US)委託 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) 設計的開源字體，採 SIL Open Font License 1.1（[`web/fonts/OFL.txt`](web/fonts/OFL.txt)）。
 - **`hooks/make-colors.js`**：來自 Claude Code 外掛開發工具包的色彩輔助程式。

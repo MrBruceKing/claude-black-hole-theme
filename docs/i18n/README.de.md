@@ -10,7 +10,7 @@ Es liest, was Claude gerade tut (arbeiten, auf dich warten, welches Modell, wie 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#kosten-und-grenzen)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -23,6 +23,8 @@ Dieselbe Szene als Webseite, mit Schaltflächen, die Claudes Arbeit simulieren.
 [![Claude arbeitet vor dem Schwarzen Loch: Tool-Aufrufe fallen in die Scheibe, Subagenten kreisen darum](../../docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
+
+> **Neu in 1.6: ein großes visuelles Upgrade.** Es sieht jetzt aus wie ein echtes Schwarzes Loch, nicht wie ein dunkler Stern. Die ferne Seite der Scheibe wird über den Schatten gebogen und legt sich wie ein Hut eng darum, die Unterseite der Scheibe glimmt schwach darunter, der Photonenring ist eine feine Linie, und die Seite der Scheibe, die auf dich zukommt, ist deutlich heller als die, die sich entfernt. Alle Effekte bleiben, und es läuft weiter auf jeder GPU. [Was sich geändert hat](../../CHANGELOG.md)
 
 Wenn dich Gargantua aus *Interstellar* nicht mehr losgelassen hat, ist das hier für dich. Lass den Zeiger auf der Scheibe ruhen und die Zeit verlangsamt sich, ein bisschen wie auf Millers Planet.
 
@@ -241,6 +243,7 @@ Ideen und Pull Requests sind in den [Issues](https://github.com/MrBruceKing/clau
 - **Code**: MIT, © 2026 Bruce Po Shu King. Siehe [LICENSE](../../LICENSE).
 - **Ursprüngliche Idee**: [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) von Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT: ein Schwarzes Loch hinter der Claude-Desktop-App und eine Kontextanzeige rund um seinen Schatten. Alles andere in diesem Repository ist Eigenentwicklung.
 - **Physik**: die Lichtablenkung um ein [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric)-Loch (Karl Schwarzschild, 1916), die Rotation eines [Kerr](https://en.wikipedia.org/wiki/Kerr_metric)-Lochs (Roy Kerr, 1963), die Hotspots rund um [Sagittarius A*](https://en.wikipedia.org/wiki/Sagittarius_A*) und [Gezeitenzerreißungsereignisse](https://en.wikipedia.org/wiki/Tidal_disruption_event). Die Linse ist eine analytische Näherung, kein vollständiges Geodäten-Raytracing. Visuelle Vorbilder: öffentliche wissenschaftliche Darstellungen dünner Akkretionsscheiben, etwa die [Schwarzes-Loch-Visualisierung der NASA](https://svs.gsfc.nasa.gov/13326).
+- **Visuelle Vorbilder für 1.6**: [Kerr Black Hole](https://threejs.cc/en/item/kerr-black-hole-fable-52/) und [Pocket Black Hole](https://threejs.cc/en/item/pocket-black-hole-fable-52/) ([Live-Demo](https://paulgegenyi.com/blackhole/)), beide auf threejs.cc. Screenshots wurden bei gleicher Neigung nebeneinander verglichen, mit Gemini als zweitem Paar Augen, um Hut, Ring und Helligkeit abzustimmen. Code oder Bilder daraus werden nicht verwendet. Wo die gebogene Scheibe landet, ist an die analytische Linsennäherung von [Beloborodov (2002)](https://arxiv.org/abs/astro-ph/0202199) angepasst.
 - **Inspiration**: der Film [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014) unter der Regie von [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), mit der [Filmmusik](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) von [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) und dem Physiker [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) als wissenschaftlichem Berater. Sein Schwarzes Loch Gargantua hat einer ganzen Generation ein Bild davon gegeben. Hier werden weder Bilder, Filmmaterial, Musik noch sonstiges Material aus dem Film verwendet, und dieses Projekt steht in keiner Verbindung zum Film oder seinen Machern.
 - **Schrift**: Wasserzeichen, Social-Vorschau und der Panel-Titel der Demo sind in [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter) gesetzt, einer Open-Source-Schrift im Auftrag der [taiwanischen Raumfahrtagentur](https://www.tasa.org.tw/en-US), gestaltet von [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection), unter der SIL Open Font License 1.1 ([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
 - **`hooks/make-colors.js`**: Farbhelfer aus dem Plugin-Entwicklungskit von Claude Code.

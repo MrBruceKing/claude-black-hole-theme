@@ -10,7 +10,7 @@ Lee lo que hace Claude (si trabaja, si te espera, qué modelo usa, cuánto te qu
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#costes-y-límites)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -23,6 +23,8 @@ La misma escena en una página web, con botones para simular que Claude trabaja.
 [![Claude trabajando frente al agujero negro: las llamadas a herramientas caen al disco mientras los subagentes orbitan](../../docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
+
+> **Novedad en 1.6: una gran mejora visual.** Ahora parece un agujero negro de verdad, no una estrella oscura. La parte lejana del disco se curva sobre la sombra como un sombrero que la abraza, la cara inferior del disco brilla tenue por debajo, el anillo de fotones es una línea fina, y el lado del disco que viene hacia ti es claramente más brillante que el que se aleja. Todos los efectos siguen igual, y sigue funcionando en cualquier GPU. [Qué cambió](../../CHANGELOG.md)
 
 Si Gargantúa, de *Interstellar*, se te quedó grabado, esto es para ti. Deja el puntero sobre el disco y el tiempo se ralentiza, un poco como en el planeta de Miller.
 
@@ -241,6 +243,7 @@ Las ideas y los pull requests son bienvenidos en [Issues](https://github.com/MrB
 - **Código**: MIT, © 2026 Bruce Po Shu King. Consulta [LICENSE](../../LICENSE).
 - **Idea original**: [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) de Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT: un agujero negro detrás de la app de escritorio de Claude y un indicador de contexto alrededor de su sombra. Todo lo demás de este repositorio es original.
 - **Física**: la curvatura de la luz alrededor de un agujero negro de [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric) (Karl Schwarzschild, 1916), el giro de un agujero negro de [Kerr](https://en.wikipedia.org/wiki/Kerr_metric) (Roy Kerr, 1963), los puntos calientes observados alrededor de [Sagitario A*](https://en.wikipedia.org/wiki/Sagittarius_A*) y los [eventos de disrupción de marea](https://en.wikipedia.org/wiki/Tidal_disruption_event). La lente es una aproximación analítica, no un trazado completo de geodésicas. Referencias visuales: representaciones científicas públicas de discos de acreción finos, como la [visualización de agujeros negros de la NASA](https://svs.gsfc.nasa.gov/13326).
+- **Referencias visuales de 1.6**: [Kerr Black Hole](https://threejs.cc/en/item/kerr-black-hole-fable-52/) y [Pocket Black Hole](https://threejs.cc/en/item/pocket-black-hole-fable-52/) ([demo en vivo](https://paulgegenyi.com/blackhole/)), ambos en threejs.cc. Se compararon capturas lado a lado con la misma inclinación, con Gemini como segunda mirada, para ajustar el sombrero, el anillo y el brillo. No se usa código ni imágenes de ellos. La posición del disco curvado se ajusta a la lente analítica de [Beloborodov (2002)](https://arxiv.org/abs/astro-ph/0202199).
 - **Inspiración**: la película [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014), dirigida por [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), con [banda sonora](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) de [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) y el físico [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) como asesor científico. Su agujero negro, Gargantúa, hizo que toda una generación se imaginara uno. Aquí no se usa ninguna imagen, metraje, música ni otro material de la película, y este proyecto no tiene relación alguna con la película ni con sus creadores.
 - **Tipografía**: la marca de agua, la vista previa social y el título del panel de la demo están compuestos en [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), una tipografía de código abierto encargada por la [Agencia Espacial de Taiwán](https://www.tasa.org.tw/en-US) y diseñada por [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection), bajo la SIL Open Font License 1.1 ([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
 - **`hooks/make-colors.js`**: utilidad de color del kit de creación de plugins de Claude Code.

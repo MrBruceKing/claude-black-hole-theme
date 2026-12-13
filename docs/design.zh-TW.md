@@ -39,12 +39,12 @@ hooks/ambience.js           the five ambience scenes, the dormant one and the wa
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
 hooks/scenes/black-hole.ts  the GPU shader, eight passes; only pass 3 touches every pixel
-  pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
+  pass 1  buffer (25×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
   pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
   pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
-                              → disk back → arcs → photon ring → trails → horizon / neutron star
+                              → disk back, bent into a hat → underside glow → photon ring → trails → horizon / neutron star
                               → jets → disk front → subagent hole shadows → tone map
   pass 4  shapes (novae)      supernova remnants at turns 5, 15, 50 and 100
   pass 5  shapes (spots)      hot spots, one per message
@@ -58,5 +58,6 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 - **天體依真實重力飛行。** 位置與速度存在緩衝區裡，每一幀積分一次：兩個半隱式尤拉子步階，主黑洞與每個子代理黑洞各提供一股經軟化的 1/r² 引力，再加一點阻力，讓慢速軌道衰減成螺旋。
 - **著色器最多只能從外掛接收八個數字**，所以多個訊號先打包進同一個數字，再到 GPU 上拆開。
 - **透鏡效果**採用解析式的點質量偏折，不是測地線積分。伴星畫在被透鏡扭曲後的座標上，所以它的弧線與愛因斯坦環都由同一條公式順帶算出，不必另外計算。
+- **帽子（1.6）**：黑洞上方的每個像素，改到「光被重力彎過來的那個半徑」去讀吸積盤，所以遠側的盤會包過黑影上方；下方則透出盤底的柔光。光落在哪裡，是事先依薄盤的解析式透鏡近似（Beloborodov 2002）擬合出的曲線，每個像素只多幾個乘法，盤面仍只取樣一次，所以守得住「任何 GPU」。工具呼叫丟進去的物質團也跟著彎。
 - **吸積盤旋轉**採克卜勒轉速，用兩層交叉淡入淡出的紋理，即使跑上好幾個小時也不會捲成細環。
 - **音效是數字，不是檔案。** 環境音、樂句與喚醒和弦都宣告在主題裡，由App自己合成，並交給它的喇叭選單控制。唯一的音檔是選用的額外音效（子代理併入的啾聲）。

@@ -10,7 +10,7 @@ Claude가 하는 일(작업 중인지, 당신을 기다리는지, 어떤 모델�
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#대가와-한계)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -23,6 +23,8 @@ Claude가 하는 일(작업 중인지, 당신을 기다리는지, 어떤 모델�
 [![블랙홀 앞에서 일하는 Claude: 도구 호출이 원반으로 떨어지고 서브에이전트가 공전한다](../../docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
+
+> **1.6 대규모 업데이트: 진짜 블랙홀처럼 보입니다.** 더 이상 검은 별처럼 보이지 않습니다. 원반의 먼 쪽이 중력에 휘어 모자처럼 그림자 위를 감싸고, 그림자 아래로는 원반 아랫면이 희미하게 빛나며, 광자 고리는 가는 선 하나가 되었고, 우리 쪽으로 다가오는 원반이 멀어지는 쪽보다 확실히 밝습니다. 모든 효과는 그대로이고, 여전히 어떤 GPU에서도 돌아갑니다. [변경 내용](../../CHANGELOG.md)
 
 《인터스텔라》의 가르강튀아가 오래 기억에 남았다면, 이 테마는 당신을 위한 것입니다. 원반 위에 포인터를 올리면 시간이 느려집니다. 밀러 행성처럼요.
 
@@ -241,6 +243,7 @@ claude plugin install black-hole-theme@black-hole-theme
 - **코드**: MIT, © 2026 Bruce Po Shu King. [LICENSE](../../LICENSE) 참고.
 - **원래 아이디어**: Olivier BERTHIER Msc([MoebiuS451](https://github.com/MoebiuS451))의 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)(MIT). Claude 데스크톱 앱 뒤에 블랙홀을 두고 그림자 둘레에 컨텍스트 게이지를 두른 프로젝트입니다. 이 저장소의 나머지는 모두 오리지널입니다.
 - **물리**: [슈바르츠실트](https://en.wikipedia.org/wiki/Schwarzschild_metric) 블랙홀 주변의 빛 휨(Karl Schwarzschild, 1916), [커](https://en.wikipedia.org/wiki/Kerr_metric) 블랙홀의 자전(Roy Kerr, 1963), [궁수자리 A*](https://en.wikipedia.org/wiki/Sagittarius_A*) 주변에서 관측된 핫스팟, 그리고 [조석 파괴 사건](https://en.wikipedia.org/wiki/Tidal_disruption_event). 렌즈 효과는 해석적 근사이며 완전한 측지선 레이 트레이싱이 아닙니다. 시각 자료: 얇은 강착 원반을 다룬 공개 과학 렌더링, 예를 들어 [NASA의 블랙홀 시각화](https://svs.gsfc.nasa.gov/13326).
+- **1.6의 시각 참고 자료**: threejs.cc의 [Kerr Black Hole](https://threejs.cc/en/item/kerr-black-hole-fable-52/)과 [Pocket Black Hole](https://threejs.cc/en/item/pocket-black-hole-fable-52/)([라이브 데모](https://paulgegenyi.com/blackhole/)). 같은 기울기에서 스크린샷을 나란히 비교하고 Gemini에게도 보여 주며 모자, 고리, 밝기를 다듬었습니다. 이들의 코드나 이미지는 사용하지 않았습니다. 휘어진 원반의 위치는 [Beloborodov(2002)](https://arxiv.org/abs/astro-ph/0202199)의 해석적 렌즈 근사에 맞춰 피팅했습니다.
 - **영감**: 영화 [《인터스텔라》](https://en.wikipedia.org/wiki/Interstellar_(film))(*Interstellar*, 2014). 감독 [크리스토퍼 놀란](https://en.wikipedia.org/wiki/Christopher_Nolan), [음악](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))은 [한스 짐머](https://en.wikipedia.org/wiki/Hans_Zimmer), 과학 자문은 물리학자 [킵 손](https://en.wikipedia.org/wiki/Kip_Thorne). 작중 블랙홀 가르강튀아는 한 세대의 머릿속에 블랙홀의 모습을 각인시킨 존재입니다. 영화의 이미지, 영상, 음악, 그 밖의 자료는 전혀 쓰지 않았으며, 이 프로젝트는 영화나 제작진과 아무 관련이 없습니다.
 - **서체**: 워터마크, 소셜 미리보기, 데모의 패널 제목에는 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter) 서체를 사용했습니다. [대만 우주국(TASA)](https://www.tasa.org.tw/en-US)의 의뢰로 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection)가 디자인한 오픈소스 서체이며, SIL Open Font License 1.1을 따릅니다([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
 - **`hooks/make-colors.js`**: Claude Code의 plugin-authoring 키트에서 가져온 색상 헬퍼.

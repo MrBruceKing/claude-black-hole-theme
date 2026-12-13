@@ -10,7 +10,7 @@ Claude が何をしているか（作業中、あなたの返事待ち、使用�
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#代償と制限)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -23,6 +23,8 @@ Claude が何をしているか（作業中、あなたの返事待ち、使用�
 [![ブラックホールの前で作業する Claude：ツール呼び出しが円盤に落ち、サブエージェントが周回する](../../docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
+
+> **1.6 の大型アップデート：本物のブラックホールらしい見た目に。** もう「黒い恒星」には見えません。円盤の奥側が重力で持ち上げられ、帽子のように影にぴったり沿います。影の下には円盤の裏側がかすかに光り、光子リングは細い一本の線に、こちらへ向かってくる側の円盤は遠ざかる側よりはっきり明るくなりました。すべての効果はそのまま、どの GPU でも動きます。[変更内容](../../CHANGELOG.md)
 
 『インターステラー』のガルガンチュアが今も忘れられないなら、このテーマはあなたのためのものです。円盤にポインターを置くと時間がゆっくり流れます。ちょっとミラーの惑星のように。
 
@@ -241,6 +243,7 @@ claude plugin install black-hole-theme@black-hole-theme
 - **コード**：MIT、© 2026 Bruce Po Shu King。[LICENSE](../../LICENSE) を参照。
 - **元のアイデア**：Olivier BERTHIER Msc（[MoebiuS451](https://github.com/MoebiuS451)）の [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）。Claude デスクトップアプリの背後にブラックホールを置き、その影の周りにコンテキストゲージを描くというものです。このリポジトリのそれ以外はすべてオリジナルです。
 - **物理**：[シュヴァルツシルト](https://en.wikipedia.org/wiki/Schwarzschild_metric)ブラックホール周りの光の曲がり（Karl Schwarzschild、1916）、[カー](https://en.wikipedia.org/wiki/Kerr_metric)ブラックホールの自転（Roy Kerr、1963）、[いて座 A*](https://en.wikipedia.org/wiki/Sagittarius_A*) の周りで観測されるホットスポット、そして[潮汐破壊現象](https://en.wikipedia.org/wiki/Tidal_disruption_event)。レンズ効果は解析的な近似であり、完全な測地線のレイトレーシングではありません。ビジュアルの参考：薄い降着円盤の公開されている科学的レンダリング。たとえば [NASA のブラックホール可視化](https://svs.gsfc.nasa.gov/13326)。
+- **1.6 の見た目の参考**：threejs.cc の [Kerr Black Hole](https://threejs.cc/en/item/kerr-black-hole-fable-52/) と [Pocket Black Hole](https://threejs.cc/en/item/pocket-black-hole-fable-52/)（[ライブデモ](https://paulgegenyi.com/blackhole/)）。同じ傾きでスクリーンショットを並べて比較し、Gemini にも見てもらいながら、帽子・リング・明るさを調整しました。コードや画像は使っていません。曲げられた円盤の位置は [Beloborodov（2002）](https://arxiv.org/abs/astro-ph/0202199)の解析的レンズ近似に合わせてフィットしています。
 - **インスピレーション**：映画[『インターステラー』](https://en.wikipedia.org/wiki/Interstellar_(film))（*Interstellar*、2014）。監督は[クリストファー・ノーラン](https://en.wikipedia.org/wiki/Christopher_Nolan)、[音楽](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))は[ハンス・ジマー](https://en.wikipedia.org/wiki/Hans_Zimmer)、科学顧問は物理学者の[キップ・ソーン](https://en.wikipedia.org/wiki/Kip_Thorne)。作中のブラックホール「ガルガンチュア」は、一世代の人々にブラックホールの姿を思い描かせました。この映画の画像、映像、音楽、その他の素材は一切使っておらず、このプロジェクトは映画や制作者とは無関係です。
 - **フォント**：透かし、ソーシャルプレビュー、デモのパネルタイトルは [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter) で組んでいます。[台湾国家宇宙センター（TASA）](https://www.tasa.org.tw/en-US)の依頼で [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) がデザインしたオープンソース書体で、SIL Open Font License 1.1 です（[`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)）。
 - **`hooks/make-colors.js`**：Claude Code のプラグイン作成キット由来のカラーヘルパー。

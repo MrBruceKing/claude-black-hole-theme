@@ -204,6 +204,7 @@ vec3 starsAt(vec2 q) {
 }
 vec3 spaceAt(vec2 p) { vec2 u = p / uSize; vec2 a = u - vec2(0.18, 0.78); vec2 b = u - vec2(0.42, 0.12);
   return vec3(0.008, 0.009, 0.02) + vec3(0.05, 0.025, 0.09) * exp(-dot(a, a) * 9.0) + vec3(0.015, 0.03, 0.06) * exp(-dot(b, b) * 7.0); }
+
 float streaks(float th, float rd) { return 0.55 + 0.2 * sin(th * 3.0 + rd * 4.0 + 1.7 * sin(th * 2.0 - rd * 1.5)) + 0.15 * sin(th * 5.0 - rd * 6.0 + 0.8) + 0.1 * sin(th * 11.0 + rd * 9.0 + 2.1 * sin(th * 4.0)); }
 vec3 heat(float t, float hot) { vec3 warm = mix(vec3(0.45, 0.07, 0.02), vec3(1.0, 0.55, 0.18), sat(t * 1.6)); vec3 white = mix(warm, vec3(1.0, 0.93, 0.82), smoothstep(0.55, 1.0, t)); return mix(white, white * vec3(1.15, 0.55, 0.45), hot); }
 vec3 kindColor(float k) { return k < 1.5 ? vec3(0.35, 0.6, 1.0) : k < 2.5 ? vec3(1.0, 0.55, 0.15) : k < 3.5 ? vec3(0.35, 1.0, 0.5) : k < 4.5 ? vec3(0.82, 0.82, 0.88) : k < 5.5 ? vec3(1.0, 0.3, 0.25) : vec3(0.72, 0.45, 1.0); }
@@ -267,7 +268,7 @@ void main() {
   vec2 eK = e - vec2(0.11 * sp * R, 0.0); float rK = length(eK) / R; float exK = eK.x / max(rK * R, 1.0);
   float kL = max(-exK, 0.0); float rn2 = rK / (1.0 - 0.22 * sp * kL * kL * kL);
   float haloR = R * (2.4 + 4.4 * uFill) * (1.0 - 0.6 * collapse); float o = max(rn2 - 1.0, 0.0) * R / haloR;
-  float halo = exp(-o * o) * (0.05 + 0.36 * uFill) * (1.0 + 0.3 * hot * sin(uTime * 2.1)) * (1.0 + 3.0 * rebound) * (1.0 - 0.6 * uDm);
+  float halo = exp(-o * o) * (0.05 + 0.36 * uFill) * (1.0 + 0.3 * hot * sin(uTime * 2.1)) * (1.0 + 3.0 * rebound) * (1.0 - 0.6 * uDm) * (1.0 - 0.45 * exK);
   vec3 sCol = vec3(0.0); float sDark = 0.0; vec2 sLens = vec2(0.0);
   for (int k = 0; k < 3; k++) {
     float pk0 = k == 0 ? uPres.x : k == 1 ? uPres.y : uPres.z; float alive = step(float(k) + 0.5, uAgents);
@@ -290,6 +291,27 @@ void main() {
   col += vec3(1.0, 0.93, 0.82) * (exp(-cqq) * 2.4 + exp(-cqq * 0.06) * 0.2);
   col += mix(vec3(1.0, 0.5, 0.16), vec3(1.0, 0.18, 0.08), hot) * halo * uGlow * (1.0 + 2.5 * mBoom);
   vec2 dc = vec2(e.x, e.y / 0.21); float rd = length(dc) / R; float ang = atan(dc.y, dc.x);
+  // Real-looking hole: behind the hole the far disk is drawn where gravity bends its light (a hat over the shadow);
+  // below the hole, where the near disk does not cover, the far disk's underside shows as a thinner, dimmer arc.
+  // One disk lookup per pixel as before, only its coordinates change, so tool clumps and hot spots follow the bend too.
+  float hatW = 0.0; float lowGlow = 0.0;
+  if (rn2 > 1.0 && cm < 0.5) {
+    vec2 eb = eK / max(length(eK), 1e-4);
+    float iscoL = mix(1.95, 1.35, sp);
+    if (e.y >= 0.0) {
+      // Above: the far disk is drawn where gravity bends its light (a hat over the shadow), blended in over half a radius.
+      // Where each pixel lands on the disk is fitted to the analytic lensing curve; the pixel keeps its own direction, only the radius changes
+      float x = rn2 - 1.0; float sq = sqrt(eb.y);
+      float rL = 0.65 + (0.95 + 0.8 * sq) * x + 0.4 * eb.y * x * x;
+      hatW = smoothstep(0.0, 0.5, e.y / R);
+      float rdH = mix(rd, min(rL, 40.0), hatW);
+      dc *= rdH / max(rd, 1e-4); rd = rdH;
+    } else {
+      // Below: the far disk's underside as a soft glow with no streaks (gas, not glass), a band in log radius around 3 R; the approaching side is brighter
+      float k = (2.5 * (rn2 - 1.0)) / (0.35 - 0.65 * eb.y) - 1.6;
+      lowGlow = exp(-k * k * 3.0) * smoothstep(0.0, 0.6, -e.y / R) * (1.0 - 0.85 * eb.x);
+    }
+  }
   float rate = 1.5 / (rd * sqrt(rd) * 0.6 + 0.4); float phL = uPh * (1.0 - 0.6 * dil);
   float c1 = fract(phL / (2.0 * PI)); float c2 = fract(phL / (2.0 * PI) + 0.5); float w1 = 1.0 - abs(2.0 * c1 - 1.0);
   float cA = uEv.y; float cPull = uEvOn.y * smoothstep(0.0, 0.78, cA) * (1.0 - smoothstep(0.8, 1.3, cA)); float rdS = rd + cPull * 1.15;
@@ -300,11 +322,12 @@ void main() {
   float eatM = mix(1.0, 1.0 - smoothstep(redge - 0.4, redge, rd), uEvOn.y);
   float fuel = uFuel;
   float outer = 1.0 - smoothstep(mix(2.4, 3.8, fuel), mix(3.4, 5.6, fuel), rd);
+  swirl = mix(swirl, 0.62, 0.45 * hatW);
   float sparse = mix(smoothstep(0.62, 0.9, swirl), 1.0, smoothstep(0.1, 0.45, fuel));
   // Inner edge (ISCO): moves in as the hole spins faster; inside it only thin streams plunge in
   float isco = mix(1.95, 1.35, sp);
-  float inner = smoothstep(isco - 0.15, isco + 0.15, rd); float t = sat((5.4 - rd) / 3.6); float beam = 1.0 + 0.65 * -cos(ang);
-  float gap = (1.0 - inner) * smoothstep(1.0, 1.12, rn2);
+  float iscoH = mix(isco, 1.1, hatW); float inner = smoothstep(iscoH - 0.15, iscoH + 0.15, rd); float t = sat((5.4 - rd) / 3.6); float bm = 0.5 - 0.5 * cos(ang); float beam = 0.3 + 1.5 * bm * sqrt(bm);
+  float gap = (1.0 - inner) * smoothstep(1.0, 1.12, rn2) * (1.0 - hatW);
   float fil = 0.0;
   if (gap > 0.001) fil = smoothstep(0.66, 0.98, 0.55 * sin(ang * 5.0 + rd * 13.0 + phL * 2.2) + 0.45 * sin(ang * 8.0 + rd * 21.0 + phL * 3.1 + 1.4)) * gap * (0.35 + 0.3 * sp);
   float lively = (0.85 + 0.3 * uBusy) * (1.0 + 1.0 * uHeat * t);
@@ -337,20 +360,17 @@ void main() {
   float shadow = (1.0 - smoothstep(R - 1.2, R + 1.2, rn2 * R)) * (1.0 - cm) + (1.0 - smoothstep(Rs - 1.2, Rs + 1.2, r)) * cm;
   float back = smoothstep(-2.0, 2.0, e.y);
   col += (diskC * diskI + blobC * blob + spotC) * back * (1.0 - shadow);
-  float phi = atan(e.y, e.x); float up = smoothstep(-0.35, 0.55, e.y / max(r, 1.0)); float dn = smoothstep(-0.35, 0.55, -e.y / max(r, 1.0));
-  float arcTop = smoothstep(1.03, 1.07, rn2) * (1.0 - smoothstep(1.16, 1.42, rn2)) * up;
-  float arcLow = smoothstep(1.02, 1.06, rn2) * (1.0 - smoothstep(1.12, 1.3, rn2)) * dn * 0.45;
-  col += (1.0 - 0.82 * uDm) * arcC * (arcTop + arcLow) * (0.8 + 0.2 * sin(phi * 3.0 - uPh * 1.1)) * (1.0 + 0.5 * -cos(phi)) * 0.9 * (1.0 - cm) * mix(0.4, 1.0, smoothstep(0.0, 0.4, fuel));
+  col += arcC * lowGlow * 0.32 * (1.0 - 0.82 * uDm) * (1.0 - 0.3 * uWait) * mix(0.4, 1.0, smoothstep(0.0, 0.4, fuel)) * uGlow;
   float breathe = 1.0 + 3.2 * uWait * (0.5 + 0.5 * sin(uTime * 2.1));
   // Photon ring, brighter and thinner on the approaching side when spinning, plus two fainter sub-rings
   // (light that went once and twice more around the hole); the second lights up while Claude waits for you
   float appr = kL * sp;
-  float ring = exp(-((rn2 - 1.035) * (rn2 - 1.035)) / (0.00025 * (1.0 - 0.45 * appr))) * (1.0 + 0.7 * appr);
+  float ring = exp(-((rn2 - 1.035) * (rn2 - 1.035)) / (0.00011 * (1.0 - 0.45 * appr))) * (1.0 + 0.7 * appr) * (1.0 - 0.6 * exK);
   float u1 = sat(1.0 - abs(rn2 - 1.07) / max(0.012, 1.3 / R)); float u2 = sat(1.0 - abs(rn2 - 1.105) / max(0.009, 1.0 / R));
   float sub1 = u1 * u1 * u1; float sub2 = u2 * u2 * u2;
   float wb = uWait * (0.5 + 0.5 * sin(uTime * 2.1));
-  col += mix(1.0, 0.26, uDm) * vec3(1.0, 0.9, 0.75) * ring * (1.4 + 2.4 * max(uFlash, mBoom * 1.6)) * breathe * (1.0 + 0.7 * uHeat) * (1.0 - cm);
-  col += vec3(1.0, 0.86, 0.66) * (sub1 * (0.35 + 2.6 * wb) + sub2 * (0.15 + 0.5 * wb)) * (1.0 + 0.5 * appr) * (1.0 - cm);
+  col += mix(1.0, 0.26, uDm) * vec3(1.0, 0.9, 0.75) * ring * (0.75 + 2.4 * max(uFlash, mBoom * 1.6)) * breathe * (1.0 + 0.7 * uHeat) * (1.0 - cm);
+  col += vec3(1.0, 0.86, 0.66) * (sub1 * (0.14 + 2.6 * wb) + sub2 * (0.06 + 0.5 * wb)) * (1.0 + 0.5 * appr) * (1.0 - cm);
   // Compaction shock wave: a thin shell of light racing outward after the rebound
   { float sr = max(sA, 0.0) * 700.0; float sw = (r - sr) / (6.0 + max(sA, 0.0) * 16.0);
     col += mix(vec3(1.0, 0.75, 0.45), vec3(0.75, 0.85, 1.0), 0.5) * exp(-sw * sw) * 0.3 * (1.0 - shadow) * cOn0 * step(0.0, sA) * (1.0 - smoothstep(0.2, 1.4, sA)); }
@@ -384,7 +404,7 @@ void main() {
     col += vec3(1.0, 0.85, 0.6) * exp(-(jAc * jAc) / (qw * qw)) * exp(-abs(jAl) / qL) * smoothstep(R * 0.9, R * 1.4, abs(jAl)) * quasar * 1.4;
     col += mix(vec3(1.0, 0.6, 0.25), uTint.rgb, uTint.w * 0.6) * exp(-r / (R * 6.0)) * 0.22 * quasar * (1.0 - cm) * (1.0 - shadow); }
   float front = 1.0 - back; float near = 1.0 - smoothstep(R * 1.05, R * 1.5, r);
-  col = col * (1.0 - sat(diskI * 1.4) * front * near) + (diskC * diskI + blobC * blob + spotC) * front;
+  col = col * (1.0 - sat(diskI * 3.0) * front * near) + (diskC * diskI + blobC * blob + spotC) * front;
   col = col * (1.0 - sDark) + sCol * (1.0 - sDark);
   // Edge light: while Claude works a gold light runs round the window (about 12 s a lap, slowed near the hole);
   // when it is your turn, or Claude waits for your OK, it stops and the whole frame breathes; a dormant hole stays dark

@@ -39,12 +39,12 @@ hooks/ambience.js           the five ambience scenes, the dormant one and the wa
   fuel     5-hour limit left
   look     model + 4 × kind of the last tool + 28 × switched-off effects
 hooks/scenes/black-hole.ts  the GPU shader, eight passes; only pass 3 touches every pixel
-  pass 1  buffer (24×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
+  pass 1  buffer (25×1)       disk phase and speed, turn length, neutron-star and dormant blends, clump in flight,
                               pointer and double-click, 5 bodies (3 planets, a star, a comet:
                               position, velocity, state), event clocks, subagent presence, model tint
   pass 2  buffer (480×300)    trails: each body splats its color, everything fades over ~0.7 s
   pass 3  picture             lensing (main hole + subagent holes) → companion star → halo
-                              → disk back → arcs → photon ring → trails → horizon / neutron star
+                              → disk back, bent into a hat → underside glow → photon ring → trails → horizon / neutron star
                               → jets → disk front → subagent hole shadows → tone map
   pass 4  shapes (novae)      supernova remnants at turns 5, 15, 50 and 100
   pass 5  shapes (spots)      hot spots, one per message
@@ -58,5 +58,6 @@ web/index.html              the same scene in WebGL2 + GLSL, state simulated in 
 - **Bodies fly on real gravity.** Positions and velocities live in the buffer and are integrated every frame: two semi-implicit Euler substeps, a softened 1/r² pull from the main hole and from each subagent hole, a little drag so slow orbits decay into a spiral.
 - **A shader can take at most eight numbers** from its plugin, so several signals are packed into one and unpacked on the GPU.
 - **Lensing** is an analytic point-mass deflection, not a geodesic integration. The companion star is drawn at the lensed coordinate, so its arcs and Einstein ring come out of the same formula for free.
+- **The hat (1.6).** Above the hole each pixel looks up the disk at the radius where gravity bends its light, so the far side of the disk wraps over the shadow; below it, the disk's underside shows as a soft glow. Where the light lands is a curve fitted offline to the analytic lensing of a thin disk (Beloborodov 2002), a few multiplications per pixel, still one disk lookup, so it stays within the any-GPU budget. Tool clumps follow the bend too.
 - **Disk rotation** is Keplerian with two cross-fading texture layers, so it never winds into thin rings even after hours.
 - **Sound is numbers, not files.** The ambiences, the motifs and the wake chord are declared in the theme, so the app synthesizes them and its own speaker menu controls them. The only audio file is an opt-in extra (the merge chirp).

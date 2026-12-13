@@ -2,9 +2,24 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.6.0] - 2026-12-13
+
+A big visual upgrade: the hole now looks like a real black hole, not a dark star. Every effect works as before, and it still runs on any GPU.
 
 ### Changed
+- **The far side of the disk wraps over the shadow.** Gravity bends the light from behind the hole up and over it, so the back of the disk now sits on top of the shadow like a hat that hugs it, instead of a flat ellipse with a thin arc. Tool clumps follow the bend.
+- **The underside glows below.** Under the shadow, where the near disk does not cover, the disk's underside shows as a soft glow with no streaks, so it reads as gas, not glass.
+- **A finer photon ring.** The ring is a thin line now, and the two subrings outside it are fainter. It still flares on tool calls, merges and the tidal disruption, and still breathes while waiting for you.
+- **Left bright, right dim.** The side of the disk coming toward you is clearly brighter than the side moving away (Doppler beaming), and the halo, the ring and the hot spots follow.
+- The near disk now hides the photon ring behind it more fully.
+- The old thin arcs above and below the shadow are gone; the hat and the underside glow replace them.
+- Web demo: the same look.
+- README (all ten languages): a note on the upgrade, new pictures, and the visual references below.
+
+### Credits
+- Visual references: [Kerr Black Hole](https://threejs.cc/en/item/kerr-black-hole-fable-52/) and [Pocket Black Hole](https://threejs.cc/en/item/pocket-black-hole-fable-52/) ([live demo](https://paulgegenyi.com/blackhole/)) on threejs.cc, compared side by side at the same tilt, with Gemini reviewing. No code or images from them are used. The bend is fitted to the analytic lensing of [Beloborodov (2002)](https://arxiv.org/abs/astro-ph/0202199).
+
+### Changed (since 1.5.4, README only)
 - README (all ten languages): the privacy note now names the one program the plugin runs, `scutil --get ComputerName` (or `hostname`), once per session for the machine name in the status line.
 - README (all ten languages): a tip under the done sounds: on two computers at once, give each a different done sound to tell by ear which one is calling.
 

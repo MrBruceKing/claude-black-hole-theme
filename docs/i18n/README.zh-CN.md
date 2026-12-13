@@ -10,7 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#代价与限制)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -23,6 +23,8 @@
 [![Claude 在黑洞前工作：工具调用落入吸积盘，子代理绕着黑洞运行](../../docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
+
+> **1.6 大升级：外观更像真的黑洞。** 不再像一颗黑色的恒星：远侧的吸积盘被引力弯上来，像帽子一样贴着黑影；黑影下方透出盘底的微光；光子环变成一条细线；盘朝你转来的那一侧明显比远离的一侧亮。所有效果照旧，依然任何 GPU 都能跑。[更新内容](../../CHANGELOG.md)
 
 如果看完《星际穿越》，卡冈图雅（Gargantua）那颗黑洞一直留在你脑海里，这个主题就是为你做的。把光标停在吸积盘上，时间会变慢，有点像电影里的米勒星球。
 
@@ -241,6 +243,7 @@ claude plugin install black-hole-theme@black-hole-theme
 - **代码**：MIT，© 2026 Bruce Po Shu King。见 [LICENSE](../../LICENSE)。
 - **原始创意**：Olivier BERTHIER Msc（[MoebiuS451](https://github.com/MoebiuS451)）的 [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon)（MIT）：在 Claude 桌面版背后放一个黑洞，并在黑洞阴影周围显示上下文仪表。本仓库其余内容均为原创。
 - **物理**：[史瓦西](https://en.wikipedia.org/wiki/Schwarzschild_metric)黑洞周围的光线弯曲（Karl Schwarzschild，1916）、[克尔](https://en.wikipedia.org/wiki/Kerr_metric)黑洞的自转（Roy Kerr，1963）、[人马座 A*](https://en.wikipedia.org/wiki/Sagittarius_A*) 周围观测到的热点，以及[潮汐瓦解事件](https://en.wikipedia.org/wiki/Tidal_disruption_event)。透镜效果是解析式近似，不是完整的测地线光线追踪。视觉参考：公开的科学图像，例如 [NASA 的黑洞可视化](https://svs.gsfc.nasa.gov/13326)。
+- **1.6 的视觉参考**：threejs.cc 上的 [Kerr Black Hole](https://threejs.cc/en/item/kerr-black-hole-fable-52/) 与 [Pocket Black Hole](https://threejs.cc/en/item/pocket-black-hole-fable-52/)（[在线版](https://paulgegenyi.com/blackhole/)）。在相同倾角下并排比对截图，并请 Gemini 一起看，用来调整帽子、光子环与左右亮度；没有使用它们的代码或图像。弯曲后的盘面位置，依 [Beloborodov（2002）](https://arxiv.org/abs/astro-ph/0202199)的解析式透镜近似拟合而成。
 - **灵感**：电影[《星际穿越》](https://en.wikipedia.org/wiki/Interstellar_(film))（*Interstellar*，2014），导演[克里斯托弗·诺兰](https://en.wikipedia.org/wiki/Christopher_Nolan)，[配乐](https://en.wikipedia.org/wiki/Interstellar_(soundtrack))由[汉斯·季默](https://en.wikipedia.org/wiki/Hans_Zimmer)创作，物理学家[基普·索恩](https://en.wikipedia.org/wiki/Kip_Thorne)担任科学顾问。片中的黑洞卡冈图雅，让整整一代人心中有了黑洞的模样。本项目未使用电影的任何画面、影像、音乐或其他素材，与电影及其制作方没有任何关系。
 - **字体**：水印、社交预览图与试玩页面板标题使用 [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter)：由[台湾国家太空中心（TASA）](https://www.tasa.org.tw/en-US)委托 [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection) 设计的开源字体，采用 SIL Open Font License 1.1（[`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)）。
 - **`hooks/make-colors.js`**：来自 Claude Code 插件开发工具包的颜色辅助程序。

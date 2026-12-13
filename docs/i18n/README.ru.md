@@ -10,7 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#цена-и-ограничения)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -23,6 +23,8 @@
 [![Claude работает на фоне чёрной дыры: вызовы инструментов падают в диск, субагенты кружат вокруг](../../docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
+
+> **Новое в 1.6: большое визуальное обновление.** Теперь это похоже на настоящую чёрную дыру, а не на тёмную звезду. Дальняя сторона диска загибается над тенью и плотно облегает её, как шляпа, нижняя сторона диска слабо светится снизу, фотонное кольцо стало тонкой линией, а сторона диска, идущая к вам, заметно ярче удаляющейся. Все эффекты на месте, и он по-прежнему работает на любой видеокарте. [Что изменилось](../../CHANGELOG.md)
 
 Если Гаргантюа из «Интерстеллара» так и не отпустила вас после титров, эта тема для вас. Задержите курсор на диске, и время замедлится, почти как на планете Миллер.
 
@@ -241,6 +243,7 @@ claude plugin install black-hole-theme@black-hole-theme
 - **Код**: MIT, © 2026 Bruce Po Shu King. См. [LICENSE](../../LICENSE).
 - **Исходная идея**: [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT: чёрная дыра за настольным приложением Claude и индикатор контекста вокруг её тени. Всё остальное в этом репозитории оригинально.
 - **Физика**: искривление света вокруг чёрной дыры [Шварцшильда](https://en.wikipedia.org/wiki/Schwarzschild_metric) (Карл Шварцшильд, 1916), вращение чёрной дыры [Керра](https://en.wikipedia.org/wiki/Kerr_metric) (Рой Керр, 1963), горячие пятна, наблюдаемые вокруг [Стрельца A*](https://en.wikipedia.org/wiki/Sagittarius_A*), и [приливные разрушения звёзд](https://en.wikipedia.org/wiki/Tidal_disruption_event). Линза является аналитическим приближением, а не полной трассировкой геодезических. Визуальные ориентиры: публичные научные визуализации тонких аккреционных дисков, например [визуализация чёрных дыр NASA](https://svs.gsfc.nasa.gov/13326).
+- **Визуальные ориентиры для 1.6**: [Kerr Black Hole](https://threejs.cc/en/item/kerr-black-hole-fable-52/) и [Pocket Black Hole](https://threejs.cc/en/item/pocket-black-hole-fable-52/) ([живая демо](https://paulgegenyi.com/blackhole/)), обе на threejs.cc. Скриншоты сравнивались бок о бок при одинаковом наклоне, с Gemini в роли второго взгляда, чтобы настроить шляпу, кольцо и яркость. Их код и изображения не используются. Положение изогнутого диска подогнано под аналитическую линзу [Белобородова (2002)](https://arxiv.org/abs/astro-ph/0202199).
 - **Вдохновение**: фильм [«Интерстеллар»](https://en.wikipedia.org/wiki/Interstellar_(film)) (*Interstellar*, 2014), режиссёр [Кристофер Нолан](https://en.wikipedia.org/wiki/Christopher_Nolan), [музыка](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) [Ханса Циммера](https://en.wikipedia.org/wiki/Hans_Zimmer), научный консультант физик [Кип Торн](https://en.wikipedia.org/wiki/Kip_Thorne). Его чёрная дыра Гаргантюа помогла целому поколению представить себе чёрную дыру. Здесь не используются ни кадры, ни видео, ни музыка, ни другие материалы фильма, и проект никак не связан с фильмом и его создателями.
 - **Шрифт**: водяной знак, превью для соцсетей и заголовок панели демо набраны шрифтом [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter): открытый шрифт, заказанный [Космическим агентством Тайваня](https://www.tasa.org.tw/en-US) и нарисованный студией [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection), по лицензии SIL Open Font License 1.1 ([`web/fonts/OFL.txt`](../../web/fonts/OFL.txt)).
 - **`hooks/make-colors.js`**: вспомогательный скрипт для работы с цветами из набора для создания плагинов Claude Code.

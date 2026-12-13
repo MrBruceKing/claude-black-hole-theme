@@ -10,7 +10,7 @@ It reads what Claude is doing (working, waiting for you, which model, how much o
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#trade-offs-and-limits)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 
@@ -23,6 +23,8 @@ The same scene running live on the web, with controls to simulate Claude at work
 [![Claude at work in front of the black hole: tool calls fall into the disk while subagents orbit it](docs/preview.webp)](https://mrbruceking.github.io/claude-black-hole-theme/web/)
 
 </div>
+
+> **New in 1.6: a big visual upgrade.** It now looks like a real black hole, not a dark star. The far side of the disk is bent up and over the shadow into a hat that hugs it, the disk's underside glows faintly below, the photon ring is a fine thin line, and the side of the disk coming toward you is clearly brighter than the side moving away. Every effect works as before, and it still runs on any GPU. [What changed](CHANGELOG.md)
 
 If Gargantua in *Interstellar* stayed with you long after the credits, this one is for you. Rest your pointer on the disk and time slows down, a little like Miller's planet.
 
@@ -238,6 +240,7 @@ Ideas and pull requests are welcome in [Issues](https://github.com/MrBruceKing/c
 - **Code**: MIT, © 2026 Bruce Po Shu King. See [LICENSE](LICENSE).
 - **Original idea**: [claude-desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) by Olivier BERTHIER Msc ([MoebiuS451](https://github.com/MoebiuS451)), MIT: a black hole behind the Claude desktop app, and a context gauge around its shadow. Everything else in this repository is original.
 - **Physics**: light bending around a [Schwarzschild](https://en.wikipedia.org/wiki/Schwarzschild_metric) black hole (Karl Schwarzschild, 1916), the spin of a [Kerr](https://en.wikipedia.org/wiki/Kerr_metric) black hole (Roy Kerr, 1963), the hot spots seen around [Sagittarius A*](https://en.wikipedia.org/wiki/Sagittarius_A*) and [tidal disruption events](https://en.wikipedia.org/wiki/Tidal_disruption_event). The lensing is an analytic approximation, not a full geodesic ray trace. Visual references: public scientific renderings of thin accretion disks, such as [NASA's black hole visualization](https://svs.gsfc.nasa.gov/13326).
+- **Visual references for 1.6**: [Kerr Black Hole](https://threejs.cc/en/item/kerr-black-hole-fable-52/) and [Pocket Black Hole](https://threejs.cc/en/item/pocket-black-hole-fable-52/) ([live demo](https://paulgegenyi.com/blackhole/)), both on threejs.cc. Screenshots were compared side by side at the same tilt, with Gemini as a second pair of eyes, to tune the hat, the ring and the brightness. No code or images from them are used. Where the bent disk lands is fitted to the analytic lensing of [Beloborodov (2002)](https://arxiv.org/abs/astro-ph/0202199).
 - **Inspiration**: the film [*Interstellar*](https://en.wikipedia.org/wiki/Interstellar_(film)) (2014), directed by [Christopher Nolan](https://en.wikipedia.org/wiki/Christopher_Nolan), with its [score](https://en.wikipedia.org/wiki/Interstellar_(soundtrack)) by [Hans Zimmer](https://en.wikipedia.org/wiki/Hans_Zimmer) and physicist [Kip Thorne](https://en.wikipedia.org/wiki/Kip_Thorne) as scientific advisor. Its black hole, Gargantua, is what made a whole generation picture one. No image, footage, music or other material from the film is used here, and this project has no connection with the film or its makers.
 - **Font**: the watermark, the social preview and the demo's panel title are set in [TASA Orbiter](https://fonts.google.com/specimen/TASA+Orbiter), an open-source typeface commissioned by the [Taiwan Space Agency](https://www.tasa.org.tw/en-US) and designed by [Local Remote](https://github.com/localremotetw/TASA-Typeface-Collection), under the SIL Open Font License 1.1 ([`web/fonts/OFL.txt`](web/fonts/OFL.txt)).
 - **`hooks/make-colors.js`**: color helper from Claude Code's plugin-authoring kit.

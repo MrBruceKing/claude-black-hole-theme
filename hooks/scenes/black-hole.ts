@@ -1,5 +1,6 @@
 // Black hole: a deep starfield bent by gravitational lensing, a tilted accretion disk (inner rings turn faster than outer ones, Keplerian),
-// the back half of the disk bent up over the hole as an arc, a thin photon ring hugging the shadow; the side coming toward us is brighter (Doppler beaming).
+// the far side of the disk bent up over the shadow into a hat (1.6), its underside a soft glow below, a fine photon ring hugging the shadow;
+// the side coming toward us is clearly brighter (Doppler beaming).
 // The plugin sends in 8 numbers (8 is the limit, so several are packed together):
 //   fill   context (full = the configured limit): the halo keeps growing; at 85% it turns red and slowly pulses
 //   calls  tool calls: each call sends a clump of matter spiraling in from the rim, colored by tool kind; the photon ring flashes as it falls in
@@ -28,7 +29,7 @@
 //   a companion star circles about every two minutes; behind the hole it is bent into arcs, and into a full ring when aligned (an eclipse).
 // The y axis points up (point coordinates).
 import {
-  PI, abs, atan, step, buffer, clamp, cos, dot, dt, exp, floor, fract, int, length, max, min, mix, mod, picture, pointers, shader, shapes, sin,
+  PI, abs, atan, step, buffer, clamp, cos, dot, dt, exp, floor, fract, int, length, max, min, mix, mod, normalize, picture, pointers, pow, shader, shapes, sin,
   size, smoothstep, sqrt, time, unsigned, values, vec2, vec3, vec4,
 } from 'claude-code/shader'
 import type { Buffer } from 'claude-code/shader'
@@ -96,6 +97,7 @@ const heat = (t: number, hot: number) => {
 
 // Bit n of a packed number (n = 1, 2, 4, 8…)
 const bit = (x: number, n: number) => mod(floor(x / n), 2)
+
 const radius = () => min(size.x, size.y) * 0.095 * (1 + 0.25 * v.mass)
 const center = () => vec2(size.x * 0.75, size.y * 0.66)
 const TILT = -0.16
@@ -153,9 +155,10 @@ const miniBoost = (k: number) => {
 //  20–23 numbers shared by the whole picture, computed once per frame (so no pixel recomputes them):
 //      20 photon ring flash, tidal disruption boost, spin amount, quasar brightness  21 compaction shrink, rebound, dimming, regrowth
 //      22 merge flash, merge wave strength, compaction shock strength, error jet strength  23 how quasar-like the jet is, jet length, disk inflow, how far the disk is swallowed
+//  24 disk numbers from the 5-hour limit: outer edge fade start, fade end, overall brightness, how sparse the streaks are
 const POS = 3
 const VEL = 8
-const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p): vec4 => {
+const clock: Buffer = buffer({ size: [25, 1], float: 32, filter: 'nearest' }, (p): vec4 => {
   const ci = floor(p.cell.x + 0.1)
   const c0 = clock.at(vec2(0, 0))
   const c1 = clock.at(vec2(1, 0))
@@ -201,6 +204,10 @@ const clock: Buffer = buffer({ size: [24, 1], float: 32, filter: 'nearest' }, (p
     if (fresh > 0.5) return vec4(mod(ctl.x + 1, 3), ctl.x + 1, time, ctl.w)
     if (pressing < 0.5) return vec4(ctl.x, 0, ctl.z, ctl.w)
     return vec4(ctl)
+  }
+  if (ci > 23.5) {
+    const fu = v.fuel
+    return vec4(mix(2.4, 3.8, fu), mix(3.4, 5.6, fu), mix(0.35, 1, smoothstep(0, 0.5, fu)), smoothstep(0.1, 0.45, fu))
   }
   if (ci > 19.5) {
     const ev = clock.at(vec2(13, 0))
@@ -566,7 +573,7 @@ const world = picture(p => {
   const haloR = R * (2.4 + 4.4 * v.fill) * (1 - 0.6 * collapse)
   const out = max(rn2 - 1, 0) * R / haloR
   const pulse = 1 + 0.3 * hot * s21
-  const halo = exp(-out * out) * (0.05 + 0.36 * v.fill) * pulse * (1 + 3 * rebound) * (1 - 0.6 * dz)
+  const halo = exp(-out * out) * (0.05 + 0.36 * v.fill) * pulse * (1 + 3 * rebound) * (1 - 0.6 * dz) * (1 - 0.45 * exK)
 
   const ct = cos(TILT)
   const st = sin(TILT)
@@ -598,9 +605,39 @@ const world = picture(p => {
   col = vec3(col + mix(vec3(1, 0.5, 0.16), vec3(1, 0.18, 0.08), hot) * halo * tdeGlow * (1 + 2.5 * mBoom + 2.5 * quasar))
 
   // Accretion disk
-  const dc = vec2(e.x, e.y / 0.21)
-  const rd = length(dc) / R
+  let dc = vec2(e.x, e.y / 0.21)
+  let rd = length(dc) / R
   const ang = atan(dc.y, dc.x)
+  // 1.6.0 real-looking hole: behind the hole the far disk is drawn where gravity bends its light (a hat over the shadow);
+  //   below it, where the near disk does not cover, the far disk's underside shows as a soft glow with no streaks (gas, not glass).
+  //   Still one disk lookup per pixel, only its coordinates change, so tool clumps follow the bend too.
+  // Inner edge of the disk (ISCO): moves in as spin rises; between it and the shadow only sparse falling streams remain
+  const isco = mix(1.95, 1.35, sp)
+  let hatW = 0
+  let lowGlow = 0
+  if (rn2 > 1 && cm < 0.5) {
+    const eb = vec2(eK / max(length(eK), 0.0001))
+    if (e.y >= 0) {
+      // Above: the far disk is drawn where gravity bends its light (a hat over the shadow), blended in over half a radius.
+      //   Where each pixel lands on the disk is fitted to the analytic lensing curve (Beloborodov plus a strong-field log term,
+      //   tabulated offline): the radius grows from 0.65 R at the shadow edge, faster toward the top; the direction stays the pixel's own.
+      const x = rn2 - 1
+      const sq = sqrt(eb.y)
+      const rL = 0.65 + (0.95 + 0.8 * sq) * x + 0.4 * eb.y * x * x
+      hatW = smoothstep(0, 0.5, e.y / R)
+      // The bent image keeps the pixel's own direction on the disk, only its radius changes, so no new angle is needed
+      const rdH = mix(rd, min(rL, 40), hatW)
+      dc = vec2(dc * (rdH / max(rd, 0.0001)))
+      rd = rdH
+    } else {
+      // Below: the far disk's underside as a soft glow, no streaks (gas, not glass). Its image radius is fitted the same way
+      //   (it squeezes toward the shadow, more so near the sides); the side coming toward us is brighter, as on the disk
+      //   Worked in log radius: k = ln(rL / 0.6), the glow is a soft band around rL ≈ 3 R (k ≈ 1.6)
+      const k = (2.5 * (rn2 - 1)) / (0.35 - 0.65 * eb.y) - 1.6
+      lowGlow = exp(-k * k * 3) * smoothstep(0, 0.6, -e.y / R) * (1 - 0.85 * eb.x)
+    }
+  }
+
   const rate = 1.5 / (rd * sqrt(rd) * 0.6 + 0.4)
   const phL = ph * (1 - 0.6 * dil)
   const c1 = fract(phL / (2 * PI))
@@ -609,8 +646,11 @@ const world = picture(p => {
   // During compaction the streaks are really pulled inward (not just clipped)
   const cPull = sh4.z
   const rdS = rd + cPull * 1.15
-  const swirl =
-    w1 * streaks(ang + phL * 0.5 + c1 * 2 * PI * rate, rdS) + (1 - w1) * streaks(ang + phL * 0.5 + c2 * 2 * PI * rate, rdS)
+  const swirl = mix(
+    w1 * streaks(ang + phL * 0.5 + c1 * 2 * PI * rate, rdS) + (1 - w1) * streaks(ang + phL * 0.5 + c2 * 2 * PI * rate, rdS),
+    0.62,
+    0.45 * hatW,
+  )
   const redge = sh4.w
   const eatM = mix(1, 1 - smoothstep(redge - 0.4, redge, rd), cOn)
   const cFront =
@@ -619,18 +659,21 @@ const world = picture(p => {
   const regrow = sh2.w
   // Fuel (5-hour limit): the more is used, the more the outer edge shrinks and dims; near empty, only the brightest streaks remain
   const fuel = v.fuel
-  const outer = 1 - smoothstep(mix(2.4, 3.8, fuel), mix(3.4, 5.6, fuel), rd)
-  const sparse = mix(smoothstep(0.62, 0.9, swirl), 1, smoothstep(0.1, 0.45, fuel))
-  // Inner edge of the disk (ISCO): moves in as spin rises; between it and the shadow only sparse falling streams remain
-  const isco = mix(1.95, 1.35, sp)
-  const inner = smoothstep(isco - 0.15, isco + 0.15, rd)
-  const gap = (1 - inner) * smoothstep(1.0, 1.12, rn2)
+  const fz4 = clock.at(vec2(24, 0))
+  const outer = 1 - smoothstep(fz4.x, fz4.y, rd)
+  const sparse = mix(smoothstep(0.62, 0.9, swirl), 1, fz4.w)
+  // In the hat the inner edge sits close to the shadow, as in a real hole (the bent far disk hugs it)
+  const iscoH = mix(isco, 1.1, hatW)
+  const inner = smoothstep(iscoH - 0.15, iscoH + 0.15, rd)
+  const gap = (1 - inner) * smoothstep(1.0, 1.12, rn2) * (1 - hatW)
   const fil = smoothstep(0.78, 0.95, swirl) * gap * (0.35 + 0.3 * sp)
   const t = sat((5.4 - rd) / 3.6)
-  const beam = 1 + 0.65 * -cos(ang)
+  // Doppler beaming: the side coming toward us (left) is clearly brighter, the receding side dimmer
+  const bm = 0.5 - 0.5 * cos(ang)
+  const beam = 0.3 + 1.5 * bm * sqrt(bm)
   const lively = (0.85 + 0.3 * bit(mode, 1)) * (1 + 1.0 * heatX * t)
   const diskI =
-    (inner * swirl + fil) * outer * sparse * beam * (0.55 + 1.1 * t * t) * lively * eatM * mix(0.35, 1, smoothstep(0, 0.5, fuel)) *
+    (inner * swirl + fil) * outer * sparse * beam * (0.55 + 1.1 * t * t) * lively * eatM * fz4.z *
       (1 - 0.7 * cm) * (1 - 0.25 * dil) * tdeGlow * (1 + 0.5 * regrow + 1.2 * quasar) * cDim * mix(1, 0.13 + 0.25 * smoothstep(0.55, 0.95, t), dz) +
     cFront * 0.6 * outer * beam * inner
   let diskC = heat(sat(t * (1 - 0.6 * cm) * (1 - 0.35 * dil) * (1 + 0.3 * heatX + 0.5 * quasar)), max(hot, cm))
@@ -658,20 +701,13 @@ const world = picture(p => {
   const back = smoothstep(-2, 2, e.y)
   col = vec3(col + (diskC * diskI + blobC * blob) * back * (1 - shadow))
 
-  const phi = atan(e.y, e.x)
-  const up = smoothstep(-0.35, 0.55, e.y / max(r, 1))
-  const down = smoothstep(-0.35, 0.55, -e.y / max(r, 1))
-  const arcTop = smoothstep(1.03, 1.07, rn2) * (1 - smoothstep(1.16, 1.42, rn2)) * up
-  const arcLow = smoothstep(1.02, 1.06, rn2) * (1 - smoothstep(1.12, 1.3, rn2)) * down * 0.45
-  const arcS = 0.8 + 0.2 * sin(phi * 3 - ph * 1.1)
-  const arcBeam = 1 + 0.5 * -cos(phi)
-  col = vec3(col + arcC * (arcTop + arcLow) * arcS * arcBeam * 0.9 * (1 - cm) * (1 - 0.82 * dz) * mix(0.4, 1, smoothstep(0, 0.4, fuel)))
+  col = vec3(col + arcC * lowGlow * 0.32 * (1 - 0.82 * dz) * (1 - 0.3 * waiting) * mix(0.4, 1, smoothstep(0, 0.4, fuel)) * tdeGlow)
 
   // Photon ring; while waiting for approval it breathes about every 3 s
   const breathe = 1 + 3.2 * waiting * (0.5 + 0.5 * s21)
   // Photon ring: while spinning the near side is brighter and thinner; two thin subrings outside (light that went round once and twice more), the first breathes while waiting
   const appr = kL * sp
-  const ring = exp(-((rn2 - 1.035) * (rn2 - 1.035)) / (0.00025 * (1 - 0.45 * appr))) * (1 + 0.7 * appr)
+  const ring = exp(-((rn2 - 1.035) * (rn2 - 1.035)) / (0.00011 * (1 - 0.45 * appr))) * (1 + 0.7 * appr) * (1 - 0.6 * exK)
   const u1 = sat(1 - abs(rn2 - 1.07) / max(0.012, 1.3 / R))
   const u2 = sat(1 - abs(rn2 - 1.105) / max(0.009, 1.0 / R))
   const sub1 = u1 * u1 * u1
@@ -679,8 +715,8 @@ const world = picture(p => {
   const wb = waiting * (0.5 + 0.5 * s21)
   // Dormant: the photon ring sinks to a faint, steady glow
   const sleepy = mix(1, 0.26, dz)
-  col = vec3(col + vec3(1, 0.9, 0.75) * ring * (1.4 + 2.4 * flash) * breathe * (1 + 0.7 * heatX) * (1 - cm) * sleepy)
-  col = vec3(col + vec3(1, 0.86, 0.66) * ((sub1 * (0.35 + 2.6 * wb) + sub2 * (0.15 + 0.5 * wb)) * (1 + 0.5 * appr) * (1 - cm)))
+  col = vec3(col + vec3(1, 0.9, 0.75) * ring * (0.75 + 2.4 * flash) * breathe * (1 + 0.7 * heatX) * (1 - cm) * sleepy)
+  col = vec3(col + vec3(1, 0.86, 0.66) * ((sub1 * (0.14 + 2.6 * wb) + sub2 * (0.06 + 0.5 * wb)) * (1 + 0.5 * appr) * (1 - cm)))
   // Shock wave running outward after the compaction rebound
   col = vec3(col + vec3(0.875, 0.8, 0.725) * (ksG * ksG * ksG * 0.3 * cOn * step(0, sA) * (1 - smoothstep(0.2, 1.4, sA))))
   col = vec3(col + vec3(1, 0.66, 0.28) * exp(-max(rn2 - 1, 0) / 0.9) * 0.75 * wb * (1 - cm))
@@ -722,7 +758,7 @@ const world = picture(p => {
   // Front half of the disk
   const front = 1 - back
   const nearH = 1 - smoothstep(R * 1.05, R * 1.5, r)
-  col = vec3(col * (1 - sat(diskI * 1.4) * front * nearH) + (diskC * diskI + blobC * blob) * front)
+  col = vec3(col * (1 - sat(diskI * 3) * front * nearH) + (diskC * diskI + blobC * blob) * front)
 
   // Small holes on top
   col = vec3(col * (1 - sDark))
@@ -897,7 +933,7 @@ const spots = shapes(
     const dd = vec2(ex * ct - ey * st, ex * st + ey * ct)
     const waiting = bit(floor(v.mode + 0.5), 2)
     const amp =
-      step(0.5, st0) * (1 - step(300, sa)) * (0.9 + 1.5 * exp(-sa * 1.5)) * exp(-sa / 120) * smoothstep(0, 0.3, sa) * (1 + 0.65 * -cos(a)) *
+      step(0.5, st0) * (1 - step(300, sa)) * (0.9 + 1.5 * exp(-sa * 1.5)) * exp(-sa / 120) * smoothstep(0, 0.3, sa) * (0.3 + 1.5 * pow(0.5 + 0.5 * -cos(a), 1.5)) *
       (1 - cm) * (1 - 0.3 * waiting) * sh2.z * (1 - clock.at(vec2(15, 0)).w)
     const half = R * 0.5
     const off = vec2(QX[vi]! * half, QY[vi]! * half)
