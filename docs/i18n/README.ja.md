@@ -10,7 +10,7 @@ Claude が何をしているか（作業中、あなたの返事待ち、使用�
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#代償と制限)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -144,6 +144,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 ## 代償と制限
 
 - `claude plugin validate`：**どの GPU でも 30 fps で動作します**。視差効果を減らす設定、モバイル、または GPU の性能が足りない場合は、アプリが代わりに対応する静止画を表示します。
+- macOS（Apple Silicon）と Windows（内蔵／エントリークラスのノート PC 向け GPU）で動作確認済みです。
 - ウィンドウが見えている間は GPU シェーダーが動き続けるため、ノートパソコンではバッテリー消費が増えることがあります。
 - 通常の Claude Code プラグインで、アプリ本体は変更しません。別のテーマを選べばオフになり、削除は `claude plugin uninstall black-hole-theme@black-hole-theme`。
 - Claude アプリの更新後、プラグインが対応するまで一部の効果がおかしくなることがあります。
@@ -200,6 +201,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | Companion eclipse | オン | 伴星とそのレンズ効果の弧 |
 | Planet trails | オン | 飛ぶ惑星の後ろに残る淡い軌跡 |
 | Frosted glass | オン | ブラックホールと会話のあいだの薄いすりガラス。オフにするとくっきりした星空 |
+| Message opacity | 80% | メッセージカードの不透明度：70%、80%、90%、100%（完全不透明） |
 | Status line | オン | 入力欄の下の 1 行 |
 | Merge chirp | オフ | サブエージェントのブラックホールが合体するときに鳴る、短く駆け上がるチャープ音。アプリのスピーカーメニューではなくシステムのスピーカーから再生されます |
 | Ambience | quiet | 作業中に背後で流れる音：quiet、deep space、focus、432 resonance または 528 bright（[音を聴く](#音を聴く)を参照）。右クリックメニューでの選択がこちらより優先されます |

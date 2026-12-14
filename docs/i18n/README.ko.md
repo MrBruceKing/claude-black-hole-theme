@@ -10,7 +10,7 @@ Claude가 하는 일(작업 중인지, 당신을 기다리는지, 어떤 모델�
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#대가와-한계)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -144,6 +144,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 ## 대가와 한계
 
 - `claude plugin validate`: **어떤 GPU에서도 30fps로 동작**합니다. 동작 줄이기 설정을 켰거나, 모바일이거나, GPU가 감당하지 못하면 앱이 해당하는 정지 이미지를 대신 보여 줍니다.
+- macOS(Apple Silicon)와 Windows(내장/보급형 노트북 GPU)에서 동작을 확인했습니다.
 - 창이 보이는 동안 GPU 셰이더가 계속 돌아가므로, 노트북에서는 배터리를 더 쓸 수 있습니다.
 - 일반 Claude Code 플러그인이며 앱 자체는 수정하지 않습니다. 다른 테마를 고르면 꺼지고, 제거는 `claude plugin uninstall black-hole-theme@black-hole-theme`.
 - Claude 앱이 업데이트되면 플러그인이 따라 업데이트될 때까지 일부 효과가 잠시 어긋날 수 있습니다.
@@ -200,6 +201,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | 동반성 식 | 켬 | 동반성과 렌즈로 휜 호 |
 | 행성 궤적 | 켬 | 날아가는 행성 뒤의 희미한 궤적 |
 | 젖빛 유리 | 켬 | 블랙홀과 대화 사이의 옅은 젖빛 유리. 끄면 흐림 없는 선명한 하늘 |
+| 메시지 불투명도 | 80% | 메시지 카드 배경의 불투명도: 70%, 80%, 90%, 100%(불투명) |
 | 상태 표시줄 | 켬 | 프롬프트 입력창 아래의 줄 |
 | Merge chirp | 끔 | 서브에이전트 블랙홀이 합쳐질 때 울리는, 음이 올라가는 짧은 처프음. 앱의 스피커 메뉴가 아니라 시스템 스피커로 재생됩니다 |
 | Ambience | quiet | 작업 배경에 재생되는 소리: quiet, deep space, focus, 432 resonance 또는 528 bright([들어 보기](#들어-보기) 참고). 오른쪽 클릭 메뉴에서 선택한 항목이 이 설정보다 우선합니다 |

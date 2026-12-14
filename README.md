@@ -10,7 +10,7 @@ It reads what Claude is doing (working, waiting for you, which model, how much o
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#trade-offs-and-limits)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -143,6 +143,7 @@ Nothing in the app is patched. It is all the regular Claude Code plugin API: a t
 ## Trade-offs and limits
 
 - `claude plugin validate` rates it **"runs on any GPU at 30 fps"**, its top tier. With Reduce Motion on, on mobile, or on a GPU that can't keep up, the app falls back to a matching still image.
+- Tested on macOS (Apple Silicon) and Windows (integrated / entry-level laptop GPU).
 - It keeps a GPU shader running while the window is visible, so it may use more battery on a laptop.
 - It is a regular Claude Code plugin and does not modify the app itself. Pick another theme to switch it off, or remove it with `claude plugin uninstall black-hole-theme@black-hole-theme`.
 - When the Claude app updates, an effect may misbehave for a while until the plugin catches up.
@@ -198,6 +199,7 @@ Asked at install, changeable any time in `/config`:
 | Companion eclipse | on | The companion star and its lensed arcs |
 | Planet trails | on | Faint trails behind flying planets |
 | Frosted glass | on | A light frosted pane between the hole and the chat; off for a crisp sky |
+| Message opacity | 80% | How solid the message cards are over the hole: 70%, 80%, 90% or 100% (solid) |
 | Status line | on | The line under the prompt box |
 | Merge chirp | off | A short rising chirp when a subagent's hole merges. It plays through your system speaker, outside the app's speaker menu |
 | Ambience | quiet | What plays behind your work: quiet, deep space, focus, 432 resonance or 528 bright (see [Hear it](#hear-it)). A pick from the right-click menu overrides this |

@@ -10,7 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#代价与限制)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -144,6 +144,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 ## 代价与限制
 
 - `claude plugin validate`：**在任何 GPU 上都能以 30 fps 运行**。在“减弱动态效果”模式下、移动设备上，或 GPU 太慢时，应用会改为显示对应的静态图片。
+- 已在 macOS（Apple Silicon）与 Windows（含集显／入门笔记本 GPU）实测通过。
 - 窗口打开时 GPU 会持续绘制，笔记本可能会更耗电。
 - 这是普通的 Claude Code 插件，不会改动应用本身。换别的主题即可关闭；要移除就运行 `claude plugin uninstall black-hole-theme@black-hole-theme`。
 - Claude App 更新时，个别效果可能暂时失常，要等插件跟着更新。
@@ -200,6 +201,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | Companion eclipse | 开 | 伴星及其透镜弧线 |
 | Planet trails | 开 | 飞行中行星后方的淡淡轨迹 |
 | Frosted glass | 开 | 黑洞与对话之间一层淡淡的毛玻璃；关掉就是清晰无模糊的星空 |
+| Message opacity | 80% | 对话框底色的不透明度：70%、80%、90% 或 100%（完全不透明） |
 | Status line | 开 | 输入框下方的那一行 |
 | Merge chirp | 关 | 子代理黑洞合并时发出一声短促上扬的啁啾声。通过系统扬声器播放，不受应用喇叭菜单控制 |
 | Ambience | quiet | 工作时的背景音：quiet、deep space、focus、432 resonance 或 528 bright（参见[听听看](#听听看)）。右键菜单中的选择优先于此设置 |

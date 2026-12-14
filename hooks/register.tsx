@@ -78,28 +78,36 @@ const bh = makeColors({
   },
 })
 
-const bhColors = {
-  ...bh.theme,
-  inputs: {
-    ...bh.theme.inputs,
-    dark: { ...bh.theme.inputs.dark, 'bg-user-message': '#161A33', 'text-user-message': '#ECEEF8' },
-  },
-} as typeof bh.theme
+// Message card opacity over the black hole: 80% by default, adjustable in /config
+const MSG_ALPHA: Record<string, string> = { '70%': 'B3', '80%': 'CC', '90%': 'E6', '100%': '' }
+let msgAlpha = 'CC'
+
+function bhColorsFor(alpha: string): typeof bh.theme {
+  return {
+    ...bh.theme,
+    inputs: {
+      ...bh.theme.inputs,
+      dark: { ...bh.theme.inputs.dark, 'bg-user-message': `#161A33${alpha}`, 'text-user-message': '#ECEEF8' },
+    },
+  } as typeof bh.theme
+}
 
 // Frosted glass between the scene and the chat: light by default, off in /config
 let glass = { blur: 2, opacity: 0.2 }
 const BH_BASE: ThemeSetArgs = {
-  colors: bhColors,
+  colors: bhColorsFor('CC'),
   backdrop: { scene: SCENE, glass: { blur: 2, opacity: 0.2 } },
   overrideColorScheme: 'dark',
 }
 
-const BH_STYLE: ThemeSetArgs['style'] = {
-  Text: { fontFamily: ['sans'], fontSize: 15, lineHeight: 24 },
-  Heading: { color: '#F2C879', fontWeight: 'semibold' },
-  UserMessage: { radius: 16, paddingX: 14, paddingY: 10 },
-  AssistantMessage: { backgroundColor: 'surface-1', radius: 12, padding: 14 },
-  ToolUse: { backgroundColor: 'surface-2', radius: 8, paddingX: 8 },
+function bhStyleFor(alpha: string): ThemeSetArgs['style'] {
+  return {
+    Text: { fontFamily: ['sans'], fontSize: 15, lineHeight: 24 },
+    Heading: { color: '#F2C879', fontWeight: 'semibold' },
+    UserMessage: { radius: 16, paddingX: 14, paddingY: 10 },
+    AssistantMessage: { backgroundColor: alpha ? `#0B0D18${alpha}` : 'surface-1', radius: 12, padding: 14 },
+    ToolUse: { backgroundColor: alpha ? `#121526${alpha}` : 'surface-2', radius: 8, paddingX: 8 },
+  }
 }
 
 // Played by the app's own speaker menu (top right), at the volume chosen there.
@@ -202,14 +210,15 @@ ${DISK_G}
 </svg>`
 
 async function applyTheme($: EngineInterface): Promise<void> {
-  const base: ThemeSetArgs = { ...BH_BASE, backdrop: { scene: SCENE, glass } }
+  const base: ThemeSetArgs = { ...BH_BASE, colors: bhColorsFor(msgAlpha), backdrop: { scene: SCENE, glass } }
+  const style = bhStyleFor(msgAlpha)
   // While dormant, the dormant ambience; otherwise the chosen scene. If the app refuses a scene, fall back to Deep Space rather than silence
   const asleep = (await read($, cold)) === 1 || relitAt > 0
   const sound = asleep ? bhSound(DORMANT, wakeChord) : bhSound(ambienceFor(ambName, ambVariant))
   const attempts: ThemeSetArgs[] = [
-    { ...base, style: BH_STYLE, sound },
-    { ...base, style: BH_STYLE, sound: bhSound(ambienceFor('deep space', 0)) },
-    { ...base, style: BH_STYLE },
+    { ...base, style, sound },
+    { ...base, style, sound: bhSound(ambienceFor('deep space', 0)) },
+    { ...base, style },
     base,
   ]
   for (const [i, look] of attempts.entries()) {
@@ -359,6 +368,7 @@ export const register: Register = (on, options) => {
   const flags = (options.comets === false ? 1 : 0) + (options.eclipse === false ? 2 : 0) + (options.trails === false ? 4 : 0)
   const showStatus = options.statusLine !== false
   glass = options.glass === false ? { blur: 0, opacity: 0 } : { blur: 2, opacity: 0.2 }
+  msgAlpha = typeof options.messageOpacity === 'string' && options.messageOpacity in MSG_ALPHA ? MSG_ALPHA[options.messageOpacity] : 'CC'
   if (options.doneCue === 'falling') doneName = 'falling'
   ambName = toAmbienceName(options.ambience)
   wakeChord = options.wakeChord !== false

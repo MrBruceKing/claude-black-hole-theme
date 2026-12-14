@@ -10,7 +10,7 @@ Lee lo que hace Claude (si trabaja, si te espera, qué modelo usa, cuánto te qu
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#costes-y-límites)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -144,6 +144,7 @@ No se parchea nada de la aplicación. Todo es la API normal de plugins de Claude
 ## Costes y límites
 
 - `claude plugin validate`: **funciona en cualquier GPU a 30 fps**. Con Reducir movimiento activado, en móvil o en una GPU demasiado lenta, la aplicación muestra en su lugar la imagen estática correspondiente.
+- Probado en macOS (Apple Silicon) y Windows (GPU integrada / de portátil de entrada).
 - Mantiene un shader de GPU en marcha mientras la ventana está visible, así que puede gastar más batería en un portátil.
 - Es un plugin normal de Claude Code y no modifica la aplicación. Elige otro tema para desactivarlo, o elimínalo con `claude plugin uninstall black-hole-theme@black-hole-theme`.
 - Cuando la app de Claude se actualiza, algún efecto puede fallar un tiempo hasta que el plugin se ponga al día.
@@ -200,6 +201,7 @@ Se configuran al instalar y se pueden cambiar en cualquier momento con `/config`
 | Eclipse de la compañera | activado | La estrella compañera y sus arcos deformados por la lente |
 | Rastros de planetas | activado | Tenues rastros tras los planetas en vuelo |
 | Vidrio esmerilado | activado | Un velo esmerilado suave entre el agujero y el chat; desactívalo para un cielo nítido |
+| Opacidad de mensajes | 80% | Qué tan opacas son las tarjetas de mensajes sobre el agujero: 70%, 80%, 90% o 100% (sólido) |
 | Línea de estado | activado | La línea bajo el cuadro de texto |
 | Merge chirp | desactivado | Un breve pitido ascendente cuando se fusiona el agujero de un subagente. Suena por el altavoz del sistema, fuera del menú de altavoz de la aplicación |
 | Ambience | quiet | Lo que suena de fondo mientras trabajas: quiet, deep space, focus, 432 resonance o 528 bright (ver [Escúchalo](#escúchalo)). Una elección del menú de clic derecho prevalece sobre esto |

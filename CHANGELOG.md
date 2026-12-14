@@ -2,6 +2,14 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.6.1] - 2026-12-14
+
+### Added
+- **Translucent message cards (`Message opacity` in `/config`).** Message cards (assistant replies, user messages, and tool blocks) now default to 80% opacity so the black hole stays visible behind long conversations while text remains crisp. Adjustable to `70%`, `80%`, `90%`, or `100%` (solid) in `/config`.
+
+### Changed
+- README (all ten languages): added `mods.aidojo.si` catalogue badges (`validates` and `reach`), documented the new `Message opacity` setting, and noted verified cross-platform testing on macOS (Apple Silicon) and Windows (integrated / entry-level laptop GPU).
+
 ## [1.6.0] - 2026-12-13
 
 A big visual upgrade: the hole now looks like a real black hole, not a dark star. Every effect works as before, and it still runs on any GPU.

@@ -10,7 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#цена-и-ограничения)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -144,6 +144,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 ## Цена и ограничения
 
 - `claude plugin validate`: **работает на любой видеокарте при 30 fps**. При включённом «Уменьшении движения», на мобильных устройствах или на слишком слабой видеокарте приложение показывает соответствующее статичное изображение.
+- Проверено на macOS (Apple Silicon) и Windows (встроенная / начальная видеокарта ноутбука).
 - Пока окно на экране, работает GPU-шейдер, поэтому на ноутбуке расход батареи может вырасти.
 - Это обычный плагин Claude Code, приложение он не изменяет. Выберите другую тему, чтобы выключить его, или удалите командой `claude plugin uninstall black-hole-theme@black-hole-theme`.
 - После обновления приложения Claude какой-нибудь эффект может какое-то время работать неправильно, пока плагин не обновится.
@@ -200,6 +201,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | Companion eclipse | вкл. | Звезда-спутник и её линзированные дуги |
 | Planet trails | вкл. | Слабые следы за летящими планетами |
 | Frosted glass | вкл. | Лёгкое матовое стекло между дырой и чатом; выключите, чтобы фон был чётким |
+| Message opacity | 80% | Непрозрачность карточек сообщений над дырой: 70%, 80%, 90% или 100% (сплошная) |
 | Status line | вкл. | Строка под полем ввода |
 | Merge chirp | выкл. | Короткий нарастающий чирп при слиянии дыры субагента. Воспроизводится через системный динамик, в обход меню динамика приложения |
 | Ambience | quiet | Что играет на фоне во время работы: quiet, deep space, focus, 432 resonance или 528 bright (см. [Послушайте](#послушайте)). Выбор в контекстном меню имеет приоритет над этой настройкой |

@@ -1,6 +1,6 @@
 {
   "name": "black-hole-theme",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "A living black hole behind the Claude desktop app: it reacts to Claude's work, model and limits, keeps subagents in orbit, fires jets on errors, lets you throw planets and stars at it, goes dormant when the cache goes cold, runs a gold light round the window while Claude works, and has a status line and five ambience scenes.",
   "license": "MIT",
   "types": "./types/index.d.ts",
@@ -34,6 +34,18 @@
       "title": "Frosted glass",
       "description": "A light frosted pane between the black hole and the chat, for readability. Turn it off for a crisp, unblurred sky.",
       "default": true
+    },
+    "messageOpacity": {
+      "type": "string",
+      "title": "Message opacity",
+      "description": "How solid the message cards are over the black hole: 80% (default, lets the hole show through while keeping text crisp), 70% (more transparent), 90% (barely translucent), or 100% (solid).",
+      "options": [
+        "70%",
+        "80%",
+        "90%",
+        "100%"
+      ],
+      "default": "80%"
     },
     "mergeChirp": {
       "type": "boolean",

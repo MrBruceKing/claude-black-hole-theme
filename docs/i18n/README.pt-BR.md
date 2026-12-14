@@ -10,7 +10,7 @@ Ele lê o que o Claude está fazendo (trabalhando, esperando por você, qual mod
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#custos-e-limites)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -144,6 +144,7 @@ Nada no app é modificado. É tudo a API de plugins padrão do Claude Code: um t
 ## Custos e limites
 
 - `claude plugin validate`: **roda em qualquer GPU a 30 fps**. Com Reduzir Movimento ativado, no celular ou em uma GPU lenta demais, o app mostra a imagem estática correspondente.
+- Testado no macOS (Apple Silicon) e no Windows (GPU integrada / de entrada em notebook).
 - Ele mantém um shader de GPU rodando enquanto a janela está visível, então pode gastar mais bateria num notebook.
 - É um plugin comum do Claude Code e não modifica o app. Escolha outro tema para desligá-lo, ou remova com `claude plugin uninstall black-hole-theme@black-hole-theme`.
 - Quando o app do Claude é atualizado, algum efeito pode falhar por um tempo até o plugin acompanhar.
@@ -200,6 +201,7 @@ Definidas na instalação e alteráveis a qualquer momento em `/config`:
 | Companion eclipse | ligado | A estrela companheira e seus arcos distorcidos pela lente gravitacional |
 | Planet trails | ligado | Rastros fracos atrás dos planetas em voo |
 | Frosted glass | ligado | Um leve vidro fosco entre o buraco e a conversa; desligue para um céu nítido |
+| Message opacity | 80% | Opacidade dos cartões de mensagem sobre o buraco: 70%, 80%, 90% ou 100% (sólido) |
 | Status line | ligado | A linha abaixo da caixa de prompt |
 | Merge chirp | desligado | Um som curto e ascendente quando o buraco de um subagente se funde. Toca pelo alto-falante do sistema, fora do menu de alto-falante do app |
 | Ambience | quiet | O que toca ao fundo enquanto você trabalha: quiet, deep space, focus, 432 resonance ou 528 bright (veja [Ouça](#ouça)). Uma escolha no menu de clique direito prevalece sobre esta |
