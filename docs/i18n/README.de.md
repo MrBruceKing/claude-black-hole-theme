@@ -10,7 +10,7 @@ Es liest, was Claude gerade tut (arbeiten, auf dich warten, welches Modell, wie 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#kosten-und-grenzen)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -201,7 +201,7 @@ Werden bei der Installation abgefragt und lassen sich jederzeit in `/config` än
 | Companion eclipse | an | Der Begleitstern und seine durch den Linseneffekt gekrümmten Bögen |
 | Planet trails | an | Schwache Spuren hinter fliegenden Planeten |
 | Frosted glass | an | Eine leichte Milchglasschicht zwischen Loch und Chat; aus für einen gestochen scharfen Himmel |
-| Message opacity | 80% | Deckkraft der Nachrichtenkarten über dem Loch: 70%, 80%, 90% oder 100% (deckend) |
+| Message opacity (%) | 80 | Deckkraft der Nachrichtenkarten über dem Loch, frei wählbar von 0 (volltransparent) bis 100 (deckend) |
 | Status line | an | Die Zeile unter dem Eingabefeld |
 | Merge chirp | aus | Ein kurzes ansteigendes Zirpen, wenn das Loch eines Subagenten verschmilzt. Läuft über den Systemlautsprecher, unabhängig vom Lautsprechermenü der App |
 | Ambience | quiet | Was im Hintergrund während deiner Arbeit läuft: quiet, deep space, focus, 432 resonance oder 528 bright (siehe [Hören](#hören)). Eine Auswahl im Rechtsklickmenü hat Vorrang vor dieser Einstellung |

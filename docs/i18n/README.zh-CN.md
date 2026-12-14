@@ -10,7 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#代价与限制)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -201,7 +201,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | Companion eclipse | 开 | 伴星及其透镜弧线 |
 | Planet trails | 开 | 飞行中行星后方的淡淡轨迹 |
 | Frosted glass | 开 | 黑洞与对话之间一层淡淡的毛玻璃；关掉就是清晰无模糊的星空 |
-| Message opacity | 80% | 对话框底色的不透明度：70%、80%、90% 或 100%（完全不透明） |
+| Message opacity (%) | 80 | 对话框底色的不透明度，可自由调整 0（全透明）到 100（完全不透明） |
 | Status line | 开 | 输入框下方的那一行 |
 | Merge chirp | 关 | 子代理黑洞合并时发出一声短促上扬的啁啾声。通过系统扬声器播放，不受应用喇叭菜单控制 |
 | Ambience | quiet | 工作时的背景音：quiet、deep space、focus、432 resonance 或 528 bright（参见[听听看](#听听看)）。右键菜单中的选择优先于此设置 |

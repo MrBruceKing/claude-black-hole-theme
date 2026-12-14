@@ -2,6 +2,11 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.6.2] - 2026-12-14
+
+### Changed
+- **`Message opacity` now accepts any value from `0` to `100`** (default `80`) instead of four fixed presets, so you can tune message card transparency freely in `/config` (0 = fully transparent, 100 = solid).
+
 ## [1.6.1] - 2026-12-14
 
 ### Added

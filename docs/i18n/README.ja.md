@@ -10,7 +10,7 @@ Claude が何をしているか（作業中、あなたの返事待ち、使用�
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#代償と制限)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -201,7 +201,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | Companion eclipse | オン | 伴星とそのレンズ効果の弧 |
 | Planet trails | オン | 飛ぶ惑星の後ろに残る淡い軌跡 |
 | Frosted glass | オン | ブラックホールと会話のあいだの薄いすりガラス。オフにするとくっきりした星空 |
-| Message opacity | 80% | メッセージカードの不透明度：70%、80%、90%、100%（完全不透明） |
+| Message opacity (%) | 80 | メッセージカードの不透明度。0（完全透過）から 100（完全不透明）まで自由に調整可能 |
 | Status line | オン | 入力欄の下の 1 行 |
 | Merge chirp | オフ | サブエージェントのブラックホールが合体するときに鳴る、短く駆け上がるチャープ音。アプリのスピーカーメニューではなくシステムのスピーカーから再生されます |
 | Ambience | quiet | 作業中に背後で流れる音：quiet、deep space、focus、432 resonance または 528 bright（[音を聴く](#音を聴く)を参照）。右クリックメニューでの選択がこちらより優先されます |

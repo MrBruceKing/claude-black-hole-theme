@@ -10,7 +10,7 @@ Il lit ce que fait Claude (au travail, en attente de vous, quel modèle, combien
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](../../.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.2-blue.svg)](../../.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#contreparties-et-limites)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -201,7 +201,7 @@ Demandés à l'installation, modifiables à tout moment dans `/config` :
 | Éclipse de la compagne | activé | L'étoile compagne et ses arcs déformés par la lentille |
 | Traînées de planètes | activé | Traînées discrètes derrière les planètes en vol |
 | Verre dépoli | activé | Un léger voile dépoli entre le trou et la conversation ; désactivez-le pour un ciel net |
-| Opacité des messages | 80% | Opacité des cartes de messages devant le trou : 70%, 80%, 90% ou 100% (opaque) |
+| Opacité des messages (%) | 80 | Opacité des cartes de messages devant le trou, réglable librement de 0 (entièrement transparent) à 100 (opaque) |
 | Ligne d'état | activé | La ligne sous la zone de saisie |
 | Merge chirp | désactivé | Un bref son ascendant lorsqu'un trou de sous-agent fusionne. Joué par le haut-parleur du système, en dehors du menu haut-parleur de l'application |
 | Ambience | quiet | Ce qui joue en arrière-plan pendant votre travail : quiet, deep space, focus, 432 resonance ou 528 bright (voir [Écoutez](#écoutez)). Un choix dans le menu du clic droit prime sur ce réglage |

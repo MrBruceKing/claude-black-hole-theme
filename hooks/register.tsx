@@ -78,9 +78,17 @@ const bh = makeColors({
   },
 })
 
-// Message card opacity over the black hole: 80% by default, adjustable in /config
-const MSG_ALPHA: Record<string, string> = { '70%': 'B3', '80%': 'CC', '90%': 'E6', '100%': '' }
+// Message card opacity over the black hole (0-100): 80 by default, adjustable in /config
 let msgAlpha = 'CC'
+
+function toMsgAlpha(value: unknown): string {
+  if (value === undefined || value === null || value === '') return 'CC'
+  const n = typeof value === 'string' ? Number(value.replace('%', '').trim()) : Number(value)
+  if (!Number.isFinite(n)) return 'CC'
+  const clamped = Math.max(0, Math.min(100, Math.round(n)))
+  if (clamped >= 100) return ''
+  return Math.round((clamped / 100) * 255).toString(16).toUpperCase().padStart(2, '0')
+}
 
 function bhColorsFor(alpha: string): typeof bh.theme {
   return {
@@ -368,7 +376,7 @@ export const register: Register = (on, options) => {
   const flags = (options.comets === false ? 1 : 0) + (options.eclipse === false ? 2 : 0) + (options.trails === false ? 4 : 0)
   const showStatus = options.statusLine !== false
   glass = options.glass === false ? { blur: 0, opacity: 0 } : { blur: 2, opacity: 0.2 }
-  msgAlpha = typeof options.messageOpacity === 'string' && options.messageOpacity in MSG_ALPHA ? MSG_ALPHA[options.messageOpacity] : 'CC'
+  msgAlpha = toMsgAlpha(options.messageOpacity)
   if (options.doneCue === 'falling') doneName = 'falling'
   ambName = toAmbienceName(options.ambience)
   wakeChord = options.wakeChord !== false
