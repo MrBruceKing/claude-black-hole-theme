@@ -9,12 +9,13 @@ import type { AmbienceName } from './ambience.js'
 const P = 'black-hole-theme'
 const SCENE = 'black-hole'
 const LIMIT = 400_000 // context treated as "full"
-const HOUR = 3_600_000 // prompt cache lifetime
+const HOUR = 3_600_000 // prompt cache lifetime, when the engine gives no expiry of its own
 const FIVE_MIN = 300_000
 
 // ---- state the shader and the status line read ----
 const tools = atom({ plugin: 'black-hole-theme', key: 'tools' } as const, 0)
 const ctx = atom({ plugin: 'black-hole-theme', key: 'ctx' } as const, 0)
+const win = atom({ plugin: 'black-hole-theme', key: 'win' } as const, 0) // the model's context window, 0 until known
 const busy = atom({ plugin: 'black-hole-theme', key: 'busy' } as const, 0)
 const cold = atom({ plugin: 'black-hole-theme', key: 'cold' } as const, 0) // 1 once the prompt cache has expired: the hole goes dormant
 const spent = atom({ plugin: 'black-hole-theme', key: 'spent' } as const, 0) // 1 while the 5-hour or weekly limit is used up: a neutron star
@@ -148,6 +149,12 @@ let wakeChord = true
 let relitAt = 0
 // Whether our theme is the one applied (another theme may have replaced it); reset on reload, set again when applied
 let themeOn = false
+// When the engine says the prompt cache expires (0: not given), and when the last message was sent
+let cacheUntil = 0
+let submittedAt = 0
+// The conversation last seen (its transcript path), and whether our own start is over
+let seenPath = ''
+let started = false
 // Menu labels are fixed English (they don't follow the system language): short enough to read at a glance
 const AMB_LABEL: Record<AmbienceName, string> = { quiet: 'Quiet', 'deep space': 'Deep Space', focus: 'Focus', '432 resonance': '432 Hz Resonance', '528 bright': '528 Hz Bright' }
 const DONE_LABEL: Record<DoneName, string> = { classic: 'Classic (A E A E)', falling: 'Falling (E B A)' }
@@ -217,6 +224,26 @@ ${DISK_G}
 </g>
 </svg>`
 
+// The person moved to another theme in this conversation: remembered across a reload, which would take the screen back.
+// Only counted once our own start is over, so a theme that sets itself at startup does not keep the hole from showing
+const YIELD_KEY = 'yield:'
+async function setYield($: EngineInterface, isYielded: boolean): Promise<void> {
+  try {
+    const k = await doneKey($)
+    if (k === undefined) return
+    if (isYielded) await $.store.set(YIELD_KEY + k, await $.clock.now())
+    else await $.store.delete(YIELD_KEY + k)
+  } catch {}
+}
+async function hasYielded($: EngineInterface): Promise<boolean> {
+  try {
+    const k = await doneKey($)
+    return k !== undefined && Number(await $.store.get(YIELD_KEY + k)) > 0
+  } catch {
+    return false
+  }
+}
+
 async function applyTheme($: EngineInterface): Promise<void> {
   const base: ThemeSetArgs = { ...BH_BASE, colors: bhColorsFor(msgAlpha), backdrop: { scene: SCENE, glass } }
   const style = bhStyleFor(msgAlpha)
@@ -282,33 +309,49 @@ const mmss = (ms: number): string => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
+// The engine's own expiry wins: the cache can live 5 minutes instead of an hour
+const expiry = (at: number): number => (cacheUntil > 0 ? cacheUntil : at + HOUR)
+
 const timerText = (p: Phase, t: number): string => {
   if (p.kind === 'none') return ''
   if (p.kind === 'working') return `⏱ ${mmss(t - p.startedAt)}`
-  const left = p.at + HOUR - t
+  const left = expiry(p.at) - t
   if (left <= 0) return '⌛ cache cold'
   return left <= FIVE_MIN ? `⏳ ${mmss(left)} !` : `⏳ ${mmss(left)}`
 }
 
+// A window whose reset time has passed counts as unused: the engine only says so with the next response
+const usedNow = (r: SessionRateLimit, t: number): number =>
+  r.resetsAt !== undefined && Date.parse(r.resetsAt) <= t ? 0 : r.percentUsed
+
 async function setFiveH($: EngineInterface, rs: readonly SessionRateLimit[]): Promise<void> {
+  const t = await $.clock.now()
   const r = rs.find(x => x.kind === 'five_hour')
-  if (r !== undefined) await update($, fiveH, () => r.percentUsed)
+  const used = r === undefined ? -1 : usedNow(r, t)
+  if (used !== (await read($, fiveH))) await update($, fiveH, () => used)
   // Out of fuel: the 5-hour or the weekly limit is used up
-  const out = rs.some(x => (x.kind === 'five_hour' || x.kind === 'seven_day') && x.percentUsed >= 100) ? 1 : 0
+  const out = rs.some(x => (x.kind === 'five_hour' || x.kind === 'seven_day') && usedNow(x, t) >= 100) ? 1 : 0
   if (out !== (await read($, spent))) await update($, spent, () => out)
 }
 
-// A context that drops below half (from over 50K) has just been compacted
-async function setCtx($: EngineInterface, n: number): Promise<void> {
+async function setWin($: EngineInterface, w: number): Promise<void> {
+  if (w > 0 && w !== (await read($, win))) await update($, win, () => w)
+}
+
+// Just compacted: the figure is gone (the engine gives none until the next response), or fell below half, from over 50K.
+// No figure means zero, never the old value, or the hole would stay red until the next response
+async function setCtx($: EngineInterface, n: number | undefined): Promise<void> {
   const before = await read($, ctx)
-  if (before > 50_000 && n > 0 && n < before * 0.5) await update($, compacts, c => (c + 1) % 1024)
-  await update($, ctx, () => n)
+  if (before > 50_000 && (n === undefined || (n > 0 && n < before * 0.5))) await update($, compacts, c => (c + 1) % 1024)
+  if (before !== (n ?? 0)) await update($, ctx, () => n ?? 0)
 }
 
 async function readUsage($: EngineInterface): Promise<void> {
   try {
     const u = await $.session.usage()
-    if (u.context.tokens !== undefined) await setCtx($, u.context.tokens)
+    cacheUntil = u.promptCache?.expiresAt ?? 0
+    await setWin($, u.context.window)
+    await setCtx($, u.context.tokens)
     await setFiveH($, u.rateLimits)
   } catch {}
 }
@@ -338,7 +381,7 @@ async function restoreDoneAt($: EngineInterface): Promise<void> {
     const t = await $.clock.now()
     // Drop keys of conversations older than three days, so the store does not grow without end
     for (const k of await $.store.keys()) {
-      if (!k.startsWith(DONE_KEY)) continue
+      if (!k.startsWith(DONE_KEY) && !k.startsWith(YIELD_KEY)) continue
       const v = Number(await $.store.get(k))
       if (!(v > 0) || t - v > KEEP_MS) await $.store.delete(k)
     }
@@ -353,7 +396,68 @@ async function restoreDoneAt($: EngineInterface): Promise<void> {
   } catch {}
 }
 
+// Another conversation took this one's place (/clear, /resume): forget the old context size without playing a
+// compaction, and pick up that conversation's own countdown
+async function followSession($: EngineInterface): Promise<void> {
+  try {
+    const path = (await $.session.info()).transcriptPath
+    if (!path || path === seenPath) return
+    if (seenPath !== '') {
+      await update($, ctx, () => 0)
+      if (!themeOn) await setYield($, true) // the other theme is still on the screen
+    }
+    seenPath = path
+    await restoreDoneAt($)
+  } catch {}
+}
+
+// A message that was blocked before its turn: take back what sending it showed
+async function takeBack($: EngineInterface): Promise<void> {
+  await update($, busy, () => 0)
+  await update($, phase, (): Phase => ({ kind: 'none' }))
+  await restoreDoneAt($)
+}
+
+// Loaded or reloaded in the middle of a turn: its start is not raised again. The engine is also busy for a background
+// subagent alone, which is not a turn
+async function joinTurn($: EngineInterface): Promise<void> {
+  try {
+    const st = (await $.session.info()).state?.status
+    if (st === undefined || st === 'idle') return // waiting on the person is still a turn
+    const running = (await $.agent.list()).filter(a => a.taskStatus === 'running').map(a => a.id)
+    if (running.length === 0) await startWorking($)
+    else await update($, agents, () => running)
+  } catch {}
+}
+
+// Check against what the engine says now. The event that would clear a state may never come (a blocked message,
+// a killed subagent, a limit that reset), so events alone are not enough. Local reads only, redrawn only on a change
+async function syncState($: EngineInterface): Promise<void> {
+  try {
+    const st = (await $.session.info()).state?.status
+    if (st !== undefined) {
+      const w = st === 'waiting' ? 1 : 0
+      if (w !== (await read($, waiting))) await update($, waiting, () => w)
+    }
+    // Between a message and its turn the engine still says idle: allow 10 seconds
+    const isIdle = st === 'idle' && (await $.clock.now()) - submittedAt > 10_000
+    if (isIdle) {
+      if ((await read($, busy)) === 1) await update($, busy, () => 0)
+      if ((await read($, phase)).kind === 'working') {
+        await update($, phase, (): Phase => ({ kind: 'none' }))
+        await restoreDoneAt($)
+      }
+    }
+    const alive = await read($, agents)
+    if (alive.length === 0) return
+    if (isIdle) return void (await update($, agents, () => []))
+    const ended = (await $.agent.list()).filter(a => ['completed', 'failed', 'killed'].includes(a.taskStatus)).map(a => a.id)
+    if (alive.some(id => ended.includes(id))) await update($, agents, a => a.filter(id => !ended.includes(id)))
+  } catch {}
+}
+
 async function startWorking($: EngineInterface): Promise<void> {
+  submittedAt = await $.clock.now()
   await update($, busy, () => 1)
   if ((await read($, cold)) === 1) {
     // Relit from dormancy: the app plays the wake chord as this message's "sent" cue (when it's on), and the chosen
@@ -383,22 +487,27 @@ export const register: Register = (on, options) => {
 
   on('session.start', async ($, e, next) => {
     await loadSoundPicks($)
-    await applyTheme($)
-    await $.command.register({ name: 'blackhole', description: 'Apply the Black Hole Theme' })
+    if (!(await hasYielded($))) await applyTheme($)
+    started = true
+    // Another plugin may already own the name: that must not stop the rest of the start
+    await $.command.register({ name: 'blackhole', description: 'Apply the Black Hole Theme' }).catch(() => {})
     // macOS has a friendly ComputerName; elsewhere fall back to the short hostname
     for (const cmd of [['scutil', '--get', 'ComputerName'], ['hostname', '-s'], ['hostname']]) {
-      try {
-        const name = (await $.process.run(cmd)).stdout.trim()
-        if (name) {
-          await update($, machine, () => name)
-          break
-        }
-      } catch {}
+       try {
+          const name = (await $.process.run(cmd)).stdout.trim()
+          if (name) {
+            await update($, machine, () => name)
+            break
+          }
+       } catch {}
     }
     await restoreDoneAt($)
     await readUsage($)
     await readModel($)
+    await followSession($)
+    await joinTurn($)
     $.clock.every(1000, async () => {
+     try {
       if (relitAt > 0 && (await $.clock.now()) - relitAt > 3500) {
         relitAt = 0
         if (themeOn) await applyTheme($)
@@ -406,19 +515,30 @@ export const register: Register = (on, options) => {
       const p = await read($, phase)
       if (p.kind === 'none') return
       const t = await $.clock.now()
-      if (p.kind === 'cached' && t - p.at > HOUR) {
-        if ((await read($, cold)) === 0) {
-          // The hole goes dormant, and so does the sound
-          await update($, cold, () => 1)
-          if (themeOn) await applyTheme($)
+      if (p.kind === 'cached') {
+        const until = expiry(p.at)
+        const isCold = t > until ? 1 : 0
+        if ((await read($, cold)) !== isCold) {
+          // The hole goes dormant, and so does the sound (or both come back, when the cache was warmed again)
+          await update($, cold, () => isCold)
+          if (themeOn && relitAt === 0) await applyTheme($)
         }
-        if (t - p.at > HOUR + 2000) return
+        // Past it, stop redrawing, but only once the line shows it: after a laptop sleep the last time drawn is old
+        if (t - until > 2000 && (await read($, now)) >= until) return
       }
-      if (p.kind === 'cached' && warnedFor !== p.at && p.at + HOUR - t <= FIVE_MIN) {
+      // A cache that only lives 5 minutes gets no reminder, or one would show after every reply
+      if (p.kind === 'cached' && warnedFor !== p.at && expiry(p.at) - p.at > FIVE_MIN + 60_000 && expiry(p.at) - t <= FIVE_MIN) {
         warnedFor = p.at
         $.ui.toast('Prompt cache expires in 5 minutes')
       }
       await update($, now, () => t)
+     } catch {}
+    })
+    $.clock.every(5_000, async () => {
+      await followSession($)
+      await readUsage($)
+      await readModel($)
+      await syncState($)
     })
     $.clock.every(30_000, () => rotateAmbience($))
     return next(e)
@@ -426,7 +546,46 @@ export const register: Register = (on, options) => {
 
   on('command.run', { command: 'blackhole' }, async $ => {
     await applyTheme($)
+    await setYield($, false)
     return { text: 'Black hole applied. Hold on the empty backdrop to pull out a planet: let go gently and it spirals in, fling it fast and it slingshots away.' }
+  })
+
+  // Another plugin set or cleared the theme: ours is no longer the one shown, so going dormant or changing the
+  // ambience must not take the screen back
+  on('theme.set', async ($, e, next) => {
+    const r = await next(e) // a refused set throws here, and ours stays
+    if (!next.origin.plugin.startsWith(P)) {
+      themeOn = false
+      if (started) await setYield($, true)
+    }
+    return r
+  })
+  on('theme.clear', async ($, e, next) => {
+    const r = await next(e)
+    if (!next.origin.plugin.startsWith(P)) {
+      themeOn = false
+      if (started) await setYield($, true)
+    }
+    return r
+  })
+
+  // /clear starts a new conversation without reloading the plugin: size, countdown and errors start over
+  on('session.end', async ($, e, next) => {
+    // The app closes: a resume brings no theme back, so the hole may show again (a reload does not come here)
+    if (e.reason !== 'clear' && e.reason !== 'resume' && e.reason !== 'unload') await setYield($, false)
+    if (e.reason === 'clear' || e.reason === 'resume') {
+      cacheUntil = 0
+      // Dormant until now: the usual ambience comes back from the clock, as after a message
+      if ((await read($, cold)) === 1) relitAt = await $.clock.now()
+      await update($, ctx, () => 0)
+      await update($, tools, () => 0)
+      await update($, cold, () => 0)
+      await update($, busy, () => 0)
+      await update($, errs, () => 0)
+      await update($, agents, () => [])
+      await update($, phase, (): Phase => ({ kind: 'none' }))
+    }
+    return next(e)
   })
 
   on('tool.call', async ($, e, next) => {
@@ -434,6 +593,8 @@ export const register: Register = (on, options) => {
       const k = toolKind(String(e.tool), e.tool === 'Bash' ? String(e.command ?? '') : '')
       await update($, kind, () => k).catch(() => {})
       await update($, tools, n => n + 1).catch(() => {})
+      // Reloaded in the middle of this turn: a tool call says it is running
+      if ((await read($, busy).catch(() => 1)) === 0) await startWorking($).catch(() => {})
     }
     // Gating hook: whatever happens above, the tool call always goes through
     return next(e)
@@ -442,7 +603,9 @@ export const register: Register = (on, options) => {
   on('prompt.submit', async ($, e, next) => {
     await startWorking($).catch(() => {})
     // Gating hook: whatever happens above, the prompt always goes through
-    return next(e)
+    const r = await next(e)
+    if ('drop' in r && r.drop !== undefined && e.turnId === undefined) await takeBack($).catch(() => {})
+    return r
   })
 
   on('turn.start', async ($, e, next) => {
@@ -463,20 +626,20 @@ export const register: Register = (on, options) => {
       if (chirp) void $.audio.play({ asset: 'sounds/merge-chirp.wav' }, { gain: 0.6 }).catch(() => {})
     }
     if (id === undefined) {
+      await readUsage($) // the cache expiry first, or the countdown starts from the last turn's
       await update($, busy, () => 0)
       if (e.reason === 'error') await update($, errs, n => (n + 1) % 1024)
-      if (e.reason === 'aborted') await update($, agents, () => [])
       const t = await $.clock.now()
       await update($, phase, (): Phase => ({ kind: 'cached', at: t }))
       await update($, now, () => t)
       await saveDoneAt($, t)
-      await readUsage($)
     }
     return r
   })
 
   on('session.measure', async ($, e, next) => {
-    if (e.context.tokens !== undefined) await setCtx($, e.context.tokens)
+    await setWin($, e.context.window)
+    await setCtx($, e.context.tokens)
     await setFiveH($, e.rateLimits)
     return next(e)
   })
@@ -493,10 +656,11 @@ export const register: Register = (on, options) => {
     const name = await read($, machine)
     const five = await read($, fiveH)
     const used = await read($, ctx)
+    const full = Math.min(limit, (await read($, win)) || limit)
     const parts = [
       name !== '' ? `💻 ${name}` : '',
       five >= 0 ? `⚡ 5h ${Math.max(0, Math.round(100 - five))}%` : '',
-      used > 0 ? `🧠 ${Math.round(used / 1000)}k${used >= limit * 0.85 ? ' ⚠' : ''}` : '',
+      used > 0 ? `🧠 ${Math.round(used / 1000)}k${used >= full * 0.85 ? ' ⚠' : ''}` : '',
       timerText(await read($, phase), await read($, now)),
     ].filter(s => s !== '')
     return next({ ...e, props: { ...e.props, hint: parts.join('  ·  ') } })
@@ -534,7 +698,7 @@ export const register: Register = (on, options) => {
     const { Svg, Shader } = $.ui.resolve(e)
     const still = <Svg source={BH_STILL} alt="Black hole: accretion disk around the event horizon, starlight bent by gravity" />
     if (Shader === undefined) return still
-    const fill = Math.min(1, (await read($, ctx)) / limit)
+    const fill = Math.min(1, (await read($, ctx)) / Math.min(limit, (await read($, win)) || limit))
     const five = await read($, fiveH)
     const toolCount = await read($, tools)
     return (

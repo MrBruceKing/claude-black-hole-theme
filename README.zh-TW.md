@@ -10,7 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.2-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.3-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#代價與限制)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -77,7 +77,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 | 🧠 **沒有數字的 context 儀表** | context 越滿，光暈越大。到 85% 直接轉紅並緩慢脈動，提醒你該壓縮了。 |
 | ⛽ **5 小時額度就是它的燃料** | 額度用得越多，吸積盤越薄越暗。快見底時只剩最亮的幾道光痕。5 小時或每週額度用完時，黑洞塌縮成中子星並掃出脈衝星光束，直到額度重置。 |
 | 🕳️ **子代理化為小黑洞公轉** | 每個執行中的子代理（最多三個）都帶著自己的光子環與透鏡效果繞著大黑洞轉。完成時它會在兩秒內螺旋墜入，光子環爆亮、光暈熾燃，並擴散出一道重力波。 |
-| 💤 **快取變冷，黑洞就休眠** | Claude 上次回答一小時後，prompt 快取已過期：吸積盤燒成一圈靜止、暗紅的餘燼，光子環與光暈只剩微弱而穩定的光，聲音也換成低沉的呼吸。送出訊息，它會一閃重新點燃（開著聲音時還有一聲管風琴和弦）。 |
+| 💤 **快取變冷，黑洞就休眠** | Claude 上次回答一小時後（你的快取只有 5 分鐘時就是 5 分鐘），prompt 快取已過期：吸積盤燒成一圈靜止、暗紅的餘燼，光子環與光暈只剩微弱而穩定的光，聲音也換成低沉的呼吸。送出訊息，它會一閃重新點燃（開著聲音時還有一聲管風琴和弦）。 |
 | 🪐 **丟行星** | 在空白背景上按住不放，游標下會出現一顆行星。輕輕放開，真實的重力會帶著它繞幾圈、越轉越緊，並被潮汐拉長、染紅。**用力甩出去，它會被彈弓效應甩走。** 最多同時三顆，各自拖著淡淡的軌跡；行星之間會互相拉扯，子代理黑洞也會拉它們。你永遠看不到東西穿過視界：落入的行星會貼在邊緣越走越慢、越來越紅，然後淡出，跟遠方觀察者看到的一樣。 |
 
 <details>

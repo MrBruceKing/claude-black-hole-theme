@@ -2,6 +2,27 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.6.3] - 2026-12-25
+
+The hole now follows what is really going on. It used to change only when something happened, so a state could get stuck when the event that ends it never came. Every 5 seconds it now also checks what the engine says (local reads: no tokens, no network) and redraws only on a change.
+
+### Fixed
+- **Still red after a compaction.** The halo shrinks back within seconds instead of staying red until the next reply.
+- **Never red on models with a smaller context window.** Full is now the `Context limit` setting or the model's own window, whichever is smaller. The status line's ⚠ follows.
+- **Still a neutron star after the limit reset.** It turns back at the reset time, and the 5-hour figure returns to 100%.
+- **A 5-minute prompt cache counted as an hour.** The countdown and the dormant hole use the expiry the engine gives.
+- A message that was blocked no longer leaves the disk spinning fast and the timer running.
+- Changing the model while idle recolors the hole at once, not at the next message.
+- A subagent that was killed no longer stays in orbit, and a background subagent stays when you stop the main turn.
+- `/clear` starts the size, the countdown and the dormancy over, sound included. `/resume` picks up that conversation's own countdown.
+- After you switch to another theme, the hole no longer takes the screen back when it goes dormant, changes ambience or reloads. `/blackhole` brings it back.
+- Reloading the plugin in the middle of a turn no longer shows it idle (if the turn was waiting on a subagent, from its next tool call).
+- After a laptop sleep past the cache expiry, the countdown no longer freezes at the old time.
+- A 5-hour figure the engine no longer reports is taken off the status line.
+
+### Added
+- Tests for these cases: `claude plugin test .`
+
 ## [1.6.2] - 2026-12-14
 
 ### Changed

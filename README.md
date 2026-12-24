@@ -10,7 +10,7 @@ It reads what Claude is doing (working, waiting for you, which model, how much o
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-d97757.svg)](https://code.claude.com/docs/en/plugins)
-[![Version](https://img.shields.io/badge/version-1.6.2-blue.svg)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.6.3-blue.svg)](.claude-plugin/plugin.json)
 [![GPU](https://img.shields.io/badge/runs%20on-any%20GPU-6f42c1.svg)](#trade-offs-and-limits)
 [![Inspired by](https://img.shields.io/badge/inspired%20by-claude--desktop--event--horizon-555.svg)](https://github.com/MoebiuS451/claude-desktop-event-horizon)
 [![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/MrBruceKing--claude-black-hole-theme--black-hole-theme-validates.svg)](https://mods.aidojo.si/mods/MrBruceKing--claude-black-hole-theme--black-hole-theme/)
@@ -76,7 +76,7 @@ Why each ambience sounds the way it does (Deep Space, Focus, 432, 528) and how t
 | 🧠 **Context gauge without a number** | The halo grows as the context fills. At 85% it turns red and starts a slow pulse, a nudge to compact. |
 | ⛽ **Your 5-hour limit is its fuel** | The more of the limit you use, the thinner and dimmer the disk. Near empty, only the brightest streaks remain. When the 5-hour or weekly limit runs out, the hole collapses into a neutron star with sweeping pulsar beams until it resets. |
 | 🕳️ **Subagents orbit as small black holes** | Each running subagent (up to three) circles the big hole with its own photon ring and lensing. When it finishes it spirals in over two seconds, the ring flares, the halo blazes and a gravitational wave rolls out. |
-| 💤 **A cold cache puts it to sleep** | An hour after Claude's last answer, the prompt cache has expired: the disk burns down to a still, dim ring of embers, the photon ring and the halo sink to a faint, steady glow, and the sound turns to a low, dark breath. Send a message and it relights with a flash (and an organ chord, when the sound is on). |
+| 💤 **A cold cache puts it to sleep** | An hour after Claude's last answer (5 minutes, when that is how long your cache lives), the prompt cache has expired: the disk burns down to a still, dim ring of embers, the photon ring and the halo sink to a faint, steady glow, and the sound turns to a low, dark breath. Send a message and it relights with a flash (and an organ chord, when the sound is on). |
 | 🪐 **Throw planets** | Press and hold on the empty backdrop: a planet appears under your cursor. Let go gently and real gravity takes it round a few times in a tightening spiral, stretched and reddened by the tides. **Fling it fast and it slingshots away.** Up to three at once, each leaving a faint trail; they pull on each other, and subagent holes pull on them too. Nothing is ever seen crossing the horizon: a falling planet slows, reddens and fades at the edge, as a distant observer would see it. |
 
 <details>

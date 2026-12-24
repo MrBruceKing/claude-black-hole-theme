@@ -8,6 +8,7 @@ declare module 'claude-code' {
     'black-hole-theme': {
       tools: number
       ctx: number
+      win: number
       busy: number
       cold: number
       spent: number
