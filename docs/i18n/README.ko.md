@@ -47,7 +47,8 @@ Claude가 하는 일(작업 중인지, 당신을 기다리는지, 어떤 모델�
 | Ambience | 들리는 소리 |
 |---|---|
 | **Quiet** (고요, 기본값) | 드론 없이, 1분에 한 번쯤 희미한 별빛만. |
-| **Deep Space** (깊은 우주) | 아주 먼 곳에서 오는 낮은 울림, 그리고 이따금 왼쪽이나 오른쪽에서 반짝이는 별빛. |
+| **Deep Space** (깊은 우주) | 천천히 숨 쉬는 진공 노이즈 위의 깊고 광활한 저음, 그리고 이따금 좌우로 반짝이는 먼 별빛. |
+| **Voyager** (보이저) | 종소리도 싱잉볼도 비트도 없는 따뜻한 아날로그 스페이스 패드. 열린 5도와 9도 화음이 천천히 바뀝니다. |
 | **Focus** (집중) | 브라운 노이즈. 먼 폭포처럼 주변의 자잘한 소리를 덮어 줍니다. |
 | **432 Hz Resonance** (432 Hz 공명) | 깊고 두꺼운 드론이 천천히 부풀었다 가라앉고, 이따금 싱잉볼이 울립니다. |
 | **528 Hz Bright** (528 Hz 밝은 톤) | 더 높고 가벼운 드론에, 맑고 밝게 울리는 싱잉볼. |
@@ -63,7 +64,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 [웹 데모](https://mrbruceking.github.io/claude-black-hole-theme/web/)에서 🔊를 켜면 선택지가 나타나고, 모든 앰비언스와 두 가지 완료음을 들어 볼 수 있습니다.
 
-각 환경음이 왜 이런 소리인지(Deep Space, Focus, 432, 528)와 사운드 설계 이야기 → [../design.md](../design.md)
+각 환경음이 왜 이런 소리인지(Deep Space, Voyager, Focus, 432, 528)와 사운드 설계 이야기 → [../design.md](../design.md)
 
 ## 주요 기능
 
@@ -204,7 +205,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | 메시지 불투명도 (%) | 80 | 메시지 카드 배경의 불투명도. 0(완전 투명)부터 100(완전 불투명)까지 자유롭게 조절 |
 | 상태 표시줄 | 켬 | 프롬프트 입력창 아래의 줄 |
 | Merge chirp | 끔 | 서브에이전트 블랙홀이 합쳐질 때 울리는, 음이 올라가는 짧은 처프음. 앱의 스피커 메뉴가 아니라 시스템 스피커로 재생됩니다 |
-| Ambience | quiet | 작업 배경에 재생되는 소리: quiet, deep space, focus, 432 resonance 또는 528 bright([들어 보기](#들어-보기) 참고). 오른쪽 클릭 메뉴에서 선택한 항목이 이 설정보다 우선합니다 |
+| Ambience | quiet | 작업 배경에 재생되는 소리: quiet, deep space, voyager, focus, 432 resonance 또는 528 bright([들어 보기](#들어-보기) 참고). 오른쪽 클릭 메뉴에서 선택한 항목이 이 설정보다 우선합니다 |
 | Done sound | classic | Claude가 작업을 마쳤을 때 울리는 오르간 모티프: classic (A E A E) 또는 falling (E B A). 오른쪽 클릭 메뉴에도 있습니다 |
 | Wake chord | 켬 | 휴면 상태의 블랙홀을 다시 밝힐 때 울리는 오르간 화음. 앱의 스피커 메뉴로 재생되므로, 거기서 소리를 켰을 때만 들립니다 |
 

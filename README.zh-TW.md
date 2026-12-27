@@ -47,7 +47,8 @@
 | 環境音 | 聽到的是 |
 |---|---|
 | **Quiet 靜謐**（預設） | 沒有底音，大約一分鐘一點極輕的星光。 |
-| **Deep Space 深空** | 遠方傳來的低鳴，偶爾在左右閃過一點星光。 |
+| **Deep Space 深空** | 極深沉空曠的低鳴與緩慢呼吸的真空低噪，偶爾在左右閃過遠方星光。 |
+| **Voyager 航海家** | 暖類比太空和聲墊，三組開放五度與九度和弦緩慢輪換，無鈴聲、無頌缽、無拍點。 |
 | **Focus 專注** | 棕噪音，像遠方的瀑布，蓋住身邊零碎的聲音。 |
 | **432 Hz Resonance 共鳴** | 低而厚的底音緩緩起伏，偶爾響起頌缽。 |
 | **528 Hz Bright 明亮** | 底音較高、較輕，頌缽聲清透明亮。 |
@@ -63,7 +64,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 在[線上試玩](https://mrbruceking.github.io/claude-black-hole-theme/web/)打開 🔊 後會出現選項，每種環境音與兩種完成音都能試聽。
 
-每種環境音為什麼是這個聲音（深空、專注、432、528），以及聲音怎麼設計的 → [docs/design.zh-TW.md](docs/design.zh-TW.md)
+每種環境音為什麼是這個聲音（深空、航海家、專注、432、528），以及聲音怎麼設計的 → [docs/design.zh-TW.md](docs/design.zh-TW.md)
 
 ## 亮點
 
@@ -204,7 +205,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | Message opacity (%) | 80 | 對話框底色的不透明度，可自由調整 0（全透明）到 100（完全不透明） |
 | Status line | 開 | 輸入框下方的那一行 |
 | Merge chirp | 關 | 子代理黑洞併入時一聲短促上揚的「啾」。走系統喇叭，不受 App 喇叭選單控制，所以預設關閉 |
-| Ambience | quiet | 工作時背景播的聲音：quiet、deep space、focus、432 resonance 或 528 bright（見[聽聽看](#聽聽看)）。右鍵選單選過的優先 |
+| Ambience | quiet | 工作時背景播的聲音：quiet、deep space、voyager、focus、432 resonance 或 528 bright（見[聽聽看](#聽聽看)）。右鍵選單選過的優先 |
 | Done sound | classic | Claude 完成時的管風琴樂句：classic（A E A E）或 falling（E B A）。右鍵選單也能選 |
 | Wake chord | 開 | 叫醒休眠黑洞時一聲管風琴和弦。走 App 的喇叭選單，所以只有在那裡開著聲音時才會響 |
 

@@ -47,7 +47,8 @@ Schalte den Ton über das **Lautsprechermenü in der Titelleiste der App** ein (
 | Ambience | Was du hörst |
 |---|---|
 | **Quiet** (Stille, Standard) | Kein Bordun, nur etwa einmal pro Minute ein leiser Lichtpunkt. |
-| **Deep Space** | Ein tiefes Summen aus sehr weiter Ferne, ab und zu ein Sternenfunkeln, links oder rechts. |
+| **Deep Space** | Ein weites, tiefes Summen über langsam atmendem Vakuumrauschen und ab und zu ein fernes Sternenfunkeln links oder rechts. |
+| **Voyager** | Ein warmes analoges Space-Pad aus offenen Quinten und Nonen. Ohne Glocken, Klangschalen oder Takt. |
 | **Focus** | Braunes Rauschen, wie ein ferner Wasserfall, das die kleinen Geräusche um dich zudeckt. |
 | **432 Hz Resonance** (432-Hz-Resonanz) | Ein tiefer, voller Bordun, der langsam an- und abschwillt, dazu ab und zu eine Klangschale. |
 | **528 Hz Bright** (528 Hz Hell) | Ein höherer, leichterer Bordun mit Klangschalen, die klar und hell klingen. |
@@ -63,7 +64,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Probiere alle Ambiences und beide Done sounds in der [Web-Demo](https://mrbruceking.github.io/claude-black-hole-theme/web/) aus: 🔊 einschalten, dann erscheinen die Optionen.
 
-Warum jede Klangwelt so klingt (Deep Space, Focus, 432, 528) und wie der Klang entworfen wurde → [../design.md](../design.md)
+Warum jede Klangwelt so klingt (Deep Space, Voyager, Focus, 432, 528) und wie der Klang entworfen wurde → [../design.md](../design.md)
 
 ## Highlights
 
@@ -204,7 +205,7 @@ Werden bei der Installation abgefragt und lassen sich jederzeit in `/config` än
 | Message opacity (%) | 80 | Deckkraft der Nachrichtenkarten über dem Loch, frei wählbar von 0 (volltransparent) bis 100 (deckend) |
 | Status line | an | Die Zeile unter dem Eingabefeld |
 | Merge chirp | aus | Ein kurzes ansteigendes Zirpen, wenn das Loch eines Subagenten verschmilzt. Läuft über den Systemlautsprecher, unabhängig vom Lautsprechermenü der App |
-| Ambience | quiet | Was im Hintergrund während deiner Arbeit läuft: quiet, deep space, focus, 432 resonance oder 528 bright (siehe [Hören](#hören)). Eine Auswahl im Rechtsklickmenü hat Vorrang vor dieser Einstellung |
+| Ambience | quiet | Was im Hintergrund während deiner Arbeit läuft: quiet, deep space, voyager, focus, 432 resonance oder 528 bright (siehe [Hören](#hören)). Eine Auswahl im Rechtsklickmenü hat Vorrang vor dieser Einstellung |
 | Done sound | classic | Das Orgelmotiv, wenn Claude fertig ist: classic (A E A E) oder falling (E B A). Auch im Rechtsklickmenü |
 | Wake chord | an | Ein Orgelakkord, wenn du das ruhende Loch wieder entfachst. Läuft über das Lautsprechermenü der App, du hörst ihn also nur, wenn dort der Ton an ist |
 

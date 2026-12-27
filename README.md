@@ -47,7 +47,8 @@ Turn sound on from the **speaker menu in the app's title bar** (Low / Mid / High
 | Ambience | What you hear |
 |---|---|
 | **Quiet** (default) | No drone, only a faint point of starlight about once a minute. |
-| **Deep Space** | A low hum from very far away, and now and then a glint of starlight, left or right. |
+| **Deep Space** | A vast, deep low hum over slow vacuum noise, and now and then a glint of distant starlight, left or right. |
+| **Voyager** | A warm analog space pad rotating across open-fifth and open-ninth chords. No bells, no bowls, no beat. |
 | **Focus** | Brown noise, like a distant waterfall, covering the small sounds around you. |
 | **432 Hz Resonance** | A deep, full drone that slowly swells and settles, with a singing bowl now and then. |
 | **528 Hz Bright** | A higher, lighter drone, with singing bowls that ring clear and bright. |
@@ -63,7 +64,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Try every ambience and both done sounds in the [web demo](https://mrbruceking.github.io/claude-black-hole-theme/web/): turn on 🔊 and the choices appear.
 
-Why each ambience sounds the way it does (Deep Space, Focus, 432, 528) and how the sound was designed → [docs/design.md](docs/design.md)
+Why each ambience sounds the way it does (Deep Space, Voyager, Focus, 432, 528) and how the sound was designed → [docs/design.md](docs/design.md)
 
 ## Highlights
 
@@ -202,7 +203,7 @@ Asked at install, changeable any time in `/config`:
 | Message opacity (%) | 80 | How solid the message cards are over the hole, from 0 (fully transparent) to 100 (solid) |
 | Status line | on | The line under the prompt box |
 | Merge chirp | off | A short rising chirp when a subagent's hole merges. It plays through your system speaker, outside the app's speaker menu |
-| Ambience | quiet | What plays behind your work: quiet, deep space, focus, 432 resonance or 528 bright (see [Hear it](#hear-it)). A pick from the right-click menu overrides this |
+| Ambience | quiet | What plays behind your work: quiet, deep space, voyager, focus, 432 resonance or 528 bright (see [Hear it](#hear-it)). A pick from the right-click menu overrides this |
 | Done sound | classic | The organ motif when Claude finishes: classic (A E A E) or falling (E B A). Also in the right-click menu |
 | Wake chord | on | An organ chord when you relight the dormant hole. It plays through the app's speaker menu, so you hear it only when the sound is on there |
 

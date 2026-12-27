@@ -2,6 +2,18 @@
 
 All notable changes to Black Hole Theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.7.0] - 2026-12-27
+
+A sound upgrade: six ambience scenes now, with a new pure warm analog space pad (**Voyager**), a deeper, cleaner contrast for **Deep Space**, and a retuned **Focus** bed.
+
+### Added
+- **Voyager ambience (6th scene).** A pure warm analog space pad tuned to A = 440, with no noise, no bells, no bowls and no beat. Three open-fifth and open-ninth chords (`Dsus2` → `Am9` → `Gadd9`) fade slowly into one another every 3 to 5 minutes, shaped by sweeping low-pass filters and gentle stereo micro-detuning.
+
+### Changed
+- **Deep Space sharpened for contrast.** Deepened the A1 / E2 open-fifth hum and gave the vacuum brown noise a slow low-pass breath (130 to 260 Hz) alongside soft left/right distant starlight, keeping it cold and vast against Voyager's warm analog chords.
+- **Focus retuned to match the cues.** Shifted its faint underlying low A from 54 / 108 Hz to 55 / 110 Hz (with a whisper of 164.81 Hz), so the done and ask motifs land cleanly in tune over the brown noise.
+- **Design notes (EN & zh-TW)** expanded with the principles behind the sound and visuals: ambient & generative music, spectral carving, open-fifth/ninth harmony, subtractive synthesis with micro-detuning, and Calm Technology.
+
 ## [1.6.3] - 2026-12-25
 
 The hole now follows what is really going on. It used to change only when something happened, so a state could get stuck when the event that ends it never came. Every 5 seconds it now also checks what the engine says (local reads: no tokens, no network) and redraws only on a change.

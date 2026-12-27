@@ -47,7 +47,8 @@ Claude が何をしているか（作業中、あなたの返事待ち、使用�
 | Ambience | 聴こえる音 |
 |---|---|
 | **Quiet**（クワイエット、デフォルト） | ドローンはなく、1 分に一度ほどかすかな星の光だけ。 |
-| **Deep Space**（ディープスペース） | はるか遠くから届く低いうなりと、ときおり左右にきらめく星の光。 |
+| **Deep Space**（ディープスペース） | ゆっくり呼吸する真空ノイズに重なる深く静かな低いうなりと、左右でまれにきらめく遠い星の光。 |
+| **Voyager**（ボイジャー） | ベルもボウルもビートもない、温かなアナログ・スペースパッド。開放五度と九度の和音がゆっくり移り変わります。 |
 | **Focus**（フォーカス） | ブラウンノイズ。遠くの滝のように、身の回りの小さな音を包み込みます。 |
 | **432 Hz Resonance**（432 Hz 共鳴） | 深く厚いドローンがゆっくり膨らんでは静まり、ときどきシンギングボウルが鳴ります。 |
 | **528 Hz Bright**（528 Hz ブライト） | 高めで軽いドローンに、澄んだ明るいシンギングボウル。 |
@@ -63,7 +64,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 [Web デモ](https://mrbruceking.github.io/claude-black-hole-theme/web/)で 🔊 をオンにすると選択肢が現れ、すべてのアンビエンスと 2 種類の完了音を試聴できます。
 
-それぞれの環境音がなぜこの音なのか（Deep Space、Focus、432、528）と、音の設計について → [../design.md](../design.md)
+それぞれの環境音がなぜこの音なのか（Deep Space、Voyager、Focus、432、528）と、音の設計について → [../design.md](../design.md)
 
 ## ハイライト
 
@@ -204,7 +205,7 @@ claude plugin install black-hole-theme@black-hole-theme
 | Message opacity (%) | 80 | メッセージカードの不透明度。0（完全透過）から 100（完全不透明）まで自由に調整可能 |
 | Status line | オン | 入力欄の下の 1 行 |
 | Merge chirp | オフ | サブエージェントのブラックホールが合体するときに鳴る、短く駆け上がるチャープ音。アプリのスピーカーメニューではなくシステムのスピーカーから再生されます |
-| Ambience | quiet | 作業中に背後で流れる音：quiet、deep space、focus、432 resonance または 528 bright（[音を聴く](#音を聴く)を参照）。右クリックメニューでの選択がこちらより優先されます |
+| Ambience | quiet | 作業中に背後で流れる音：quiet、deep space、voyager、focus、432 resonance または 528 bright（[音を聴く](#音を聴く)を参照）。右クリックメニューでの選択がこちらより優先されます |
 | Done sound | classic | Claude の完了時に鳴るオルガンモチーフ：classic (A E A E) または falling (E B A)。右クリックメニューにもあります |
 | Wake chord | オン | 休眠中のブラックホールを再び灯したときに鳴るオルガンの和音。アプリのスピーカーメニューから再生されるので、そこでサウンドがオンのときだけ鳴ります |
 

@@ -47,7 +47,8 @@ Activa el sonido desde el **menú de altavoz de la barra de título de la aplica
 | Ambience | Lo que oyes |
 |---|---|
 | **Quiet** (silencio, por defecto) | Sin bordón, solo un leve punto de luz estelar más o menos una vez por minuto. |
-| **Deep Space** | Un zumbido grave que llega desde muy lejos y, de vez en cuando, un destello de luz estelar a la izquierda o a la derecha. |
+| **Deep Space** | Un zumbido grave y vasto sobre un suave ruido de vacío que respira lento, y de vez en cuando un destello estelar lejano a izquierda o derecha. |
+| **Voyager** | Un pad espacial analógico y cálido de quintas y novenas abiertas. Sin campanas, cuencos ni pulso. |
 | **Focus** | Ruido marrón, como una cascada lejana, que tapa los pequeños ruidos a tu alrededor. |
 | **432 Hz Resonance** | Un bordón grave y lleno que crece y se calma despacio, con un cuenco tibetano de vez en cuando. |
 | **528 Hz Bright** | Un bordón más agudo y ligero, con cuencos tibetanos que suenan claros y brillantes. |
@@ -63,7 +64,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Prueba todos los ambientes y ambos sonidos de finalización en la [demo web](https://mrbruceking.github.io/claude-black-hole-theme/web/): activa 🔊 y aparecen las opciones.
 
-Por qué cada ambiente suena así (Deep Space, Focus, 432, 528) y cómo se diseñó el sonido → [../design.md](../design.md)
+Por qué cada ambiente suena así (Deep Space, Voyager, Focus, 432, 528) y cómo se diseñó el sonido → [../design.md](../design.md)
 
 ## Características
 
@@ -204,7 +205,7 @@ Se configuran al instalar y se pueden cambiar en cualquier momento con `/config`
 | Opacidad de mensajes (%) | 80 | Qué tan opacas son las tarjetas de mensajes sobre el agujero, de 0 (totalmente transparente) a 100 (sólido) |
 | Línea de estado | activado | La línea bajo el cuadro de texto |
 | Merge chirp | desactivado | Un breve pitido ascendente cuando se fusiona el agujero de un subagente. Suena por el altavoz del sistema, fuera del menú de altavoz de la aplicación |
-| Ambience | quiet | Lo que suena de fondo mientras trabajas: quiet, deep space, focus, 432 resonance o 528 bright (ver [Escúchalo](#escúchalo)). Una elección del menú de clic derecho prevalece sobre esto |
+| Ambience | quiet | Lo que suena de fondo mientras trabajas: quiet, deep space, voyager, focus, 432 resonance o 528 bright (ver [Escúchalo](#escúchalo)). Una elección del menú de clic derecho prevalece sobre esto |
 | Done sound | classic | El motivo de órgano cuando Claude termina: classic (A E A E) o falling (E B A). También en el menú de clic derecho |
 | Wake chord | activado | Un acorde de órgano cuando reavivas el agujero en reposo. Suena por el menú de altavoz de la aplicación, así que solo lo oyes si allí el sonido está activado |
 

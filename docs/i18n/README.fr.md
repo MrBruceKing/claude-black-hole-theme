@@ -47,7 +47,8 @@ Activez le son depuis le **menu haut-parleur de la barre de titre de l'applicati
 | Ambience | Ce que vous entendez |
 |---|---|
 | **Quiet** (silence, par défaut) | Pas de bourdon, seulement un léger point de lumière d’étoile environ une fois par minute. |
-| **Deep Space** (espace profond) | Un grondement grave venu de très loin et, de temps en temps, un éclat d’étoile à gauche ou à droite. |
+| **Deep Space** (espace profond) | Un grondement vaste et profond sur un léger bruit de vide qui respire lentement, et de rares éclats d’étoiles au loin, à gauche ou à droite. |
+| **Voyager** | Une nappe spatiale analogique chaleureuse en quintes et neuvièmes ouvertes. Sans cloches, bols ni rythme. |
 | **Focus** (concentration) | Un bruit brun, comme une cascade lointaine, qui couvre les petits bruits autour de vous. |
 | **432 Hz Resonance** (résonance à 432 Hz) | Un bourdon grave et plein qui enfle et s’apaise lentement, avec de temps en temps un bol chantant. |
 | **528 Hz Bright** (brillance à 528 Hz) | Un bourdon plus aigu et plus léger, avec des bols chantants clairs et lumineux. |
@@ -63,7 +64,7 @@ https://github.com/user-attachments/assets/30c3dd60-570a-49f2-a54e-8fe27feb6807
 
 Essayez toutes les ambiances et les deux sons de fin dans la [démo web](https://mrbruceking.github.io/claude-black-hole-theme/web/) : activez 🔊 et les choix apparaissent.
 
-Pourquoi chaque ambiance sonne ainsi (Deep Space, Focus, 432, 528) et comment le son a été conçu → [../design.md](../design.md)
+Pourquoi chaque ambiance sonne ainsi (Deep Space, Voyager, Focus, 432, 528) et comment le son a été conçu → [../design.md](../design.md)
 
 ## Points forts
 
@@ -204,7 +205,7 @@ Demandés à l'installation, modifiables à tout moment dans `/config` :
 | Opacité des messages (%) | 80 | Opacité des cartes de messages devant le trou, réglable librement de 0 (entièrement transparent) à 100 (opaque) |
 | Ligne d'état | activé | La ligne sous la zone de saisie |
 | Merge chirp | désactivé | Un bref son ascendant lorsqu'un trou de sous-agent fusionne. Joué par le haut-parleur du système, en dehors du menu haut-parleur de l'application |
-| Ambience | quiet | Ce qui joue en arrière-plan pendant votre travail : quiet, deep space, focus, 432 resonance ou 528 bright (voir [Écoutez](#écoutez)). Un choix dans le menu du clic droit prime sur ce réglage |
+| Ambience | quiet | Ce qui joue en arrière-plan pendant votre travail : quiet, deep space, voyager, focus, 432 resonance ou 528 bright (voir [Écoutez](#écoutez)). Un choix dans le menu du clic droit prime sur ce réglage |
 | Done sound | classic | Le motif d'orgue quand Claude a terminé : classic (A E A E) ou falling (E B A). Aussi dans le menu du clic droit |
 | Wake chord | activé | Un accord d'orgue lorsque vous rallumez le trou en veille. Joué via le menu haut-parleur de l'application : vous ne l'entendez que si le son y est activé |
 

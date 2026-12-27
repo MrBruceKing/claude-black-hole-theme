@@ -156,7 +156,7 @@ let submittedAt = 0
 let seenPath = ''
 let started = false
 // Menu labels are fixed English (they don't follow the system language): short enough to read at a glance
-const AMB_LABEL: Record<AmbienceName, string> = { quiet: 'Quiet', 'deep space': 'Deep Space', focus: 'Focus', '432 resonance': '432 Hz Resonance', '528 bright': '528 Hz Bright' }
+const AMB_LABEL: Record<AmbienceName, string> = { quiet: 'Quiet', 'deep space': 'Deep Space', voyager: 'Voyager', focus: 'Focus', '432 resonance': '432 Hz Resonance', '528 bright': '528 Hz Bright' }
 const DONE_LABEL: Record<DoneName, string> = { classic: 'Classic (A E A E)', falling: 'Falling (E B A)' }
 
 const bhSound = (ambience: ThemeAmbience, wake = false): ThemeSetArgs['sound'] => ({
